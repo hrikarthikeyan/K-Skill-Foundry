@@ -810,6 +810,53 @@ def cmd_validate(args, repo_root):
 # CLI: self-test
 # --------------------------------------------------------------------------
 
+def _extract_markdown_section(text, heading):
+    """Return the body of a '## <heading>' section (up to the next '## '
+    heading), for exact-content assertions in self-test -- checking that a
+    heading exists is not enough to catch a mislabeled section body."""
+    marker = "## " + heading
+    start = text.find(marker)
+    if start == -1:
+        return None
+    body_start = start + len(marker)
+    next_heading = text.find("\n## ", body_start)
+    body = text[body_start:] if next_heading == -1 else text[body_start:next_heading]
+    return body.strip("\n")
+
+
+def _build_fake_git_repo_with_known_changes(base_dir):
+    """Build an isolated, throwaway git repository outside AI_Native_LC
+    with a deterministic git-status shape: one modified tracked file whose
+    name sorts first (leading-space status code, e.g. ' M ...') and one
+    untracked file whose name sorts second ('?? ...'). This reproduces the
+    exact leading-space-on-the-first-line condition the historical
+    changed-file-parsing bug depended on, without touching the real
+    repository's working tree. Removed by the caller when done."""
+    repo = base_dir / "fake-repo"
+    repo.mkdir(parents=True, exist_ok=True)
+
+    def run(args):
+        subprocess.run(
+            ["git"] + args,
+            cwd=str(repo),
+            capture_output=True,
+            text=True,
+            timeout=10,
+            check=True,
+        )
+
+    run(["init", "-b", "main"])
+    run(["config", "user.email", "selftest@example.invalid"])
+    run(["config", "user.name", "selftest"])
+    tracked = repo / "a_tracked_file.txt"
+    tracked.write_text("original\n", encoding="utf-8")
+    run(["add", "a_tracked_file.txt"])
+    run(["commit", "-m", "init"])
+    tracked.write_text("original\nmodified\n", encoding="utf-8")
+    (repo / "z_new_file.txt").write_text("new\n", encoding="utf-8")
+    return repo
+
+
 def cmd_self_test(args, repo_root):
     tmp_root = repo_root / "sessions" / ".tmp"
     sandbox = tmp_root / ("selftest-" + now_local().strftime("%Y%m%d%H%M%S%f"))
@@ -911,6 +958,82 @@ def cmd_self_test(args, repo_root):
         md_text = archive_md.read_text(encoding="utf-8")
         missing_sections = [s for s in HANDOFF_REQUIRED_SECTIONS if s not in md_text]
         record("Archive Markdown has required sections", not missing_sections, str(missing_sections))
+
+        # --- Regression: archive path must not double "archive/archive"
+        # and must match the exact expected relative path (bug: d3fe179).
+        session_log_text = read_text_or(paths.session_log_md)
+        expected_archive_display = "sessions/archive/" + str(
+            archive_md.relative_to(paths.archive_dir)
+        ).replace(os.sep, "/")
+        record(
+            "Session log records the correct, non-doubled archive path",
+            "archive/archive" not in session_log_text
+            and expected_archive_display in session_log_text,
+            "expected %r in session log" % expected_archive_display,
+        )
+
+        # --- Regression: "Unfinished work" must have the exact expected
+        # content, and must not be mislabeled with other sections' text
+        # (bug: d3fe179).
+        unfinished_body = _extract_markdown_section(md_text, "Unfinished work")
+        expected_unfinished = (
+            "Not separately recorded for this session — see 'Exact next action' below."
+        )
+        record(
+            "Unfinished work section has the exact expected content",
+            unfinished_body == expected_unfinished,
+            "got %r" % unfinished_body,
+        )
+        record(
+            "Unfinished work is not mislabeled with the sign-off summary",
+            unfinished_body != signoff_outcome["record"]["notes"],
+        )
+        record(
+            "Unfinished work is not mislabeled with completed-work text",
+            unfinished_body not in signoff_outcome["record"]["completed"],
+        )
+
+        # --- Regression: changed-file parsing must not lose the first
+        # character of the first changed filename when the first git
+        # status line has a leading space (bug: d3fe179). Uses an
+        # isolated, throwaway git repo outside AI_Native_LC so the
+        # expected filenames are fully deterministic.
+        fake_repo = None
+        try:
+            fake_repo = _build_fake_git_repo_with_known_changes(sandbox)
+            cf_signin = core_sign_in(
+                fake_repo,
+                paths,
+                tool="manual",
+                objective="Self-test changed-file parsing",
+                resume=False,
+                takeover=False,
+                reason=None,
+            )
+            record(
+                "Changed-file regression: sign-in against fake repo succeeds",
+                cf_signin["record"]["active"] is True,
+            )
+            cf_signoff = core_sign_off(
+                fake_repo,
+                paths,
+                {
+                    "summary": "Self-test changed-file parsing",
+                    "completed": "N/A",
+                    "decisions": "N/A",
+                    "tests": "N/A",
+                    "risks": "N/A",
+                    "next": "N/A",
+                },
+            )
+            record(
+                "Changed-file parsing records the exact expected filenames",
+                cf_signoff["record"]["changed_files"] == ["a_tracked_file.txt", "z_new_file.txt"],
+                "got %r" % cf_signoff["record"]["changed_files"],
+            )
+        finally:
+            if fake_repo is not None and fake_repo.exists():
+                shutil.rmtree(fake_repo, ignore_errors=True)
 
         final_current = load_json(paths.current_session_json)
         record("Sandbox session reset to inactive after sign-off", final_current.get("active") is False)

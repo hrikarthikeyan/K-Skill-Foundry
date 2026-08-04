@@ -15,9 +15,11 @@ Read this before doing any further work here.
 - **Current governance status:** System-wide YAGNI and Ponytail engineering
   governance accepted and active.
 - **Canonical policy:** ENGINEERING_RESTRAINT.md
-- **Current implementation status:** No mass refactoring performed.
-- **Next targeted activity:** Improve the session-manager self-test under
-  REG-002 through a separate, minimal, evidence-based change.
-- **Later activity:** Begin Phase 5B-3 only after the REG-002 targeted
-  change is reviewed and completed.
+- **Current implementation status:** REG-002 implementation completed and
+  awaiting review. No mass refactoring performed. REG-003 remains
+  unimplemented.
+- **Next targeted activity:** Review and merge the REG-002 targeted change
+  (branch `fix/reg-002-session-self-test-content`).
+- **Later activity:** Phase 5B-3 remains paused until REG-002 is reviewed
+  and merged.
 - **Last sign-off:** Not created yet

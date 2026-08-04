@@ -50,7 +50,30 @@ targeted change; deferred under YAGNI; completed.
   only checking presence/type.
 - **Priority:** Medium
 - **Dependency on other work:** None
-- **Status:** approved for targeted change
+- **Status:** completed
+- **Implemented on branch:** `fix/reg-002-session-self-test-content`
+- **Implementation scope:** Focused self-test content and semantic
+  assertions only (6 new checks: exact archive-path content, exact
+  "Unfinished work" section content plus two mislabeling checks, and an
+  exact-filename changed-file-parsing regression against an isolated,
+  throwaway git repository). No production command, file format, or
+  interface was changed — `core_sign_in`, `core_sign_off`,
+  `render_handoff_md`, and `_append_session_log_row` are untouched.
+- **No dependency added:** Confirmed — Python standard library only
+  (`subprocess`, `tempfile`, `shutil`, `pathlib`, all already imported).
+- **No production workflow redesign:** Confirmed — only `cmd_self_test`
+  gained checks, plus two small private test-only helper functions
+  (`_extract_markdown_section`, `_build_fake_git_repo_with_known_changes`).
+- **Tests actually executed:** `python3 -m py_compile
+  scripts/session_manager.py` (pass); `python3 scripts/session_manager.py
+  --help` (unchanged); `python3 scripts/session_manager.py validate`
+  (31/31 pass); `python3 scripts/session_manager.py self-test` (19/19
+  pass, up from 13/13); each of the 3 new regression checks was also
+  verified to independently FAIL when the corresponding original bug was
+  temporarily, manually reintroduced (uncommitted) and re-tested, then
+  fully reverted before committing — confirming the new checks actually
+  detect what they claim to.
+- **Commit ID:** to be added after commit (see the branch's commit log).
 
 ---
 
