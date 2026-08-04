@@ -2,6 +2,30 @@
 
 Based on `governance/templates/ENGINEERING_CHANGE_REVIEW.md`.
 
+## Review outcome
+
+**Approved.**
+
+- Real implementation commit (verified via Git, confirmed as a valid
+  40-character hexadecimal ID, matching both local and remote):
+  `bdc3c3e337eada5c28ffd51e078e4723caaef8eb`.
+- Self-test coverage: 13 checks increased to 19 checks (6 new checks
+  added, independently counted from the diff).
+- Session validation: passed (all checks; the exact total grows over
+  time as more sessions are archived — 35/35 at time of this review).
+- Governance checker (`check_engineering_restraint.py`): passed.
+- Confirmed by independent diff review: `core_sign_in`, `core_sign_off`,
+  `render_handoff_md`, and `_append_session_log_row` are byte-identical
+  between `main` and this branch — no production behavior was changed.
+- No dependency or testing framework added.
+- No production workflow redesign.
+- No mass refactoring.
+- No presentation candidate or upstream content changed.
+- REG-003 remains unimplemented and deferred until there is a current
+  need.
+- Phase 5B-3 may begin only after this branch is fast-forwarded into
+  `main` (not started as part of this review).
+
 - **Component / files changed:** `scripts/session_manager.py` (self-test
   only, inside `cmd_self_test` plus two small private helper functions).
 

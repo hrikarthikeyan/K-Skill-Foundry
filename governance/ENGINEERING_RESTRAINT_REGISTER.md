@@ -73,7 +73,12 @@ targeted change; deferred under YAGNI; completed.
   temporarily, manually reintroduced (uncommitted) and re-tested, then
   fully reverted before committing — confirming the new checks actually
   detect what they claim to.
-- **Commit ID:** to be added after commit (see the branch's commit log).
+- **Commit ID:** `bdc3c3e337eada5c28ffd51e078e4723caaef8eb` (verified via
+  Git as a valid 40-character hexadecimal ID, matching both local and
+  remote `fix/reg-002-session-self-test-content`).
+- **Review outcome:** Approved. See
+  `governance/reviews/REG-002-session-manager-self-test.md` for the full
+  review record.
 
 ---
 
