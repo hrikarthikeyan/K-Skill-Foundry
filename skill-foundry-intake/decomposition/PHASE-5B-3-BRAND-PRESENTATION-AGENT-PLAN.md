@@ -1,13 +1,28 @@
 # Phase 5B-3 — Governed Decomposition Plan: BrandPresentationAgent_01
 
-Status: **Proposed. Planning only. Not approved. Not started.**
+Status: **Approved (planning only). Decomposition execution not
+authorized.**
 
 Revision note: this document was independently reviewed at commit
 `e787aba1eae2c733e9596abd835962305e94a315` (verdict: APPROVE WITH
-CONDITIONS). This revision applies the required corrections from that
-review (broken section cross-references, the open-decisions count,
-strengthening the license and provenance gate, and clarifying ADR-0005's
-status). It requires a new independent review before approval or merge.
+CONDITIONS). A correction pass at commit
+`99ddba587dfe8fc62abe8648fa2ca2610e75dd1a` applied the required
+corrections from that review (broken section cross-references, the
+open-decisions count, strengthening the license and provenance gate, and
+clarifying ADR-0005's status).
+
+Approval record: a second independent review of commit
+`99ddba587dfe8fc62abe8648fa2ca2610e75dd1a` returned verdict **`APPROVE`**.
+This planning document is approved as of that commit. Approval applies
+only to this decomposition plan — it does not authorize decomposition
+execution, does not merge anything into `main`, and does not resolve the
+license/rights question or implement REG-007. See
+`governance/reviews/PHASE-5B-3-DECOMPOSITION-PLAN-APPROVAL.md` for the
+full approval record. No BrandPresentationAgent_01 source file may be
+copied, extracted, normalized, adapted, decomposed, moved, or executed
+until license and rights are confirmed (§9, §16 item 1). Any future
+decomposition execution, and any future merge of this branch into `main`,
+each require a separately authorized governed step.
 
 This document is a plan for a future, separately authorized task. It does
 not decompose, copy, or move any BrandPresentationAgent_01 content. It does

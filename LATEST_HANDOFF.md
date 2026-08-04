@@ -1,49 +1,47 @@
-# Handoff — 20260804-224115-claude-code
+# Handoff — 20260804-225522-claude-code
 
 ## Session identity
 
 - Tool: claude-code
-- Session ID: 20260804-224115-claude-code
-- Started: 2026-08-04T22:41:15+02:00
-- Ended: 2026-08-04T22:41:40+02:00
+- Session ID: 20260804-225522-claude-code
+- Started: 2026-08-04T22:55:22+02:00
+- Ended: 2026-08-04T22:55:49+02:00
 
 ## Objective
 
-Narrowly scoped correction pass on Phase 5B-3 planning branch per independent review (APPROVE WITH CONDITIONS): fix plan doc cross-references, strengthen license gate, register REG-007. No merge, no execution.
+Record the governed approval of the Phase 5B-3 decomposition plan (verdict APPROVE at commit 99ddba5) per governance conventions. No execution, no merge, no REG-007 implementation.
 
 ## Completed work
 
-- Fixed 6 broken §14->§16 cross-references and the 'three'->'five' open-decision miscount in PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md
-- strengthened the license/provenance gate (§9/§10/§16) so unknown license blocks all copying/extraction/normalization/adaptation/decomposition/movement of source files (not just promotion), while read-only inspection and planning remain unaffected
-- clarified ADR-0005 is Status:Proposed, never accepted, exists only on the unmerged intake branch, and is not relied upon (ADR-0004 + intake decision remain the authoritative basis)
-- recorded recommended decisions for save/modify-deck (defer under YAGNI), HTML sourcing (omit, separate future intake), and portability/rendering scripts (isolated sandbox only, never production data)
-- derived REG-007 as the correct next register identifier and recorded the session_manager.py core_sign_off stale-branch defect with demonstrated evidence, affected-metadata list, metadata-vs-production-behavior distinction, targeted recommendation, required regression coverage, and scope restriction, status left as proposed and unimplemented.
+- Created governance/reviews/PHASE-5B-3-DECOMPOSITION-PLAN-APPROVAL.md following the REG-002 review-outcome convention, stating the approved commit, verdict APPROVE, that approval covers the plan only, that decomposition execution is not authorized, the license/rights block on any source-file copying/extraction/normalization/adaptation/decomposition/movement/execution, ADR-0005's unaccepted Proposed status, ADR-0004+intake decision as current authority, REG-007's proposed/unimplemented status, and that future merge and future execution each require separate authorization
+- updated only the Status/revision-note block at the top of PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md (no substantive section rewritten) to point to that approval record
+- updated PROJECT_STATUS.md, skill-foundry-central/PROJECT_STATE.md, and START_HERE.md to reflect plan approval, execution-not-authorized, and the two remaining gates as the next governed steps.
 
 ## Files changed
 
 - CURRENT_SESSION.md
-- governance/ENGINEERING_RESTRAINT_REGISTER.md
+- PROJECT_STATUS.md
+- START_HERE.md
 - sessions/current-session.json
+- skill-foundry-central/PROJECT_STATE.md
 - skill-foundry-intake/decomposition/PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md
+- governance/reviews/PHASE-5B-3-DECOMPOSITION-PLAN-APPROVAL.md
 
 ## Decisions
 
-- Historical archive files (20260804-215805-claude-code.json/.md) left completely unmodified, per sessions/README.md's documentation of the archive as the permanent record
-- the defect and affected session ID are instead documented inside the new REG-007 entry. No REG-003 change. No session_manager.py change.
+- Approval recorded via a new governance review file (reusing the existing REG-002 review-outcome pattern) plus minimal status-line updates, rather than inventing a new approval-record format. No merge into main performed. No decomposition-execution branch created.
 
 ## Tests run
 
 - python3 -m py_compile scripts/session_manager.py (pass)
-- python3 scripts/session_manager.py validate (37/37 pass, zero FAIL)
-- python3 scripts/session_manager.py self-test (19/19 pass, zero FAIL)
+- python3 scripts/session_manager.py validate (38/38 pass, 0 FAIL)
+- python3 scripts/session_manager.py self-test (19/19 pass, 0 FAIL)
 - python3 scripts/check_engineering_restraint.py (38 PASS, 0 FAIL)
-- confirmed via git diff that scripts/session_manager.py and the REG-003 register entry have zero-line diffs (untouched)
-- confirmed archive files for session 20260804-215805-claude-code have zero-line diffs (untouched).
+- confirmed via git diff that scripts/session_manager.py and REG-003's register entry have zero-line diffs since the approved commit.
 
 ## Risks and issues
 
-- Two conditions from the independent review remain intentionally unresolved by design: license status (item 1) and ADR-0005 recreation (item 5) are genuinely open and require a human decision, not a documentation fix. REG-007 is proposed but not implemented
-- the branch-metadata defect it describes will keep recurring in future sessions until a human authorizes and implements the fix.
+- License/rights status for BrandPresentationAgent_01 remains genuinely unresolved and continues to block any decomposition execution. ADR-0005 recreation on main remains an open, non-blocking question. REG-007 remains proposed and unimplemented.
 
 ## Unfinished work
 
@@ -51,22 +49,26 @@ Not separately recorded for this session — see 'Exact next action' below.
 
 ## Exact next action
 
-- Submit the corrected plan for a new independent read-only review. Do not merge plan/phase-5b-3-decomposition-prep into main and do not begin Phase 5B-3 decomposition execution until that re-review and human approval are complete.
+- Resolve BrandPresentationAgent_01's license/rights status as its own separately authorized governed step
+- this is the condition that must clear before any decomposition execution or before merging plan/phase-5b-3-decomposition-prep into main.
 
 ## Git state
 
 - Branch: plan/phase-5b-3-decomposition-prep
-- Starting commit: e787aba1eae2c733e9596abd835962305e94a315
-- Ending commit: e787aba1eae2c733e9596abd835962305e94a315
+- Starting commit: 99ddba587dfe8fc62abe8648fa2ca2610e75dd1a
+- Ending commit: 99ddba587dfe8fc62abe8648fa2ca2610e75dd1a
 - Git status at sign-off:
 
 ```
  M CURRENT_SESSION.md
- M governance/ENGINEERING_RESTRAINT_REGISTER.md
+ M PROJECT_STATUS.md
+ M START_HERE.md
  M sessions/current-session.json
+ M skill-foundry-central/PROJECT_STATE.md
  M skill-foundry-intake/decomposition/PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md
+?? governance/reviews/PHASE-5B-3-DECOMPOSITION-PLAN-APPROVAL.md
 ```
 
 ## Notes for the next tool
 
-Applied the required correction pass from the independent Phase 5B-3 review (APPROVE WITH CONDITIONS): fixed all six broken section cross-references, corrected the open-decision count, strengthened the license/provenance gate, clarified ADR-0005's unaccepted status, and recorded REG-007 for the session_manager.py branch-metadata defect the review itself surfaced. Planning only; no execution, no merge, no touching of the intake branch.
+Recorded the governed approval of the Phase 5B-3 decomposition plan (independent review verdict APPROVE at commit 99ddba5). Created governance/reviews/PHASE-5B-3-DECOMPOSITION-PLAN-APPROVAL.md and updated only status/approval metadata in the plan document, PROJECT_STATUS.md, PROJECT_STATE.md, and START_HERE.md. Approval covers the planning document only; decomposition execution remains not authorized, gated on unresolved BrandPresentationAgent_01 license/rights status. No execution, no merge into main, no REG-007 implementation.

@@ -11,8 +11,8 @@
 - Cross-tool session workflow: Complete after Phase 4
 - Active session: See CURRENT_SESSION.md for live status
 - Latest handoff: See LATEST_HANDOFF.md for the most recent completed session
-- Current phase: Phase 5B-3 governed decomposition planning
-  (BrandPresentationAgent_01)
+- Current phase: Phase 5B-3 decomposition plan approved; execution not
+  authorized
 - Current governance status: System-wide YAGNI and Ponytail engineering
   governance accepted and active (ADR-0006)
 - Current implementation state: REG-002 approved and merged into main.
@@ -47,7 +47,10 @@ rights, or provenance protections.
 
 ## Next planned activity
 
-Review and approve (or request changes to) the Phase 5B-3 governed
-decomposition plan for BrandPresentationAgent_01 — see
-`skill-foundry-intake/decomposition/PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md`.
-No decomposition execution may begin until that approval is recorded.
+The Phase 5B-3 governed decomposition plan for BrandPresentationAgent_01 is
+**approved** — see
+`skill-foundry-intake/decomposition/PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md`
+and `governance/reviews/PHASE-5B-3-DECOMPOSITION-PLAN-APPROVAL.md`.
+Decomposition execution is **not authorized**: resolve
+BrandPresentationAgent_01's license/rights status first, as its own
+separately authorized governed step.

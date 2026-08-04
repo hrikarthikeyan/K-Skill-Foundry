@@ -1,7 +1,7 @@
 # AI_Native_LC Project Status
 
-Last updated: 2026-08-04 21:58 CEST
-Current phase: Phase 5B-3 governed decomposition planning (BrandPresentationAgent_01)
+Last updated: 2026-08-04 22:52 CEST
+Current phase: Phase 5B-3 decomposition plan approved; execution not authorized
 Repository health: Healthy — single Git repository, working tree clean, connected to Autodesk Git
 Current branch: main
 Authoritative remote: https://git.autodesk.com/thirumk/AI_Native_LC.git
@@ -15,12 +15,20 @@ Current implementation status: REG-002 approved and merged into main
 (commit `bd57ece02500e998833fe62154db6dbe7aae038e`); self-test strengthened
 from 13 to 19 checks. No mass refactoring performed. REG-003 remains
 unimplemented and deferred until there is a current need.
-Next targeted activity: Human review and approval of the Phase 5B-3
-governed decomposition plan for BrandPresentationAgent_01 — see
-`skill-foundry-intake/decomposition/PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md`.
-Planning only; no decomposition execution has begun.
-Later activity: Execute the approved Phase 5B-3 decomposition plan, once a
-human records approval, on a new intake-decomposition branch.
+The Phase 5B-3 governed decomposition plan for BrandPresentationAgent_01 is
+**approved** (plan commit `99ddba587dfe8fc62abe8648fa2ca2610e75dd1a` on
+`plan/phase-5b-3-decomposition-prep`) — see
+`governance/reviews/PHASE-5B-3-DECOMPOSITION-PLAN-APPROVAL.md`. Approval
+covers the plan only; **decomposition execution is not authorized**.
+Next targeted activity: Resolve the plan's remaining execution gates —
+BrandPresentationAgent_01's license/rights status (unresolved), and,
+separately, whether to formally propose and accept a new ADR equivalent to
+the intake branch's unaccepted `ADR-0005` — each as its own separately
+authorized governed step.
+Later activity: Once those gates are resolved and a human explicitly
+authorizes it, open a new decomposition-execution branch from `main` (not
+from `plan/phase-5b-3-decomposition-prep` and not from the intake branch)
+and begin Phase 5B-3 execution per the approved plan's sequencing.
 
 ## Completed
 
@@ -65,10 +73,17 @@ merged into `main`. That branch completed source provenance, repository
 inventory, static security/license/portability review, and a recorded
 intake decision ("ready for decomposition review"). That branch predates
 current `main`'s system-wide engineering-restraint governance (ADR-0006)
-and has not been rebased. A governed decomposition plan building on that
-work has been prepared for human review — see
+and has not been rebased.
+
+The Phase 5B-3 governed decomposition plan building on that intake work is
+**approved** — see
 `skill-foundry-intake/decomposition/PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md`
-— but no decomposition execution, and no merge of that branch, has begun.
+and `governance/reviews/PHASE-5B-3-DECOMPOSITION-PLAN-APPROVAL.md`.
+Approval covers the plan only. **No decomposition execution has begun**,
+no BrandPresentationAgent_01 source file has been copied or moved, and no
+merge of either the intake branch or the planning branch into `main` has
+occurred. Execution remains blocked until BrandPresentationAgent_01's
+license/rights status is resolved.
 
 No presentation component is approved.
 
@@ -78,9 +93,11 @@ ChatGPT automated repository monitoring is not currently active because the requ
 
 ## Next action
 
-Review and approve (or request changes to) the Phase 5B-3 governed
-decomposition plan at
-`skill-foundry-intake/decomposition/PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md`.
-No decomposition execution, and no merge of the
-`intake/brand-presentation-agent-5ed17a3b` branch, may begin until that
-approval is recorded.
+Resolve BrandPresentationAgent_01's license and rights status (the plan's
+license and provenance gate) — this is the condition that blocks any
+future decomposition execution. Separately, a human may decide whether to
+formally propose and accept a new ADR equivalent to the intake branch's
+unaccepted `ADR-0005`. Neither is required to keep the approved plan
+valid; both are required before decomposition execution, or any merge of
+`plan/phase-5b-3-decomposition-prep` into `main`, may begin — each its own
+separately authorized governed step.
