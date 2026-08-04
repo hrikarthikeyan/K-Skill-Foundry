@@ -1,8 +1,8 @@
 # AI_Native_LC Project Status
 
-Last updated: 2026-08-04 18:43 CEST
-Current phase: Authoritative Brand Presentation Agent source identified
-Repository health: Healthy — single Git repository, working tree clean, connected to Autodesk Git
+Last updated: 2026-08-04 19:10 CEST
+Current phase: BrandPresentationAgent_01 intake inventoried
+Repository health: Healthy — single Git repository, connected to Autodesk Git, currently on a governed intake branch pending owner review
 Current branch: main
 Authoritative remote: https://git.autodesk.com/thirumk/AI_Native_LC.git
 Active session: See CURRENT_SESSION.md for live status
@@ -20,6 +20,8 @@ Latest handoff: See LATEST_HANDOFF.md for the most recent completed session
   intake and brought into main
 - Authoritative Brand Presentation Agent source (BrandPresentationAgent_01)
   identified
+- BrandPresentationAgent_01 inventoried as the authoritative native
+  PowerPoint candidate (static intake only; see below)
 
 ## Tracked upstream repositories
 
@@ -36,12 +38,15 @@ None.
 
 None.
 
-## Active intake candidates
+## Active intake candidate
 
+BrandPresentationAgent_01 at commit
+`5ed17a3bde60dab4700aa1051f7724cd14abfb87` — inventoried, not approved. See
+`skill-foundry-intake/inventory-reports/brand-presentation-agent-5ed17a3b-summary.md`.
 The CursorTemplateDevelopment intake remains on its own separate review
 branch (`intake/cursor-template-development-809884ef`) and has not been
 merged into `main`. It was found not to contain the authoritative Brand
-Presentation Agent. No presentation component is approved.
+Presentation Agent.
 
 ## Known limitations
 
@@ -49,4 +54,4 @@ ChatGPT automated repository monitoring is not currently active because the requ
 
 ## Next action
 
-Perform governed intake of BrandPresentationAgent_01.
+Review the BrandPresentationAgent_01 decomposition plan.
