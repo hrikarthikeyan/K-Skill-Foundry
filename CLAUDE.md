@@ -4,6 +4,12 @@ These rules are persistent and apply to every Claude Code session working in thi
 folder. They exist to protect the integrity of the central component library and
 to keep work safe, traceable, and understandable for a non-developer project owner.
 
+## Start here
+
+- Read `START_HERE.md` first.
+- Read `PROJECT_STATUS.md` before beginning work.
+- Read `TRACKED_REPOSITORIES.md` when dealing with upstream repositories.
+
 ## Structure
 
 - As of Phase 2, this entire `SkillFoundry` folder is **one single Git

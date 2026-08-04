@@ -1,0 +1,26 @@
+schema_version: 1
+last_full_check: "2026-08-04T15:56:00+02:00"
+repositories:
+  - id: ta-marketplace
+    default_branch: main
+    observed_commit: 115ba8a182b679c847d5357f169d005bf54dc1ae
+    observed_at: "2026-08-04T15:56:00+02:00"
+    access_status: reachable-authenticated
+    change_detected: false
+    review_required: false
+
+  - id: role-skills
+    default_branch: main
+    observed_commit: 6b3f574f11b6390c84bc54448c9afc6df6bd0f0e
+    observed_at: "2026-08-04T15:56:00+02:00"
+    access_status: reachable-authenticated
+    change_detected: false
+    review_required: false
+
+  - id: cursor-template-development
+    default_branch: main
+    observed_commit: 809884efc310f74614b352da3201fe2ff8276945
+    observed_at: "2026-08-04T15:56:00+02:00"
+    access_status: reachable-authenticated
+    change_detected: false
+    review_required: false

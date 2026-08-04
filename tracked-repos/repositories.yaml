@@ -1,0 +1,50 @@
+schema_version: 1
+
+repositories:
+  - id: ta-marketplace
+    name: ta-marketplace
+    owner: consulting
+    url: https://git.autodesk.com/consulting/ta-marketplace
+    purpose: "Source of reusable workflows, plugin patterns, governance approaches, dependency tooling, and supporting capabilities."
+    default_branch: main
+    observed_commit: 115ba8a182b679c847d5357f169d005bf54dc1ae
+    observed_at: "2026-08-04T15:56:00+02:00"
+    access_status: reachable-authenticated
+    tracking_status: registered
+    requested_monitoring: chatgpt
+    monitoring_status: not-active-connector-unavailable
+    intake_required: true
+    automatic_promotion: false
+    notes: "Registered for visibility only. No content has been imported."
+
+  - id: role-skills
+    name: skills
+    owner: westere
+    url: https://git.autodesk.com/westere/skills
+    purpose: "Source of role-based skills, personas, domain guidance, orchestrators, and shared consulting knowledge."
+    default_branch: main
+    observed_commit: 6b3f574f11b6390c84bc54448c9afc6df6bd0f0e
+    observed_at: "2026-08-04T15:56:00+02:00"
+    access_status: reachable-authenticated
+    tracking_status: registered
+    requested_monitoring: chatgpt
+    monitoring_status: not-active-connector-unavailable
+    intake_required: true
+    automatic_promotion: false
+    notes: "Registered for visibility only. No content has been imported."
+
+  - id: cursor-template-development
+    name: CursorTemplateDevelopment
+    owner: isaace
+    url: https://git.autodesk.com/isaace/CursorTemplateDevelopment
+    purpose: "Primary candidate source for the Brand Presentation Agent and the preferred PowerPoint creation capability, including presentation planning, branding, rendering, assets, and quality checks."
+    default_branch: main
+    observed_commit: 809884efc310f74614b352da3201fe2ff8276945
+    observed_at: "2026-08-04T15:56:00+02:00"
+    access_status: reachable-authenticated
+    tracking_status: registered
+    requested_monitoring: chatgpt
+    monitoring_status: not-active-connector-unavailable
+    intake_required: true
+    automatic_promotion: false
+    notes: "Preferred candidate source for native PowerPoint creation. Not yet approved or promoted. No content has been imported."
