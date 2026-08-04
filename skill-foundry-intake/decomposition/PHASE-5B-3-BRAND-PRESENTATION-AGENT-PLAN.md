@@ -1,7 +1,7 @@
 # Phase 5B-3 — Governed Decomposition Plan: BrandPresentationAgent_01
 
-Status: **Approved (planning only). Decomposition execution not
-authorized.**
+Status: **Approved for controlled Autodesk-internal decomposition
+execution.**
 
 Revision note: this document was independently reviewed at commit
 `e787aba1eae2c733e9596abd835962305e94a315` (verdict: APPROVE WITH
@@ -13,16 +13,40 @@ clarifying ADR-0005's status).
 
 Approval record: a second independent review of commit
 `99ddba587dfe8fc62abe8648fa2ca2610e75dd1a` returned verdict **`APPROVE`**.
-This planning document is approved as of that commit. Approval applies
-only to this decomposition plan — it does not authorize decomposition
-execution, does not merge anything into `main`, and does not resolve the
-license/rights question or implement REG-007. See
+This planning document is approved. See
 `governance/reviews/PHASE-5B-3-DECOMPOSITION-PLAN-APPROVAL.md` for the
-full approval record. No BrandPresentationAgent_01 source file may be
-copied, extracted, normalized, adapted, decomposed, moved, or executed
-until license and rights are confirmed (§9, §16 item 1). Any future
-decomposition execution, and any future merge of this branch into `main`,
-each require a separately authorized governed step.
+full approval record.
+
+Internal source-reuse authorization: on 2026-08-04 the AI_Native_LC
+project owner confirmed that selected BrandPresentationAgent_01 source
+files, instructions, tests, and configuration may be copied into another
+Autodesk-internal repository and modified/refactored for internal
+Autodesk use — classification: **Cleared for controlled Autodesk-internal
+decomposition and modification.** This clears the license and
+provenance gate in §9 and open question 1 in §16 for controlled internal
+decomposition specifically. Full detail in
+`governance/reviews/PHASE-5B-3-DECOMPOSITION-PLAN-APPROVAL.md`.
+
+Current authorization state:
+
+- Planning approval is complete.
+- Internal source reuse and modification are confirmed.
+- The license/rights gate for controlled internal decomposition is
+  cleared.
+- Execution must occur on a new dedicated branch, created in a later,
+  separately authorized task — not this one.
+- No decomposition execution occurred during this authorization task: no
+  BrandPresentationAgent_01 source file was copied, no upstream code was
+  executed, and no decomposition-execution branch was created.
+- Promotion and production use remain unapproved; the candidate remains
+  not promoted and not production ready. This authorization does not
+  approve public or external distribution, unrestricted DAM asset
+  redistribution, or promotion/production use — it authorizes only
+  controlled Autodesk-internal decomposition and modification, subject to
+  the existing controls in §9 (DAM handling, provenance,
+  Autodesk-internal-only use, no font redistribution).
+- REG-003 and REG-007 remain unimplemented; unrelated to this
+  authorization.
 
 This document is a plan for a future, separately authorized task. It does
 not decompose, copy, or move any BrandPresentationAgent_01 content. It does
@@ -188,25 +212,28 @@ dependency on unresolved questions (§16):
    output to validate against).
 6. `presentation-tool-adapters` (packaging; depends on 1–5 existing).
 7. `autodesk-brand-pack` and `presentation-asset-tools`/`autodesk-dam-adapter`
-   (deliberately sequenced last — these are the components carrying the
-   unresolved license and DAM-identifier questions in §16; nothing in 1–6
-   depends on them being resolved first, since brand-token resolution can be
-   developed against placeholder tokens).
+   (deliberately sequenced last — these are the Autodesk-specific
+   brand/DAM components, subject to the mandatory DAM handling rules in
+   §9; nothing in 1–6 depends on them being sequenced first, since
+   brand-token resolution can be developed against placeholder tokens).
 
 Each step is independently reviewable and independently rejectable; nothing
 in this sequencing requires all 10 components to be decomposed before any
-one of them can be reviewed. This sequencing governs review order only —
-per the license and provenance gate in §9, no step above, including steps
-1–6, may actually copy, extract, normalize, adapt, decompose, or move a
-BrandPresentationAgent_01 source file until the license question in §16
-item 1 is resolved.
+one of them can be reviewed. This sequencing governs review order only.
+Per the license and provenance gate in §9, the license question in §16
+item 1 is now resolved for controlled Autodesk-internal decomposition and
+modification, so steps above are no longer blocked on that question —
+opening a decomposition-execution branch and beginning execution still
+requires its own separate, future governed step, not performed as part of
+this planning document.
 
 ## 8. Migration approach
 
-- Per the license and provenance gate in §9, none of the steps below may
-  begin until the license question in §16 item 1 is resolved. This section
-  describes the intended mechanics once that gate is cleared — it does not
-  authorize starting them now.
+- Per the license and provenance gate in §9, internal source reuse is
+  cleared (§16 item 1). This section describes the intended mechanics for
+  a future decomposition-execution task — it does not itself authorize
+  starting them; that requires its own separate, future governed step,
+  including creating the dedicated execution branch referenced below.
 - No upstream content is copied directly into `skill-foundry-central` at
   any point (per CLAUDE.md's intake rules and ADR-0001).
 - For each component, decomposition execution would: (a) work from a fresh,
@@ -227,16 +254,19 @@ item 1 is resolved.
 
 - No component may be promoted into `skill-foundry-central` until it has
   passed the existing `governance/PROMOTION_GATE.md` criteria.
-- **License and provenance gate (hard constraint).** BrandPresentationAgent_01
-  has no `LICENSE` file and its rights status is unresolved (§16 item 1).
-  Until a human resolves that question, **no file from
-  BrandPresentationAgent_01 may be copied, extracted, normalized, adapted,
-  decomposed, or otherwise moved** into any other branch, working
-  directory, or governed component — this applies to every component in
-  §3/§7, not only to promotion. Read-only inspection (already completed in
-  Phase 5B-2) and revision of this planning document may continue while
-  the license question remains open; only reproduction or adaptation of
-  source content is blocked.
+- **License and provenance gate.** BrandPresentationAgent_01 has no
+  `LICENSE` file. The AI_Native_LC project owner has confirmed internal
+  source reuse (§16 item 1; full record in
+  `governance/reviews/PHASE-5B-3-DECOMPOSITION-PLAN-APPROVAL.md`):
+  **cleared for controlled Autodesk-internal decomposition and
+  modification.** This authorizes copying, extracting, normalizing,
+  adapting, decomposing, or moving BrandPresentationAgent_01 files into
+  another Autodesk-internal branch or component, for every component in
+  §3/§7 — but it does **not** approve public or external distribution,
+  unrestricted DAM asset redistribution, or promotion/production use;
+  those remain separately gated by `governance/PROMOTION_GATE.md` and this
+  section's other constraints. Exact upstream provenance must still be
+  preserved for every copied file.
 - The Autodesk DAM adapter and Autodesk brand pack must never be merged
   into, or made a hard dependency of, any component intended to be
   brand-agnostic (`pptx-renderer`, the story/design contracts, or the
@@ -249,11 +279,12 @@ item 1 is resolved.
 
 ## 10. Risks
 
-- **License unknown** (carried forward from intake): no `LICENSE` file
-  exists in BrandPresentationAgent_01. Per the license and provenance gate
-  in §9, this blocks any copying, extraction, normalization, adaptation,
-  decomposition, or movement of source files — not only promotion — until a
-  human resolves it. Read-only inspection and planning are unaffected.
+- **License unknown for promotion purposes** (carried forward from
+  intake): no `LICENSE` file exists in BrandPresentationAgent_01. Per the
+  license and provenance gate in §9, internal source reuse for controlled
+  Autodesk-internal decomposition is now cleared (§16 item 1), but
+  promotion, production use, and any public or external distribution
+  remain unapproved and are not resolved by that clearance.
 - **No execution verification yet**: neither `render_deck.py` nor
   `check_portability.py` has been run on the reviewed commit. Decomposition
   execution must not assume they currently work. Per §16 item 4, both must
@@ -366,15 +397,17 @@ its "Required human decisions" — item 2, the DAM classification, is already
 resolved there) plus one new item found while preparing this plan:
 
 1. **License status.** No `LICENSE` file exists in BrandPresentationAgent_01.
-   Per the license and provenance gate in §9, this must be resolved before
-   any BrandPresentationAgent_01 source file is copied, extracted,
-   normalized, adapted, decomposed, or otherwise moved into another branch
-   or governed component — for every component in §7's sequence, not only
-   before promotion and not only for the license-carrying components
-   sequenced last in §7 step 7. Read-only inspection and revision of this
-   planning document may continue while this is unresolved. **Genuinely
-   open — no recommended decision; requires a human (ideally with rights or
-   legal input) to resolve.**
+   **Resolved for controlled Autodesk-internal decomposition and
+   modification** — on 2026-08-04 the AI_Native_LC project owner confirmed
+   internal source reuse; full record in
+   `governance/reviews/PHASE-5B-3-DECOMPOSITION-PLAN-APPROVAL.md`. This
+   authorizes copying, extracting, normalizing, adapting, decomposing, or
+   moving BrandPresentationAgent_01 source files into another
+   Autodesk-internal branch or governed component, for every component in
+   §7's sequence. It does **not** resolve licensing for promotion, public
+   or external distribution, or unrestricted DAM asset redistribution —
+   those remain separate, still-open questions, gated by
+   `governance/PROMOTION_GATE.md`.
 2. **Speaker notes and update-existing-deck (save/modify existing deck)
    workflow.** Neither exists in BrandPresentationAgent_01. **Recommended
    decision: defer under YAGNI** — do not build either capability until a
@@ -409,10 +442,15 @@ resolved there) plus one new item found while preparing this plan:
 
 Items 2, 3, and 4 above now carry a recommended decision from this plan
 (defer, omit, sandbox-only-execution respectively); a human still needs to
-confirm or override each. Items 1 and 5 remain genuinely open. No
-decomposition execution — meaning no copying, extraction, normalization,
-adaptation, decomposition, or movement of any BrandPresentationAgent_01
-source file — should begin until item 1 (license) is resolved, and no
-component may be promoted until all five items are each either resolved,
-confirmed, or explicitly, consciously deferred by a human with a stated
-reason.
+confirm or override each. Item 1 (license, for controlled Autodesk-internal
+decomposition and modification) is now resolved — see above. Item 5
+remains genuinely open. Copying, extraction, normalization, adaptation,
+decomposition, or movement of BrandPresentationAgent_01 source files for
+controlled Autodesk-internal decomposition is no longer blocked by item 1;
+opening a decomposition-execution branch and beginning that execution
+still requires its own separate, future governed step (not performed by
+this authorization). No component may be promoted until all five items
+are each either resolved, confirmed, or explicitly, consciously deferred
+by a human with a stated reason, and until licensing for promotion,
+public/external distribution, and unrestricted DAM asset redistribution is
+separately resolved.

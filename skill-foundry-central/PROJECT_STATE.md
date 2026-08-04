@@ -3,8 +3,10 @@
 This file tracks the current, up-to-date status of the central repository.
 Read this before doing any further work here.
 
-- **Current phase:** Phase 5B-3 decomposition plan approved; execution not
-  authorized
+- **Current Phase 5B-3 status:** Planning approved and internal
+  source-reuse authorization confirmed.
+- **Execution status:** Authorized for a separately governed decomposition
+  task, but not yet started.
 - **Approved components:** None
 - **Active integrations:** None
 - **Active intake candidates:** CursorTemplateDevelopment was inventoried on
@@ -14,13 +16,15 @@ Read this before doing any further work here.
   review, and an intake decision of "ready for decomposition review") on
   its own separate branch (`intake/brand-presentation-agent-5ed17a3b`),
   which predates current `main`'s engineering-restraint governance and has
-  not been rebased or merged. The Phase 5B-3 governed decomposition plan
-  building on that intake work is **approved** — see
+  not been rebased or merged. Intake candidate status is unchanged
+  (`intake_status: inventoried`, `promotion_status: not-approved`). The
+  Phase 5B-3 governed decomposition plan building on that intake work is
+  **approved**, and internal source-reuse for controlled Autodesk-internal
+  decomposition and modification is now confirmed — see
   `skill-foundry-intake/decomposition/PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md`
   and `governance/reviews/PHASE-5B-3-DECOMPOSITION-PLAN-APPROVAL.md`.
-  Approval covers the plan only: **no decomposition execution has begun**
-  and no component is promoted. Execution remains blocked until
-  BrandPresentationAgent_01's license/rights status is resolved.
+  **No decomposition execution has begun** and no component is promoted or
+  production ready.
 - **Known limitation:** ChatGPT automated upstream monitoring is not active
 - **Current governance status:** System-wide YAGNI and Ponytail engineering
   governance accepted and active.
@@ -31,11 +35,13 @@ Read this before doing any further work here.
   REG-003 remains unimplemented and deferred until there is a current
   need. REG-007 (session_manager.py branch-metadata defect) remains
   proposed and unimplemented.
-- **Next targeted activity:** Resolve BrandPresentationAgent_01's
-  license/rights status; separately, decide whether to formally propose
-  and accept a new ADR equivalent to the intake branch's unaccepted
-  `ADR-0005`. Each is its own separately authorized governed step.
-- **Later activity:** Once those gates are resolved and a human explicitly
-  authorizes it, open a new decomposition-execution branch from `main` and
-  begin Phase 5B-3 execution per the approved plan's sequencing.
+- **Next targeted activity:** Create a dedicated Phase 5B-3 execution
+  branch and perform the first minimal decomposition slice under
+  `ENGINEERING_RESTRAINT.md`, as its own separately authorized governed
+  step. Whether to formally propose and accept a new ADR equivalent to the
+  intake branch's unaccepted `ADR-0005` remains a separate, non-blocking
+  open question — no new ADR was created or accepted as part of this
+  authorization.
+- **Later activity:** Begin Phase 5B-3 execution per the approved plan's
+  sequencing, once the execution branch is created.
 - **Last sign-off:** Not created yet
