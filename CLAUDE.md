@@ -1,0 +1,69 @@
+# Claude Code Workspace Rules — Skill Foundry
+
+These rules are persistent and apply to every Claude Code session working in this
+folder. They exist to protect the integrity of the central component library and
+to keep work safe, traceable, and understandable for a non-developer project owner.
+
+## Structure
+
+- As of Phase 2, this entire `SkillFoundry` folder is **one single Git
+  repository**, named `AI_Native_LC`. Its authoritative remote is:
+  `https://git.autodesk.com/thirumk/AI_Native_LC.git` (remote name: `origin`).
+- Inside that one repository there are two **governed folders**, not
+  separate Git repositories:
+  - `skill-foundry-intake` — receiving, inspection, and preparation area.
+  - `skill-foundry-central` — approved, stable component library.
+- **Never initialize another Git repository inside this repository.**
+  **Never add a nested `.git` directory** anywhere under `SkillFoundry`
+  (this includes inside `skill-foundry-intake` or `skill-foundry-central`).
+  A nested `.git` directory breaks the single-repository model and was
+  specifically removed during the Phase 2 migration.
+
+## Intake rules
+
+- External files (ZIP files, downloaded repositories, pasted code, etc.) enter
+  the workspace **only** through `skill-foundry-intake/inbox`.
+- **Never copy a raw candidate repository directly into
+  `skill-foundry-central`.** Candidates must go through the full intake
+  lifecycle (inspect, decompose, normalize, test, approve) before any part
+  of them is promoted.
+- Never modify an upstream mirror once it has been placed in
+  `skill-foundry-intake/upstream-mirrors`. Mirrors are a preserved, read-only
+  record of what was originally received.
+- Always preserve the original repository URL, owner, license, version, and
+  commit hash for anything brought into the workspace.
+- Decompose every candidate into its component parts before it can be
+  considered for promotion: instructions, knowledge, tools, assets, adapters,
+  tests, and dependencies.
+
+## Promotion rules
+
+- Only fully approved, tested, and normalized components may be promoted into
+  `skill-foundry-central`.
+- Promotion is not automatic. A human must approve promotion.
+- Never claim that a test passed unless it was actually run and you observed
+  the result. If a test was not run, say so plainly.
+
+## Safety rules
+
+- Do not introduce secrets, personal access tokens, hardcoded credentials, or
+  personal absolute computer paths into any file that will be committed.
+- Do not use symbolic links anywhere in this workspace.
+- Do not install software, packages, or dependencies unless explicitly asked.
+- Do not connect to GitHub, GitLab, or any remote Git host, and do not create
+  remote repositories, unless explicitly asked.
+
+## Working practices
+
+- Before changing any file, identify which repository (`intake` or `central`)
+  is being changed, and confirm the change belongs there.
+- Keep `skill-foundry-central` reproducible: anything in it should be
+  explainable in terms of where it came from and how it was validated.
+- Record important architectural or governance decisions in
+  `skill-foundry-central/decisions/`.
+- Before continuing any work on `skill-foundry-central`, read
+  `skill-foundry-central/PROJECT_STATE.md` and the latest session handoff in
+  `skill-foundry-central/sessions/`.
+- Use simple, plain-language explanations. The project owner is not a
+  developer, so avoid unexplained jargon and clearly state what changed and
+  why.

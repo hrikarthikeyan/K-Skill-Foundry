@@ -1,0 +1,50 @@
+# Operating system temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor / tool settings (local machine only)
+.vscode/
+.idea/
+*.swp
+*.swo
+.claude/settings.local.json
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Node modules
+node_modules/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Temporary output
+tmp/
+*.tmp
+
+# Logs
+*.log
+logs/
+
+# Rendered test artefacts
+test-output/
+*.rendered
+
+# Secrets and environment files
+.env
+.env.*
+*.pem
+*.key
+secrets.yaml
+secrets.yml
+credentials.json
+
+# One-time migration backup of former nested Git metadata.
+# Never commit this — it is a local safety copy only.
+migration-backup/

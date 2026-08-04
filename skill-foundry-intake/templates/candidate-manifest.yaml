@@ -1,0 +1,31 @@
+# Candidate Manifest Template
+# Copy this file into candidates/ for each new candidate and fill it in.
+# Use plain text. Do not put secrets, tokens, or passwords in this file.
+
+schema_version: 1
+
+candidate_id: ""
+candidate_name: ""
+received_date: ""
+
+source_repository: ""
+source_owner: ""
+source_commit: ""
+source_version: ""
+license: ""
+
+candidate_type: ""
+
+claimed_capabilities: []
+
+dependencies: []
+
+contains_executable_code: false
+contains_assets: false
+contains_credentials: false
+
+intake_status: quarantined
+
+assigned_reviewer: ""
+
+notes: ""

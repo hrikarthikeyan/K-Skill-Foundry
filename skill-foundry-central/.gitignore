@@ -1,0 +1,54 @@
+# Operating system temporary files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Editor settings
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+
+# Node modules
+node_modules/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Temporary output
+tmp/
+*.tmp
+
+# Logs
+*.log
+logs/
+
+# Rendered test artefacts
+test-output/
+*.rendered
+
+# Secrets and environment files
+.env
+.env.*
+*.pem
+*.key
+secrets.yaml
+secrets.yml
+credentials.json
+
+# Do NOT ignore governance files, manifests, reports, session records,
+# decision records, or approved source lock files — these must stay tracked.
+!policies/**
+!registry/sources.lock.yaml
+!registry/sources.yaml
+!catalog/**
+!sessions/**
+!decisions/**
