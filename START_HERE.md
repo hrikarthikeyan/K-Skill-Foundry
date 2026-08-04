@@ -9,12 +9,14 @@
 - Approved central components: None
 - Automated ChatGPT monitoring: Not active
 - Cross-tool session workflow: Complete after Phase 4
-- Active session: None
-- Latest handoff: None yet
-- Current phase: Authoritative Brand Presentation Agent source identified
+- Active session: See CURRENT_SESSION.md for live status
+- Latest handoff: See LATEST_HANDOFF.md for the most recent completed session
+- Current phase: Phase 5B-3 governed decomposition planning
+  (BrandPresentationAgent_01)
 - Current governance status: System-wide YAGNI and Ponytail engineering
   governance accepted and active (ADR-0006)
-- Current implementation state: No mass refactoring performed
+- Current implementation state: REG-002 approved and merged into main.
+  No mass refactoring performed.
 
 ## Important files
 
@@ -45,6 +47,7 @@ rights, or provenance protections.
 
 ## Next planned activity
 
-Improve the session-manager self-test under REG-002 through a separate,
-minimal, evidence-based change. Begin Phase 5B-3 only after that targeted
-change is reviewed and completed.
+Review and approve (or request changes to) the Phase 5B-3 governed
+decomposition plan for BrandPresentationAgent_01 — see
+`skill-foundry-intake/decomposition/PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md`.
+No decomposition execution may begin until that approval is recorded.
