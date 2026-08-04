@@ -9,6 +9,13 @@ not kept in any tool's chat history.
 There are four actions: **sign in**, **check status**, **sign off**, and
 **publish the handoff**.
 
+Any code written or changed during a session must follow the mandatory
+policy in `ENGINEERING_RESTRAINT.md`. Run
+`python3 scripts/check_engineering_restraint.py` as a separate check,
+alongside `python3 scripts/session_manager.py validate`, when verifying
+that governance is intact — the two checkers cover different concerns and
+are run independently by design.
+
 ## Sign in
 
 Say to the active AI tool:

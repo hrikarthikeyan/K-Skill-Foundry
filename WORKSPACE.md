@@ -73,6 +73,15 @@ OneDrive do different jobs: OneDrive backs up and syncs files, while Git
 tracks the detailed version history and changes within each repository. Both
 can operate at the same time without conflicting.
 
+## Why does "build only what's needed" matter here?
+
+`ENGINEERING_RESTRAINT.md` is a mandatory rule for every AI tool working in
+this workspace: build the smallest solution that solves the problem you
+actually have right now, rather than guessing at future needs or adding
+extra complexity "just in case." This keeps the system easier for you to
+understand and for any tool to safely change later, without ever cutting
+corners on security, correctness, or the safeguards described above.
+
 ## What about sign-in and sign-off?
 
 A future phase will add a proper "sign-in and sign-off" mechanism — a way to

@@ -61,3 +61,5 @@ following stages, in order:
 - Intake rules: `governance/INTAKE_POLICY.md`
 - Manifest template: `templates/candidate-manifest.yaml`
 - Workspace-wide rules: `../CLAUDE.md` and `../WORKSPACE.md`
+- Engineering restraint (mandatory for any code written during
+  decomposition or normalization): `../ENGINEERING_RESTRAINT.md`

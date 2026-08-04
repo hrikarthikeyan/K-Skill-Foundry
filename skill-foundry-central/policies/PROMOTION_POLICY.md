@@ -26,3 +26,7 @@ the following have been completed, in this order, and recorded in writing:
 
 If any step has not been completed, the component is not ready for
 promotion, regardless of how good it appears.
+
+Promotion also requires an engineering-restraint review — see
+`../../ENGINEERING_RESTRAINT.md` (mandatory) and
+`../../governance/PROMOTION_GATE.md`.

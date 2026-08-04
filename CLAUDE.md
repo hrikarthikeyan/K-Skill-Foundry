@@ -11,6 +11,15 @@ to keep work safe, traceable, and understandable for a non-developer project own
 - Read `CURRENT_SESSION.md` and `LATEST_HANDOFF.md` after `START_HERE.md`.
 - Read `TRACKED_REPOSITORIES.md` when dealing with upstream repositories.
 
+## Engineering restraint
+
+- Follow `ENGINEERING_RESTRAINT.md` for all code creation, modification,
+  refactoring, integration, testing, and promotion. It is mandatory, not
+  optional guidance.
+- Work through its decision ladder before writing or changing code, and
+  avoid unrelated refactoring, speculative abstractions, and new
+  dependencies unless that policy's criteria are met.
+
 ## Session continuity
 
 - Follow `SESSION_PROTOCOL.md` for sign-in, status, and sign-off.

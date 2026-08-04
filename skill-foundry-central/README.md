@@ -44,5 +44,7 @@ repository, that is a mistake and should be treated as a policy violation.
 - What components exist: `catalog/components.yaml`
 - Rules for entry: `policies/PROMOTION_POLICY.md`,
   `policies/SECURITY_POLICY.md`, `policies/PROVENANCE_POLICY.md`
+- Mandatory engineering-restraint policy for any component code:
+  `../ENGINEERING_RESTRAINT.md`
 - Past decisions: `decisions/`
 - Session handoffs: `sessions/`

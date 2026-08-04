@@ -20,3 +20,5 @@ alwaysApply: true
 - Do not automatically commit or push.
 - Never claim a test passed unless it ran.
 - Never place raw upstream files in `skill-foundry-central`.
+- Follow `ENGINEERING_RESTRAINT.md` (mandatory) for any code you write or
+  change — see `.cursor/rules/engineering-restraint.mdc`.

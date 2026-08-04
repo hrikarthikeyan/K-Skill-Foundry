@@ -8,10 +8,16 @@ Before doing any work in this repository, read, in order:
 4. `LATEST_HANDOFF.md`
 5. `SESSION_PROTOCOL.md`
 6. `AGENTS.md`
+7. `ENGINEERING_RESTRAINT.md`
 
 Those files are the canonical source of truth for how this workspace works
 and how sessions hand off between tools. This file does not repeat their
 content — follow them directly.
+
+`ENGINEERING_RESTRAINT.md` is mandatory for any code Copilot writes or
+changes here: follow its decision ladder, avoid unrelated refactoring and
+speculative abstractions, and never weaken security, rights, or provenance
+protections.
 
 ## Essential workflow
 

@@ -1,6 +1,8 @@
 # Candidate Manifest Template
 # Copy this file into candidates/ for each new candidate and fill it in.
 # Use plain text. Do not put secrets, tokens, or passwords in this file.
+# Decomposition and normalization work on this candidate must follow
+# ../../ENGINEERING_RESTRAINT.md (mandatory).
 
 schema_version: 1
 

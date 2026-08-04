@@ -11,10 +11,16 @@
 - Cross-tool session workflow: Complete after Phase 4
 - Active session: None
 - Latest handoff: None yet
-- Current phase: Cross-tool session continuity established
+- Current phase: Authoritative Brand Presentation Agent source identified
+- Current governance activity: System-wide YAGNI and Ponytail baseline
+  established for review
+- Current implementation state: No mass refactoring performed
 
 ## Important files
 
+- ENGINEERING_RESTRAINT.md - mandatory YAGNI and Ponytail engineering-restraint policy for all code changes
+- governance/SYSTEM_WIDE_ENGINEERING_AUDIT.md - full-system audit against that policy (review pending)
+- governance/ENGINEERING_RESTRAINT_REGISTER.md - tracked findings from the audit
 - CURRENT_SESSION.md - who is currently working and on what
 - LATEST_HANDOFF.md - what the previous tool completed
 - SESSION_PROTOCOL.md - how to sign in and sign off
@@ -33,6 +39,11 @@
 
 Never place raw upstream repository content directly into skill-foundry-central.
 
+All code changes must follow ENGINEERING_RESTRAINT.md — build the smallest
+justified solution, avoid unrelated refactoring, and never weaken security,
+rights, or provenance protections.
+
 ## Next planned activity
 
-Prepare the first upstream repository for governed intake.
+Review and approve the system-wide engineering-restraint policy and audit
+before beginning Phase 5B-3.

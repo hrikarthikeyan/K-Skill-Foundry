@@ -1,0 +1,24 @@
+---
+description: Mandatory YAGNI and Ponytail engineering-restraint policy for AI_Native_LC
+globs:
+alwaysApply: true
+---
+
+# Engineering restraint — mandatory
+
+- `ENGINEERING_RESTRAINT.md` (repository root) is the canonical, mandatory
+  engineering-restraint policy. This file only references it — read the
+  canonical policy directly rather than relying on this summary.
+- Work through its decision ladder before writing or changing any code:
+  verify the requirement exists now, check whether existing capability,
+  configuration, the standard library, or an approved dependency already
+  satisfies it, and only then write the minimum new code required.
+- Unrelated refactoring is prohibited. Only refactor for a demonstrated
+  reason listed in `ENGINEERING_RESTRAINT.md` (defect, duplication,
+  security/rights risk, portability defect, etc.) — never merely because
+  code could look cleaner.
+- Report tests actually run. Never claim a test passed unless you executed
+  it and observed the result.
+- Security, asset-rights enforcement, provenance, accessibility,
+  deterministic behavior, and data-loss protections may never be reduced
+  in the name of minimalism.

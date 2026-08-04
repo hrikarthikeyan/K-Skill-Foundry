@@ -14,6 +14,14 @@ rules in every session.
 - Follow `SESSION_PROTOCOL.md` for how to sign in, check status, and sign
   off.
 
+## Engineering restraint
+
+- `ENGINEERING_RESTRAINT.md` is the mandatory, canonical engineering-restraint
+  policy (YAGNI and Ponytail) for every tool listed above. Follow its
+  decision ladder before writing or changing code, and avoid unrelated
+  refactoring, speculative abstractions, and new dependencies unless that
+  policy's criteria are met.
+
 ## Session continuity
 
 - Respond to natural-language sign-in requests ("Sign me in. My objective
