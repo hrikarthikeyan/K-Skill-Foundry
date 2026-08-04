@@ -4,6 +4,78 @@ This is a **proposal for human review**, based only on verified source
 content from static inspection. No files have been copied yet. Nothing
 here is approved.
 
+## Human confirmation and final DAM classification
+
+The repository creator confirmed the internal Autodesk Git repository was
+shared with Autodesk colleagues with the explicit statement that
+colleagues could use it to create their own presentations — confirming
+**intended internal Autodesk reuse** of the repository at the reviewed
+commit. This does not establish approval for public distribution, external
+customer distribution, a formal open-source license, unrestricted
+redistribution of DAM assets, or formal legal approval.
+
+**Final DAM classification:** Internal Autodesk DAM asset catalogue with
+scoped, read-only delivery references. No conventional secret, personal
+credential, authenticated API mechanism, signed URL, or expiring
+credential mechanism was found through static inspection. The upstream
+`README.md`'s phrase "asset-delivery tokens" is the upstream author's own
+terminology, preserved rather than silently renamed — see
+`SECURITY_STATIC_REVIEW.md`.
+
+**Practical risk level:** Low credential risk for controlled
+Autodesk-internal use, subject to normal asset-rights and internal-access
+governance. These are Autodesk-internal DAM delivery references, not
+public URLs.
+
+## Permitted decomposition scope
+
+Following the human confirmation and final DAM classification above, the
+following may proceed to **controlled internal decomposition review**:
+
+- presentation story contract
+- presentation design contract
+- native PowerPoint renderer
+- layout and design logic
+- chart tools
+- diagram tools
+- QA workflow
+- determinism tests
+- portability tests
+- brand-token structure
+- Autodesk DAM asset-selection and retrieval adapter
+- asset-rights validation logic
+
+**The Autodesk DAM portion must remain a separate, Autodesk-specific
+component. It must not become part of the generic presentation engine.**
+This applies specifically to the DAM asset-selection/retrieval adapter and
+asset-rights validation logic listed above — they are Autodesk-internal by
+nature and must not be folded into `pptx-renderer`,
+`presentation-story-contract`, `presentation-design-contract`, or any other
+component intended to be brand-agnostic.
+
+## Mandatory DAM handling rules
+
+These controls apply to any work that touches BrandPresentationAgent_01's
+DAM integration, now or during any future decomposition phase:
+
+1. Preserve exact upstream repository and commit provenance.
+2. Treat DAM references and URLs as Autodesk-internal information.
+3. Do not publish DAM references outside Autodesk.
+4. Preserve and enforce the manifest's `rights`, `permitted_users`,
+   `credit_required`, `credit_line`, and `source` fields.
+5. Do not assume every DAM asset is approved for every presentation.
+6. Do not copy the full DAM asset library into AI_Native_LC.
+7. Retrieve only the assets required for a specific presentation.
+8. Do not commit downloaded DAM assets unless a specific governed use case
+   explicitly requires it.
+9. Keep large asset libraries outside portable skill packages.
+10. Do not package DAM references or the full manifest inside a public or
+    externally distributed ChatGPT skill.
+11. Keep the Autodesk DAM adapter separate from the generic renderer.
+12. Do not redistribute font files.
+13. Treat external use and public distribution as not approved unless
+    separate approval is recorded.
+
 ## Security and credential review required
 
 - The upstream asset manifest (`assets/manifest.json`) contains Widen CDN
@@ -138,11 +210,15 @@ here is approved.
 - **Portable or environment-specific:** Portable, but depends on network
   access to Autodesk's DAM and the embedded access identifiers discussed
   in `SECURITY_STATIC_REVIEW.md`.
-- **Recommended action:** **investigate** — the mechanism is reusable, but
-  the asset manifest and asset-retrieval configuration must remain
-  **excluded from decomposition** until a human security review of the
-  embedded Widen CDN access identifiers is completed (see "Security and
-  credential review required" above and `INTAKE_DECISION.md`).
+- **Recommended action:** **investigate/adapt** — the human security review
+  of the embedded Widen CDN access identifiers is now complete (see "Human
+  confirmation and final DAM classification" above). This component may
+  proceed to controlled internal decomposition review **as a separate,
+  Autodesk-specific DAM adapter**, subject to the "Mandatory DAM handling
+  rules" above — it must not be merged into the generic
+  `pptx-renderer`/`presentation-design-contract` components, and the
+  asset-rights fields (`rights`, `permitted_users`, `credit_required`,
+  `credit_line`, `source`) must be preserved and enforced.
 
 ## 8. autodesk-brand-pack
 
@@ -155,11 +231,14 @@ here is approved.
 - **Generic or Autodesk-specific:** Entirely Autodesk-specific.
 - **Portable or environment-specific:** Portable content, but large (96 MB
   working tree, dominated by the manifest and raw CSV exports).
-- **Recommended action:** **retain** (as a separately managed brand pack)
-  — the asset manifest specifically must remain **excluded from
-  decomposition** until the unknown license/rights status and the
-  embedded Widen CDN access-identifier handling are resolved by human
-  security/repository-owner review.
+- **Recommended action:** **retain** (as a separately managed, Autodesk-
+  specific brand pack, kept out of the generic presentation engine). The
+  DAM access-identifier handling has been resolved by human confirmation
+  and final classification (see above); the unknown overall license/rights
+  status for the repository itself remains open and should still be
+  confirmed before broader promotion. The full DAM asset library must not
+  be copied wholesale into AI_Native_LC — only specific assets required
+  for a governed use case, per the "Mandatory DAM handling rules" above.
 
 ## 9. presentation-quality-assurance
 

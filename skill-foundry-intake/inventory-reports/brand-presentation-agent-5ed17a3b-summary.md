@@ -9,28 +9,29 @@
 - **Promotion status:** not-approved
 - **Preferred capability:** native editable PowerPoint presentation creation
 
-## Security and credential review required
+## Human confirmation and final DAM classification
 
-- The upstream asset manifest (`assets/manifest.json`) contains Widen CDN
-  access identifiers.
-- No identifier values were copied into any AI_Native_LC report.
-- No credential or token value may be printed, committed, duplicated, or
-  moved into a central component.
-- Static inspection alone cannot determine whether these identifiers are:
-  - public scoped identifiers,
-  - non-secret read-only access identifiers,
-  - expiring credentials,
-  - or secrets requiring rotation.
-- A human security or repository-owner review is required before any
-  asset manifest or asset-retrieval configuration is copied into the
-  governed decomposition workspace.
-- Until that review is completed, the asset manifest and related
-  authentication configuration must remain excluded from decomposition.
-- The generic presentation workflow, story contract, design contract,
-  renderer, and QA architecture can be reviewed separately from the asset
-  credentials.
-- BrandPresentationAgent_01 remains inventoried and not approved, not
-  promoted, not integrated, and not production ready.
+The repository creator (an Autodesk colleague) confirmed the internal
+Autodesk Git repository was shared with Autodesk colleagues with the
+explicit statement that colleagues could use it to create their own
+presentations — confirming **intended internal Autodesk reuse**. This does
+not establish approval for public distribution, external customer
+distribution, a formal open-source license, unrestricted redistribution of
+DAM assets, or formal legal approval.
+
+**Final DAM classification:** Internal Autodesk DAM asset catalogue with
+scoped, read-only delivery references. No conventional secret, personal
+credential, authenticated API mechanism, signed URL, or expiring
+credential mechanism was found through static inspection. The upstream
+`README.md`'s phrase "asset-delivery tokens" is the upstream author's own
+terminology, preserved rather than silently renamed. Practical risk level:
+low credential risk for controlled Autodesk-internal use, subject to
+normal asset-rights and internal-access governance. These are
+Autodesk-internal DAM delivery references, not public URLs.
+
+BrandPresentationAgent_01 remains inventoried and not approved, not
+promoted, not integrated, and not production ready. This is not a security
+certification or legal approval for external use.
 
 ## Main capabilities
 
@@ -100,10 +101,13 @@ breakdown in `DEPENDENCY_REVIEW.md`.
 
 ## Main risks
 
-Unknown license; embedded CDN access identifiers requiring a human
-handling decision; no execution-verified renderer output; no speaker
-notes; no explicit deck-update workflow; asset-rights metadata
-completeness unverified. Full detail in `INTAKE_DECISION.md`.
+Unknown overall repository license; no execution-verified renderer output;
+no speaker notes; no explicit deck-update workflow; asset-rights metadata
+completeness unverified; external/public distribution is not approved.
+The embedded CDN access-identifier question is now resolved (see "Human
+confirmation and final DAM classification" above), subject to the
+mandatory DAM handling rules in `DECOMPOSITION_PLAN.md`. Full detail in
+`INTAKE_DECISION.md`.
 
 ## Comparison with CursorTemplateDevelopment
 
@@ -123,7 +127,7 @@ notes and an independent deck-review methodology. Full detail in
 4. pptx-renderer — retain
 5. presentation-chart-tools — retain
 6. presentation-diagram-tools — split
-7. presentation-asset-tools — investigate
+7. presentation-asset-tools — investigate/adapt (as a separate Autodesk DAM adapter)
 8. autodesk-brand-pack — retain
 9. presentation-quality-assurance — retain
 10. presentation-tool-adapters — adapt
@@ -138,9 +142,9 @@ Full detail in `DECOMPOSITION_PLAN.md`.
 
 ## Exact next action
 
-Review and approve the decomposition plan, and obtain a human security
-decision on the Widen CDN access identifiers before copying any asset
-manifest or credential-related configuration.
+Begin a governed internal decomposition of BrandPresentationAgent_01,
+keeping the generic presentation engine separate from the Autodesk-specific
+brand and DAM adapter, while preserving asset-rights controls.
 
 ## Detailed candidate reports
 

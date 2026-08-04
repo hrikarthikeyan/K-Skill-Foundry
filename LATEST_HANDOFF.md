@@ -1,52 +1,44 @@
-# Handoff — 20260804-185026-claude-code
+# Handoff — 20260804-203411-claude-code
 
 ## Session identity
 
 - Tool: claude-code
-- Session ID: 20260804-185026-claude-code
-- Started: 2026-08-04T18:50:26+02:00
-- Ended: 2026-08-04T19:15:39+02:00
+- Session ID: 20260804-203411-claude-code
+- Started: 2026-08-04T20:34:11+02:00
+- Ended: 2026-08-04T20:39:58+02:00
 
 ## Objective
 
-Inventory and assess BrandPresentationAgent_01 as the authoritative native PowerPoint candidate
+Record owner confirmation of internal reuse and finalize the Autodesk DAM handling decision for BrandPresentationAgent_01
 
 ## Completed work
 
-- Created provenance, inventory, workflow, story-contract, design-contract, renderer, brand, asset, quality-assurance, dependency, security, portability, comparison, decomposition, and intake-decision reports for BrandPresentationAgent_01 at commit 5ed17a3b
-- wrote the intake summary
-- recorded ADR-0005 (Proposed) for separating the presentation engine from the brand pack
+- Updated the intake decision, provenance, security review, brand and asset review, decomposition plan, and summary
 
 ## Files changed
 
 - CURRENT_SESSION.md
-- PROJECT_STATUS.md
-- START_HERE.md
-- TRACKED_REPOSITORIES.md
 - sessions/current-session.json
-- skill-foundry-central/PROJECT_STATE.md
-- skill-foundry-central/decisions/ADR-0005-separate-presentation-engine-from-brand-pack.md
-- skill-foundry-intake/candidates/brand-presentation-agent-5ed17a3b/
+- skill-foundry-intake/candidates/brand-presentation-agent-5ed17a3b/BRAND_AND_ASSET_REVIEW.md
+- skill-foundry-intake/candidates/brand-presentation-agent-5ed17a3b/DECOMPOSITION_PLAN.md
+- skill-foundry-intake/candidates/brand-presentation-agent-5ed17a3b/INTAKE_DECISION.md
+- skill-foundry-intake/candidates/brand-presentation-agent-5ed17a3b/SECURITY_STATIC_REVIEW.md
+- skill-foundry-intake/candidates/brand-presentation-agent-5ed17a3b/SOURCE_PROVENANCE.md
 - skill-foundry-intake/inventory-reports/brand-presentation-agent-5ed17a3b-summary.md
 
 ## Decisions
 
-- Used a temporary upstream clone and retained no raw upstream repository inside AI_Native_LC
-- kept the generic presentation engine (story/design contracts, renderer) conceptually separate from proposed Autodesk brand-pack governance
-- identified BrandPresentationAgent_01 as the stronger candidate versus CursorTemplateDevelopment for native PowerPoint
+- Controlled Autodesk-internal decomposition may proceed. The Autodesk DAM integration must remain separate from the generic presentation engine and must preserve asset-rights and internal-access controls.
 
 ## Tests run
 
-- Ran: python3 scripts/session_manager.py validate (31/31 checks pass) before and after report creation
-- manual YAML validation of candidate-manifest.yaml via ruby Psych (valid)
-- manual link-check of all summary report links (all resolve)
-- manual pattern-based secret/credential scan of new candidate files (no embedded secret values found
-- one significant self-disclosed embedded-access-identifier finding recorded by category/path only, no value printed)
-- confirmed no font files were copied. Did not execute render_deck.py, check_portability.py, or any other upstream script -- none were run, and no claim is made that they currently pass.
+- Ran: python3 scripts/session_manager.py validate (documentation/repository validation)
+- manual review of all 6 updated intake documents for forbidden approval language (none found beyond negated/conditional phrasing)
+- manual scan confirming no DAM identifier, URL, or query-string value was added to any report. No upstream script, renderer, or test was executed -- none were run, and no claim is made that any upstream test currently passes.
 
 ## Risks and issues
 
-- License for BrandPresentationAgent_01 is unknown (no LICENSE file found). assets/manifest.json embeds Widen CDN access identifiers, self-disclosed by the repository's own README as scoped read-only tokens -- requires a human/security handling decision before that file is promoted or shared more broadly. No execution-verified renderer output. No speaker-notes capability. No explicit deck-update workflow. Asset-rights metadata completeness in the manifest is unverified beyond structural presence of the fields.
+- External or public distribution is not approved. DAM references remain Autodesk-internal, and individual asset rights (rights, permitted_users, credit_required, credit_line, source) must still be enforced per asset. Overall repository license remains unknown.
 
 ## Unfinished work
 
@@ -54,27 +46,26 @@ Not separately recorded for this session — see 'Exact next action' below.
 
 ## Exact next action
 
-- Review and approve the BrandPresentationAgent_01 decomposition plan before copying selected components into the governed decomposition workspace.
+- Begin the governed Phase 5B-3 decomposition review.
 
 ## Git state
 
 - Branch: intake/brand-presentation-agent-5ed17a3b
-- Starting commit: 6ffc1aac89fcedceb2adbbd79e851444ac1ffa84
-- Ending commit: 6ffc1aac89fcedceb2adbbd79e851444ac1ffa84
+- Starting commit: 639cffecbd9076112de073557b1cbf0a47e991b7
+- Ending commit: 639cffecbd9076112de073557b1cbf0a47e991b7
 - Git status at sign-off:
 
 ```
  M CURRENT_SESSION.md
- M PROJECT_STATUS.md
- M START_HERE.md
- M TRACKED_REPOSITORIES.md
  M sessions/current-session.json
- M skill-foundry-central/PROJECT_STATE.md
-?? skill-foundry-central/decisions/ADR-0005-separate-presentation-engine-from-brand-pack.md
-?? skill-foundry-intake/candidates/brand-presentation-agent-5ed17a3b/
-?? skill-foundry-intake/inventory-reports/brand-presentation-agent-5ed17a3b-summary.md
+ M skill-foundry-intake/candidates/brand-presentation-agent-5ed17a3b/BRAND_AND_ASSET_REVIEW.md
+ M skill-foundry-intake/candidates/brand-presentation-agent-5ed17a3b/DECOMPOSITION_PLAN.md
+ M skill-foundry-intake/candidates/brand-presentation-agent-5ed17a3b/INTAKE_DECISION.md
+ M skill-foundry-intake/candidates/brand-presentation-agent-5ed17a3b/SECURITY_STATIC_REVIEW.md
+ M skill-foundry-intake/candidates/brand-presentation-agent-5ed17a3b/SOURCE_PROVENANCE.md
+ M skill-foundry-intake/inventory-reports/brand-presentation-agent-5ed17a3b-summary.md
 ```
 
 ## Notes for the next tool
 
-Inventoried BrandPresentationAgent_01 as the authoritative native PowerPoint candidate.
+Recorded the repository creator's confirmation that BrandPresentationAgent_01 was intended for use by Autodesk colleagues and finalized the DAM integration classification.

@@ -1,5 +1,28 @@
 # Brand and Asset Review — BrandPresentationAgent_01 @ 5ed17a3b
 
+## Human confirmation and final DAM classification
+
+The repository creator confirmed the internal Autodesk Git repository was
+shared with Autodesk colleagues with the explicit statement that
+colleagues could use it to create their own presentations — confirming
+**intended internal Autodesk reuse**. This does not establish approval for
+public distribution, external customer distribution, a formal open-source
+license, unrestricted redistribution of DAM assets, or formal legal
+approval.
+
+**Final DAM classification:** Internal Autodesk DAM asset catalogue with
+scoped, read-only delivery references. No conventional secret, personal
+credential, authenticated API mechanism, signed URL, or expiring
+credential mechanism was found through static inspection. The upstream
+`README.md`'s original phrase, "asset-delivery tokens," is the upstream
+author's own terminology and is preserved, not silently renamed — see
+`SECURITY_STATIC_REVIEW.md` for full detail.
+
+**Practical risk level:** Low credential risk for controlled
+Autodesk-internal use, subject to normal asset-rights and internal-access
+governance. These are Autodesk-internal DAM delivery references, **not
+public URLs**.
+
 ## Security and credential review required
 
 - The upstream asset manifest (`assets/manifest.json`) contains Widen CDN

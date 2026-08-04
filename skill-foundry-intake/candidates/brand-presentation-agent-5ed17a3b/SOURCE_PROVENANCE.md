@@ -34,6 +34,26 @@ repository (under the macOS system temporary folder).
 - **The temporary clone was removed** after all inspection reports were
   completed (confirmed in this phase's final report).
 
+## Human confirmation of intended reuse
+
+The repository creator (an Autodesk colleague) shared the internal Autodesk
+Git repository with Autodesk colleagues and explicitly stated that
+colleagues could use it to create their own presentations. This confirms
+**intended internal Autodesk reuse** of the repository at the reviewed
+commit (`5ed17a3bde60dab4700aa1051f7724cd14abfb87`).
+
+This confirmation does **not** establish:
+
+- approval for public distribution,
+- approval for external customer distribution,
+- a formal open-source license,
+- unrestricted redistribution of DAM assets, or
+- formal legal approval.
+
+License status remains otherwise unknown (see below); this human
+confirmation addresses intended internal reuse only, not licensing or
+legal clearance for use outside Autodesk.
+
 ## License and version findings
 
 - No `LICENSE`, `LICENSE.md`, `LICENCE`, or equivalent file was found

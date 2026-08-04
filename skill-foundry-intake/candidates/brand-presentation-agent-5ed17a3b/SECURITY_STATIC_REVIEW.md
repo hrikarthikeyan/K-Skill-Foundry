@@ -5,6 +5,35 @@ executed. No discovered secret or access-identifier value is printed
 anywhere in this report or was displayed during inspection — only finding
 category, file path, severity, and recommended handling are recorded.
 
+## Final DAM classification (human review completed)
+
+**Classification:** Internal Autodesk DAM asset catalogue with scoped,
+read-only delivery references. No conventional secret, personal
+credential, authenticated API mechanism, signed URL, or expiring
+credential mechanism was found through static inspection.
+
+This is a finalized conclusion following a dedicated read-only technical
+re-check (field names, query-parameter names, request-header behavior, and
+setup requirements all inspected without ever reading or printing any
+identifier value) plus human confirmation from the repository creator that
+the repository was shared with, and intended for, internal Autodesk reuse.
+
+The upstream `README.md`'s original phrase, "asset-delivery tokens," is the
+**upstream author's own terminology** and is preserved here rather than
+silently renamed or removed — see the "Embedded access identifiers"
+section below for the exact quoted language. This report's classification
+reflects what was structurally verified (no named token/key/auth/
+signature/expiry field or parameter anywhere; a fixed-length opaque
+catalog reference; no authentication headers; no credential setup
+requirement), which is consistent with, but more specific than, the
+upstream author's informal description.
+
+**Practical risk level:** Low credential risk for controlled
+Autodesk-internal use, subject to normal asset-rights and internal-access
+governance. These are **not public URLs** — they remain Autodesk-internal
+DAM delivery references and must be handled accordingly (see
+`DECOMPOSITION_PLAN.md` for the specific handling rules).
+
 ## Security and credential review required
 
 - The upstream asset manifest (`assets/manifest.json`) contains Widen CDN
@@ -123,11 +152,17 @@ tree (unlike CursorTemplateDevelopment, which had a stray committed
 
 ## Overall static security posture
 
-One significant, but self-disclosed and already-classified, finding: CDN
-access identifiers embedded in `assets/manifest.json`, described by the
-repository's own maintainers as scoped and read-only. No other credential
-material, no personal paths, no unsafe execution patterns, and no
-unexplained binaries were found anywhere in the repository — a materially
-cleaner static security posture than CursorTemplateDevelopment on every
-dimension except this one disclosed finding, which CursorTemplateDevelopment
-did not have at all (it had no embedded access identifiers of any kind).
+One significant, but self-disclosed, human-reviewed, and now classified,
+finding: CDN access identifiers embedded in `assets/manifest.json`,
+described by the repository's own maintainers as scoped and read-only, and
+independently confirmed by structural re-inspection to carry no
+token/key/auth/signature/expiry-named field, no authentication header, and
+no credential setup requirement anywhere in the codebase (see "Final DAM
+classification" above). No other credential material, no personal paths,
+no unsafe execution patterns, and no unexplained binaries were found
+anywhere in the repository — a materially cleaner static security posture
+than CursorTemplateDevelopment on every dimension except this one disclosed
+finding, which CursorTemplateDevelopment did not have at all (it had no
+embedded access identifiers of any kind). This finding is resolved for the
+purpose of proceeding to controlled internal decomposition, subject to the
+DAM handling rules in `DECOMPOSITION_PLAN.md`.

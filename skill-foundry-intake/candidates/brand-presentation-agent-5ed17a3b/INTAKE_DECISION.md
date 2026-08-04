@@ -4,6 +4,45 @@
 
 **Ready for decomposition review.**
 
+This is not an approval for public distribution, external customer
+distribution, a formal open-source license, unrestricted redistribution of
+DAM assets, security certification, or legal approval for external use.
+The candidate remains inventoried and not approved, not promoted, not
+integrated, and not production ready.
+
+## Human confirmation of intended reuse
+
+The repository creator (an Autodesk colleague) shared the internal
+Autodesk Git repository with Autodesk colleagues and explicitly stated
+that colleagues could use it to create their own presentations. This
+confirms **intended internal Autodesk reuse** of the repository at the
+reviewed commit (`5ed17a3bde60dab4700aa1051f7724cd14abfb87`). It does not
+establish approval for public or external distribution.
+
+## Final DAM classification
+
+Internal Autodesk DAM asset catalogue with scoped, read-only delivery
+references. No conventional secret, personal credential, authenticated API
+mechanism, signed URL, or expiring credential mechanism was found through
+static inspection. The upstream `README.md`'s phrase "asset-delivery
+tokens" is the upstream author's own terminology, preserved here rather
+than silently renamed or removed. Practical risk level: low credential
+risk for controlled Autodesk-internal use, subject to normal asset-rights
+and internal-access governance. These are Autodesk-internal DAM delivery
+references, not public URLs. Full detail in `SECURITY_STATIC_REVIEW.md`.
+
+## Permitted decomposition scope
+
+The following may proceed to controlled internal decomposition review:
+presentation story contract, presentation design contract, native
+PowerPoint renderer, layout and design logic, chart tools, diagram tools,
+QA workflow, determinism tests, portability tests, brand-token structure,
+the Autodesk DAM asset-selection and retrieval adapter, and asset-rights
+validation logic. The Autodesk DAM portion must remain a separate,
+Autodesk-specific component and must not become part of the generic
+presentation engine. Full detail, including the mandatory DAM handling
+rules, in `DECOMPOSITION_PLAN.md`.
+
 ## Security and credential review required
 
 - The upstream asset manifest (`assets/manifest.json`) contains Widen CDN
@@ -69,9 +108,11 @@ anything as-is.
 - **License is unknown.** No `LICENSE` file or statement exists anywhere.
 - **Embedded CDN access identifiers** in `assets/manifest.json`,
   self-disclosed by the repository's own README as "scoped, read-only
-  asset-delivery tokens." Requires a human/security decision on handling
-  before this file (or anything derived from it) is promoted or made more
-  broadly accessible.
+  asset-delivery tokens." **Resolved for the purpose of proceeding to
+  controlled internal decomposition** — see "Final DAM classification"
+  above — but the mandatory DAM handling rules in `DECOMPOSITION_PLAN.md`
+  still apply, and public/external distribution of these references
+  remains not approved.
 - **No execution was performed**, so it is not verified that
   `render_deck.py` currently produces a correct `.pptx` on this exact
   commit, nor that `check_portability.py`'s four checks currently pass.
@@ -95,9 +136,10 @@ component.
 ## Security findings
 
 One significant, self-disclosed finding (embedded, scoped, read-only CDN
-access identifiers in `assets/manifest.json`) requiring human/security
-review before that file is handled further. No other credential material,
-no personal paths, no unsafe execution patterns, no unexplained binaries.
+access identifiers in `assets/manifest.json`), now resolved via a
+dedicated read-only technical re-check plus human confirmation — see
+"Final DAM classification" above. No other credential material, no
+personal paths, no unsafe execution patterns, no unexplained binaries.
 Full detail in `SECURITY_STATIC_REVIEW.md`.
 
 ## Portability findings
@@ -124,11 +166,11 @@ clearly-alternative Windows-only QA path. Full detail in
 
 1. Confirm the license/rights status of this repository before any
    component is promoted.
-2. Decide how to handle the embedded CDN access identifiers in
-   `assets/manifest.json` — whether they may be carried into a governed
-   decomposition workspace, need to be stripped/regenerated, or require a
-   scoped-access review with whoever owns Autodesk's DAM/Widen
-   configuration.
+2. ~~Decide how to handle the embedded CDN access identifiers in
+   `assets/manifest.json`.~~ **Resolved:** classified as internal,
+   scoped, read-only DAM delivery references (see "Final DAM
+   classification" above); the mandatory DAM handling rules in
+   `DECOMPOSITION_PLAN.md` govern their use going forward.
 3. Decide whether to add a speaker-notes capability and an explicit
    update workflow during normalization, given neither exists here.
 4. Decide whether `presentation-html-preview` and `presentation-deck-review`
@@ -140,6 +182,6 @@ clearly-alternative Windows-only QA path. Full detail in
 
 ## Exact next action
 
-Review and approve the decomposition plan, and obtain a human security
-decision on the Widen CDN access identifiers before copying any asset
-manifest or credential-related configuration.
+Begin a governed internal decomposition of BrandPresentationAgent_01,
+keeping the generic presentation engine separate from the Autodesk-specific
+brand and DAM adapter, while preserving asset-rights controls.
