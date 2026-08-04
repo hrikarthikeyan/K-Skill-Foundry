@@ -1,6 +1,18 @@
 # ADR-0006: Adopt system-wide YAGNI and Ponytail engineering governance
 
-Status: Proposed
+Status: Accepted
+
+## Decision record
+
+The repository owner approved the system-wide YAGNI and Ponytail governance
+baseline after reviewing the policy, audit, automated checker, and
+recommendations.
+
+This acceptance does not approve mass refactoring and does not
+automatically approve the audit recommendations. Register items marked
+"approved for targeted change" (REG-002, REG-003) still require their own
+separate, targeted, evidence-based change before implementation. Items
+marked "deferred under YAGNI" or "no change required" remain deferred.
 
 ## Context
 

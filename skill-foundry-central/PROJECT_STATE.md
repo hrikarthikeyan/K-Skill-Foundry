@@ -12,9 +12,12 @@ Read this before doing any further work here.
   authoritative source candidate but has not yet had its own intake
   performed.
 - **Known limitation:** ChatGPT automated upstream monitoring is not active
-- **Current governance activity:** System-wide YAGNI and Ponytail baseline
-  established for review.
-- **Current implementation state:** No mass refactoring performed.
-- **Next planned activity:** Review and approve the system-wide
-  engineering-restraint policy and audit before beginning Phase 5B-3.
+- **Current governance status:** System-wide YAGNI and Ponytail engineering
+  governance accepted and active.
+- **Canonical policy:** ENGINEERING_RESTRAINT.md
+- **Current implementation status:** No mass refactoring performed.
+- **Next targeted activity:** Improve the session-manager self-test under
+  REG-002 through a separate, minimal, evidence-based change.
+- **Later activity:** Begin Phase 5B-3 only after the REG-002 targeted
+  change is reviewed and completed.
 - **Last sign-off:** Not created yet

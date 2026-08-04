@@ -1,6 +1,6 @@
 # AI_Native_LC Project Status
 
-Last updated: 2026-08-04 21:05 CEST
+Last updated: 2026-08-04 21:12 CEST
 Current phase: Authoritative Brand Presentation Agent source identified
 Repository health: Healthy — single Git repository, working tree clean, connected to Autodesk Git
 Current branch: main
@@ -8,9 +8,14 @@ Authoritative remote: https://git.autodesk.com/thirumk/AI_Native_LC.git
 Active session: See CURRENT_SESSION.md for live status
 Latest handoff: See LATEST_HANDOFF.md for the most recent completed session
 
-Current governance activity: System-wide YAGNI and Ponytail baseline
-established for review.
-Current implementation state: No mass refactoring performed.
+Current governance status: System-wide YAGNI and Ponytail engineering
+governance accepted and active.
+Canonical policy: ENGINEERING_RESTRAINT.md
+Current implementation status: No mass refactoring performed.
+Next targeted activity: Improve the session-manager self-test under REG-002
+through a separate, minimal, evidence-based change.
+Later activity: Begin Phase 5B-3 only after the REG-002 targeted change is
+reviewed and completed.
 
 ## Completed
 
@@ -24,9 +29,8 @@ Current implementation state: No mass refactoring performed.
   intake and brought into main
 - Authoritative Brand Presentation Agent source (BrandPresentationAgent_01)
   identified
-- System-wide engineering-restraint (YAGNI and Ponytail) policy, audit, and
-  minimal governance checker established for review on a separate
-  governance branch (not yet merged)
+- System-wide engineering-restraint (YAGNI and Ponytail) policy accepted
+  (ADR-0006) and made mandatory and active across AI_Native_LC
 
 ## Tracked upstream repositories
 
@@ -56,5 +60,6 @@ ChatGPT automated repository monitoring is not currently active because the requ
 
 ## Next action
 
-Review and approve the system-wide engineering-restraint policy and audit
-before beginning Phase 5B-3.
+Improve the session-manager self-test under REG-002 through a separate,
+minimal, evidence-based change. Begin Phase 5B-3 only after that targeted
+change is reviewed and completed.
