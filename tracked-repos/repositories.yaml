@@ -47,4 +47,20 @@ repositories:
     monitoring_status: not-active-connector-unavailable
     intake_required: true
     automatic_promotion: false
-    notes: "Preferred candidate source for native PowerPoint creation. Not yet approved or promoted. No content has been imported."
+    notes: "Preferred candidate source for native PowerPoint creation. Not yet approved or promoted. No content has been imported. Static intake found it does NOT contain the authoritative Brand Presentation Agent -- see brand-presentation-agent below."
+
+  - id: brand-presentation-agent
+    name: BrandPresentationAgent_01
+    owner: consulting
+    url: https://git.autodesk.com/consulting/BrandPresentationAgent_01.git
+    purpose: "Authoritative source for the preferred candidate native PowerPoint presentation capability."
+    default_branch: main
+    observed_commit: 5ed17a3bde60dab4700aa1051f7724cd14abfb87
+    observed_at: "2026-08-04T18:40:54+02:00"
+    access_status: reachable-authenticated
+    tracking_status: registered
+    requested_monitoring: chatgpt
+    monitoring_status: not-active-connector-unavailable
+    intake_required: true
+    automatic_promotion: false
+    notes: "Authoritative candidate source, identified after the CursorTemplateDevelopment intake showed it did not contain the Brand Presentation Agent. Still only a candidate -- not approved, promoted, integrated, or production ready. A previously supplied ZIP file appeared to correspond to commit 5ed17a3bde60dab4700aa1051f7724cd14abfb87; verified via git ls-remote on 2026-08-04T18:40:54+02:00 that this exact commit is the current main branch HEAD -- the ZIP commit matches current main exactly, no drift detected."

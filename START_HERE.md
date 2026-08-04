@@ -4,7 +4,7 @@
 
 - Repository foundation: Complete
 - Autodesk Git connection: Complete
-- Upstream repositories registered: Three
+- Upstream repositories registered: Four (ta-marketplace, skills, CursorTemplateDevelopment, BrandPresentationAgent_01 — see TRACKED_REPOSITORIES.md)
 - Upstream content imported: No
 - Approved central components: None
 - Automated ChatGPT monitoring: Not active

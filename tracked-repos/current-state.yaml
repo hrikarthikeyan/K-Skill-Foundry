@@ -24,3 +24,11 @@ repositories:
     access_status: reachable-authenticated
     change_detected: false
     review_required: false
+
+  - id: brand-presentation-agent
+    default_branch: main
+    observed_commit: 5ed17a3bde60dab4700aa1051f7724cd14abfb87
+    observed_at: "2026-08-04T18:40:54+02:00"
+    access_status: reachable-authenticated
+    change_detected: false
+    review_required: false

@@ -8,7 +8,8 @@ This page lists the external repositories followed by AI_Native_LC. Changes in t
 |---|---|---|---|---|---|---|---|---|---|
 | ta-marketplace | consulting | Source of reusable workflows, plugin patterns, governance approaches, dependency tooling, and supporting capabilities. | https://git.autodesk.com/consulting/ta-marketplace | main | `115ba8a182b679c847d5357f169d005bf54dc1ae` | 2026-08-04 15:56:00 CEST | Reachable, authenticated | Manual tracking registered. ChatGPT automated monitoring is not currently active because the required repository connector is unavailable in the workspace. | Awaiting decision on which capability to bring into intake first. |
 | skills | westere | Source of role-based skills, personas, domain guidance, orchestrators, and shared consulting knowledge. | https://git.autodesk.com/westere/skills | main | `6b3f574f11b6390c84bc54448c9afc6df6bd0f0e` | 2026-08-04 15:56:00 CEST | Reachable, authenticated | Manual tracking registered. ChatGPT automated monitoring is not currently active because the required repository connector is unavailable in the workspace. | Awaiting decision on which capability to bring into intake first. |
-| CursorTemplateDevelopment | isaace | Primary candidate source for the Brand Presentation Agent and the preferred PowerPoint creation capability, including presentation planning, branding, rendering, assets, and quality checks. | https://git.autodesk.com/isaace/CursorTemplateDevelopment | main | `809884efc310f74614b352da3201fe2ff8276945` | 2026-08-04 15:56:00 CEST | Reachable, authenticated | Manual tracking registered. ChatGPT automated monitoring is not currently active because the required repository connector is unavailable in the workspace. | Awaiting decision on when to bring the presentation capability into intake for evaluation. |
+| CursorTemplateDevelopment | isaace | Primary candidate source for the Brand Presentation Agent and the preferred PowerPoint creation capability, including presentation planning, branding, rendering, assets, and quality checks. | https://git.autodesk.com/isaace/CursorTemplateDevelopment | main | `809884efc310f74614b352da3201fe2ff8276945` | 2026-08-04 15:56:00 CEST | Reachable, authenticated | Manual tracking registered. ChatGPT automated monitoring is not currently active because the required repository connector is unavailable in the workspace. | Inventoried on a separate intake branch. Did not contain the authoritative Brand Presentation Agent — see BrandPresentationAgent_01 below. |
+| BrandPresentationAgent_01 | consulting | Authoritative source for the Brand Presentation Agent and the preferred candidate for native, editable PowerPoint creation, including story planning, design contracts, Autodesk branding, rendering tools, asset selection, and quality assurance. | https://git.autodesk.com/consulting/BrandPresentationAgent_01.git | main | `5ed17a3bde60dab4700aa1051f7724cd14abfb87` | 2026-08-04 18:40:54 CEST | Reachable, authenticated | Manual tracking registered. ChatGPT automated monitoring is not currently active because the required repository connector is unavailable in the workspace. | Perform a separate governed intake of the verified BrandPresentationAgent_01 commit. |
 
 ## Important rule
 
@@ -27,9 +28,16 @@ Upstream latest does not equal centrally approved.
 
 ## Preferred presentation capability
 
-CursorTemplateDevelopment contains the currently preferred presentation capability.
+BrandPresentationAgent_01 is the authoritative source that was missing
+during the CursorTemplateDevelopment intake. CursorTemplateDevelopment was
+inventoried and found to contain only an HTML deck builder, a
+presentation-review capability, and a Pandoc-based PowerPoint conversion
+script — not the native, editable PowerPoint capability being sought.
 
-The Brand Presentation Agent will be evaluated and normalized as the primary native PowerPoint creation capability.
+BrandPresentationAgent_01 is still only a candidate. It has not been
+approved, promoted, integrated, or declared production ready. It will be
+evaluated and normalized through a separate governed intake before any
+component becomes the primary native PowerPoint creation capability.
 
 No presentation content has been promoted yet.
 

@@ -1,12 +1,12 @@
 # AI_Native_LC Project Status
 
-Last updated: 2026-08-04 16:10 CEST
-Current phase: Cross-tool session continuity established
+Last updated: 2026-08-04 18:43 CEST
+Current phase: Authoritative Brand Presentation Agent source identified
 Repository health: Healthy — single Git repository, working tree clean, connected to Autodesk Git
 Current branch: main
 Authoritative remote: https://git.autodesk.com/thirumk/AI_Native_LC.git
-Active session: None
-Latest handoff: None yet
+Active session: See CURRENT_SESSION.md for live status
+Latest handoff: See LATEST_HANDOFF.md for the most recent completed session
 
 ## Completed
 
@@ -14,22 +14,34 @@ Latest handoff: None yet
 - Nested repositories safely consolidated
 - Parent repository connected to Autodesk Git
 - Repository-local Autodesk email configured
-- Three upstream repositories registered
+- Four upstream repositories registered
 - Cross-tool sign-in and sign-off workflow created
+- Session-continuity bug fixes verified during the CursorTemplateDevelopment
+  intake and brought into main
+- Authoritative Brand Presentation Agent source (BrandPresentationAgent_01)
+  identified
 
 ## Tracked upstream repositories
 
 - ta-marketplace — https://git.autodesk.com/consulting/ta-marketplace
 - skills — https://git.autodesk.com/westere/skills
 - CursorTemplateDevelopment — https://git.autodesk.com/isaace/CursorTemplateDevelopment
+- BrandPresentationAgent_01 — https://git.autodesk.com/consulting/BrandPresentationAgent_01.git
 
 ## Approved central components
 
 None.
 
-## Active intake candidates
+## Active integrations
 
 None.
+
+## Active intake candidates
+
+The CursorTemplateDevelopment intake remains on its own separate review
+branch (`intake/cursor-template-development-809884ef`) and has not been
+merged into `main`. It was found not to contain the authoritative Brand
+Presentation Agent. No presentation component is approved.
 
 ## Known limitations
 
@@ -37,4 +49,4 @@ ChatGPT automated repository monitoring is not currently active because the requ
 
 ## Next action
 
-Prepare CursorTemplateDevelopment for governed intake as the preferred PowerPoint candidate source.
+Perform governed intake of BrandPresentationAgent_01.
