@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "session_id": "YYYYMMDD-HHMMSS-tool-name",
+  "active": false,
+  "tool": "claude-code",
+  "objective": "Short description of what this session set out to do",
+  "started_at": "2000-01-01T00:00:00+00:00",
+  "ended_at": "2000-01-01T00:00:00+00:00",
+  "branch": "main",
+  "start_commit": "0000000000000000000000000000000000000000",
+  "end_commit": "0000000000000000000000000000000000000000",
+  "starting_git_status": "",
+  "ending_git_status": "",
+  "changed_files": [],
+  "completed": [],
+  "decisions": [],
+  "tests": [],
+  "risks": [],
+  "next_actions": [],
+  "takeover": {
+    "occurred": false,
+    "previous_tool": null,
+    "reason": null
+  },
+  "notes": ""
+}

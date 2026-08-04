@@ -1,0 +1,15 @@
+#!/bin/sh
+# Wrapper for session_manager.py status. Determines the repository root
+# from this script's own location, so it works regardless of the caller's
+# current directory and never contains a hardcoded personal path.
+set -eu
+
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+REPO_ROOT=$(CDPATH= cd -- "${SCRIPT_DIR}/.." && pwd)
+
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "Error: python3 is required but was not found on this system." >&2
+    exit 1
+fi
+
+exec python3 "${REPO_ROOT}/scripts/session_manager.py" status "$@"

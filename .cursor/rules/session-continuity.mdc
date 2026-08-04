@@ -1,0 +1,22 @@
+---
+description: Cross-tool sign-in, sign-off, and handoff rules for AI_Native_LC
+globs:
+alwaysApply: true
+---
+
+# Session continuity — mandatory
+
+- Read `START_HERE.md`.
+- Read `PROJECT_STATUS.md`.
+- Read `CURRENT_SESSION.md`.
+- Read `LATEST_HANDOFF.md`.
+- Follow `SESSION_PROTOCOL.md`.
+- When the user says "sign me in", run the sign-in workflow
+  (`./scripts/sign-in --tool cursor --objective "..."`).
+- When the user says "sign me off", run the sign-off workflow
+  (`./scripts/sign-off`).
+- Do not start a second session while another tool owns an active session.
+- Do not take over without explicit approval.
+- Do not automatically commit or push.
+- Never claim a test passed unless it ran.
+- Never place raw upstream files in `skill-foundry-central`.

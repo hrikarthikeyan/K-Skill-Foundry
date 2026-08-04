@@ -48,3 +48,7 @@ credentials.json
 # One-time migration backup of former nested Git metadata.
 # Never commit this — it is a local safety copy only.
 migration-backup/
+
+# Isolated scratch space used only by the session-manager self-test.
+# Never commit this — it holds throwaway data, not real session state.
+sessions/.tmp/

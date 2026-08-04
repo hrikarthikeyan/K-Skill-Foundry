@@ -8,7 +8,23 @@ to keep work safe, traceable, and understandable for a non-developer project own
 
 - Read `START_HERE.md` first.
 - Read `PROJECT_STATUS.md` before beginning work.
+- Read `CURRENT_SESSION.md` and `LATEST_HANDOFF.md` after `START_HERE.md`.
 - Read `TRACKED_REPOSITORIES.md` when dealing with upstream repositories.
+
+## Session continuity
+
+- Follow `SESSION_PROTOCOL.md` for sign-in, status, and sign-off.
+- Respond to natural-language sign-in requests ("Sign me in. My objective
+  is: ...") and sign-off requests ("Sign me off and prepare the handoff")
+  by running the corresponding script (`./scripts/sign-in`,
+  `./scripts/session-status`, `./scripts/sign-off`).
+- Do not create a second active session while another tool owns one — see
+  `CURRENT_SESSION.md`.
+- Do not take over another tool's session without the project owner's
+  explicit approval.
+- Sign-off prepares a handoff on this machine only. It does not
+  automatically commit or push — publishing the handoff always requires
+  explicit owner approval first.
 
 ## Structure
 

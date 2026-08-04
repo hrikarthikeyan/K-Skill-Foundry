@@ -8,10 +8,17 @@
 - Upstream content imported: No
 - Approved central components: None
 - Automated ChatGPT monitoring: Not active
-- Current phase: Upstream registration
+- Cross-tool session workflow: Complete after Phase 4
+- Active session: None
+- Latest handoff: None yet
+- Current phase: Cross-tool session continuity established
 
 ## Important files
 
+- CURRENT_SESSION.md - who is currently working and on what
+- LATEST_HANDOFF.md - what the previous tool completed
+- SESSION_PROTOCOL.md - how to sign in and sign off
+- sessions/SESSION_LOG.md - historical session index
 - TRACKED_REPOSITORIES.md - repositories being followed
 - PROJECT_STATUS.md - current overall project state
 - WORKSPACE.md - explanation of the repository model
@@ -20,7 +27,7 @@
 - skill-foundry-central/PROJECT_STATE.md - state of approved central components
 - tracked-repos/repositories.yaml - machine-readable source registry
 - tracked-repos/current-state.yaml - latest observed upstream state
-- Latest session handoff - to be added in a later phase
+- Latest session handoff - see LATEST_HANDOFF.md
 
 ## Critical rule
 
@@ -28,4 +35,4 @@ Never place raw upstream repository content directly into skill-foundry-central.
 
 ## Next planned activity
 
-Create the cross-tool sign-in and sign-off workflow, then prepare the first upstream repository for governed intake.
+Prepare the first upstream repository for governed intake.

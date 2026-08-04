@@ -1,0 +1,96 @@
+# Session Protocol — Plain-Language Guide
+
+This page explains how work "hands off" cleanly between Claude Code, Cursor,
+GitHub Copilot, ChatGPT-assisted work, and a person working manually — even
+though none of those tools share memory with each other. The trick is that
+everything important is written down in plain files inside this repository,
+not kept in any tool's chat history.
+
+There are four actions: **sign in**, **check status**, **sign off**, and
+**publish the handoff**.
+
+## Sign in
+
+Say to the active AI tool:
+
+> "Sign me in. My objective is: [objective]."
+
+The active tool must then:
+
+1. Read `START_HERE.md`.
+2. Read `PROJECT_STATUS.md`.
+3. Read `LATEST_HANDOFF.md`.
+4. Check `CURRENT_SESSION.md`.
+5. Run the sign-in script (`./scripts/sign-in --tool <name> --objective "..."`).
+6. Show you the previous handoff and the open next actions.
+7. Confirm the active tool, the objective, the branch, and the starting commit.
+8. Warn you if the working tree already has uncommitted changes.
+9. Never automatically discard existing changes.
+10. Never automatically pull, fetch, commit, or push.
+
+If another tool already owns an active session, sign-in will refuse and
+tell you so — you decide whether to sign that session off first, or
+explicitly approve a takeover.
+
+## Check status
+
+Say to any tool:
+
+> "Show me the current session status."
+
+The tool runs `./scripts/session-status`, which reports (without changing
+anything):
+
+- Whether a session is active or inactive
+- Which tool owns it
+- The objective
+- The start time
+- The branch and starting commit
+- Any current uncommitted changes
+- A summary of the latest handoff
+
+## Sign off
+
+Say to the active tool:
+
+> "Sign me off and prepare the handoff."
+
+The active tool collects and records:
+
+- Work completed
+- Files changed
+- Decisions made
+- Tests actually run, and their results
+- Problems or risks
+- Unfinished work
+- The exact next action for whoever picks this up next
+- The branch, starting commit, ending commit, and current Git status
+
+Signing off:
+
+- Updates `LATEST_HANDOFF.md`
+- Updates `CURRENT_SESSION.md` to show no active session
+- Updates `sessions/current-session.json`
+- Adds a row to `sessions/SESSION_LOG.md`
+- Creates an archived Markdown handoff and an archived JSON record under
+  `sessions/archive/`
+- Never claims a test passed unless it actually ran
+- Never automatically commits or pushes anything
+
+## Publish the handoff
+
+Signing off only prepares the handoff on your local machine. To make it
+available to another machine, another working copy, or another person, it
+must be **published** — saved permanently into Git:
+
+1. The tool shows you every file that changed.
+2. The tool explains exactly what will be committed.
+3. You give explicit approval.
+4. Only after approval, the tool creates a normal checkpoint commit.
+5. The tool pushes normally to `main` (or the currently approved working
+   branch).
+6. The tool never force-pushes.
+
+**In short:** sign-off prepares the handoff on this machine; publishing is
+the separate, approval-gated step that saves it permanently to Git so
+someone else — or you, on a different machine — can pick it up.
