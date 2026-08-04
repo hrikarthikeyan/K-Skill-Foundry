@@ -2,6 +2,13 @@
 
 Status: **Proposed. Planning only. Not approved. Not started.**
 
+Revision note: this document was independently reviewed at commit
+`e787aba1eae2c733e9596abd835962305e94a315` (verdict: APPROVE WITH
+CONDITIONS). This revision applies the required corrections from that
+review (broken section cross-references, the open-decisions count,
+strengthening the license and provenance gate, and clarifying ADR-0005's
+status). It requires a new independent review before approval or merge.
+
 This document is a plan for a future, separately authorized task. It does
 not decompose, copy, or move any BrandPresentationAgent_01 content. It does
 not touch the `intake/brand-presentation-agent-5ed17a3b` branch, and it does
@@ -57,10 +64,16 @@ against what acceptance criteria, if and when a human approves it.
   to build on, not as a branch to merge, rebase, or continue committing to
   directly (see §12).
 - `main` is also missing `skill-foundry-central/decisions/ADR-0005-separate-presentation-engine-from-brand-pack.md`,
-  which exists only on that intake branch and appears to document the exact
-  architectural principle (generic engine vs. Autodesk-specific brand/DAM
-  pack) that this plan also depends on. This is flagged as an open question
-  in §14, not resolved here.
+  which exists only on that intake branch. Its own header reads
+  `Status: Proposed` — it was never accepted, even on that branch, and it
+  carries no binding governance authority anywhere. This plan does not rely
+  on ADR-0005 as an approved constraint. The current authoritative basis for
+  keeping the presentation engine separate from the Autodesk-specific brand
+  pack is the already-**Accepted** ADR-0004 plus the intake branch's own
+  recorded `INTAKE_DECISION.md`, both of which independently establish that
+  separation. Whether the ADR-0005 proposal should itself be formally
+  reproposed and accepted on `main` is noted as open question 5 in §16, but
+  nothing in this plan depends on that being resolved first.
 
 ## 3. Proposed decomposition
 
@@ -147,7 +160,7 @@ time, not assumed from this plan or from the original intake date.
 ## 7. Sequencing
 
 Proposed execution order, if approved, by ascending risk and ascending
-dependency on unresolved questions (§14):
+dependency on unresolved questions (§16):
 
 1. `presentation-story-contract` and `presentation-design-contract`
    (no dependencies, already identified as the strongest, most reusable
@@ -161,16 +174,24 @@ dependency on unresolved questions (§14):
 6. `presentation-tool-adapters` (packaging; depends on 1–5 existing).
 7. `autodesk-brand-pack` and `presentation-asset-tools`/`autodesk-dam-adapter`
    (deliberately sequenced last — these are the components carrying the
-   unresolved license and DAM-identifier questions in §14; nothing in 1–6
+   unresolved license and DAM-identifier questions in §16; nothing in 1–6
    depends on them being resolved first, since brand-token resolution can be
    developed against placeholder tokens).
 
 Each step is independently reviewable and independently rejectable; nothing
 in this sequencing requires all 10 components to be decomposed before any
-one of them can be reviewed.
+one of them can be reviewed. This sequencing governs review order only —
+per the license and provenance gate in §9, no step above, including steps
+1–6, may actually copy, extract, normalize, adapt, decompose, or move a
+BrandPresentationAgent_01 source file until the license question in §16
+item 1 is resolved.
 
 ## 8. Migration approach
 
+- Per the license and provenance gate in §9, none of the steps below may
+  begin until the license question in §16 item 1 is resolved. This section
+  describes the intended mechanics once that gate is cleared — it does not
+  authorize starting them now.
 - No upstream content is copied directly into `skill-foundry-central` at
   any point (per CLAUDE.md's intake rules and ADR-0001).
 - For each component, decomposition execution would: (a) work from a fresh,
@@ -191,29 +212,42 @@ one of them can be reviewed.
 
 - No component may be promoted into `skill-foundry-central` until it has
   passed the existing `governance/PROMOTION_GATE.md` criteria.
+- **License and provenance gate (hard constraint).** BrandPresentationAgent_01
+  has no `LICENSE` file and its rights status is unresolved (§16 item 1).
+  Until a human resolves that question, **no file from
+  BrandPresentationAgent_01 may be copied, extracted, normalized, adapted,
+  decomposed, or otherwise moved** into any other branch, working
+  directory, or governed component — this applies to every component in
+  §3/§7, not only to promotion. Read-only inspection (already completed in
+  Phase 5B-2) and revision of this planning document may continue while
+  the license question remains open; only reproduction or adaptation of
+  source content is blocked.
 - The Autodesk DAM adapter and Autodesk brand pack must never be merged
   into, or made a hard dependency of, any component intended to be
   brand-agnostic (`pptx-renderer`, the story/design contracts, or the
   chart/diagram-tool mechanisms) — this is a hard constraint carried
   forward from the intake decision, not a new one introduced here.
 - No DAM asset, manifest, or access identifier may be copied into
-  `skill-foundry-central` until the human decisions in §14 are resolved.
+  `skill-foundry-central` until the human decisions in §16 are resolved.
 - No production session-management or governance behavior (REG-002,
   ADR-0006) is affected by, or a dependency of, this plan.
 
 ## 10. Risks
 
 - **License unknown** (carried forward from intake): no `LICENSE` file
-  exists in BrandPresentationAgent_01. Promotion of any component before
-  this is resolved would create unclear rights status for
-  `skill-foundry-central`.
+  exists in BrandPresentationAgent_01. Per the license and provenance gate
+  in §9, this blocks any copying, extraction, normalization, adaptation,
+  decomposition, or movement of source files — not only promotion — until a
+  human resolves it. Read-only inspection and planning are unaffected.
 - **No execution verification yet**: neither `render_deck.py` nor
   `check_portability.py` has been run on the reviewed commit. Decomposition
-  execution must not assume they currently work.
+  execution must not assume they currently work. Per §16 item 4, both must
+  be executed only in an isolated, disposable clone or sandbox, never
+  against production data, before either is used as evidence for promotion.
 - **DAM access identifiers**: `assets/manifest.json` contains Widen CDN
   access identifiers, already classified (not resolved for promotion
   purposes) as low-risk, internal, scoped, read-only references — see
-  §14 for what remains open.
+  §16 for what remains open.
 - **Stale intake branch**: continued governance drift between
   `intake/brand-presentation-agent-5ed17a3b` and `main` increases the cost
   of eventually reconciling that branch's findings with current governance
@@ -230,7 +264,7 @@ This plan is ready for approval when a human confirms:
 1. The component-to-category mapping in §3 is correct.
 2. The sequencing in §7 is acceptable (or a human specifies a different
    order).
-3. The three open human decisions in §14 are either resolved now or
+3. The five open human decisions in §16 are either resolved now or
    explicitly deferred with a stated reason.
 4. No execution of this plan will begin until that approval is recorded in
    this file or in a governance review record, per the existing REG-002
@@ -250,10 +284,11 @@ not fixed prematurely here, per YAGNI.
   producing this plan.
 - For future decomposition execution: each retained component
   (`pptx-renderer`, `presentation-quality-assurance` in particular) should
-  be verified by actual execution in a controlled, isolated environment
-  before promotion, per the "Missing evidence" items already recorded in
-  `INTAKE_DECISION.md` — repeated here as a forward requirement, not
-  performed now.
+  be verified by actual execution of `render_deck.py` and
+  `check_portability.py` only in an isolated, disposable clone or
+  sandbox — never against production data — before promotion, per the
+  "Missing evidence" items already recorded in `INTAKE_DECISION.md` and per
+  §16 item 4 — repeated here as a forward requirement, not performed now.
 - The `intake/brand-presentation-agent-5ed17a3b` branch is read via
   `git show`/`git ls-tree` only for this plan (no checkout, no merge, no
   write) — consistent with the constraint not to touch that branch.
@@ -316,29 +351,53 @@ its "Required human decisions" — item 2, the DAM classification, is already
 resolved there) plus one new item found while preparing this plan:
 
 1. **License status.** No `LICENSE` file exists in BrandPresentationAgent_01.
-   Must be resolved before any component is promoted (not before
-   decomposition planning or even early decomposition execution of the
-   license-independent components in §7 steps 1–6, but definitely before
-   §7 step 7 or any promotion).
-2. **Speaker notes and update-existing-deck workflow.** Neither exists in
-   BrandPresentationAgent_01. Decide whether to add them during
-   normalization, and if so, at what point in the sequencing in §7.
-3. **HTML preview and deck-review capabilities.** Decide whether to source
-   these from CursorTemplateDevelopment during or after this decomposition,
-   or not at all. Explicitly out of scope for this plan either way (§3).
-4. **Execution verification.** Decide whether and how `render_deck.py` and
-   `check_portability.py` will be verified by actual execution, in a
-   controlled environment, before any component is promoted.
-5. **New:** `skill-foundry-central/decisions/` on `main` does not contain
-   an ADR equivalent to the intake branch's
-   `ADR-0005-separate-presentation-engine-from-brand-pack.md`, which
-   appears to document the exact architectural boundary this plan depends
-   on (generic engine vs. Autodesk-specific brand/DAM pack). Decide whether
-   that decision should be independently recorded on `main` (as a new ADR,
-   since the existing one lives only on the unmerged, pre-governance intake
-   branch), and if so, whether before or alongside Phase 5B-3 execution.
-   Not resolved or actioned in this task.
+   Per the license and provenance gate in §9, this must be resolved before
+   any BrandPresentationAgent_01 source file is copied, extracted,
+   normalized, adapted, decomposed, or otherwise moved into another branch
+   or governed component — for every component in §7's sequence, not only
+   before promotion and not only for the license-carrying components
+   sequenced last in §7 step 7. Read-only inspection and revision of this
+   planning document may continue while this is unresolved. **Genuinely
+   open — no recommended decision; requires a human (ideally with rights or
+   legal input) to resolve.**
+2. **Speaker notes and update-existing-deck (save/modify existing deck)
+   workflow.** Neither exists in BrandPresentationAgent_01. **Recommended
+   decision: defer under YAGNI** — do not build either capability until a
+   real, demonstrated use case exists. Revisit only if that need actually
+   arises during or after decomposition.
+3. **HTML preview and deck-review capabilities.** Neither exists in
+   BrandPresentationAgent_01. **Recommended decision: omit from this
+   decomposition.** If either capability is wanted later, treat sourcing it
+   from CursorTemplateDevelopment as a separate, independently-scoped future
+   intake decision — not part of Phase 5B-3. Explicitly out of scope for
+   this plan either way (§3).
+4. **Execution verification (portability and rendering scripts).**
+   `render_deck.py` and `check_portability.py` have not been run on the
+   reviewed commit. **Recommended decision: execute both only in an
+   isolated, disposable clone or sandbox — never against production
+   data — before either is used as evidence to promote `pptx-renderer` or
+   `presentation-quality-assurance`.** Results must be recorded in a
+   dedicated execution-verification report before promotion of those two
+   components.
+5. **ADR-0005 status.** `skill-foundry-central/decisions/` on `main` does
+   not contain an ADR equivalent to the intake branch's
+   `ADR-0005-separate-presentation-engine-from-brand-pack.md`. That file's
+   own header reads `Status: Proposed` — it was never accepted, exists only
+   on the unmerged, pre-governance intake branch, and **carries no binding
+   governance authority anywhere**. This plan does not rely on it as an
+   approved constraint (see §2); the current authoritative basis for the
+   engine/brand-pack separation is the already-Accepted ADR-0004 plus the
+   intake branch's `INTAKE_DECISION.md`. **Genuinely open — no recommended
+   decision here:** decide whether the ADR-0005 proposal should itself be
+   formally reproposed and accepted on `main`, and if so, whether before or
+   alongside Phase 5B-3 execution. Not resolved or actioned in this task.
 
-No decomposition execution should begin until items 1–5 are each either
-resolved or explicitly, consciously deferred by a human with a stated
+Items 2, 3, and 4 above now carry a recommended decision from this plan
+(defer, omit, sandbox-only-execution respectively); a human still needs to
+confirm or override each. Items 1 and 5 remain genuinely open. No
+decomposition execution — meaning no copying, extraction, normalization,
+adaptation, decomposition, or movement of any BrandPresentationAgent_01
+source file — should begin until item 1 (license) is resolved, and no
+component may be promoted until all five items are each either resolved,
+confirmed, or explicitly, consciously deferred by a human with a stated
 reason.

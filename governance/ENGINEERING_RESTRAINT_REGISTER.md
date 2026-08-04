@@ -176,3 +176,79 @@ targeted change; deferred under YAGNI; completed.
 - **Priority:** Low
 - **Dependency on other work:** None
 - **Status:** deferred under YAGNI
+
+---
+
+## REG-007: session_manager.py core_sign_off reuses stale sign-in-time branch value
+
+- **Component:** Session-management system (`scripts/session_manager.py`,
+  `core_sign_off`)
+- **Finding:** `core_sign_off` sets the recorded `"branch"` field to
+  `current.get("branch")` — the value captured once at sign-in — instead of
+  re-querying the actual current branch via `git_branch_show_current(repo_root)`
+  at sign-off time. `end_commit`, on the very next line, is computed
+  correctly by calling `git_rev_parse_head(repo_root)` fresh at sign-off.
+  Only `branch` has this defect; `end_commit` does not.
+- **Evidence:** Demonstrated directly during the Phase 5B-3 planning task
+  and confirmed during its independent review: a session was signed in on
+  `main`, the tool then created and checked out
+  `plan/phase-5b-3-decomposition-prep`, did all its work and its only
+  commit there, and signed off from that branch. The resulting handoff and
+  archive both recorded `Branch: main` — the sign-in-time branch — even
+  though the actual branch at sign-off, and the branch the commit was made
+  on, was `plan/phase-5b-3-decomposition-prep`.
+- **Affected handoff and session metadata:** `LATEST_HANDOFF.md` (until
+  overwritten by the next sign-off) and the permanent archived pair
+  `sessions/archive/2026/2026-08-04/20260804-215805-claude-code.md` and
+  `.json` (session ID `20260804-215805-claude-code`) each show
+  `Branch: main` where the true branch was
+  `plan/phase-5b-3-decomposition-prep`. `sessions/SESSION_LOG.md`'s row for
+  that session has no branch column and is unaffected. No other archived
+  session is known to be affected — this is the first demonstrated
+  occurrence of a sign-in-on-`main`-then-branch-then-sign-off sequence, not
+  a broader retroactive claim about earlier sessions.
+- **Nature of defect — metadata only, not production behavior:** This is a
+  recording/reporting defect in the human- and machine-readable session
+  record. It does not affect whether sign-in or sign-off succeed, the
+  active/inactive session state machine, which files are written,
+  credential scanning, archive-path construction, or any Git operation
+  actually performed. No commit, push, or file change made during an
+  affected session was itself incorrect — only the `Branch:` field of the
+  record describing that session is wrong.
+- **Risk:** Medium — this project's own established convention (sign in on
+  `main`, then branch for the actual work, as used for both REG-002 and
+  Phase 5B-3) triggers this defect every time, silently, with no error or
+  warning. It undermines trust in the session-continuity system's own
+  records, which this project relies on for cross-tool handoff.
+- **Verified current need:** Yes — directly demonstrated, not hypothetical
+  (see Evidence).
+- **Recommendation:** In `core_sign_off`, replace
+  `"branch": current.get("branch")` with a fresh call to
+  `git_branch_show_current(repo_root)` at sign-off time, mirroring how
+  `end_commit` is already computed fresh on the adjacent line. Keep
+  `current.get("branch")` available only as a separately-named "starting
+  branch" value if a future need for that distinction is demonstrated —
+  not speculatively added now.
+- **Required regression coverage:** `self-test` must add a case that signs
+  in (recording branch A), checks out a different branch B, signs off, and
+  asserts the resulting record's `branch` field equals B, not A —
+  reproducing this exact scenario, in the same spirit as the exact-content
+  regression checks REG-002 added for the three defects found in Phase
+  5A/5B-1.
+- **Scope restriction:** Any future fix must be limited to this one field
+  in `core_sign_off` and its regression test. No unrelated refactoring of
+  `session_manager.py`, no change to `core_sign_in`, `render_handoff_md`,
+  `_append_session_log_row`, or any other function, and no change to the
+  already-correct `start_commit`/`end_commit` handling.
+- **Priority:** Medium
+- **Dependency on other work:** None
+- **Status:** proposed
+- **Implementation status:** Not implemented. This entry documents and
+  scopes the defect only. Implementation requires separate governance
+  authorization, following the same propose-then-approve-then-implement-
+  then-review pattern already established for REG-002.
+- **Historical record treatment:** The archived files identified above are
+  not modified. `sessions/README.md` documents `sessions/archive/` as "the
+  permanent record of every completed session"; per that convention, the
+  defect and the specific affected session ID are documented here instead
+  of altering the historical record.

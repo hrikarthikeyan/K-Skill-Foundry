@@ -1,46 +1,49 @@
-# Handoff — 20260804-215805-claude-code
+# Handoff — 20260804-224115-claude-code
 
 ## Session identity
 
 - Tool: claude-code
-- Session ID: 20260804-215805-claude-code
-- Started: 2026-08-04T21:58:05+02:00
-- Ended: 2026-08-04T22:01:46+02:00
+- Session ID: 20260804-224115-claude-code
+- Started: 2026-08-04T22:41:15+02:00
+- Ended: 2026-08-04T22:41:40+02:00
 
 ## Objective
 
-Governed Phase 5B-3 decomposition planning for BrandPresentationAgent_01 (planning only, no execution, no intake-branch or main-merge changes)
+Narrowly scoped correction pass on Phase 5B-3 planning branch per independent review (APPROVE WITH CONDITIONS): fix plan doc cross-references, strengthen license gate, register REG-007. No merge, no execution.
 
 ## Completed work
 
-- Determined what Phase 5B-3 refers to by inspecting main's status docs plus read-only inspection (git show/ls-tree, no checkout, no write) of intake/brand-presentation-agent-5ed17a3b
-- corrected stale next-action text in PROJECT_STATUS.md, skill-foundry-central/PROJECT_STATE.md, and START_HERE.md
-- authored skill-foundry-intake/decomposition/PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md covering objective, current-state problem, 12-component-to-5-category decomposition mapping, module boundaries, responsibilities, dependencies, sequencing, migration approach, compatibility constraints, risks, acceptance criteria, validation/test strategy, rollback, branch/commit strategy, REG-003 relationship determination (unrelated, remains deferred), and 5 open questions requiring human decision.
+- Fixed 6 broken §14->§16 cross-references and the 'three'->'five' open-decision miscount in PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md
+- strengthened the license/provenance gate (§9/§10/§16) so unknown license blocks all copying/extraction/normalization/adaptation/decomposition/movement of source files (not just promotion), while read-only inspection and planning remain unaffected
+- clarified ADR-0005 is Status:Proposed, never accepted, exists only on the unmerged intake branch, and is not relied upon (ADR-0004 + intake decision remain the authoritative basis)
+- recorded recommended decisions for save/modify-deck (defer under YAGNI), HTML sourcing (omit, separate future intake), and portability/rendering scripts (isolated sandbox only, never production data)
+- derived REG-007 as the correct next register identifier and recorded the session_manager.py core_sign_off stale-branch defect with demonstrated evidence, affected-metadata list, metadata-vs-production-behavior distinction, targeted recommendation, required regression coverage, and scope restriction, status left as proposed and unimplemented.
 
 ## Files changed
 
 - CURRENT_SESSION.md
-- PROJECT_STATUS.md
-- START_HERE.md
+- governance/ENGINEERING_RESTRAINT_REGISTER.md
 - sessions/current-session.json
-- skill-foundry-central/PROJECT_STATE.md
 - skill-foundry-intake/decomposition/PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md
 
 ## Decisions
 
-- REG-003 determined unrelated to Phase 5B-3 and correctly remains deferred under YAGNI. No merge of intake/brand-presentation-agent-5ed17a3b performed or planned as part of this task. No decomposition execution performed.
+- Historical archive files (20260804-215805-claude-code.json/.md) left completely unmodified, per sessions/README.md's documentation of the archive as the permanent record
+- the defect and affected session ID are instead documented inside the new REG-007 entry. No REG-003 change. No session_manager.py change.
 
 ## Tests run
 
 - python3 -m py_compile scripts/session_manager.py (pass)
-- python3 scripts/session_manager.py validate (36/36 pass, zero FAIL)
+- python3 scripts/session_manager.py validate (37/37 pass, zero FAIL)
 - python3 scripts/session_manager.py self-test (19/19 pass, zero FAIL)
-- python3 scripts/check_engineering_restraint.py (38 PASS lines, zero FAIL).
+- python3 scripts/check_engineering_restraint.py (38 PASS, 0 FAIL)
+- confirmed via git diff that scripts/session_manager.py and the REG-003 register entry have zero-line diffs (untouched)
+- confirmed archive files for session 20260804-215805-claude-code have zero-line diffs (untouched).
 
 ## Risks and issues
 
-- Plan depends on 3 already-flagged open human decisions (license status, DAM identifiers now resolved, execution verification, speaker-notes/update-workflow, HTML-preview/deck-review sourcing) plus 1 newly-found gap: main lacks an ADR equivalent to the intake branch's ADR-0005 on separating the presentation engine from the brand pack. None of these block planning
-- all block decomposition execution.
+- Two conditions from the independent review remain intentionally unresolved by design: license status (item 1) and ADR-0005 recreation (item 5) are genuinely open and require a human decision, not a documentation fix. REG-007 is proposed but not implemented
+- the branch-metadata defect it describes will keep recurring in future sessions until a human authorizes and implements the fix.
 
 ## Unfinished work
 
@@ -48,24 +51,22 @@ Not separately recorded for this session — see 'Exact next action' below.
 
 ## Exact next action
 
-- Human review and approval of skill-foundry-intake/decomposition/PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md. No decomposition execution, and no merge of the intake branch, until that approval is recorded.
+- Submit the corrected plan for a new independent read-only review. Do not merge plan/phase-5b-3-decomposition-prep into main and do not begin Phase 5B-3 decomposition execution until that re-review and human approval are complete.
 
 ## Git state
 
-- Branch: main
-- Starting commit: bd57ece02500e998833fe62154db6dbe7aae038e
-- Ending commit: bd57ece02500e998833fe62154db6dbe7aae038e
+- Branch: plan/phase-5b-3-decomposition-prep
+- Starting commit: e787aba1eae2c733e9596abd835962305e94a315
+- Ending commit: e787aba1eae2c733e9596abd835962305e94a315
 - Git status at sign-off:
 
 ```
  M CURRENT_SESSION.md
- M PROJECT_STATUS.md
- M START_HERE.md
+ M governance/ENGINEERING_RESTRAINT_REGISTER.md
  M sessions/current-session.json
- M skill-foundry-central/PROJECT_STATE.md
-?? skill-foundry-intake/decomposition/PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md
+ M skill-foundry-intake/decomposition/PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md
 ```
 
 ## Notes for the next tool
 
-Prepared the governed Phase 5B-3 decomposition plan for BrandPresentationAgent_01 and corrected stale phase-gating references in status files. Planning only; no decomposition executed, no branches merged or touched besides read-only inspection of the existing intake branch.
+Applied the required correction pass from the independent Phase 5B-3 review (APPROVE WITH CONDITIONS): fixed all six broken section cross-references, corrected the open-decision count, strengthened the license/provenance gate, clarified ADR-0005's unaccepted status, and recorded REG-007 for the session_manager.py branch-metadata defect the review itself surfaced. Planning only; no execution, no merge, no touching of the intake branch.
