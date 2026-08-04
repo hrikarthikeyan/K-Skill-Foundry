@@ -1,0 +1,800 @@
+mode	type	object_id	size	path
+100644	blob	3c3303a9e886bd90e44042ffbff68c1bfbdf627b	3934	.cursor/commands/Rebuild&Redploy.md
+100644	blob	c0514c2570a4f9edc33bc213820bfa963c96ccaa	17	.cursor/commands/check-deployment.md
+100644	blob	10cfdd45022ade1f414db288435392d371160e96	2717	.cursor/rules/Architecture Diagramming-rules.mdc
+100644	blob	e1edd3069225abdcaa3453c09ef68c9cb413f983	848	.cursor/rules/Code-Development-Rules.mdc
+100644	blob	8ce846c31543a29b4e6890a68f1963f9445006a0	1893	.cursor/rules/code-deployment-rules.mdc
+100644	blob	f72a6aace4c92eaadc132df508b99c738bee543f	2173	.cursor/rules/development-testing-rules.mdc
+100644	blob	1e83a62d7aa360ef2f65578258dc98b8fec29f2d	1636	.cursor/rules/documentation-rules.mdc
+100644	blob	40db2e097b38290bb9107d9354afa5551fa9cb6e	2786	.cursor/rules/general-workspace-rules.mdc
+100644	blob	4587bb7016151a9e25f7a1d28765795053075778	2103	.cursor/rules/process-mapping-rules.mdc
+100644	blob	27b079df229ab98425b99397198ccf82f3e30638	2003	.cursor/rules/storytelling-rules.mdc
+100644	blob	470cc6cabe77bcb68a5f88579dc3f45545aa74e6	711	.cursor/rules/ui-documentation-rules.mdc
+100644	blob	dbb509247d15c0efa7b1b265c223960762e63a9a	2513	.cursor/skills/README.md
+100644	blob	9622b31aa00e4dcc048435561438a8016a6dd80f	2433	.cursor/skills/create-bpmn-process-map/SKILL.md
+100644	blob	a4abdf0e2d4783ad58f2626fbe81f942d89125f4	4005	.cursor/skills/create-bpmn-process-map/create-procedure.md
+100644	blob	82b1c2f5ef8fa099c4f5bb0a2442b47a3420adf0	3195	.cursor/skills/create-business-architecture-diagram/SKILL.md
+100644	blob	57b600a86fd542482facacf34b2337504c4772a3	3665	.cursor/skills/create-business-architecture-diagram/create-procedure.md
+100644	blob	65203e39290025fe7e54f0e4c0984536371dc1ae	264	.cursor/skills/deck-builder/.claude-plugin/plugin.json
+100644	blob	20327ce338d275922bf0bd9fa11bd83b9df6328b	2814	.cursor/skills/deck-builder/README.md
+100644	blob	1427ee213a98319b2ae4436e414a09f5636b00a2	1802	.cursor/skills/deck-builder/SKILL.md
+100644	blob	bea39a64f83e41781d0175efbe859b1b44421c47	42769	.cursor/skills/deck-builder/create.md
+100644	blob	6653f4bb43f376721571fa170b30f43dd3a41098	504	.cursor/skills/deck-builder/resources/autodesk-logo.svg
+100644	blob	2722bab684b7247f2b9a8aa90f697a7d459edf7c	3744	.cursor/skills/deck-builder/update.md
+100644	blob	8a1acaa9f524e0802a02381fff93de16481f3892	2412	.cursor/skills/deck-review/README.md
+100644	blob	66fdf4e625e344e92e8d805754f095d151235522	4831	.cursor/skills/deck-review/SKILL.md
+100644	blob	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	0	.cursor/skills/deck-review/input/.gitkeep
+100644	blob	88bfdfb05d42b9c3d9629d7054c63e89cf8342a4	909	.cursor/skills/deck-review/knowledge/review-rubrics/README.md
+100644	blob	c02a44f22fd25061af2b73169d2724c7085439f6	4134	.cursor/skills/deck-review/knowledge/review-rubrics/common-review-dimensions.md
+100644	blob	0ccd56a05ed5ab4efefb3af955df782e713b3cc4	1114	.cursor/skills/deck-review/knowledge/review-rubrics/keynote.md
+100644	blob	cf13fa2e5b0cba70628f4901ede0f0e23042c29a	1591	.cursor/skills/deck-review/knowledge/review-tracks/README.md
+100644	blob	c9b66e1a7218aff08a4212dec2929fbc17187fe7	1568	.cursor/skills/deck-review/knowledge/review-tracks/change-management.md
+100644	blob	64d7d443004a5258395e08d938d0d5590d91139b	1429	.cursor/skills/deck-review/knowledge/review-tracks/customer-story.md
+100644	blob	c5836b0d0738c05c8c4885ffd71d369dac883088	1517	.cursor/skills/deck-review/knowledge/review-tracks/data-presentation.md
+100644	blob	8becb0c8ece17819d8908e364d948521e14746c8	1492	.cursor/skills/deck-review/knowledge/review-tracks/executive-decision.md
+100644	blob	36fcbfdc195a1724a15d6f55455d6f75d3deac37	1583	.cursor/skills/deck-review/knowledge/review-tracks/keynote.md
+100644	blob	8c99fdde2e4a11797ddf29e440734a90def19295	1542	.cursor/skills/deck-review/knowledge/review-tracks/product-launch.md
+100644	blob	72b6a6b84db885591ae14bce21008760a520d624	1414	.cursor/skills/deck-review/knowledge/review-tracks/project-update.md
+100644	blob	0f9a81ac1f3ffe475e5132f1e75e7d5c88196525	1704	.cursor/skills/deck-review/knowledge/review-tracks/sales-pitch.md
+100644	blob	7776641cb3c6f528196cb0c775697c3e71c21767	1436	.cursor/skills/deck-review/knowledge/review-tracks/strategy.md
+100644	blob	71407870b6be956495fdbd99402c3de270146d53	1501	.cursor/skills/deck-review/knowledge/review-tracks/technical-review.md
+100644	blob	2a6e9d74050fa9343ba688a2d08e7aea399fd1f1	1424	.cursor/skills/deck-review/knowledge/storytelling-frameworks/README.md
+100644	blob	dae781c41ebb997c88e6e467586422618a4dd333	7721	.cursor/skills/deck-review/knowledge/storytelling-frameworks/heroes-journey.md
+100644	blob	432f75442819f5b0649bee1349526c06c4bcf198	8535	.cursor/skills/deck-review/knowledge/storytelling-frameworks/pyramid-principle.md
+100644	blob	fefa228b0d90adca0f8fa3202b10898537de9e33	8499	.cursor/skills/deck-review/knowledge/storytelling-frameworks/scqa.md
+100644	blob	5144330c644da4cfa6f333e9f041947535e5a60e	6534	.cursor/skills/deck-review/knowledge/storytelling-frameworks/three-stage-progression.md
+100644	blob	e967b93f9ae10f821c91560cf547b2e97955fd81	4949	.cursor/skills/deck-review/knowledge/storytelling-principles.md
+100644	blob	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	0	.cursor/skills/deck-review/output/.gitkeep
+100644	blob	2a67a32f9ed213bb4aa5eaf50f7a27b351f59235	6316	.cursor/skills/select-business-architecture-diagram-type/SKILL.md
+100644	blob	2aa0af126a3f5ec646751e2eefb8eb0e5c9508ba	3630	.cursor/skills/select-review-track/SKILL.md
+100644	blob	fd12ced26d4368ad251d781939cd0dde1366d4f7	614	.gitignore
+100644	blob	0cdac078346c717170c70340bcbde8ad9eb3cf51	66	.vscode/settings.json
+100644	blob	d76261c7d53d1956bc7e2d70e80da6b775df5fd3	31672	Development Rules&References/Archimate/Archimate Shapes.drawio
+100644	blob	3741518432a4564b123dbe1b4c564ffac936bc49	7239	Development Rules&References/Archimate/Archimate-4.0-Update-Summary.md
+100644	blob	1109a6040d735a2486caf582a4c844c8c3e4af78	3595	Development Rules&References/Archimate/Archimate-Application-Layer-Elements.md
+100644	blob	c452a410d3ee9735dd6b55419cffd62503d071bf	4535	Development Rules&References/Archimate/Archimate-Business-Layer-Elements.md
+100644	blob	fb95f0c2168cf609d35fc74ecf94c80481daa8fb	9142	Development Rules&References/Archimate/Archimate-Common-Domain-Elements.md
+100644	blob	e0a381ac133155e803ccbe88ed720137e0be38c8	4385	Development Rules&References/Archimate/Archimate-Implementation-and-Migration-Layer-Elements.md
+100644	blob	376feabbcb1087a47d510ee67582814d0da0b536	7855	Development Rules&References/Archimate/Archimate-Motivation-Elements.md
+100644	blob	2a6981d999268a87bdb672ea12ff845a83719dc6	8099	Development Rules&References/Archimate/Archimate-Relationships-and-Connectors.md
+100644	blob	226c9a6a86b67376cf88178ee363d1c3c8a0b9fb	4458	Development Rules&References/Archimate/Archimate-Strategy-Elements.md
+100644	blob	826cc4280845298257c10a3ee199eb3ebbafbacc	6539	Development Rules&References/Archimate/Archimate-Technology-Layer-Elements.md
+100644	blob	2ab2672f549a4f23d353a9191687ca891120c978	9117546	Development Rules&References/Archimate/C226P_2 - ArchiMate 3.2 Specification .pdf
+100644	blob	8ca0414fd0f063692956daacb56dc5c4ef729644	25499959	Development Rules&References/Archimate/i260.pdf
+100644	blob	358b6694ce686492ab32d9ce17b33366e5495d12	20512	Development Rules&References/Architecture Diagrams/Application Architecture/Agent-Harness-Repository-Map.drawio
+100644	blob	1106c07ddaa50b39455af4021aad328b0e37b2d7	8435	Development Rules&References/Architecture Diagrams/Application Architecture/Agent-Harness-Repository-Map.md
+100644	blob	13bc22b3b095dd7b87766cae5ccaf62eabd43c35	3674	Development Rules&References/Architecture Diagrams/Archimate-Rules-for-Architecture-Diagrams.md
+100644	blob	b6a659fa11ff68fcf544b3d8f3a8f2291533b553	5958	Development Rules&References/Architecture Diagrams/Business Architecture/Business-Context-Stakeholder-Map.md
+100644	blob	29c3d5872dfde7e334b882045ef9fe86b60a2248	7024	Development Rules&References/Architecture Diagrams/Business Architecture/Business-Function-Diagram.md
+100644	blob	1e34d80d15ec2241cdad09ae9c04a39f24af8915	11496	Development Rules&References/Architecture Diagrams/Business Architecture/Business-Motivation-Diagram.md
+100644	blob	893920526de58e28c08761cc930e32d5a43d3bfe	7107	Development Rules&References/Architecture Diagrams/Business Architecture/Business-Object-Contract-View.md
+100644	blob	1e1f65d1042f8577ce69f1631eaad6eb6ec67039	8411	Development Rules&References/Architecture Diagrams/Business Architecture/Business-Process-Capability-Map.md
+100644	blob	7435ef48ac35b7f2cd1c8d78f9f322358c15d259	6240	Development Rules&References/Architecture Diagrams/Business Architecture/Business-Service-Interaction.md
+100644	blob	2e9c14d91b6feea8617ce710d75d4bde62c58b0f	6106	Development Rules&References/Architecture Diagrams/Business Architecture/Business-Use-Case.md
+100644	blob	eaaeb9c4c5de3374b29b9d50c3c44f880eede03f	6290	Development Rules&References/Architecture Diagrams/Business Architecture/Example Drawings/Data-Platform-Context-Stakeholder-Map.drawio
+100644	blob	60427cd53152ba9b62a9612c0c6f9868512a3f49	6792	Development Rules&References/Architecture Diagrams/Business Architecture/Example Drawings/Data-Platform-Function-Diagram.drawio
+100644	blob	7d9c015df1c212f32a42bf62f737588847b108c0	9576	Development Rules&References/Architecture Diagrams/Business Architecture/Example Drawings/Data-Platform-Motivation-Example.drawio
+100644	blob	abb20a435d426b523b1a14134aafb1d091035b17	5803	Development Rules&References/Architecture Diagrams/Business Architecture/Example Drawings/Data-Platform-Object-Contract-View.drawio
+100644	blob	3db0c2ce5aacf703e2ba99631e64e96422109a31	6841	Development Rules&References/Architecture Diagrams/Business Architecture/Example Drawings/Data-Platform-Organization-Map.drawio
+100644	blob	abb22162bd953400feabc5c9cda7d59694540d4a	8792	Development Rules&References/Architecture Diagrams/Business Architecture/Example Drawings/Data-Platform-Process-Capability-Map.drawio
+100644	blob	525eb9a9fd990a11686102bc367afe79b59309ec	6817	Development Rules&References/Architecture Diagrams/Business Architecture/Example Drawings/Data-Platform-Service-Interaction.drawio
+100644	blob	f2b183db610dd5fa397d940e586743c2e7376faf	7070	Development Rules&References/Architecture Diagrams/Business Architecture/Example Drawings/Data-Platform-Use-Case.drawio
+100644	blob	b412fa97e38bb3648bf86772e4742b40d1458649	6330	Development Rules&References/Architecture Diagrams/Business Architecture/Example Drawings/Data-Platform-Value-Stream-Map.drawio
+100644	blob	cf69774e5f439b0c122c6dc503e97a330614523f	1620	Development Rules&References/Architecture Diagrams/Business Architecture/Example Drawings/README.md
+100644	blob	3953ac2ae16894adab58296bda6f44fcc7c41f9f	5789	Development Rules&References/Architecture Diagrams/Business Architecture/Organization-Map.md
+100644	blob	ac98262db8464bed4e001281338479aa2f3dc9ae	6975	Development Rules&References/Architecture Diagrams/Business Architecture/Value-Stream-Map.md
+100644	blob	050d76f4a8a4871d763d6b899eccb439f46be066	6213	Development Rules&References/Architecture Diagrams/Data Architecture/Data-Flow-Diagram.md
+100644	blob	9013577933fa7657942bd0f79a3e89cc3772a3a6	6423	Development Rules&References/Architecture Diagrams/Data Architecture/Data-Glossary-Dictionary.md
+100644	blob	5686638fd429d2709342479c01e051cd1dbb391a	6531	Development Rules&References/Architecture Diagrams/Data Architecture/Data-Lifecycle.md
+100644	blob	c7ee50fd9b35c580faaa15c2919d33b0cea9be83	6634	Development Rules&References/Architecture Diagrams/Data Architecture/Data-Storage-Physical.md
+100644	blob	bfa3cd5b55b4f3fc606afb5f99a6207297f5e119	7323	Development Rules&References/Architecture Diagrams/Data Architecture/Example Drawings/Data-Platform-Data-Flow.drawio
+100644	blob	4838429abdfe1a49bb65f2ecb5ffc2708515b000	6022	Development Rules&References/Architecture Diagrams/Data Architecture/Example Drawings/Data-Platform-Data-Glossary.drawio
+100644	blob	fc697ed76e50500f37b1e5c28467a993c79d0207	6278	Development Rules&References/Architecture Diagrams/Data Architecture/Example Drawings/Data-Platform-Data-Lifecycle.drawio
+100644	blob	6313cf2b7901bc4ea5dbbe74da3b50f36a0de031	5982	Development Rules&References/Architecture Diagrams/Data Architecture/Example Drawings/Data-Platform-Data-Storage-Physical.drawio
+100644	blob	0e355050bd3ffedb0c58b333c796209cd9ac53c6	5949	Development Rules&References/Architecture Diagrams/Data Architecture/Example Drawings/Data-Platform-Logical-Data-Model.drawio
+100644	blob	73b87df6c085ffb960056ca21aa5f4bb370b6d68	1184	Development Rules&References/Architecture Diagrams/Data Architecture/Example Drawings/README.md
+100644	blob	fd5b7464214fba1a3376ef3ae7c431f9060f218d	6097	Development Rules&References/Architecture Diagrams/Data Architecture/Logical-Data-Model.md
+100644	blob	a35f7e1d6da232c8cd254ff3a242f4276dc81bef	5526	Development Rules&References/Architecture Diagrams/README.md
+100644	blob	1fec599e76306067537933e91d36c86d7a486431	42136766	Development Rules&References/Architecture Diagrams/TOGAF/OneDrive_1_3-23-2026.zip
+100644	blob	3e021732dc733a1e2c7ec7323ef607ea21b6f154	2225	Development Rules&References/Architecture Diagrams/TOGAF/README.md
+100644	blob	2ebb3130d001d7e20121c79950c87f623986be13	8456	Development Rules&References/Architecture Diagrams/TOGAF/Relationship.md
+100644	blob	601ca2b7a6bb26ddd0bbd168cbcd36455d72a804	490237	Development Rules&References/Architecture Diagrams/TOGAF/TOGAF-Chapter2-Metamodel-and-Tables.drawio
+100644	blob	e69de29bb2d1d6434b8b29ae775ad8c2e48c5391	0	Development Rules&References/Architecture Patterns/AI Context/empty.md
+100644	blob	03955d73a438c7c5c88e0b0f3c407db79b5e1c91	42254	Development Rules&References/Architecture Patterns/BIM/BIM USES.MD
+100644	blob	c7860de7ca74e80d9f45a725558d99a302f9afed	20829	Development Rules&References/Architecture Patterns/BIM/Drawing Production - BPMN/Civil3D-Drawing-Production-BPMN.drawio
+100644	blob	d8cc0afa1fc1b6b5675a20f25593be29213b7bda	25994	Development Rules&References/Architecture Patterns/BIM/Existing Conditions - Business Layer Diagram/Capture-Existing-Conditions-Facility-Project-Business-Layer.drawio
+100644	blob	ef6d40f3eb4a6af74dda4dda4041fb93438e7398	26289	Development Rules&References/Architecture Patterns/BIM/Existing Conditions - Business Layer Diagram/Capture-Existing-Conditions-Linear-Infrastructure-Business-Layer.drawio
+100644	blob	270963daf91bfbe1fd06cf4fb434d42eeff5160a	195624	Development Rules&References/Architecture Patterns/BIM/Existing Conditions - Business Layer Diagram/Capture-Existing-Conditions-Linear-Infrastructure-Business-Layer.drawio.png
+100644	blob	4f4505dccf0f1ec848537637669b2ad54898565f	24609	Development Rules&References/Architecture Patterns/BIM/Existing Conditions - Business Layer Diagram/Capture-Existing-Conditions-Vertical-Project-Business-Layer.drawio
+100644	blob	3412b753e28268c23d284f63351ebd09eceff8d4	194703	Development Rules&References/Architecture Patterns/BIM/Existing Conditions - Business Layer Diagram/Capture-Existing-Conditions-Vertical-Project-Business-Layer.drawio.png
+100644	blob	2cb823a1e68ddaeb49d53e6f457249a9701220d4	1840469	"Development Rules&References/Architecture Patterns/BIM/Information Management/BS EN ISO 7817\342\200\2211 Level of Information Need.pdf"
+100644	blob	1870be8d0d3209c8358c4dc831aec6c13a7584bb	13140	Development Rules&References/Architecture Patterns/BIM/Information Management/Information Need.md
+100644	blob	b993fd12c829b749bad0313a8a1403d0cba4859b	5070	Development Rules&References/Architecture Patterns/Datum/Business Layer Diagram/Business Layer Contents.md
+100644	blob	4cc5e9bdba0f77d854317ba1c18e827017671467	32334	Development Rules&References/Architecture Patterns/Datum/Business Layer Diagram/Datum - Business-layer.drawio
+100644	blob	8ba1bf105a016f43a68105d61b118e671ad77216	196217	Development Rules&References/Architecture Patterns/Datum/Business Layer Diagram/Datum - Business-layer.png
+100644	blob	909558c0eba56f4c04d3889e42e9002b2aab11dc	5698	Development Rules&References/Architecture Patterns/Datum/Data Flow Diagram/DataFlow Contents.md
+100644	blob	0e55e075a1680a1513467cd8334d91cf9e2bce56	26257	Development Rules&References/Architecture Patterns/Datum/Data Flow Diagram/Datum -data-flow.drawio
+100644	blob	7d95a00a0f79ec443c78268362c331637fd0fad7	154822	Development Rules&References/Architecture Patterns/Datum/Data Flow Diagram/Datum -data-flow.png
+100644	blob	9d342ab29b4edc62ad9878398dbb80270386649e	6585	Development Rules&References/Architecture Patterns/Datum/Data Layer Diagram/Data Layer Contents.md
+100644	blob	28c2d62b36e5c5c89822e28fb6534b49c6c143b6	37665	Development Rules&References/Architecture Patterns/Datum/Data Layer Diagram/Datum-data-layer.drawio
+100644	blob	40480bfc613c25076dfe5056374b1467a89ad426	269943	Development Rules&References/Architecture Patterns/Datum/Data Layer Diagram/Datum-data-layer.png
+100644	blob	61f222c2bcd49afeed16ed4f2c7059d010a580ae	77449	Development Rules&References/Autodesk Brand Guidelines/Brand-Guidelines.md
+100644	blob	bd9db0e6cb826b7a0cfd5396e72c9f3407433c2d	1042606	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-design-make-platform-logo-print-vector/autodesk-design-make-platform-logo-cmyk-black.eps
+100644	blob	2ba6402ef8099fe7d5f9cf539287156cb979f34d	1042898	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-design-make-platform-logo-print-vector/autodesk-design-make-platform-logo-cmyk-rich-black.eps
+100644	blob	93a5b34dc47e6f33c27b0fc294954f4417cf2e70	1033178	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-design-make-platform-logo-print-vector/autodesk-design-make-platform-logo-cmyk-white.eps
+100644	blob	7ad40231791180eca4e9c5cbce4b7f824dbd1e58	48252	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-design-make-platform-logo-screen-raster/autodesk-design-make-platform-logo-rgb-black-large.png
+100644	blob	f16fcb80c3400f27598eebf31baf969585253cd1	30254	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-design-make-platform-logo-screen-raster/autodesk-design-make-platform-logo-rgb-black-medium.png
+100644	blob	7ef4127b911e122415e418a23d73b765b513bc58	14167	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-design-make-platform-logo-screen-raster/autodesk-design-make-platform-logo-rgb-black-small.png
+100644	blob	d1cf8efb4cc550dc6343b5e00210f2084fa315be	53956	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-design-make-platform-logo-screen-raster/autodesk-design-make-platform-logo-rgb-white-large.png
+100644	blob	ab80c440fe3878f2fd37de33c68095cf240dd8a8	33561	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-design-make-platform-logo-screen-raster/autodesk-design-make-platform-logo-rgb-white-medium.png
+100644	blob	7af27b6daa95f3b830dff866f9bcaf5cc60a7854	15504	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-design-make-platform-logo-screen-raster/autodesk-design-make-platform-logo-rgb-white-small.png
+100644	blob	a94b418c03433bec800227380abe1ed61e018287	6696	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-design-make-platform-logo-screen-vector-responsive/autodesk-design-make-platform-logo-rgb-black.svg
+100644	blob	05cef5adba5434ada7129afb6058ff664251ac71	7105	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-design-make-platform-logo-screen-vector-responsive/autodesk-design-make-platform-logo-rgb-white.svg
+100644	blob	628d3d16deb62795934c298107a00b6849ab7ca6	1959566	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-logos-alternate/autodesk-logos-alternate-print-vector/autodesk-logo-alternate-cmyk-1color-black.eps
+100644	blob	f6492c97b90f0c04a40ee68af699befeb194366f	1960666	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-logos-alternate/autodesk-logos-alternate-print-vector/autodesk-logo-alternate-cmyk-rich-black.eps
+100644	blob	a87e572898026a747bc2b4f385b0e7baed93365b	1952246	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-logos-alternate/autodesk-logos-alternate-print-vector/autodesk-logo-alternate-cmyk-white.eps
+100644	blob	bb872cfd0b45be4f8424b742dcf560c170f4749d	99772	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-logos-alternate/autodesk-logos-alternate-screen-raster/autodesk-logo-alternate-rgb-black-large.png
+100644	blob	955525328aadf1150731caf10a3b04be441d29d2	32313	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-logos-alternate/autodesk-logos-alternate-screen-raster/autodesk-logo-alternate-rgb-black-medium.png
+100644	blob	2beded19150f505a7e9defb2edc1ba968fc0d8b6	10465	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-logos-alternate/autodesk-logos-alternate-screen-raster/autodesk-logo-alternate-rgb-black-small.png
+100644	blob	bda4549a47dbacb8f1ce366963932f40dee4bdf2	93891	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-logos-alternate/autodesk-logos-alternate-screen-raster/autodesk-logo-alternate-rgb-white-large.png
+100644	blob	864b00cf3a6928c8c6a3277430c86e0c81734df0	30148	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-logos-alternate/autodesk-logos-alternate-screen-raster/autodesk-logo-alternate-rgb-white-medium.png
+100644	blob	4edc5d50d6144d65e88765df28e3e111b64c6e3c	9631	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-logos-alternate/autodesk-logos-alternate-screen-raster/autodesk-logo-alternate-rgb-white-small.png
+100644	blob	80c6f6ca38475ea2099e64caef69aca9f830424f	1379114	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-logos-alternate/autodesk-logos-alternate-screen-vector-responsive/autodesk-logo-alternate-rgb-black.eps
+100644	blob	6b332940a6e9b430b538debcd65b9ea15365f791	2296	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-logos-alternate/autodesk-logos-alternate-screen-vector-responsive/autodesk-logo-alternate-rgb-black.svg
+100644	blob	74bd179937ca7e50f60e4a85b2eef226bbcd7dfa	1371282	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-logos-alternate/autodesk-logos-alternate-screen-vector-responsive/autodesk-logo-alternate-rgb-white.eps
+100644	blob	2bbf7b30f451ff3168117fb1d12f211c7a9ca53a	2428	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-logos-alternate/autodesk-logos-alternate-screen-vector-responsive/autodesk-logo-alternate-rgb-white.svg
+100644	blob	637ae968d8b21a6c1554cf37fb17737caea752e1	1375134	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-logos-primary/autodesk-logos-primary-print-vector/autodesk-logo-primary-cmyk-1color-black.eps
+100644	blob	236d027d85f802ab2f2f39ef38caa3012acde794	1376106	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-logos-primary/autodesk-logos-primary-print-vector/autodesk-logo-primary-cmyk-rich-black.eps
+100644	blob	dd832d9f1f19195de5956b7a9af1f8244d6f4426	1370250	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-logos-primary/autodesk-logos-primary-print-vector/autodesk-logo-primary-cmyk-white.eps
+100644	blob	0f0471d48302ec987bed3d025675d138227657b0	38188	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-logos-primary/autodesk-logos-primary-screen-raster/autodesk-logo-primary-rgb-black-large.png
+100644	blob	301a6c2e19dbe0751c015d739dd86a392fad6fd1	14279	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-logos-primary/autodesk-logos-primary-screen-raster/autodesk-logo-primary-rgb-black-medium.png
+100644	blob	30234495bdcf9d00a14b42f409597cc00122bfe1	5439	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-logos-primary/autodesk-logos-primary-screen-raster/autodesk-logo-primary-rgb-black-small.png
+100644	blob	022dca2d2d3f401f77c8a279a3fe054d87c20fc4	34655	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-logos-primary/autodesk-logos-primary-screen-raster/autodesk-logo-primary-rgb-white-large.png
+100644	blob	4aa270493e5d4c0297ac46d564739c60f00ae385	13071	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-logos-primary/autodesk-logos-primary-screen-raster/autodesk-logo-primary-rgb-white-medium.png
+100644	blob	27c759cc39e9f64e4a1cb985b9482d00e98530e4	4967	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-logos-primary/autodesk-logos-primary-screen-raster/autodesk-logo-primary-rgb-white-small.png
+100644	blob	f089bf22652da565950dc07fa2702883d5842e1d	794802	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-logos-primary/autodesk-logos-primary-screen-vector-responsive/autodesk-logo-primary-rgb-black.eps
+100644	blob	16225c8f06dc8bc329a883d0ad482205ef7aa7c9	2297	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-logos-primary/autodesk-logos-primary-screen-vector-responsive/autodesk-logo-primary-rgb-black.svg
+100644	blob	f3266d0c7150a6dba79965a17684c2c8727f3682	789482	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-logos-primary/autodesk-logos-primary-screen-vector-responsive/autodesk-logo-primary-rgb-white.eps
+100644	blob	bc94a0422f615f9e989fbfdc381ec514559dd767	2429	Development Rules&References/Autodesk Brand Guidelines/Logos/autodesk-logos-primary/autodesk-logos-primary-screen-vector-responsive/autodesk-logo-primary-rgb-white.svg
+100644	blob	d32bd38070ae9e8abbe4f5702ddeed7e9e6f2344	1005790	Development Rules&References/Autodesk Brand Guidelines/Logos/design-make-platform-logotype-print-vector/design-make-platform-logotype-cmyk-black.eps
+100644	blob	9baf040ca76491d5263908284bb29f0f7f2c4f0d	1006318	Development Rules&References/Autodesk Brand Guidelines/Logos/design-make-platform-logotype-print-vector/design-make-platform-logotype-cmyk-rich-black.eps
+100644	blob	6d035cdc62bc22f2285997cd0404ab3d0f7f05f3	1001282	Development Rules&References/Autodesk Brand Guidelines/Logos/design-make-platform-logotype-print-vector/design-make-platform-logotype-cmyk-white.eps
+100644	blob	510a707a13c62674aa82d6deffbd18fbc477e8f5	24035	Development Rules&References/Autodesk Brand Guidelines/Logos/design-make-platform-logotype-screen-raster/design-make-platform-logotype-rgb-black-large.png
+100644	blob	2263136083fa2d77436400e4cbab9d7ba88f617a	15241	Development Rules&References/Autodesk Brand Guidelines/Logos/design-make-platform-logotype-screen-raster/design-make-platform-logotype-rgb-black-medium.png
+100644	blob	611de971d8c09ae4ec51bead174797867f13e35b	7113	Development Rules&References/Autodesk Brand Guidelines/Logos/design-make-platform-logotype-screen-raster/design-make-platform-logotype-rgb-black-small.png
+100644	blob	22b2992d0c892d10ec5b36eab87ff39b62202207	26965	Development Rules&References/Autodesk Brand Guidelines/Logos/design-make-platform-logotype-screen-raster/design-make-platform-logotype-rgb-white-large.png
+100644	blob	ec34320ab29a1efb7bba20ba5819c53e770a276e	17127	Development Rules&References/Autodesk Brand Guidelines/Logos/design-make-platform-logotype-screen-raster/design-make-platform-logotype-rgb-white-medium.png
+100644	blob	050cc678b20ba50fef9b923dc763635683887bcc	7974	Development Rules&References/Autodesk Brand Guidelines/Logos/design-make-platform-logotype-screen-raster/design-make-platform-logotype-rgb-white-small.png
+100644	blob	0b4274a607206cf65712cd8e61b1e17d05b84585	4909	Development Rules&References/Autodesk Brand Guidelines/Logos/design-make-platform-logotype-screen-vector-responsive/design-make-platform-logotype-rgb-black.svg
+100644	blob	6b489d0950fd77eb7b35b8fae9998a4d8fba3abb	5199	Development Rules&References/Autodesk Brand Guidelines/Logos/design-make-platform-logotype-screen-vector-responsive/design-make-platform-logotype-rgb-white.svg
+100644	blob	10a119af11ed4ab4bb52d0ba0fb9fff42ddbded4	861030	Development Rules&References/Autodesk Brand Guidelines/Logos/print-vector/autodesk-make-anything-logo-1line-cmyk-black.eps
+100644	blob	9980f01594fa838c3f0768cbb5d7e3d461c1ad43	865926	Development Rules&References/Autodesk Brand Guidelines/Logos/print-vector/autodesk-make-anything-logo-1line-cmyk-rich-black.eps
+100644	blob	268fe5a51b861be4450153e28caa93ac4ede3f0b	860670	Development Rules&References/Autodesk Brand Guidelines/Logos/print-vector/autodesk-make-anything-logo-1line-cmyk-white.eps
+100644	blob	6123dd69942010339d50e5aeb8376259d6d8ef06	933838	Development Rules&References/Autodesk Brand Guidelines/Logos/print-vector/autodesk-make-anything-logo-alternate-cmyk-black.eps
+100644	blob	27a53e2eb6267a493a7ee984f908659058e96c12	931462	Development Rules&References/Autodesk Brand Guidelines/Logos/print-vector/autodesk-make-anything-logo-alternate-cmyk-rich-black.eps
+100644	blob	10823626543df5d7aeb483d0b6619e7c5e08fb2f	913634	Development Rules&References/Autodesk Brand Guidelines/Logos/print-vector/autodesk-make-anything-logo-alternate-cmyk-white.eps
+100644	blob	27f8cc305e2b8244be5abedc99fac497426dde60	869722	Development Rules&References/Autodesk Brand Guidelines/Logos/print-vector/autodesk-make-anything-logo-stacked-cmyk-black.eps
+100644	blob	27f8cc305e2b8244be5abedc99fac497426dde60	869722	Development Rules&References/Autodesk Brand Guidelines/Logos/print-vector/autodesk-make-anything-logo-stacked-cmyk-rich-black.eps
+100644	blob	2bfee1a45c347cf52e5f0845f9cda514261ee8d2	862786	Development Rules&References/Autodesk Brand Guidelines/Logos/print-vector/autodesk-make-anything-logo-stacked-cmyk-white.eps
+100644	blob	ee3932e518dd80b10b05599ce4805f059cc56965	1243658	Development Rules&References/Autodesk Brand Guidelines/Logos/print-vector/make-anything-standalone-logotype-cmyk-1color-black.eps
+100644	blob	1f69fc1af6a986decd80dfb303b1f1bda5cd7b1d	1244178	Development Rules&References/Autodesk Brand Guidelines/Logos/print-vector/make-anything-standalone-logotype-cmyk-rich-black.eps
+100644	blob	20492fe77aab147c5a200afb16ec3abed407351a	1238710	Development Rules&References/Autodesk Brand Guidelines/Logos/print-vector/make-anything-standalone-logotype-cmyk-white.eps
+100644	blob	83298c00e7d7609cb0ac38c7e807fad8becefa08	14865	Development Rules&References/Autodesk Brand Guidelines/Logos/screen-raster/autodesk-make-anything-logo-1line-rgb-black.png
+100644	blob	14d78a2e1128cbec0dd0cd937368ec13630a9133	15284	Development Rules&References/Autodesk Brand Guidelines/Logos/screen-raster/autodesk-make-anything-logo-1line-rgb-white.png
+100644	blob	f118f491d7fdd9740471d429acf0ac9e2843a3f8	20918	Development Rules&References/Autodesk Brand Guidelines/Logos/screen-raster/autodesk-make-anything-logo-alternate-rgb-black.png
+100644	blob	b1ffd81df74e94108cc6bb32bc42743fa547e733	21808	Development Rules&References/Autodesk Brand Guidelines/Logos/screen-raster/autodesk-make-anything-logo-alternate-rgb-white.png
+100644	blob	f4a87195eeb575bb49f6dd839e6db8dcf767bf46	13422	Development Rules&References/Autodesk Brand Guidelines/Logos/screen-raster/autodesk-make-anything-logo-stacked-rgb-black.png
+100644	blob	944125fa5fd6b027185861376dc51fb16c701fe8	14091	Development Rules&References/Autodesk Brand Guidelines/Logos/screen-raster/autodesk-make-anything-logo-stacked-rgb-white.png
+100644	blob	54f4167f78a92535b1f63e880ddea996d3cbfabf	19207	Development Rules&References/Autodesk Brand Guidelines/Logos/screen-raster/make-anything-standalone-logotype-rgb-black.png
+100644	blob	98a51d9ba6c45367fd4c8f943d251e39bf60fce7	19366	Development Rules&References/Autodesk Brand Guidelines/Logos/screen-raster/make-anything-standalone-logotype-rgb-white.png
+100644	blob	e3d9e4c58b7187b8b3eee0b82a7acd93cb2a68b2	7121	Development Rules&References/Autodesk Brand Guidelines/Logos/screen-vector/autodesk-make-anything-logo-1line-rgb-black.svg
+100644	blob	e5ede93a73aee89a653be96d96dacfd015ed8fab	7115	Development Rules&References/Autodesk Brand Guidelines/Logos/screen-vector/autodesk-make-anything-logo-1line-rgb-white.svg
+100644	blob	06e938015732604ed52214e885cfb036311fe957	6995	Development Rules&References/Autodesk Brand Guidelines/Logos/screen-vector/autodesk-make-anything-logo-alternate-rgb-black.svg
+100644	blob	43fa1cd6ddbe6fc50d898e05ef191135c61c57e5	6983	Development Rules&References/Autodesk Brand Guidelines/Logos/screen-vector/autodesk-make-anything-logo-alternate-rgb-white.svg
+100644	blob	a244b5d1b09dc2e75e4c08e72596b04fa01ade13	7079	Development Rules&References/Autodesk Brand Guidelines/Logos/screen-vector/autodesk-make-anything-logo-stacked-rgb-black.svg
+100644	blob	2a9dccd2c6ecf441f1f5c2c914ea4d1ac68011fa	7077	Development Rules&References/Autodesk Brand Guidelines/Logos/screen-vector/autodesk-make-anything-logo-stacked-rgb-white.svg
+100644	blob	ed1b313593b2923befc4df6270f712dd689a8352	3157	Development Rules&References/Autodesk Brand Guidelines/Logos/screen-vector/make-anything-standalone-logotype-rgb-black.svg
+100644	blob	7754044e4f5e8f8d82e6d62592c576cafe8768bc	3355	Development Rules&References/Autodesk Brand Guidelines/Logos/screen-vector/make-anything-standalone-logotype-rgb-white.svg
+100644	blob	f580d8efd7987985d028013b4c0deadfabf18ae7	72827	Development Rules&References/BPMN/BPMN Shapes.drawio
+100644	blob	dd96c18de59214540db3b74af702d1452071149f	10851	Development Rules&References/BPMN/BPMN-Artifacts.md
+100644	blob	3113e0134089e650e03e48f0bd3169896060374c	15528	Development Rules&References/BPMN/BPMN-Events.md
+100644	blob	98afd846bc0da59da2c15a5dad86368bd397e560	31021	Development Rules&References/BPMN/BPMN-Gateways-and-Activities.md
+100644	blob	b9c15d8393fb7d7a55b8eb39bf940251327b9228	4772	Development Rules&References/BPMN/BPMN-Pools-and-Lanes.md
+100644	blob	5da46aed0d4b6fe2091ee229d303a3e05193c6d6	15447	Development Rules&References/BPMN/BPMN-Relationships-and-Flows.md
+100644	blob	022d367cdbe0f46bdcbf99db1b0afad67f0a01a6	7112341	Development Rules&References/BPMN/OMG BPMN - Specification.pdf
+100644	blob	f45f0c2b82a35819f8b3002256ebc54fa19ac7ca	541811	Development Rules&References/BPMN/Reference/BPMN 2 0 Getting Started Guide.pdf
+100644	blob	141c95a5ae25fc8a2e4a164a3d869040dfd74147	7296515	Development Rules&References/BPMN/Reference/BPMN 2.0 Standards.pdf
+100644	blob	dc6e2c3cfcde38da7a5e14549859b0e2c3fec7ec	155777	Development Rules&References/BPMN/Reference/BPMN Complete Elements Poster.pdf
+100644	blob	0b84c6f779d98b30f37dd7df0f614c01fbd1d0d4	205457	Development Rules&References/BPMN/Reference/Introduction to BPMN.pdf
+100644	blob	b2133dee4a515501e43f1655ad047a43ac851bcd	1123	Development Rules&References/Code Development Rules/Code Based Solution - Development-Rules.md
+100644	blob	87312de4aa4f1d568398b5353fb7bf7e181d3bf6	924	Development Rules&References/Cursor Setup.drawio
+100644	blob	9c9d7d8c8f11b5df48aaf7d53e16fb4decd7a45c	5476	Development Rules&References/Desktop API Reference/AutoCAD-API-Reference.md
+100644	blob	5f014728a63197378545c10678dfbb21e40c6d53	9690	Development Rules&References/Desktop API Reference/AutoCAD_APIs.drawio
+100644	blob	ac7eef9ca10536d3765f829dcaa5b64ee2dd5ef8	8214	Development Rules&References/Desktop API Reference/Civil3D-API-Reference.md
+100644	blob	737d580af97b37b2b2b79e8a6c3f9941cde20707	111583	Development Rules&References/Desktop API Reference/Civil3D_APIs.drawio
+100644	blob	fa119ac094397d6a8ad02edf132826e654aa4960	4600	Development Rules&References/Desktop API Reference/Plant3D-API-Reference.md
+100644	blob	82f05da0b33f9f9c2f498e6d404452a0ea77232a	7498	Development Rules&References/Desktop API Reference/Revit-API-Reference.md
+100644	blob	acf0fb2c55b27495e9c2a3fa814655a461dcaaeb	1311	Development Rules&References/LaTeX/DECISIONS.md
+100644	blob	34c5dc4d9978c8d33ef479c2b792bc2f99e75257	3293	Development Rules&References/LaTeX/PowerPoint/2025-Autodesk-PPT-Arial-SNIPPETS.md
+100644	blob	437748b252acb74c5e32a01fcdbfeeb84af57b7e	11676701	Development Rules&References/LaTeX/PowerPoint/Autodesk PowerPoint Reference Template/2025 - Autodesk PPT - Arial.potx
+100644	blob	c9f94f0544b03be356c9a9f573be564cf1959c63	444591	Development Rules&References/LaTeX/PowerPoint/Autodesk PowerPoint Reference Template/autodesk-reference.pptx
+100644	blob	198e1567daf77d20bc5eed82f59090736d41860b	444594	Development Rules&References/LaTeX/PowerPoint/Autodesk PowerPoint Reference Template/autodesk-template.potx
+100644	blob	451e38c31361553a87357b3023271081e9c266c9	399	Development Rules&References/LaTeX/PowerPoint/README.md
+100644	blob	33119171d913a83e73e80a96cb8b0b19946d6662	734	Development Rules&References/LaTeX/PowerPoint/snippets/2025 - Autodesk PPT - Arial-layout-bg-examples.xml
+100644	blob	2a510244b5bbb4f07f50019554fa639f30f48f44	2229	Development Rules&References/LaTeX/PowerPoint/snippets/2025 - Autodesk PPT - Arial-layout-names.tsv
+100644	blob	5c9978d1f01c20fe4537154ea70e060af0bc9c73	108	Development Rules&References/LaTeX/PowerPoint/snippets/2025 - Autodesk PPT - Arial-slide-size.xml
+100644	blob	57feff1edc0954c66848794e4ea7a8d6be193e3d	12109	Development Rules&References/LaTeX/PowerPoint/snippets/2025 - Autodesk PPT - Arial-slideMaster1-txStyles.xml
+100644	blob	1fcda30e926291f74e366ee977c5a27293db556c	1136	Development Rules&References/LaTeX/PowerPoint/snippets/2025 - Autodesk PPT - Arial-theme1-clr-font.xml
+100644	blob	419103aa7e29771365092ed0b6b7f6ac9f2cc5c4	7033	Development Rules&References/LaTeX/ROADMAP.md
+100644	blob	0a01385c000fd5468806e4c6e1f7085172b4a0a4	1682	Development Rules&References/LaTeX/Word/Autodesk IS Form Reference Template/ISR-Field-Pack-TEMPLATE.md
+100644	blob	3507989dd8b7a5bd85995d07e8dfc36e9570e232	328484	Development Rules&References/LaTeX/Word/Autodesk IS Form Reference Template/Implementation Services Request Form - Template (EN) - WORKING.dotx
+100644	blob	3b9e38e5766413ff2367cbab34c6e745ade03b0d	981	Development Rules&References/LaTeX/Word/Autodesk IS Form Reference Template/README.md
+100644	blob	14991ebfd2df18120d2acbb4d98474b31dd99cbf	17045	Development Rules&References/LaTeX/Word/Autodesk IS Form Reference Template/fill_word_template_from_field_pack.py
+100644	blob	e532ee8399e5230a9bc5e6d2555b78bd3c3f22dd	112782	Development Rules&References/LaTeX/Word/Autodesk Word Reference Template/autodesk-reference.docx
+100644	blob	7143c07458ac5bb6c660587ef4edefa0036753ce	1900	Development Rules&References/LaTeX/Word/SOW_Report Template 1 - Word Snippets/README.md
+100644	blob	311ed4935e5bdd384ba13e47e540a5600c493567	1440	Development Rules&References/LaTeX/Word/SOW_Report Template 1 - Word Snippets/header2-logo-title-snippet.md
+100644	blob	aefbaa6a056c6ae3afd1d2f55ba35cc8437b6a62	6953	Development Rules&References/LaTeX/Word/SOW_Report Template 1 - Word Snippets/numbering-word-snippets.xml
+100644	blob	7295842f8dfaa40c33d00831e3dc85e8e64cbce4	12584	Development Rules&References/LaTeX/Word/SOW_Report Template 1 - Word Snippets/styles-word-snippets.xml
+100644	blob	1be84dab76bfbdeaf1870ae30aac0476f1ecdfee	1081	Development Rules&References/LaTeX/Word/SOW_Report Template 1 - Word Snippets/theme-autodesk-2021.xml
+100644	blob	958d353549b702627b49e8b52b947e62bb7d6f44	655533	Development Rules&References/LaTeX/Word/SOW_Report Template 1.dotx
+100644	blob	8b137891791fe96927ad78e64b0aad7bded08bdc	1	Development Rules&References/LaTeX/macros/.gitkeep
+100644	blob	08f41fb575cd6b19ffa8db00e4e3fecd8f3d9a36	788	Development Rules&References/LaTeX/macros/macros.tex
+100644	blob	8b137891791fe96927ad78e64b0aad7bded08bdc	1	Development Rules&References/LaTeX/template/.gitkeep
+100644	blob	df73308bf98dddb2cd90e3e79795b1ba5cb1d7b8	794	Development Rules&References/LaTeX/template/pandoc-template.tex
+100644	blob	63b98ef0f0040c2a5ff2a165479f274df0081109	808	Development Rules&References/LaTeX/template/template.tex
+100644	blob	715d29a23b9ec0bc0ac2269b56764cc32073dddc	276857	Development Rules&References/Planning Stuff 1.drawio
+100644	blob	f0ef788b1df371f58885b34caca5439bc694e1f5	386	Development Rules&References/Platform API Documentation/ACC HelpFiles.Md
+100644	blob	46f7267d1880bebfa55e09f1d102752c3bf823dd	4211	Development Rules&References/Platform API Documentation/APS/AEC-Data-Model-API-Reference.md
+100644	blob	9fb01c2e79c787831f657a3919d890dacbfba198	4828	Development Rules&References/Platform API Documentation/APS/APS-Authentication-Guide.md
+100644	blob	a37f9762cf645c378b23ecd0915f64892b2d4975	8238	Development Rules&References/Platform API Documentation/APS/Autodesk-User-Management-Guide.md
+100644	blob	1afb516f297f1d702155f071800c327ad7028ca3	3606	Development Rules&References/Platform API Documentation/APS/Data-Exchange-API-Reference.md
+100644	blob	688b7705c61714b9f47d9e10b8268794fc7b543c	3990	Development Rules&References/Platform API Documentation/APS/Data-Management-API-Reference.md
+100644	blob	6a1de5704ce855c05a5dd1441e26f1fde225f95b	2063	Development Rules&References/Platform API Documentation/APS/Datum-API-Reference.md
+100644	blob	4cfb273acb78b4cc2144b55728a15ab8270b9c8a	5764	Development Rules&References/Platform API Documentation/APS/Forma-API-Reference.md
+100644	blob	fc02c0e1a75b05024dd5f2fbe6af340c0bcd52a0	3797	Development Rules&References/Platform API Documentation/APS/Model-Derivative-API-Reference.md
+100644	blob	20b259113a19ac5ff9820c846850a26a9cef5272	3746	Development Rules&References/Platform API Documentation/APS/Parameter-Service-API-Reference.md
+100644	blob	a6543d885bc963c95b94f6cb3ba64e88be9cb275	3215	Development Rules&References/Platform API Documentation/APS/Webhooks-API-Reference.md
+100644	blob	7e7f324c13619833c56c9723f8479fb26de90263	5608	Development Rules&References/Platform API Documentation/Airtable/Airtable-API-Reference.md
+100644	blob	b67d136d8756cceec23bd3a1a673f34d8ed7762e	5451	Development Rules&References/Platform API Documentation/Airtable/Airtable.ipynb
+100644	blob	540ff87581742c01fc44959a9fcf4effb0c801c8	30901	Development Rules&References/Platform API Documentation/Datum/CLS360_Nodes_User_Guide.md
+100644	blob	65fecdcf1f7fca6fba32b7bfdedb317998dab52c	3248	Development Rules&References/Platform API Documentation/Datum/DDM360_Nodes_User_Guide.md
+100644	blob	95dee0e152d20fb9b5a7a5e41f9ef7f2bebbc93a	5391	Development Rules&References/Platform API Documentation/Datum/Datum-API-Reference.md
+100644	blob	a0681646fb8f2b389c8e98feb549fb1d5dff9459	7557	Development Rules&References/Platform API Documentation/Datum/PIM360_Nodes_User_Guide.md
+100644	blob	e6125d8d37c12cad510cbd148725bc07d0d44d1c	19745	Development Rules&References/Platform API Documentation/Forma/InsightBuilder.md
+100644	blob	96280a40ea533738101a900bf05ffbdb4a017585	407086	Development Rules&References/Platform API Documentation/Miro/Miro Developer Platform.postman_collection.json
+100644	blob	e88bc395de98b7159296cc5a9f3668afee47e2ec	40346	Development Rules&References/Platform API Documentation/Miro/Miro-REST-API-Reference.md
+100644	blob	fa7d6c86193fc024932e02f9cf807c0a81957a9d	4014	Development Rules&References/Platform API Documentation/Miro/README.md
+100644	blob	eedbb6e3111a6d54a27adea4c6bf128a900c4d3b	15306	Development Rules&References/Platform API Documentation/Miro/export_board_to_markdown.py
+100644	blob	6597f321e5a4b066fdd93054fa521f4423cb1288	5059	Development Rules&References/Platform API Documentation/Miro/generate_postman_reference.py
+100644	blob	72a5bee8b79f61435d45b7af70d03e23afc7039c	3683	Development Rules&References/Platform API Documentation/Miro/miro-oauth.config.example.json
+100644	blob	66b6a142ddf49a201beb147610111fc14fd50aae	70	Development Rules&References/Platform API Documentation/Miro/requirements-miro.txt
+100644	blob	4a6921742ff14df955c0fca889c05d29b92fe9fe	10850	Development Rules&References/Platform API Documentation/Neo4J/DESIGN-Client-Observation-and-Comparison.md
+100644	blob	0cf22cb06b0ae4bfea97b7fbee92a0ae1df37eb8	2718	Development Rules&References/Platform API Documentation/Neo4J/DESIGN-Subsidiary-Aspirations.md
+100644	blob	bcd7322418fce83fd1afd0dada01e28813d21717	9664	Development Rules&References/Platform API Documentation/Neo4J/GAP-CSP-vs-Capabilities-Seed.md
+100644	blob	1b2fafcf712cf8f3551b32a6f6394fefabf3f06c	21290	Development Rules&References/Platform API Documentation/Neo4J/Neo4J_Archimate.ipynb
+100644	blob	f909963e892b3590ee1bbcb1c55a190aea21dbfa	15990	Development Rules&References/Platform API Documentation/Neo4J/Neo4J_Base.ipynb
+100644	blob	265acb6dde999fcd603be75ed7190667545e038d	8092	Development Rules&References/Platform API Documentation/Neo4J/Neo4J_DrawIO_Importer.ipynb
+100644	blob	b22d56f78970234a3bfd3aa557e81bf856445feb	10912	Development Rules&References/Platform API Documentation/Neo4J/Neo4J_Local.ipynb
+100644	blob	a4983ad052d67983c9a2fcde68832e819a99a312	57926	Development Rules&References/Platform API Documentation/Neo4J/Neo4J_TextImporter.ipynb
+100644	blob	b977c23eed428ccb64f4e81d370acd2899cedeac	8272	Development Rules&References/Platform API Documentation/Neo4J/Neo4j-API-Reference.md
+100644	blob	1ac80da4a26e55bf60c398e3f23804db8f558975	4562	Development Rules&References/Platform API Documentation/Neo4J/cypher-base-extended.cypher
+100644	blob	de320950c798b1c6f2576fa5fba22792843ae960	9234	Development Rules&References/Platform API Documentation/Neo4J/cypher-capabilities-seed-csp-extended.cypher
+100644	blob	a21746028769a442e53eb0d27d38eeffd684b410	2513	Development Rules&References/Platform API Documentation/Neo4J/cypher-capabilities-seed.cypher
+100644	blob	a92cb514c19af51ab2efa5af58ecda09533dde44	7703	Development Rules&References/Platform API Documentation/Neo4J/cypher-client-observation-example.cypher
+100644	blob	2bb0c6fd732a7a83c9f28138f15412a273869404	28527	Development Rules&References/Platform API Documentation/Neo4J/cypher-csp-initiatives-seed.cypher
+100644	blob	a5804d78f5c40322ce537d12198338e9e70d39a7	3941	Development Rules&References/Platform API Documentation/Neo4J/cypher-subsidiary-aspirations-seed.cypher
+100644	blob	60134314ee072bc0b99cbe12217b2074569d3307	180	Development Rules&References/Platform API Documentation/Neo4J/requirements-notebook.txt
+100644	blob	b4b0007499d681e8abfaddf50407544c576873bc	19461	Development Rules&References/Platform API Documentation/Neo4J/total seed file.ipynb
+100644	blob	746a8d5a717251b62afa8cf1550ea81331e3bbdf	3138	Development Rules&References/Platform API Documentation/msft/README.md
+100644	blob	0e54b7cdafcf85f32b2e0d0e6b18dd6e5b5025a0	11354	Development Rules&References/Platform API Documentation/msft/SharePoint_Online_API_User_Guide.md
+100644	blob	25fedaa73b732b5fa8c057b2e0cdbf2b0bb01627	560	Development Rules&References/SKILLS/README.md
+100644	blob	2ba599ae295c5917b1a19f5b91386d8a9be1eb71	20315	Development Rules&References/Skills-Roadmap.md
+100644	blob	37a320dc23c08ab5d5abd89635585585674023cf	2051144	Development Rules&References/Storytelling/2026-02-25_13-04-59.png
+100644	blob	312036021b4ee13e62b13e12a540ea2c744b1378	1026	Development Rules&References/Storytelling/README.md
+100644	blob	123d0e8e12a02626abb06bac6d4aa5fec00764d4	8286	Development Rules&References/Storytelling/Storytelling-Reference.md
+100644	blob	f7efa94c9ad5d076824c6abcf5b86bb06c15b199	1453	Development Rules&References/UML/README.md
+100644	blob	1b94ccfe7831d4151e8e7c976208a9cfc3f1fd74	4208	Development Rules&References/UML/UML-Behavioral-Elements.md
+100644	blob	d5e8690ec379e5e5b6fd9020eb493af206678ca1	3955	Development Rules&References/UML/UML-Diagram-Types-and-Viewpoints.md
+100644	blob	7cb4e7266a68743a66d20a96df7395a42cd87c5d	3231	Development Rules&References/UML/UML-Interaction-Diagrams.md
+100644	blob	de4cd2b54fb917bcd1f3c9b23a258a08264458dc	4207	Development Rules&References/UML/UML-Relationships-and-Connectors.md
+100644	blob	044300f95904cb93d4fd3ba16dbc5e6a833a0bb9	2151	Development Rules&References/UML/UML-Rules-for-Solution-Diagrams.md
+100644	blob	6e21b369b1f3c081918d3e5a2c6afc69aa912799	3346	Development Rules&References/UML/UML-Shapes.drawio
+100644	blob	c265644819c0a9e05417ce76e9082879ba87d074	3495	Development Rules&References/UML/UML-Structural-Elements.md
+100644	blob	8b137891791fe96927ad78e64b0aad7bded08bdc	1	Development Rules&References/assets/.gitkeep
+100644	blob	c94cb27f6ba973116ce71c00036e78c7872de0a7	1934	Development Rules&References/markdown-cheat-sheet.md
+100644	blob	8b137891791fe96927ad78e64b0aad7bded08bdc	1	Documentation/Architecture Diagram/test
+100644	blob	283722b03df96b49db52f79273d254c457271417	575	Documentation/Archive/README.md
+100644	blob	813859f8d133abd0802f8816ed0bd0efd29a7f17	407	Documentation/README.md
+100644	blob	8b137891791fe96927ad78e64b0aad7bded08bdc	1	Documentation/Roadmap/test
+100644	blob	714604b35a93fe359cc6f3330e6fee3bd53688fd	106	Outputs/README.MD
+100644	blob	cd9fcf25431ce54b34884bac42f9654290dd846d	2540	README.md
+100644	blob	13b6e022407719f0c3f1036d9d98b8d61b87964d	526	TODO.md
+100644	blob	8e65752fd3ef5cef835b00f5babb9b96e6385d40	10271	git-history-consolidated.md
+100644	blob	3251f625ffdc5742e0d5f4f14f5bbf10f8ac0da5	18146	scripts/__pycache__/fill_word_template_from_field_pack.cpython-311.pyc
+100644	blob	5f6c8f872de0b5cb783c911f249112c508452d36	590	scripts/copy_template_folders.json
+100644	blob	11bfd9a26ca1530657e76de644c4d8cc3c8ea6e8	7250	scripts/copy_template_folders.py
+100644	blob	b4304da8fec365d516ad92776ebad8cdaabc186a	1962	scripts/deploy.ps1
+100644	blob	c9c6c6a06e9d32cfa0053ab0a4f00c22327a88f2	1589	scripts/docs/README.md
+100644	blob	f2889d3c4e9506c30d2d2873bc36cf49c26ddbf9	1910	scripts/docs/_common.ps1
+100644	blob	b38f8ea2ac1657efaaf413b247edea3d9d4f82ac	1592	scripts/docs/build-docx.ps1
+100644	blob	6d9663b89d30ee7db951703f676b7d58b508076c	1806	scripts/docs/build-pdf.ps1
+100644	blob	caa981cb705aabc4d98df66f3c79b1bc4684af0f	1513	scripts/docs/build-pptx.ps1
+100644	blob	8401242bd24e6c8e6a698ebc24d07efd88b9add2	1586	scripts/docs/check-latex-toolchain.ps1
+100644	blob	ee9b2b6bd359e583e2f278f292d1bc9804f0e1ca	2582	scripts/export_field_pack_to_docx.py
+100644	blob	e152f3da37f459429ba2293ba922de928e2e39cf	988	scripts/smoke-test.ps1
+100644	blob	7cb4f7d55a603d157463556229f0069364a6ec77	1683	tmp/atrf-docx-extract/[Content_Types].xml
+100644	blob	306b69054ebc689062a9e4c970be30e1bd1ed5ed	718	tmp/atrf-docx-extract/_rels/.rels
+100644	blob	dc2a7dace2d30ec6550ff07cc20e778a1a3f2b6c	230	tmp/atrf-docx-extract/docProps/app.xml
+100644	blob	a66a2d66d321ac6aa8177c39d9967f33905241d1	643	tmp/atrf-docx-extract/docProps/core.xml
+100644	blob	0ba7a4616731ea52d16b80bd85c5ca5d19ffd0ad	228	tmp/atrf-docx-extract/docProps/custom.xml
+100644	blob	32a7460b8cc347532c06584f2918677b2ad8ee21	58060	tmp/atrf-docx-extract/word/_rels/document.xml.rels
+100644	blob	7385b07b5e7de7e1483cb3054be5d1afe33d3ad9	123	tmp/atrf-docx-extract/word/_rels/footnotes.xml.rels
+100644	blob	79cab088eb7f72eea181785882e4a75de63dab53	2246	tmp/atrf-docx-extract/word/comments.xml
+100644	blob	5ed5aba2faa136dd5f5c20ec0abd45404ff9d56b	879148	tmp/atrf-docx-extract/word/document.xml
+100644	blob	3f3e125f7cf03fc43e07931f3a29c3c48138d34f	1692	tmp/atrf-docx-extract/word/footnotes.xml
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/-62ehj4koktc5szs4cvaa.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/-99v2kdzkmahohfbn2eep.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/-x0fh9orarxe_89zqlaga.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/-zqrj27se0nfu9x6ppjef.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/03moooy4wxcdadi5k7opy.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/0bwrbsro2xmfvxmxzejlz.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/0fyc7ebixl1wnaqormjtz.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/0giii22td57vfx0xl__5i.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/0iwu8yiefu7tjxwhm6phn.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/0lruidhsn1x558kn1nkb4.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/0qydikpkd1mfh6tc_getx.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/1-4fa8phtd0v_p_qkrh1e.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/14vnzr5wqbjg8gxdb1mpk.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/1exhmzdavj7p8ywvscera.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/1ginwfc0iul4o2aftdnwv.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/1md5um8a_ec0zuqfdjww_.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/1ryhqsusoxs9b-o6oz-k1.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/1ywygkyodcobq7l-kvkwm.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/2oxk74eyf3n9yknr6-fpr.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/2repa1un12xcks7wqjrmn.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/2rqvt8kv-sqjf4ahir5vu.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/2vnw2j9sdghdfcvowihdr.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/33yltvpm3xryq-c97a3oy.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/3eogbq-baseoutudpimun.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/3mgepikmnvcmctnz-cckt.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/3qk1fsts7qgnrpqaqswcp.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/3tzxiqkdgsc74lsa069kh.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/3w9rp6rgud4tbjt8aazb9.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/402zixtv5dnw6pz6c0edq.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/4bfei4rwkcrawqmc3kmax.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/4dil0r-hcksh-bcxmjw9w.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/4ggiip8eaxgthjxhc61by.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/4k02-hgcekkmvgj4eorpj.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/4lk93zf0tz-lb7k6er3ty.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/4nmhwpey-vjtfajtdgcue.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/4s_ubonhdig8phnfo8m-w.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/56c1fz3vwovfnz9hzonld.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/5cxmuqc2osxrnohgwd0ys.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/5dvhr9rtz_6dbehzf5j6-.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/5ebiuuxuc8jmvvedqztwh.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/6-1nuxe5vmskdxmanhnnc.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/6avd87umqrfjlr3piyys3.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/6h24v1hjgrocldzqlfahi.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/6jdcmaklijtv6hrenlwe4.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/6ocni4b624ldzjeumwdyw.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/6qkcri5ab1r0fsvx5vlwo.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/6wzz010dg4raar87l8d6w.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/6y1qvecfqmb-eivtfy5bl.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/7becj1unfmhzqeitxbutq.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/7d8-cyqh6uzl3ksrqgwan.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/7dwrg4q7mmj-prcdmxm5w.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/7er5sdqdtte18rmr46--t.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/7fd6ktgi4ditqbbanxpkj.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/7m-2y9wfmg51ihbkih2d5.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/7mriksj5yni96nyinwl6o.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/7o3sqptpwud4puuvnhbjk.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/8axc0elkv9xfd_sxxiofq.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/8bdxtckfrloitemsdlivd.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/8btqjrshc36y0h3zx6a6a.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/8jnzsgqcoamzcwe2-snld.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/8m9g57bheywgrzmll5omu.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/8mlwxuoljlbm0u2ro1hz8.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/8unfsgmj9b8u79dwuhepg.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/_0gymd4wlazdukwncfkv-.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/_21oz2yqtoqzvlx5qlayt.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/_2a7yefrpfqrqiufeqneu.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/_aybmhfuaqioylf44bswq.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/_cp4qqlcyagv-pq8tagap.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/_evz-mluk_rj9jzaj5gpv.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/_loxrqvuygraxpvwne5zk.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/_p6a-g1zkhnwl9m4jbimb.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/_x8iqk3attz8grhhua1no.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/a1_rfejzq-6uqowqza7o2.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/a2cxl1fbzyqkkxptf-hdd.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/a4rbphrvwb68bu80ts_tj.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/a4wtqvb7uy_lbtgtfz-vz.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/adkx-u32ummwxk-96y5_q.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/advhayphgdpcytxtf7vs0.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/aif9bn0z1vfjktteypmtn.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/ak1zh9v7dqjsldhubxxtq.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/an01m8htfrvnxd7nrfptf.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/ansbvhiwkbcbwjvviae2e.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/asdhfvwboc4sx_svlz4p2.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/bahydccb87b7voposee5q.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/bcckxhhqeqdmerpq83jdo.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/bjwtqq5l9i0jkk7xl4c5z.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/bkz3gay8uudx0hf-eqm30.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/bmzb5f_wzmykfvxowchhw.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/bpsvxomuafpqyguh0smy2.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/br7amgggqglasbeuqkhru.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/bthtxuejh996ew7mu-cxw.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/bwrges_-_eooigjo9cjm4.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/bzspmid0ttneklo9i2qpj.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/c0pusbuf6ptnq5z5zgbzu.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/c226uvofxwidsvsg1g_k0.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/c9xhlvuxifucjsg8agpmz.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/cavhsnivm0ueoxwz1kqdd.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/cccdzvpypdryr0and5m_h.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/ccefm_j0-zxpcmfgeaf2g.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/ccuccrs4a5ui1k5jvpihe.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/ceddtljiuaox8fu7yex3_.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/celu14excvyv6vcwvgngc.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/clyirmzwusohclaaaycol.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/cn2fqaxgjqns2hajrvqrm.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/cnkyvz_hqk01whoy3nmyk.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/coe5evclsksn7fqnw-tow.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/col_y8ra2xawip4ouq_jm.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/ctdgpbk_98--89ege1ut1.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/cu9ohr1i1lxk1-fhxf8-b.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/cucnk3unsqxkwdmu1zizd.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/cziaygax_ul1eehnnpsvi.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/d-bbvk3_fv9irzbypadvn.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/d2bwwwzgkhw4di6cnzj8k.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/d_tzcedpwicjdwpsolax7.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/db0vpn4vmftx8lrnq8olu.png
+100644	blob	c326cfb0c7bc74d948c557a79d6f5b2f2fecf683	3826	tmp/atrf-docx-extract/word/media/dd07l8wtoti2pwlsq8kmq.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/dpju0qavqb7iyiu_fblls.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/dw5yar_6b-jtukidwkhlf.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/dyjiuyyl3dgfg2kb9mhbk.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/e-ne1qux1flwiv4k-vorx.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/e2jbzmwkrbjlerbnzog3a.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/e3y84s1gumuhf94g3wxc8.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/ehw3k7xrkjwzy9ffrqurl.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/ekr_abhcyexla9caxaltf.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/ekwk95evbjblsm8ht0ugk.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/eof-pt6dnfv4iu8-kcmjo.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/eqgdejou7r-aqu5ufdth2.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/eryh_izzww-b1avgfgfin.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/esjeiv6avryhqjdazb7vu.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/esqdlvmwjh3rxyukqleu-.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/ev9j9enuz2jewnpvhmqkn.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/f-8d0iqkp2ptnw_2z0lui.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/f5ekyi7aush2es-iihyi2.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/fcaz98690nqm8jyuutflc.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/fcikkrculitdmxqbxsqno.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/fdcqpkll7jqvfy73jb1za.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/fdendujmvjstpsix6a46q.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/fgax7xry3-bf9mxgtbwoq.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/fgqdwjnyivzqzflsbdskt.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/fgt8qcohwajamn7qmntpf.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/fhi-feingdhphe5hdk8uz.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/fhsu5pppd2ccrkflmhqvo.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/fjh97okatk00jl2ybkg_4.png
+100644	blob	c326cfb0c7bc74d948c557a79d6f5b2f2fecf683	3826	tmp/atrf-docx-extract/word/media/fk9zd3s0nvru1yc7eg5ob.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/flcfzhxc6jktih_pe6wnf.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/fosmksgzccyqmbba_dls1.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/fqtotvjtvrvdkqtuwdbs1.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/frug_9o0mt3qaryjjpcgy.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/fvwfoercgfrg00e-m27tl.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/fx88xdj_ogtvz2t_odpep.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/g0gtzgnz4y-cu52wg_r1x.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/gbcj0dbpss2k7uuwevosh.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/gbqwlcmmu9hntiavboat4.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/gd7iwlddyzrauuvnn8gte.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/gip1bymtkqf8_onm_xqmj.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/gk-zubixjr8mcbcbysmb-.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/gk8et7r9uuxlawccy5fix.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/glzydsyqd6ssiv7gkrhup.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/gopjjjokktvktfzx7lwjq.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/gs9vttgtcrzepzyozdec3.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/gu2mtuvg-wrvjjtc4luz4.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/guivoppqtrendwaa7qv5q.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/gvqwbcdvidh-roaoqool3.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/gy3elgqymcskwhzylesav.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/h1vmf2y9gbitkisjgn75j.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/h4dso1oczvonfqcveyqxq.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/h6dolaohjyqm0wzjsc33e.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/hc_msq_k0xhvg_juyt7l1.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/hdskiscffvmnyburkmtzm.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/hebyjfjjkol6bzifzei2a.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/hed3rhrzndklqwul4rmxo.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/hf4s_dmo-pwu-tng1cyfo.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/hgt6q-vfc4xjwi47vwhvx.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/hhr7akgduojnfegscplst.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/hiey05lqaqpxfpya10n7g.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/hlc28r-eildckm8qlrgee.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/hopltxtmliggkpkpyfihy.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/hpf1bnp3apj0fs5tpwmml.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/hqt5is4klnziszgfngndg.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/hqz3uormkd1eh6-fhotoe.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/hy-ggydvlfhuamwgehszt.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/hybbkwxzlrod7jiqm_rbi.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/i1dnzt1fpnzltiq6r1s8u.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/icvkbfcbko9ksbitamz7v.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/ihr8uuu9oxeembhfis0tu.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/ikarobfwrhelz_fq4r-dx.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/il723mf-lbo_rilc0ppio.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/ilxozbrpw3qs4eo1khg3a.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/izfuouy_kuqlm81xlf3nu.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/j-pgl5kujlrrohj-gvhwz.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/jem9vtbmrbq03dgnncwg_.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/jmh-1i_kiwmqnr-udp9nt.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/jnnjwzpoijzfglxt5ijtt.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/jqgyx9jrb34j8uxsgl9lq.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/jqqkjpuz0n5oiepsgg0pc.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/jsvl6dtalbsapfrgu4hj1.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/kchr44tzfvxjwldhnopre.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/kgi8icqfjsed4s4--vbkf.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/khercm-imsekcxjid9wel.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/kpb62dloeswrivwsgo7ih.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/kpd6qrupbnj8wycowgkjz.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/ku-zkvigrgquzcscmpknu.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/kvacza5wlsoyh96z7u5sx.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/kvdgacerfgj8upy0y7r7g.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/kwyscblel788oyrn32o4-.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/l7fumsicdoc52cz0wqyi2.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/lefpoy-nsxfrty8j403db.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/lfuowdrj6chjls_q_7ut9.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/lkqrdwzj6o7hro61srwcl.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/ll8e1afcw4zbyzr83iznx.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/llxqdde7uwxvu3doa_aqq.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/lo8nincxyryxlfkxp2sgj.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/lqecehuim7rsuwxna-qh_.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/lrivawoc-89fzklh0giuk.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/lryq6lhyijk5lh9iue03e.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/lwqblgr64t7hup5iqnipz.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/lzluaf_w81crwb1nhajwi.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/m2evvv_7wntrhmnxlqcgd.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/m4sjhkxxezj0roucoa3qt.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/m_redd1svdhnot8o5cbey.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/malt2j_ivlpdmjfyelzyh.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/mghyunurswukqsyvwela8.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/mmnz8a2cllztitmlyyfl2.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/moxzv-bjzmwj9yt5o1o8q.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/mpjcbt_mjaklwrph_xp8i.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/mvk5cy5yotnhld62i9rxp.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/nare09h-siegx6-v1z0do.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/nbzxmnubbeymas6wjyao2.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/nedcjsyjew2oxqcu1n-ux.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/njcvvqkipy4e-tjkrrpxj.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/nnmdwu6r5pq7bftnv5avq.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/nq5m_xmj8jklpewq5hucj.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/nqeocq8fqd-nzhoqy3cgk.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/nsavhyoontmuimslxkxrt.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/nulexdb-v07cdilyygdgb.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/nzakrmyjvqqj2lttqmthk.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/o1wl7bworxi6jho4zsf1u.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/o4mzvcptqnolengshwopu.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/o6czsq88nbtgp-ecey8ir.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/obivi3vipl4objb-wuk4h.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/ocu4tgbunrglgrtxu7rfe.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/odihtjwzqljz7uaoiwum_.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/oguj07oycpcqbeg5jehw4.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/ojmgmbl2zzwrt2hcrivn4.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/oktbop6ekrkcxkecxcdwk.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/olpkxlxtprilgz66cfoai.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/oqjn1qyx3yv_mgezefyop.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/ova5xperc-vckhqizihg9.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/ovjovwrtc9unlskeyfyl5.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/ozlntr8yebjz7y7lwiir8.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/p32yii4-hpv-bhf27ehmi.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/p_80xluyt1qoxl7awb95p.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/p_gjf04pszcm-taalnlxp.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/pae2at0hikrzuqejmklvx.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/pdde6f3oxq4toe07aif9k.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/pe5qrrxwsxpni9yja8mrr.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/plea9baz_2q8fycjcqou4.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/poeuzgwvgi34cev48uw9_.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/psku_e9zzwlccqeaocznq.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/pu1axdyztlv_rfwfkz5r-.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/pxfwmiz4ffq0gj-bbktci.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/q2yjghkyacqqun4dnn8nk.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/q5rv8kpbar0gre1wezzkk.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/q_wi6o-0buara3tyzphgv.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/qevbpj1kyifojokqeqgpv.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/qhl1gzu_bspvpsd14pypk.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/qhymkha8dp8ujz2z9hey-.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/qipqet-uqcxzfo7puocd-.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/qylqyvkms54tlt5c2ifm2.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/qz5cq7e7kaul8rtie1bel.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/r3u2prxg9zurdg2v-ugqy.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/r4ezx7h8xr23mw5xmz0lt.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/r74vrqzxl-eqq8s7f06g9.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/r7tqvlpeeay4iq96yyvlm.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/r8s7ken5umtqmaity69u2.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/r96fe8aok4zxpycq1utb0.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/r9siv7oxncjtygjhk9nya.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/rdbpimudpddejcrm6j7_v.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/rge_ihgir0wvzxus-tfbw.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/ribamfye0scmmg7pcpvoy.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/rnquacl_8ds9qvbkdod1f.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/rojp0axdrryrsghx27pok.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/rpfbruphrta4nnyrkleer.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/rsa48rjyuwpzh_cm-aq3q.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/s67wl9gvtzn0beip6xqzv.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/s7bv-h3tj7hqwgc7xmtvh.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/s7wjiq8foo8-du3c6hugj.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/s_vzoau1xb5rgl4dwcrwf.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/sc8kr3q-8yikpntyzfi3d.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/sdhojwo8apgts2wnkwpv_.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/se79ukfcbhlbp513gkptl.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/sho1iblbpn_ebvhy_8jzn.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/sicrtdac_peszl-5rfznx.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/sj71rzpzyclplf_le_psn.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/ssyvf1gb07jjxj6ao_g9u.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/t1cy-hcqoq2h5x4hf4ucd.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/t1oglbew5ktcomutxmwb2.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/t5ekmhleu3i9nojgm8gni.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/t8ptccw10-cv4jlt9vx9p.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/tb08swoy75h_0o3e-etrv.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/tco4nnjcxb7wbzhy7d9_j.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/tcxvtrmue0jq2xoba_-7l.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/td3qo1kpnubq1cc0dohyl.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/to-tvtdbpgjgvwu2d9ynx.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/tvoyc0tfgnhuog21h3sya.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/tyyr8xbhijneg8_x0h5q4.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/u1mkt-1fib87tcxfqhove.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/u2j27nqpvr0zvhmu4zk-_.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/u4a0jecc_bf2b03ojun_k.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/u69ab6akcote5e3vfgkkm.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/uazxuhnepvvntjh64j1hh.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/ubq7-gnq0i2bvu4rzequ2.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/ue1wuptqtdxzhzuj4aiae.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/ufxhk8rbxrip6tudlxbrh.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/ug1d_mzeaybfvptfmxl0f.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/uiryiovhyknpd3ccxfftx.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/uj8v2p6bs9dtus8if2xmt.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/uluqosb3oplm644pnh92g.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/um_2y51zhcdr_kiiha-i8.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/uml_9u55ekdhhufoexrrs.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/us0tcizcz3fe_m8xxdia1.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/usmb0jh8zgldhtthsub8w.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/usumcdrq0bmnpg-whbdsu.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/utbsvehbamwyxiauudxkm.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/uu0fheqmhoghmtl7frmb5.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/uus18rgdehnwloabmpnsx.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/uwtm-om16feqczh1jourq.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/uyckrfkpnwdfzwml5scpu.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/v1rbguhinsl9alcn2qqum.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/vd2m2ujgeb-ziwwsooa-j.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/ve-pz2m9p2di-9w-8idqu.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/vejctfycavdrqoczzkskz.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/vjnpiuh0mrffmvnbylr0-.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/vkldi8yjvngqqslz7v5vj.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/vmwxspbyeclrwzjxujidy.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/vpdolp5vtbtgjenvtfcsl.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/vpkord0_nqkijzhhujh94.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/vsccsyudccmdpxs9n5yfc.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/vvquet3uta8f8i110_e81.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/vwrh3hhzxj0zxjhvzikxk.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/vxv36axarl0cyjz1smxse.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/w9s3u5pgcq8bajjtktirz.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/wa97b8_sf04okvzcorkdl.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/wbqonrzapgm3_3jqqoqd9.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/wk9qw8j5i-gccguikihji.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/wkowgyc3wucrsskjnjucp.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/wkyj5ezfpvkiopiduxrpc.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/wnxgn7-wy4pmcbjgopvmr.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/wxnqqathyyktstsjfdxgh.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/x1bq7_uv23ttq3rebuz49.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/x7mkwfxfz5g-zstgvayhf.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/x9328fr92cp6dbdigcv1j.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/xg8ugxftkb8gagap2ak-f.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/xgn5j3ht3m7y1i1vm0kgr.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/xh_muy8ozxwjtdbduy3eb.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/xnkfqbeevjgstoravjmoq.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/xr-frzcrq2t7l_fsiitct.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/xrl8tsskkqanm4zi3bxdr.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/xsc7idnrfefrwdet0zilf.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/xthqv1ua4xqrctwypticw.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/xu_hlpit1vxbea6mpgpo6.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/xufdwqx5if6uppodux2ix.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/xuqnjisvz8iagc--sr4cl.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/xvknrjm840x39j6ntuuig.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/y4srnd8-48pzx9dv8w9y-.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/y6psctzwlyr3ujedeukls.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/y9flofuakklskdrsbatob.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/y_irrqjioqa4onuhhpfyl.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/y_vdng8pnkezokh7xv1r2.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/ya99rfpggy_gyig14ej9o.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/yjhb_j85atdqwt9gjxclq.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/yotqp5kykcsojtawiizoy.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/yspzewrdkimvvtqnfpinq.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/yuaxwohewkpntajjpbsgh.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/yvtuuptye5ucowhu1pzcg.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/yw9pqwo42avwmo6jjlu-r.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/yxokubnoijn6z4d33bdro.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/yyyutby7kdo_vtrjrzvwt.png
+100644	blob	677c39e7fb55b13c4d23f3e018b6c7e47a43bc37	17075	tmp/atrf-docx-extract/word/media/zalvd4onanfdbe5n-l4kx.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/zbygp5xbjprllwpuhnyki.png
+100644	blob	9ea2eb0a4eeec09ba964c4ce9d7ac2279f4846e3	3651	tmp/atrf-docx-extract/word/media/zgy2md6jrvjgjao_qrxau.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/zo7co0uy-uduuziehyhoa.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/zxsest6b3kht2_e8h8-kq.png
+100644	blob	c732dcaac73dd1959687fe3b013c1272772395f2	19562	tmp/atrf-docx-extract/word/media/zye9tfa1ektit2zq5qeja.png
+100644	blob	9b1f0362bbb1750d62e0b8895bb12d87a945f7f5	3269	tmp/atrf-docx-extract/word/media/zzczad_fqgs1a18fptwqj.png
+100644	blob	31585a2aacacfc646999538060d338a77d819c1e	3176	tmp/atrf-docx-extract/word/numbering.xml
+100644	blob	58b2c76fd8f1fa575c288629485a3abc30526efa	1395	tmp/atrf-docx-extract/word/settings.xml
+100644	blob	74947d236ae4b476706d6e23a1f246e0e559fbc9	3388	tmp/atrf-docx-extract/word/styles.xml
+100644	blob	48728df9ae81bace2059a47ce0df33ecec00ebc3	45193	tmp/atrf-docx-text-lines.txt
+100644	blob	3d062fb8c9c46deb22ad7d8090e392cefe4a3b1b	46634	tmp/atrf-docx-text.txt
+100644	blob	13feb6b03f8db5ea6933ad69d0d6f43c0bf553af	5473	tmp/brand_color.html
+100644	blob	49305c99ea32d32c03bd209be73f704aec52c241	20	tmp/brand_colors_parsed.txt
+100644	blob	6b965cf0957f2161acc117dc3f8d6fd6e8c442c0	2641	tmp/dotx-base-expanded/[Content_Types].xml
+100644	blob	57be32812b37eeedd2ff3322519e4fbf716a6003	736	tmp/dotx-base-expanded/_rels/.rels
+100644	blob	b4bc8d63c3905c71ab20bc61e63546740e2710a6	295	tmp/dotx-base-expanded/customXml/_rels/item1.xml.rels
+100644	blob	49b7c9474cb432ed52a61f222cb648ca93e85289	295	tmp/dotx-base-expanded/customXml/_rels/item2.xml.rels
+100644	blob	0bdc1ef975e759bdfe68409d4bb27734233257e4	295	tmp/dotx-base-expanded/customXml/_rels/item3.xml.rels
+100644	blob	e3c676796277b40d132ed890c84d566e7926ea14	850	tmp/dotx-base-expanded/customXml/item1.xml
+100644	blob	de30476312350cbf7c47a745c52010714b60d7fc	13283	tmp/dotx-base-expanded/customXml/item2.xml
+100644	blob	607faca2f583f4a566c4b899e71705ed41870c3e	219	tmp/dotx-base-expanded/customXml/item3.xml
+100644	blob	59f12bc2a334bd264f148d79fd413bb044ab23e0	546	tmp/dotx-base-expanded/customXml/itemProps1.xml
+100644	blob	d29b6dbc66ee2738e64950efee61015f181f9a64	1148	tmp/dotx-base-expanded/customXml/itemProps2.xml
+100644	blob	36515127cad228275305e5be674da4bf7aa5f723	334	tmp/dotx-base-expanded/customXml/itemProps3.xml
+100644	blob	4595becd61a881d7293d528e8b9379e17cbb681f	777	tmp/dotx-base-expanded/docProps/app.xml
+100644	blob	87a127c32ab0516c253d20521357b6d5324056cd	754	tmp/dotx-base-expanded/docProps/core.xml
+100644	blob	c535e6a79bec9e294ec3f62b3c41efcb2d3c38d8	1528	tmp/dotx-base-expanded/docProps/custom.xml
+100644	blob	2c04f783f05cfcdbc5b2484aaf01b37a2df639bb	2391	tmp/dotx-base-expanded/word/_rels/document.xml.rels
+100644	blob	0a2021e1d703e2ca465bb8c62bf78d73d273ae74	420	tmp/dotx-base-expanded/word/_rels/footer1.xml.rels
+100644	blob	683fc39cf8ab30db5d276c1890a73d1241fad4a6	422	tmp/dotx-base-expanded/word/_rels/header1.xml.rels
+100644	blob	7268507ced4d19061c13e77e0cc2bfd0c121303c	112313	tmp/dotx-base-expanded/word/document.xml
+100644	blob	b2ad567143bc8d48e619f38f67a4617595b374b4	3189	tmp/dotx-base-expanded/word/endnotes.xml
+100644	blob	74450be1105ca785add83587078e9c55700a8278	3786	tmp/dotx-base-expanded/word/fontTable.xml
+100644	blob	7fb14ccab5f602feecf7e1803584fd69b1197f8d	16969	tmp/dotx-base-expanded/word/footer1.xml
+100644	blob	73e5046aa817e8b0a406b944cd7bd85dd95e571d	3195	tmp/dotx-base-expanded/word/footnotes.xml
+100644	blob	55eed74d6240629872a8cad80aa1199382367d6d	143489	tmp/dotx-base-expanded/word/header1.xml
+100644	blob	fe6ccff90e0cf31942487dff9e707930cf18ce44	74810	tmp/dotx-base-expanded/word/media/image1.jpeg
+100644	blob	fe6ccff90e0cf31942487dff9e707930cf18ce44	74810	tmp/dotx-base-expanded/word/media/image2.jpeg
+100644	blob	45f214f429f337b13a04ddf96d02d4644ab3c7bd	30291	tmp/dotx-base-expanded/word/media/image3.png
+100644	blob	7739be476c8acb8671b9def6fed550c6a35a104f	2958	tmp/dotx-base-expanded/word/media/image4.svg
+100644	blob	144397e48b3bd6ff388d844a8f048b7b314e665c	32763	tmp/dotx-base-expanded/word/numbering.xml
+100644	blob	e9c746f4b540d1d48723718e8980938457c4de72	4418	tmp/dotx-base-expanded/word/settings.xml
+100644	blob	d8f4555748f4d0c18349f4d5a71f04ecd0468438	44710	tmp/dotx-base-expanded/word/styles.xml
+100644	blob	ae2d9767fca7bf3a90771b70136abaf1ec79fdb3	3990	tmp/dotx-base-expanded/word/theme/theme1.xml
+100644	blob	d1207a8667fd3c46c6b19629f107e5b81809d654	2745	tmp/dotx-base-expanded/word/webSettings.xml
+100644	blob	cfc9d14c40d7994a6daf0aefd77dabca37db9937	3354	tmp/dotx-working-expanded/[Content_Types].xml
+100644	blob	57be32812b37eeedd2ff3322519e4fbf716a6003	736	tmp/dotx-working-expanded/_rels/.rels
+100644	blob	b4bc8d63c3905c71ab20bc61e63546740e2710a6	295	tmp/dotx-working-expanded/customXml/_rels/item1.xml.rels
+100644	blob	49b7c9474cb432ed52a61f222cb648ca93e85289	295	tmp/dotx-working-expanded/customXml/_rels/item2.xml.rels
+100644	blob	0bdc1ef975e759bdfe68409d4bb27734233257e4	295	tmp/dotx-working-expanded/customXml/_rels/item3.xml.rels
+100644	blob	de30476312350cbf7c47a745c52010714b60d7fc	13283	tmp/dotx-working-expanded/customXml/item1.xml
+100644	blob	e3c676796277b40d132ed890c84d566e7926ea14	850	tmp/dotx-working-expanded/customXml/item2.xml
+100644	blob	607faca2f583f4a566c4b899e71705ed41870c3e	219	tmp/dotx-working-expanded/customXml/item3.xml
+100644	blob	d29b6dbc66ee2738e64950efee61015f181f9a64	1148	tmp/dotx-working-expanded/customXml/itemProps1.xml
+100644	blob	59f12bc2a334bd264f148d79fd413bb044ab23e0	546	tmp/dotx-working-expanded/customXml/itemProps2.xml
+100644	blob	36515127cad228275305e5be674da4bf7aa5f723	334	tmp/dotx-working-expanded/customXml/itemProps3.xml
+100644	blob	012aee3ed15f7bf66b1c3128c2f6d98a4655d8a8	777	tmp/dotx-working-expanded/docProps/app.xml
+100644	blob	7d5d0ff1b667a8f66722740d8303b850f7568a60	754	tmp/dotx-working-expanded/docProps/core.xml
+100644	blob	c535e6a79bec9e294ec3f62b3c41efcb2d3c38d8	1528	tmp/dotx-working-expanded/docProps/custom.xml
+100644	blob	f3fdbf6bea657b903581854dc2770b7e4d403ff5	2540	tmp/dotx-working-expanded/word/_rels/document.xml.rels
+100644	blob	f6d997af1efeaf9c3201b1e64e6e13d20bcdfae5	420	tmp/dotx-working-expanded/word/_rels/footer1.xml.rels
+100644	blob	683fc39cf8ab30db5d276c1890a73d1241fad4a6	422	tmp/dotx-working-expanded/word/_rels/header1.xml.rels
+100644	blob	35a1a9a60b7460fabc29eb9930615eeb0f9af36f	111759	tmp/dotx-working-expanded/word/document.xml
+100644	blob	e40ba64ebc5e55bafd90342fe1bd6cfe4199b780	3189	tmp/dotx-working-expanded/word/endnotes.xml
+100644	blob	74450be1105ca785add83587078e9c55700a8278	3786	tmp/dotx-working-expanded/word/fontTable.xml
+100644	blob	7fb14ccab5f602feecf7e1803584fd69b1197f8d	16969	tmp/dotx-working-expanded/word/footer1.xml
+100644	blob	c255cc4569e23586a2627f59d07053ab8a0610ce	3195	tmp/dotx-working-expanded/word/footnotes.xml
+100644	blob	99a290a31124cd9f2876436b3530f059bef1a87a	684	tmp/dotx-working-expanded/word/glossary/_rels/document.xml.rels
+100644	blob	0f5986b162cdf6e8dae40fe0d664360bd0ad6359	3224	tmp/dotx-working-expanded/word/glossary/document.xml
+100644	blob	3ba866b25639225e7f46bd0a8c93a5a22e1b205c	4240	tmp/dotx-working-expanded/word/glossary/fontTable.xml
+100644	blob	6303a5ef5ccf3deda6a88515dc4b25c44904d9d6	2939	tmp/dotx-working-expanded/word/glossary/settings.xml
+100644	blob	e57fdd6536feb8a91a5fde2c5082135135ecdfc6	30087	tmp/dotx-working-expanded/word/glossary/styles.xml
+100644	blob	a98c1ebdfd98f5a87893139f039975f3956df6c3	1068	tmp/dotx-working-expanded/word/glossary/webSettings.xml
+100644	blob	55eed74d6240629872a8cad80aa1199382367d6d	143489	tmp/dotx-working-expanded/word/header1.xml
+100644	blob	fe6ccff90e0cf31942487dff9e707930cf18ce44	74810	tmp/dotx-working-expanded/word/media/image1.jpeg
+100644	blob	fe6ccff90e0cf31942487dff9e707930cf18ce44	74810	tmp/dotx-working-expanded/word/media/image2.jpeg
+100644	blob	3c80ad1771d448b64c1213ed2d7076f215369665	30301	tmp/dotx-working-expanded/word/media/image2.png
+100644	blob	7739be476c8acb8671b9def6fed550c6a35a104f	2958	tmp/dotx-working-expanded/word/media/image3.svg
+100644	blob	144397e48b3bd6ff388d844a8f048b7b314e665c	32763	tmp/dotx-working-expanded/word/numbering.xml
+100644	blob	98574c09a4d507626b4b66f8b8d601d7ad97ee4e	4548	tmp/dotx-working-expanded/word/settings.xml
+100644	blob	a947135508a0896e37e149e4311128a2b9c0c57e	44958	tmp/dotx-working-expanded/word/styles.xml
+100644	blob	ae2d9767fca7bf3a90771b70136abaf1ec79fdb3	3990	tmp/dotx-working-expanded/word/theme/theme1.xml
+100644	blob	d1207a8667fd3c46c6b19629f107e5b81809d654	2745	tmp/dotx-working-expanded/word/webSettings.xml
+100644	blob	cdf7a8ba298798405b346184192da8e3ade6057e	407	tmp/extract_docx_xml.py
+100644	blob	12e095cf7ce525ee36170d2ba1fee9250d15962b	1946	tmp/parse_brand_colors.py
+100644	blob	5416a982b3f89a9d2225972565f00323c3653b18	3199	tmp/postprocess_mdm_user_guide_md.py
+100644	blob	30bd758c93bffc85afa4ee2afaafef3012b45ffe	4847	tmp/working-first-4-sdts.xml

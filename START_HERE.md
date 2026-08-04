@@ -9,12 +9,13 @@
 - Approved central components: None
 - Automated ChatGPT monitoring: Not active
 - Cross-tool session workflow: Complete after Phase 4
-- Active session: None
-- Latest handoff: None yet
-- Current phase: Cross-tool session continuity established
+- Active session: See CURRENT_SESSION.md
+- Latest handoff: See LATEST_HANDOFF.md
+- Current phase: CursorTemplateDevelopment intake inventoried
 
 ## Important files
 
+- **skill-foundry-intake/inventory-reports/cursor-template-development-809884ef-summary.md - CursorTemplateDevelopment intake findings (start here for the PowerPoint candidate)**
 - CURRENT_SESSION.md - who is currently working and on what
 - LATEST_HANDOFF.md - what the previous tool completed
 - SESSION_PROTOCOL.md - how to sign in and sign off
@@ -35,4 +36,4 @@ Never place raw upstream repository content directly into skill-foundry-central.
 
 ## Next planned activity
 
-Prepare the first upstream repository for governed intake.
+Review and approve the CursorTemplateDevelopment decomposition plan.
