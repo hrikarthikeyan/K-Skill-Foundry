@@ -54,3 +54,33 @@ reasoning behind each field.
 - **Unrelated changes excluded:**
   (Confirm no unrelated cleanup, renaming, or refactoring was bundled into
   this change.)
+
+## New skill or integration — connection-first versus restructuring
+
+Fill in this section only if this change creates a new skill or
+integration. See `../../ENGINEERING_RESTRAINT.md`'s "Connection-first
+versus restructuring decision gate" (mandatory).
+
+- **Does this change create a new skill or integration?**
+
+- **Was connection-first considered?**
+
+- **Was restructuring considered?**
+
+- **Recommended approach:**
+
+- **Project-owner decision:**
+
+- **Connection-first Sonnet High token estimate:**
+  (Rough planning range, not a billing or usage guarantee.)
+
+- **Restructuring Sonnet High token estimate:**
+  (Rough planning range, not a billing or usage guarantee.)
+
+- **Estimated focused sessions:**
+  (For each option.)
+
+- **Evidence justifying restructuring, when selected:**
+  (Pick from the demonstrated reasons in `../../ENGINEERING_RESTRAINT.md`'s
+  "Refactoring rules" section. "A potentially cleaner architecture" is not
+  sufficient.)

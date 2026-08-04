@@ -17,11 +17,18 @@ POLICY_FILE = "ENGINEERING_RESTRAINT.md"
 REQUIRED_POLICY_HEADINGS = [
     "## Core principle",
     "## Decision ladder",
+    "## Connection-first versus restructuring decision gate",
     "## Refactoring rules",
     "## Dependency rules",
     "## Mandatory safety exceptions",
     "## Promotion gate",
 ]
+
+CLAUDE_MD_FILE = "CLAUDE.md"
+CONNECTION_FIRST_MARKER = "connection-first"
+SONNET_HIGH_MARKER = "Sonnet High"
+REVIEW_TEMPLATE_FILE = "governance/templates/ENGINEERING_CHANGE_REVIEW.md"
+REVIEW_TEMPLATE_INTEGRATION_MARKER = "Connection-first Sonnet High token estimate"
 
 # Files that must reference the canonical policy (by filename or relative path).
 REQUIRED_REFERENCING_FILES = [
@@ -125,6 +132,23 @@ def run_checks(repo_root):
 
     check("ADR-0006 exists: %s" % ADR_0006_FILE, (repo_root / ADR_0006_FILE).is_file())
 
+    claude_text = read_text_or_none(repo_root / CLAUDE_MD_FILE)
+    check(
+        "%s references the mandatory connection-first decision" % CLAUDE_MD_FILE,
+        claude_text is not None and CONNECTION_FIRST_MARKER in claude_text.lower(),
+    )
+    check(
+        "%s requires Sonnet High token and focused-session estimates" % CLAUDE_MD_FILE,
+        claude_text is not None and SONNET_HIGH_MARKER in claude_text,
+    )
+
+    review_template_text = read_text_or_none(repo_root / REVIEW_TEMPLATE_FILE)
+    check(
+        "%s contains the integration-approach fields" % REVIEW_TEMPLATE_FILE,
+        review_template_text is not None
+        and REVIEW_TEMPLATE_INTEGRATION_MARKER in review_template_text,
+    )
+
     return results
 
 
@@ -215,6 +239,29 @@ def cmd_self_test():
             dup_check is False,
         )
 
+        # --- Case 4: CLAUDE.md missing the connection-first marker should
+        #     fail that specific check, not silently pass ---
+        missing_marker_root = sandbox / "missing-marker"
+        _build_fixture(missing_marker_root, complete=True)
+        (missing_marker_root / CLAUDE_MD_FILE).write_text(
+            "See %s.\n" % POLICY_FILE, encoding="utf-8"
+        )
+        missing_marker_results = run_checks(missing_marker_root)
+        marker_check = next(
+            (
+                ok
+                for d, ok, _ in missing_marker_results
+                if d
+                == "%s references the mandatory connection-first decision"
+                % CLAUDE_MD_FILE
+            ),
+            None,
+        )
+        record(
+            "Self-test: CLAUDE.md missing the connection-first marker is detected",
+            marker_check is False,
+        )
+
     print("\nOverall: %s" % ("PASS" if all_ok else "FAIL"))
     return 0 if all_ok else 1
 
@@ -233,12 +280,18 @@ def _build_fixture(root, complete):
     for rel in REQUIRED_REFERENCING_FILES:
         path = root / rel
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(reference_line, encoding="utf-8")
+        content = reference_line
+        if complete and rel == CLAUDE_MD_FILE:
+            content += "Follow connection-first. Claude Code Sonnet High estimate required.\n"
+        path.write_text(content, encoding="utf-8")
 
     for rel in REQUIRED_GOVERNANCE_FILES:
         path = root / rel
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text("placeholder\n", encoding="utf-8")
+        content = "placeholder\n"
+        if complete and rel == REVIEW_TEMPLATE_FILE:
+            content += REVIEW_TEMPLATE_INTEGRATION_MARKER + "\n"
+        path.write_text(content, encoding="utf-8")
 
     (root / PROMOTION_GATE_FILE).write_text(reference_line, encoding="utf-8")
 

@@ -151,6 +151,33 @@ This is **not**:
   requires its own separate, future governed step; not started by this
   authorization.
 
+## Supersession note
+
+The decomposition plan approved by this record is **superseded before
+execution**. The project owner selected connection-first whole-engine
+integration for BrandPresentationAgent_01 instead — see
+`skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE-ENGINE-INTEGRATION-PLAN.md`
+and `governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md`.
+
+- This approval was, and remains, a valid record of planning-only
+  approval. It is not being described as a mistake: it was a properly
+  evaluated alternative, later rejected under YAGNI before any
+  implementation occurred, once the project owner confirmed the existing
+  upstream system already works as a complete unit.
+- This approval **does not authorize continuing the old decomposition
+  approach.** Any further work on BrandPresentationAgent_01 must follow
+  the new whole-engine integration plan, under its own separate approval.
+- The **internal source-reuse authorization recorded above remains
+  valid** — it is not specific to decomposition, and continues to apply
+  to controlled Autodesk-internal use of BrandPresentationAgent_01.
+- Connection-first whole-engine integration is now the project-owner
+  decision for this candidate. A new execution plan (see above) is
+  required before any implementation begins.
+- The one attempted execution step under this plan (Slice 01) was stopped
+  before commit or push; all its files, the temporary upstream clone, and
+  the abandoned branch were removed. No extracted component or execution
+  result was retained. No candidate or intake branch was changed.
+
 ## Note on template use
 
 This review reuses the review-outcome pattern already established for

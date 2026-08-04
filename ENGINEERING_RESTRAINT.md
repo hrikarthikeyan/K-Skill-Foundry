@@ -41,6 +41,44 @@ Before creating or changing code, answer these questions in order:
 
 7. Only then create the minimum new code required.
 
+## Connection-first versus restructuring decision gate
+
+Before implementing any new skill, candidate integration, external-tool
+integration, agent integration, or major capability integration, evaluate:
+
+1. Connection-first reuse of the complete existing capability.
+2. Restructuring, decomposition, normalization, copying, or refactoring.
+
+Connection-first is the default when the existing capability satisfies the
+verified current requirement.
+
+Before implementation, present:
+
+- the verified current requirement;
+- the current complete capability;
+- the connection-first approach;
+- the restructuring approach;
+- benefits and risks of both;
+- the recommended approach;
+- rough Claude Code Sonnet High-effort token estimates for both;
+- estimated focused sessions for both;
+- deliverables for both;
+- deliberately deferred work for both.
+
+Ask the project owner for an explicit decision.
+
+Do not begin restructuring without explicit project-owner approval.
+
+If the project owner has already clearly chosen an approach in the current
+conversation or a governed decision record, record that decision and do not
+ask the same question repeatedly.
+
+This gate applies before implementation planning becomes detailed enough to
+assume a component architecture. It does not need to interrupt a small bug
+fix, a documentation correction, routine validation, or an already approved
+implementation approach, unless the work expands into a new skill or
+integration architecture.
+
 ## Required engineering behavior
 
 - Understand existing behavior before editing.

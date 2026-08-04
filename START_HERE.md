@@ -11,11 +11,13 @@
 - Cross-tool session workflow: Complete after Phase 4
 - Active session: See CURRENT_SESSION.md for live status
 - Latest handoff: See LATEST_HANDOFF.md for the most recent completed session
-- Current phase: Current Phase 5B-3 status: Planning approved and internal
-  source-reuse authorization confirmed. Execution status: Authorized for a
-  separately governed decomposition task, but not yet started.
+- Current phase: Connection-first whole-engine integration planning for
+  BrandPresentationAgent_01. Previous decomposition direction superseded
+  before execution.
 - Current governance status: System-wide YAGNI and Ponytail engineering
-  governance accepted and active (ADR-0006)
+  governance accepted and active (ADR-0006), including a permanent
+  connection-first-versus-restructuring decision gate for every future new
+  skill or integration.
 - Current implementation state: REG-002 approved and merged into main.
   No mass refactoring performed.
 
@@ -48,9 +50,8 @@ rights, or provenance protections.
 
 ## Next planned activity
 
-Next action: Create a dedicated Phase 5B-3 execution branch and perform
-the first minimal decomposition slice under `ENGINEERING_RESTRAINT.md`, as
-its own separately authorized governed step — see
-`skill-foundry-intake/decomposition/PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md`
-and `governance/reviews/PHASE-5B-3-DECOMPOSITION-PLAN-APPROVAL.md`.
-REG-003 and REG-007 remain unimplemented.
+Review and approve the connection-first whole-engine integration plan at
+`skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE-ENGINE-INTEGRATION-PLAN.md`
+— see also `governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md` —
+before any integration implementation branch is created. REG-003 and
+REG-007 remain unimplemented.

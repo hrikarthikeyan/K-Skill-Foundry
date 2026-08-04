@@ -1,7 +1,26 @@
 # Phase 5B-3 — Governed Decomposition Plan: BrandPresentationAgent_01
 
-Status: **Approved for controlled Autodesk-internal decomposition
-execution.**
+Status: **Superseded before execution.**
+
+Supersession note (added after the status above): the project owner
+selected connection-first whole-engine integration after confirming that
+BrandPresentationAgent_01 already functions as a complete presentation
+system, rather than pursuing this decomposition approach. See
+`skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE-ENGINE-INTEGRATION-PLAN.md`
+and `governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md` for the
+replacement plan and decision record. This document remains as historical
+evidence of the previously considered and approved-for-execution
+alternative; its substantive content below is preserved unchanged.
+
+What actually happened under this plan before supersession: a single
+attempted execution slice (Slice 01, presentation story contract) was
+started on a dedicated branch, but was stopped before any commit or push.
+All uncommitted Slice 01 files were removed, the temporary upstream clone
+was removed, and the abandoned branch was deleted. No extracted component
+remains anywhere in this repository, and no decomposition execution
+result was retained. No candidate or intake branch was changed at any
+point — `intake/brand-presentation-agent-5ed17a3b` was read-only
+throughout.
 
 Revision note: this document was independently reviewed at commit
 `e787aba1eae2c733e9596abd835962305e94a315` (verdict: APPROVE WITH

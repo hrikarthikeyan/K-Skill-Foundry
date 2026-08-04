@@ -20,6 +20,24 @@ to keep work safe, traceable, and understandable for a non-developer project own
   avoid unrelated refactoring, speculative abstractions, and new
   dependencies unless that policy's criteria are met.
 
+## Connection-first decision (mandatory before new skills or integrations)
+
+For every new skill or integration, before writing an implementation plan or
+code:
+
+1. Inspect enough of the existing capability to determine whether it already
+   works as a complete unit.
+2. Present: connection-first; restructure/decompose; recommendation;
+   benefits and risks; a rough Claude Code Sonnet High-effort token
+   estimate; a focused-session estimate; deliverables and deferrals for
+   each option.
+3. Ask the project owner to approve an approach.
+4. Do not restructure until the owner explicitly approves restructuring.
+5. Follow `ENGINEERING_RESTRAINT.md`'s "Connection-first versus
+   restructuring decision gate" as the canonical authority.
+6. Do not ask again when a governed decision has already been recorded and
+   remains applicable.
+
 ## Session continuity
 
 - Follow `SESSION_PROTOCOL.md` for sign-in, status, and sign-off.

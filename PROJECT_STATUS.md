@@ -1,8 +1,8 @@
 # AI_Native_LC Project Status
 
-Last updated: 2026-08-04 23:08 CEST
-Current phase: Current Phase 5B-3 status: Planning approved and internal
-source-reuse authorization confirmed.
+Last updated: 2026-08-04 23:43 CEST
+Current phase: Connection-first whole-engine integration planning
+(BrandPresentationAgent_01)
 Repository health: Healthy — single Git repository, working tree clean, connected to Autodesk Git
 Current branch: main
 Authoritative remote: https://git.autodesk.com/thirumk/AI_Native_LC.git
@@ -10,29 +10,25 @@ Active session: See CURRENT_SESSION.md for live status
 Latest handoff: See LATEST_HANDOFF.md for the most recent completed session
 
 Current governance status: System-wide YAGNI and Ponytail engineering
-governance accepted and active.
+governance accepted and active. A permanent connection-first-versus-
+restructuring decision gate is now part of `ENGINEERING_RESTRAINT.md` and
+`CLAUDE.md` for every future new skill or integration.
 Canonical policy: ENGINEERING_RESTRAINT.md
 Current implementation status: REG-002 approved and merged into main
 (commit `bd57ece02500e998833fe62154db6dbe7aae038e`); self-test strengthened
-from 13 to 19 checks. No mass refactoring performed. REG-003 remains
-unimplemented and deferred until there is a current need.
-The Phase 5B-3 governed decomposition plan for BrandPresentationAgent_01 is
-**approved** (plan commit `99ddba587dfe8fc62abe8648fa2ca2610e75dd1a` on
-`plan/phase-5b-3-decomposition-prep`) — see
-`governance/reviews/PHASE-5B-3-DECOMPOSITION-PLAN-APPROVAL.md`. The
-AI_Native_LC project owner has since confirmed internal source-reuse
-authorization for BrandPresentationAgent_01: cleared for controlled
-Autodesk-internal decomposition and modification (not an open-source
-license, not public/external distribution approval, not promotion or
-production approval).
-Execution status: Authorized for a separately governed decomposition
-task, but not yet started.
-Next action: Create a dedicated Phase 5B-3 execution branch and perform
-the first minimal decomposition slice under ENGINEERING_RESTRAINT.md.
-Whether to formally propose and accept a new ADR equivalent to the intake
-branch's unaccepted `ADR-0005` remains a separate, non-blocking open
-question — no new ADR was created or accepted as part of this
-authorization.
+from 13 to 19 checks. No mass refactoring performed. REG-003: Unimplemented.
+REG-007: Unimplemented.
+Current PowerPoint direction: Connection-first whole-engine integration.
+Previous decomposition direction: Superseded before execution — see
+`skill-foundry-intake/decomposition/PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md`
+(preserved as historical evidence, not deleted).
+Current implementation status (PowerPoint integration): Not started.
+Current source: BrandPresentationAgent_01 at
+`5ed17a3bde60dab4700aa1051f7724cd14abfb87`.
+Candidate status: Inventoried. Promotion status: Not approved.
+Next action: Review and approve the whole-engine integration plan at
+`skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE-ENGINE-INTEGRATION-PLAN.md`
+— see also `governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md`.
 
 ## Completed
 
@@ -79,16 +75,24 @@ intake decision ("ready for decomposition review"). That branch predates
 current `main`'s system-wide engineering-restraint governance (ADR-0006)
 and has not been rebased.
 
-The Phase 5B-3 governed decomposition plan building on that intake work is
-**approved**, and internal source-reuse for controlled Autodesk-internal
-decomposition and modification is now confirmed — see
+The Phase 5B-3 decomposition plan built on that intake work is now
+**superseded before execution** — see
 `skill-foundry-intake/decomposition/PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md`
-and `governance/reviews/PHASE-5B-3-DECOMPOSITION-PLAN-APPROVAL.md`.
-**No decomposition execution has begun**, no BrandPresentationAgent_01
-source file has been copied or moved, and no merge of either the intake
-branch or the planning branch into `main` has occurred. The intake
-candidate's own status is unchanged (`intake_status: inventoried`,
-`promotion_status: not-approved`, on `intake/brand-presentation-agent-5ed17a3b`).
+(preserved as historical evidence) and
+`governance/reviews/PHASE-5B-3-DECOMPOSITION-PLAN-APPROVAL.md`. The
+project owner selected **connection-first whole-engine integration**
+instead — see
+`skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE-ENGINE-INTEGRATION-PLAN.md`
+and `governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md`. The
+internal source-reuse authorization remains valid for this new direction.
+**No decomposition execution occurred and none remains**: one attempted
+execution slice (story contract) was stopped before commit or push, and
+its files, the temporary upstream clone, and its abandoned branch were
+all removed. No BrandPresentationAgent_01 source file is stored in this
+repository. No merge of either the intake branch or any planning branch
+into `main` has occurred. The intake candidate's own status is unchanged
+(`intake_status: inventoried`, `promotion_status: not-approved`, on
+`intake/brand-presentation-agent-5ed17a3b`).
 
 No presentation component is approved or production ready.
 
@@ -98,7 +102,7 @@ ChatGPT automated repository monitoring is not currently active because the requ
 
 ## Next action
 
-Create a dedicated Phase 5B-3 execution branch and perform the first
-minimal decomposition slice under `ENGINEERING_RESTRAINT.md`, as its own
-separately authorized governed step — not started as part of this
-authorization. REG-003 and REG-007 remain unimplemented.
+Review and approve the connection-first whole-engine integration plan at
+`skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE-ENGINE-INTEGRATION-PLAN.md`
+before any integration implementation branch is created. REG-003 and
+REG-007 remain unimplemented.

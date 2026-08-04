@@ -1,0 +1,63 @@
+{
+  "schema_version": 1,
+  "session_id": "20260804-233858-claude-code",
+  "active": false,
+  "tool": "claude-code",
+  "objective": "Establish the permanent connection-versus-restructuring decision gate and replace Phase 5B-3 decomposition with connection-first whole-engine integration planning.",
+  "started_at": "2026-08-04T23:38:58+02:00",
+  "ended_at": "2026-08-04T23:45:35+02:00",
+  "branch": "plan/phase-5b-3-connection-first-correction",
+  "start_commit": "417aa33da01a136e6181913325ce238c8f1de3cb",
+  "end_commit": "417aa33da01a136e6181913325ce238c8f1de3cb",
+  "starting_git_status": "",
+  "ending_git_status": " M CLAUDE.md\n M CURRENT_SESSION.md\n M ENGINEERING_RESTRAINT.md\n M PROJECT_STATUS.md\n M START_HERE.md\n M governance/reviews/PHASE-5B-3-DECOMPOSITION-PLAN-APPROVAL.md\n M governance/templates/ENGINEERING_CHANGE_REVIEW.md\n M scripts/check_engineering_restraint.py\n M sessions/current-session.json\n M skill-foundry-central/PROJECT_STATE.md\n M skill-foundry-intake/decomposition/PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md\n?? governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md\n?? skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE-ENGINE-INTEGRATION-PLAN.md",
+  "changed_files": [
+    "CLAUDE.md",
+    "CURRENT_SESSION.md",
+    "ENGINEERING_RESTRAINT.md",
+    "PROJECT_STATUS.md",
+    "START_HERE.md",
+    "governance/reviews/PHASE-5B-3-DECOMPOSITION-PLAN-APPROVAL.md",
+    "governance/templates/ENGINEERING_CHANGE_REVIEW.md",
+    "scripts/check_engineering_restraint.py",
+    "sessions/current-session.json",
+    "skill-foundry-central/PROJECT_STATE.md",
+    "skill-foundry-intake/decomposition/PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md",
+    "governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md",
+    "skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE-ENGINE-INTEGRATION-PLAN.md"
+  ],
+  "completed": [
+    "Updated the canonical engineering policy (new Connection-first versus restructuring decision gate section), CLAUDE.md (concise mandatory rule), the engineering-change review template (integration-approach fields), and check_engineering_restraint.py (3 new isolated checks plus one new self-test negative case, all passing)",
+    "marked the existing Phase 5B-3 decomposition plan Superseded before execution while preserving its substantive content unchanged",
+    "updated its approval record with a supersession note",
+    "created the replacement BRAND-PRESENTATION-AGENT-WHOLE-ENGINE-INTEGRATION-PLAN.md and the PHASE-5B-3-CONNECTION-FIRST-DECISION.md governance record",
+    "updated PROJECT_STATUS.md, skill-foundry-central/PROJECT_STATE.md, and START_HERE.md accordingly."
+  ],
+  "decisions": [
+    "Connection-first is selected for BrandPresentationAgent_01. No restructuring or integration implementation occurred. No new ADR created (existing Accepted ADR-0004 plus the intake decision already support this). YAGNI review answered: whole-engine connection is sufficient for the current requirement",
+    "restructuring not needed now",
+    "deferred items and required future evidence explicitly recorded",
+    "token estimates explicitly marked as rough ranges, not guarantees",
+    "the decision gate is now permanent for future skills/integrations."
+  ],
+  "tests": [
+    "git diff --check (no whitespace errors)",
+    "python3 -m py_compile scripts/check_engineering_restraint.py (pass)",
+    "python3 scripts/check_engineering_restraint.py --self-test (PASS, including new negative case)",
+    "python3 scripts/check_engineering_restraint.py (PASS against real repo)",
+    "python3 scripts/session_manager.py validate (PASS)",
+    "python3 scripts/session_manager.py self-test (PASS)."
+  ],
+  "risks": [
+    "The whole-engine environment and end-to-end execution have not yet been validated. Token estimates are rough planning ranges, not billing or usage guarantees."
+  ],
+  "next_actions": [
+    "Review and approve the connection-first plan before creating the integration implementation branch."
+  ],
+  "takeover": {
+    "occurred": false,
+    "previous_tool": null,
+    "reason": null
+  },
+  "notes": "Established the permanent connection-versus-restructuring decision gate and replaced the superseded Phase 5B-3 decomposition direction with a connection-first whole-engine integration plan."
+}

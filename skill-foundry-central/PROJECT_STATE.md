@@ -3,10 +3,16 @@
 This file tracks the current, up-to-date status of the central repository.
 Read this before doing any further work here.
 
-- **Current Phase 5B-3 status:** Planning approved and internal
-  source-reuse authorization confirmed.
-- **Execution status:** Authorized for a separately governed decomposition
-  task, but not yet started.
+- **Current PowerPoint direction:** Connection-first whole-engine
+  integration.
+- **Previous decomposition direction:** Superseded before execution —
+  preserved as historical evidence, not deleted.
+- **Current implementation status (PowerPoint integration):** Not
+  started.
+- **Current source:** BrandPresentationAgent_01 at
+  `5ed17a3bde60dab4700aa1051f7724cd14abfb87`.
+- **Candidate status:** Inventoried.
+- **Promotion status:** Not approved.
 - **Approved components:** None
 - **Active integrations:** None
 - **Active intake candidates:** CursorTemplateDevelopment was inventoried on
@@ -18,30 +24,34 @@ Read this before doing any further work here.
   which predates current `main`'s engineering-restraint governance and has
   not been rebased or merged. Intake candidate status is unchanged
   (`intake_status: inventoried`, `promotion_status: not-approved`). The
-  Phase 5B-3 governed decomposition plan building on that intake work is
-  **approved**, and internal source-reuse for controlled Autodesk-internal
-  decomposition and modification is now confirmed — see
+  Phase 5B-3 decomposition plan built on that intake work is now
+  **superseded before execution** — see
   `skill-foundry-intake/decomposition/PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md`
-  and `governance/reviews/PHASE-5B-3-DECOMPOSITION-PLAN-APPROVAL.md`.
-  **No decomposition execution has begun** and no component is promoted or
-  production ready.
+  (preserved as historical evidence) and
+  `governance/reviews/PHASE-5B-3-DECOMPOSITION-PLAN-APPROVAL.md`. The
+  project owner selected **connection-first whole-engine integration**
+  instead — see
+  `skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE-ENGINE-INTEGRATION-PLAN.md`
+  and `governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md`. The
+  internal source-reuse authorization remains valid for this new
+  direction. **No decomposition execution occurred and none remains** —
+  one attempted execution slice was stopped before commit or push and
+  fully removed, along with its temporary upstream clone and abandoned
+  branch. No component is promoted or production ready.
 - **Known limitation:** ChatGPT automated upstream monitoring is not active
 - **Current governance status:** System-wide YAGNI and Ponytail engineering
-  governance accepted and active.
+  governance accepted and active. A permanent connection-first-versus-
+  restructuring decision gate now applies to every future new skill or
+  integration (`ENGINEERING_RESTRAINT.md`, `CLAUDE.md`).
 - **Canonical policy:** ENGINEERING_RESTRAINT.md
 - **Current implementation status:** REG-002 approved and merged into main
   (commit `bd57ece02500e998833fe62154db6dbe7aae038e`); self-test
   strengthened from 13 to 19 checks. No mass refactoring performed.
-  REG-003 remains unimplemented and deferred until there is a current
-  need. REG-007 (session_manager.py branch-metadata defect) remains
-  proposed and unimplemented.
-- **Next targeted activity:** Create a dedicated Phase 5B-3 execution
-  branch and perform the first minimal decomposition slice under
-  `ENGINEERING_RESTRAINT.md`, as its own separately authorized governed
-  step. Whether to formally propose and accept a new ADR equivalent to the
-  intake branch's unaccepted `ADR-0005` remains a separate, non-blocking
-  open question — no new ADR was created or accepted as part of this
-  authorization.
-- **Later activity:** Begin Phase 5B-3 execution per the approved plan's
-  sequencing, once the execution branch is created.
+  REG-003: Unimplemented. REG-007: Unimplemented.
+- **Next targeted activity:** Review and approve the whole-engine
+  integration plan referenced above before any integration implementation
+  branch is created.
+- **Later activity:** Begin the first separately governed implementation
+  step (source lock and environment preflight) once the whole-engine plan
+  is approved.
 - **Last sign-off:** Not created yet
