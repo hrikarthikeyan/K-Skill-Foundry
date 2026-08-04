@@ -120,23 +120,27 @@ def find_repo_root():
 
 
 def git_rev_parse_show_toplevel(repo_root):
-    return _run_git(repo_root, ["rev-parse", "--show-toplevel"])
+    return _run_git(repo_root, ["rev-parse", "--show-toplevel"]).strip()
 
 
 def git_branch_show_current(repo_root):
-    return _run_git(repo_root, ["branch", "--show-current"])
+    return _run_git(repo_root, ["branch", "--show-current"]).strip()
 
 
 def git_rev_parse_head(repo_root):
-    return _run_git(repo_root, ["rev-parse", "HEAD"])
+    return _run_git(repo_root, ["rev-parse", "HEAD"]).strip()
 
 
 def git_status_short(repo_root):
+    # Do not strip this result with .strip() at the call site: git status
+    # --short uses a leading space as a meaningful part of each line's
+    # status code (e.g. " M path"), and stripping the whole multi-line
+    # string would eat the first line's leading space.
     return _run_git(repo_root, ["status", "--short"])
 
 
 def git_log_one_oneline(repo_root):
-    return _run_git(repo_root, ["log", "-1", "--oneline"])
+    return _run_git(repo_root, ["log", "-1", "--oneline"]).strip()
 
 
 def _run_git(repo_root, args):
@@ -150,7 +154,7 @@ def _run_git(repo_root, args):
     )
     if result.returncode != 0:
         return ""
-    return result.stdout.strip()
+    return result.stdout.rstrip("\n")
 
 
 def assert_repo_context(repo_root):
@@ -372,7 +376,7 @@ def render_handoff_md(record):
         decisions=bullets(record["decisions"]),
         tests=bullets(record["tests"]),
         risks=bullets(record["risks"]),
-        unfinished=record.get("notes") or "(not separately recorded)",
+        unfinished="Not separately recorded for this session — see 'Exact next action' below.\n",
         next_actions=bullets(record["next_actions"]),
         branch=record["branch"],
         start_commit=record["start_commit"],
@@ -533,7 +537,7 @@ def _append_session_log_row(session_log_path, record, archive_md_path, archive_d
     existing = read_text_or(session_log_path)
     try:
         rel_archive = Path(archive_md_path).resolve().relative_to(
-            Path(archive_dir).resolve().parent
+            Path(archive_dir).resolve()
         )
         archive_display = "sessions/archive/" + str(rel_archive).replace(os.sep, "/")
     except ValueError:
