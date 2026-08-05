@@ -20,21 +20,29 @@ unchanged. Runtime and dependency plan **approved as a planning record** (commit
 and
 `governance/reviews/PHASE-5B-3-RUNTIME-DEPENDENCY-PREPARATION.md`.
 **Environment creation and dependency installation remain blocked and
-not authorized**, pending resolution of the recorded license blockers.
-Recommended Python runtime: 3.12 or 3.13 (not this machine's default
-3.14 — wheel availability for the newest Python was unconfirmed); final
-selection remains separately gated. Proposed isolated-environment path:
+not authorized**, pending Autodesk disposition of the recorded license
+blockers. The package-license and Python-runtime decision review is now
+**complete and awaiting approval or external disposition** — see
+`skill-foundry-central/integrations/brand-presentation-agent/LICENSE_AND_PYTHON_DECISION.md`
+and
+`governance/reviews/PHASE-5B-3-PACKAGE-LICENSE-AND-PYTHON-DECISION.md`.
+Technical Python recommendation: **Python 3.13** (not 3.12, which is
+already in source-only security-fix mode; not this machine's default
+3.14, which was outside the requested comparison scope) — a technical
+recommendation only, separately gated for project-owner approval.
+`numpy` and `Pillow`'s licenses are now **factually resolved**
+(BSD-3-Clause; MIT-CMU); `pymupdf`'s dual AGPL-3.0/commercial license and
+`svglib`'s LGPL-3.0-or-later license remain **open, requiring a
+documented Autodesk Legal/licensing/compliance disposition**. Proposed
+isolated-environment path:
 `~/.ai-native-lc/managed-envs/brand-presentation-agent-5ed17a3b` (not yet
 created). Dependencies are not installed, no virtual environment exists,
 upstream code has not been executed, and the launcher and PowerPoint
-generation are not yet implemented. Installation is blocked until a
-governed record resolves: `pymupdf`'s dual AGPL-3.0/commercial license,
-`svglib`'s LGPLv3 license, missing PyPI license metadata for
-`numpy`/`Pillow`, the transitive-dependency inventory, and the Python
-3.12/3.13 selection. Next governed task: obtain and record those
-dispositions, then (as its own separately governed task) create the
-isolated environment and install the pinned dependencies — without
-creating the launcher or running the presentation workflow.
+generation are not yet implemented. Next governed task: obtain the
+`pymupdf`/`svglib` dispositions and internal policy confirmation, then
+(as its own separately governed task) create the isolated environment
+and install the pinned dependencies — without creating the launcher or
+running the presentation workflow.
 
 ## Approval note
 

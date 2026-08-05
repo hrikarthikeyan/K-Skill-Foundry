@@ -20,12 +20,20 @@ Read this before doing any further work here.
   `1ec0e2156410718a9b8904b1c167bbf28bbd65a3`) — see
   `skill-foundry-central/integrations/brand-presentation-agent/RUNTIME_AND_DEPENDENCY_PLAN.md`
   and `governance/reviews/PHASE-5B-3-RUNTIME-DEPENDENCY-PREPARATION.md`.
-  Installation: **blocked and not authorized**. Recommended future
-  Python: 3.12 or 3.13, final selection not yet approved. Runtime
-  environment: not created. Direct dependencies: not installed.
-  Transitive dependencies: not resolved or reviewed. License blockers:
-  open. Upstream execution: not performed. Launcher: not created.
-  PowerPoint generation: not performed.
+  License and Python review: **completed, awaiting approval or external
+  disposition** — see
+  `skill-foundry-central/integrations/brand-presentation-agent/LICENSE_AND_PYTHON_DECISION.md`
+  and
+  `governance/reviews/PHASE-5B-3-PACKAGE-LICENSE-AND-PYTHON-DECISION.md`.
+  Technical Python recommendation: **3.13** (not 3.12 — already in
+  source-only security-fix mode). Package-license status:
+  `python-pptx`/matplotlib/numpy/Pillow/reportlab factually resolved, no
+  factual blocker; `pymupdf` (dual AGPL-3.0/commercial) and `svglib`
+  (LGPL-3.0-or-later) remain open, requiring Autodesk disposition.
+  Installation: **blocked and not authorized**. Runtime environment: not
+  created. Direct dependencies: not installed. Transitive dependencies:
+  not resolved or reviewed. Upstream execution: not performed. Launcher:
+  not created. PowerPoint generation: not performed.
 - **Approved upstream source:** BrandPresentationAgent_01 at
   `5ed17a3bde60dab4700aa1051f7724cd14abfb87`.
 - **Candidate status:** Inventoried.
@@ -67,13 +75,14 @@ Read this before doing any further work here.
   (commit `bd57ece02500e998833fe62154db6dbe7aae038e`); self-test
   strengthened from 13 to 19 checks. No mass refactoring performed.
   REG-003: Unimplemented. REG-007: Unimplemented.
-- **Next targeted activity:** Obtain and record the required
-  package-license dispositions (`pymupdf` dual AGPL-3.0/commercial,
-  `svglib` LGPLv3, `numpy`/`Pillow` license confirmation, transitive
-  dependencies) and the Python-runtime decision (3.12 or 3.13) before
-  authorizing environment creation or dependency installation. Nothing
-  has been installed. No launcher or PowerPoint execution is approved
-  yet. Restructuring remains not approved.
+- **Next targeted activity:** Obtain the appropriate Autodesk license
+  dispositions for `pymupdf` (dual AGPL-3.0/commercial) and `svglib`
+  (LGPL-3.0-or-later), confirm internal source-code policy compliance,
+  and have the project owner approve the Python 3.13 technical
+  recommendation and an acquisition method, before authorizing
+  environment creation or dependency installation. Nothing has been
+  installed. No launcher or PowerPoint execution is approved yet.
+  Restructuring remains not approved.
 - **Later activity:** Add the thin launcher and run one small end-to-end
   presentation, once the runtime environment is reviewed and approved.
 - **Last sign-off:** Not created yet

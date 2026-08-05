@@ -44,6 +44,34 @@ executed.
   "Approval required next" section and the review record's "Installation
   gate" section for exactly what must be resolved first.
 
+## Package-license and Python-runtime decision review
+
+A dedicated follow-up review has completed the factual license
+evidence-gathering and Python-runtime comparison this plan calls for —
+see
+`skill-foundry-central/integrations/brand-presentation-agent/LICENSE_AND_PYTHON_DECISION.md`
+and
+`governance/reviews/PHASE-5B-3-PACKAGE-LICENSE-AND-PYTHON-DECISION.md`.
+
+- **Package-license review status:** Completed and awaiting Autodesk
+  disposition. `numpy` and `Pillow`'s previously "requires confirmation"
+  license findings are now **factually resolved** (BSD-3-Clause;
+  MIT-CMU) via official PyPI `license_expression` metadata corroborated
+  by each project's own bundled license file. `pymupdf` (dual
+  AGPL-3.0/commercial) and `svglib` (LGPL-3.0-or-later) remain open,
+  requiring a documented Autodesk Legal/licensing/compliance disposition
+  — not resolved by this update.
+- **Technical Python recommendation:** **Python 3.13** (not 3.12) — both
+  versions are equally compatible with all 7 pinned packages, but Python
+  3.12 has already moved into source-only security patching while 3.13
+  remains in its regular, fully-supported bugfix phase with a longer
+  remaining runway. This is a technical recommendation only; it does not
+  resolve the license dispositions above.
+- **Acquisition decision status:** Unresolved — no evidence exists in
+  this repository that any acquisition method (python.org installer or
+  Homebrew) is Autodesk-approved.
+- **Installation remains blocked**, unchanged by this update.
+
 ## Governed source
 
 - Repository: `https://git.autodesk.com/consulting/BrandPresentationAgent_01.git`

@@ -62,12 +62,20 @@ checkout, or upstream drift).
   needs, a proposed isolated-environment location, proposed installation
   commands, validation, rollback, risks, and an effort estimate.
   **Environment creation and dependency installation remain blocked and
-  not authorized**, pending resolution of the recorded license blockers
-  (`pymupdf`, `svglib`, `numpy`, `Pillow`, transitive dependencies) and
-  the Python 3.12/3.13 selection. This document does not install,
-  download, or execute anything — see
+  not authorized.** This document does not install, download, or execute
+  anything — see
   `governance/reviews/PHASE-5B-3-RUNTIME-DEPENDENCY-PREPARATION.md` for
   the full review and its "Installation gate" section.
+- **`LICENSE_AND_PYTHON_DECISION.md`** — **completed, awaiting approval
+  or external disposition.** Gathers authoritative license evidence for
+  all 7 direct dependencies (factually resolving `numpy` and `Pillow`;
+  leaving `pymupdf`'s dual AGPL-3.0/commercial license and `svglib`'s
+  LGPL-3.0-or-later license open for a documented Autodesk disposition),
+  compares Python 3.12 and 3.13, and recommends Python 3.13 on technical
+  grounds. It does not grant any legal approval and does not install,
+  download, or execute anything — see
+  `governance/reviews/PHASE-5B-3-PACKAGE-LICENSE-AND-PYTHON-DECISION.md`
+  for the full review.
 
 ## What this slice deliberately does not do
 
