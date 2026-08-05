@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "project_id": "brand-presentation-agent",
+  "project_name": "Brand Presentation skill (PowerPoint generation)",
+  "supported_operating_systems": ["macos", "windows"],
+  "minimum_disk_space_gb": 2,
+  "required_tools": [
+    {
+      "name": "git",
+      "required": true,
+      "detect": {"type": "command_exists", "command": ["git"]},
+      "purpose": "verify the managed source checkout"
+    }
+  ],
+  "required_runtimes": [
+    {
+      "name": "python",
+      "required": true,
+      "min_version": "3.13",
+      "max_version": "3.14",
+      "detect": {"type": "python_interpreter"}
+    }
+  ],
+  "managed_sources": [
+    {
+      "name": "brand-presentation-agent",
+      "path": "~/.ai-native-lc/managed-sources/brand-presentation-agent",
+      "repository": "https://git.autodesk.com/consulting/BrandPresentationAgent_01.git",
+      "branch": "main",
+      "commit": "5ed17a3bde60dab4700aa1051f7724cd14abfb87"
+    }
+  ],
+  "managed_environments": [
+    {
+      "name": "brand-presentation-agent-env",
+      "path": "~/.ai-native-lc/managed-envs/brand-presentation-agent-5ed17a3b",
+      "python_min_version": "3.13"
+    }
+  ],
+  "direct_dependencies": [
+    {"name": "python-pptx", "version": "1.0.2", "import_name": "pptx", "environment": "brand-presentation-agent-env"},
+    {"name": "matplotlib", "version": "3.11.0", "import_name": "matplotlib", "environment": "brand-presentation-agent-env"},
+    {"name": "numpy", "version": "2.5.0", "import_name": "numpy", "environment": "brand-presentation-agent-env"},
+    {"name": "Pillow", "version": "12.2.0", "import_name": "PIL", "environment": "brand-presentation-agent-env"},
+    {"name": "svglib", "version": "2.0.2", "import_name": "svglib", "environment": "brand-presentation-agent-env"},
+    {"name": "reportlab", "version": "5.0.0", "import_name": "reportlab", "environment": "brand-presentation-agent-env"},
+    {"name": "pymupdf", "version": "1.28.0", "import_name": "fitz", "environment": "brand-presentation-agent-env"}
+  ],
+  "required_environment_variable_names": [],
+  "optional_tools": [
+    {
+      "name": "soffice (LibreOffice)",
+      "detect": {"type": "command_exists", "command": ["soffice"]},
+      "purpose": "portable QA render path (pptx -> pdf)"
+    },
+    {
+      "name": "pdftoppm (Poppler)",
+      "detect": {"type": "command_exists", "command": ["pdftoppm"]},
+      "purpose": "portable QA render path (pdf -> per-slide images)"
+    }
+  ],
+  "installation_approval": {
+    "user_may_install_software": true,
+    "project_package_approval_reference": null
+  },
+  "installation_methods": {
+    "python": {
+      "macos": ["homebrew", "python.org-installer"],
+      "windows": ["winget", "python.org-installer"]
+    }
+  },
+  "manual_checks": [
+    {
+      "name": "License disposition note",
+      "description": "pymupdf (AGPL-3.0/commercial) and svglib (LGPL-3.0-or-later) require a documented Autodesk Legal/licensing disposition before installation. A verbal internal-use statement exists (the solution owner said at an Autodesk all-hands that teams could use this internally) but this is recorded only as informal context, not a formal Autodesk Legal disposition, and does not set project_package_approval_reference above. See ../LICENSE_AND_PYTHON_DECISION.md."
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "AI-Native Lifecycle Evolution",
+  "mode": "outline",
+  "meta": {
+    "audience": "Autodesk team",
+    "goal_action": "Adopt the AI-native lifecycle working approach",
+    "time_limit_min": 10,
+    "language": "en"
+  },
+  "slides": [
+    "Why the team is changing its way of working",
+    "ChatGPT as the research and reasoning partner",
+    "Claude Code and Cursor as implementation environments",
+    "Reusable Autodesk-branded content capabilities",
+    "Recommended team working approach"
+  ]
+}

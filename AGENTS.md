@@ -60,6 +60,15 @@ rules in every session.
 - Never claim that a test passed unless it was actually run and you
   observed the result.
 
+## Available skills
+
+- Brand Presentation (`brand-presentation`) — PowerPoint generation. When a
+  user asks to create a PowerPoint, generate an Autodesk-branded
+  presentation, convert content into slides, create an editable PPTX,
+  revise a generated presentation, or validate a presentation, read and
+  follow
+  `skill-foundry-central/integrations/brand-presentation-agent/skill/SKILL.md`.
+
 ## Working practices
 
 - Record important architectural decisions (see

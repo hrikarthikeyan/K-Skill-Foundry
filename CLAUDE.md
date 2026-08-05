@@ -102,6 +102,15 @@ code:
 - Do not connect to GitHub, GitLab, or any remote Git host, and do not create
   remote repositories, unless explicitly asked.
 
+## Available skills
+
+- Brand Presentation (`brand-presentation`) — PowerPoint generation. When a
+  user asks to create a PowerPoint, generate an Autodesk-branded
+  presentation, convert content into slides, create an editable PPTX,
+  revise a generated presentation, or validate a presentation, read and
+  follow
+  `skill-foundry-central/integrations/brand-presentation-agent/skill/SKILL.md`.
+
 ## Working practices
 
 - Before changing any file, identify which repository (`intake` or `central`)
