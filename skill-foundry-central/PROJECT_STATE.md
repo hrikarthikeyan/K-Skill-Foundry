@@ -8,13 +8,17 @@ Read this before doing any further work here.
   `governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md`.
 - **Previous decomposition direction:** Superseded before execution —
   preserved as historical evidence, not deleted.
-- **Current implementation status:** Connection Slice 01 **approved** —
-  source lock, managed-checkout rules, environment preflight (commit
-  `9c3439cfddb2e7e47f5ee836246c5b1b1a323dcf`) — see
+- **Current implementation status:** Connection Slice 01 **approved**
+  (commit `9c3439cfddb2e7e47f5ee836246c5b1b1a323dcf`). Connection Slice 02
+  (managed-checkout bootstrap) implemented and the exact approved
+  checkout created locally, awaiting review — see
   `skill-foundry-central/integrations/brand-presentation-agent/`
-  and `governance/reviews/PHASE-5B-3-CONNECTION-SLICE-01-PREFLIGHT.md`.
-  Managed checkout: not created. Launcher: not created. PowerPoint
-  execution: not performed.
+  and `governance/reviews/PHASE-5B-3-CONNECTION-SLICE-02-BOOTSTRAP.md`.
+  Managed checkout: created outside AI_Native_LC at the governed default
+  path, pinned at `5ed17a3bde60dab4700aa1051f7724cd14abfb87`.
+  Dependencies: not installed. Virtual environment: not created. Upstream
+  execution: not performed. Launcher: not created. PowerPoint execution:
+  not performed.
 - **Approved upstream source:** BrandPresentationAgent_01 at
   `5ed17a3bde60dab4700aa1051f7724cd14abfb87`.
 - **Candidate status:** Inventoried.
@@ -56,11 +60,11 @@ Read this before doing any further work here.
   (commit `bd57ece02500e998833fe62154db6dbe7aae038e`); self-test
   strengthened from 13 to 19 checks. No mass refactoring performed.
   REG-003: Unimplemented. REG-007: Unimplemented.
-- **Next targeted activity:** Create and validate the managed-checkout
-  bootstrap as a separate, governed task, which must still require
-  explicit approval before cloning or installing anything. No launcher or
+- **Next targeted activity:** Review Connection Slice 02 before
+  authorizing dependency and runtime preparation. No launcher or
   PowerPoint execution is approved yet. Restructuring remains not
   approved.
-- **Later activity:** Add the thin launcher and run one small end-to-end
-  presentation, once the managed checkout exists and is reviewed.
+- **Later activity:** Prepare the runtime environment (dependency
+  installation under its own separate governed review) and add the thin
+  launcher, once Slice 02 is reviewed.
 - **Last sign-off:** Not created yet

@@ -1,8 +1,8 @@
 # AI_Native_LC Project Status
 
-Last updated: 2026-08-05 07:17 CEST
-Current phase: Connection Slice 01 (source lock, managed-checkout rules,
-environment preflight) approved and active on main
+Last updated: 2026-08-05 07:38 CEST
+Current phase: Connection Slice 02 (managed-checkout bootstrap) implemented;
+the approved checkout has been created locally, awaiting review
 Repository health: Healthy — single Git repository, working tree clean, connected to Autodesk Git
 Current branch: main
 Authoritative remote: https://git.autodesk.com/thirumk/AI_Native_LC.git
@@ -25,11 +25,16 @@ and `governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md` (both
 approved 2026-08-05).
 Connection Slice 01: **Approved** — source lock, managed-checkout rules,
 and environment preflight (commit
-`9c3439cfddb2e7e47f5ee836246c5b1b1a323dcf`) — see
+`9c3439cfddb2e7e47f5ee836246c5b1b1a323dcf`).
+Connection Slice 02: Managed-checkout bootstrap implemented and the exact
+approved checkout created locally, awaiting review — see
 `skill-foundry-central/integrations/brand-presentation-agent/` and
-`governance/reviews/PHASE-5B-3-CONNECTION-SLICE-01-PREFLIGHT.md`.
-Managed checkout: Not created. Launcher: Not created. PowerPoint
-execution: Not performed.
+`governance/reviews/PHASE-5B-3-CONNECTION-SLICE-02-BOOTSTRAP.md`.
+Managed checkout: Created outside AI_Native_LC at the governed default
+path. Pinned commit: `5ed17a3bde60dab4700aa1051f7724cd14abfb87`.
+Dependencies: Not installed. Virtual environment: Not created. Upstream
+execution: Not performed. Launcher: Not created. PowerPoint generation:
+Not performed.
 Approved upstream source: BrandPresentationAgent_01 at
 `5ed17a3bde60dab4700aa1051f7724cd14abfb87`.
 Previous decomposition direction: Superseded before execution — see
@@ -114,7 +119,6 @@ ChatGPT automated repository monitoring is not currently active because the requ
 
 ## Next action
 
-Create and validate the managed-checkout bootstrap as a separate,
-governed task. That future task must still require explicit approval
-before cloning or installing anything. No launcher or PowerPoint execution is
-approved yet. REG-003 and REG-007 remain unimplemented.
+Review Connection Slice 02 before authorizing dependency and runtime
+preparation. No launcher or PowerPoint execution is approved yet. REG-003
+and REG-007 remain unimplemented.

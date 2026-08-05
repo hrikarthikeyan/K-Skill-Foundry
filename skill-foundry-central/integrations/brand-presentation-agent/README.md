@@ -1,25 +1,45 @@
 # BrandPresentationAgent_01 — Connection-First Integration
 
 This directory holds the governed connection layer for the approved
-whole-engine integration with BrandPresentationAgent_01 (Phase 5B-3,
-Connection Slice 01). It does **not** contain any BrandPresentationAgent_01
-source code, and it does not create, install, or run anything on its own.
+whole-engine integration with BrandPresentationAgent_01 (Phase 5B-3). This
+directory itself never contains any BrandPresentationAgent_01 source
+code — the managed checkout (created by Connection Slice 02) lives outside
+this repository entirely, at the governed default path.
 
 Governing records: `skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE-ENGINE-INTEGRATION-PLAN.md`
 and `governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md` (both
 approved), plus `governance/reviews/PHASE-5B-3-CONNECTION-SLICE-01-PREFLIGHT.md`
-(this slice's engineering review).
+and `governance/reviews/PHASE-5B-3-CONNECTION-SLICE-02-BOOTSTRAP.md`
+(these slices' engineering reviews).
 
 ## Files
 
 - **`source-lock.json`** — the single source of truth for which upstream
   repository, branch, and exact commit are approved, and the internal-use
   classification. This is also the provenance record for this integration.
-- **`MANAGED_CHECKOUT_RULES.md`** — mandatory rules for the future managed
-  checkout (not created by this slice).
+- **`MANAGED_CHECKOUT_RULES.md`** — mandatory rules for the managed
+  checkout.
 - **`preflight.py`** — a small, read-only, standard-library-only command
   that checks whether the environment is ready to connect to the engine.
   It never clones, fetches, installs, or executes anything.
+- **`bootstrap_managed_checkout.py`** — a small, standard-library-only,
+  explicit-approval-only command that creates the managed checkout. It
+  never installs a dependency, creates a virtual environment, initializes
+  a submodule, downloads Git LFS content, or executes any upstream script
+  or test.
+
+## Using the bootstrap command
+
+```
+python3 bootstrap_managed_checkout.py --approve-clone   # the one authorized clone-only operation
+python3 bootstrap_managed_checkout.py --self-test        # run its own self-test (no network)
+python3 bootstrap_managed_checkout.py --help
+```
+
+Without `--approve-clone`, the command refuses to clone anything and
+creates nothing. If a managed checkout already exists at the destination,
+the command refuses to overwrite, update, reset, or remove it — an
+existing checkout must be assessed with `preflight.py` instead.
 
 ## Using the preflight command
 
