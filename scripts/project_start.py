@@ -470,6 +470,16 @@ def run_all_checks(manifest, manifest_path):
     for entry in manifest.get("manual_checks", []):
         add("manual_checks", entry["name"], "INFO", entry.get("description", ""), "")
 
+    # --- Informational file-existence checks: always INFO, never block ---
+    for entry in manifest.get("informational_checks", []):
+        path = find_repo_root() / entry["path"]
+        exists = path.exists()
+        add(
+            "informational_checks", entry["name"], "INFO",
+            ("found at %s" % path) if exists else ("not found at %s -- %s" % (path, entry.get("description", "not installed/integrated yet"))),
+            "",
+        )
+
     overall = "PASS"
     for _, _, status, _, _ in results:
         if STATUS_ORDER.get(status, 0) > STATUS_ORDER.get(overall, 0):

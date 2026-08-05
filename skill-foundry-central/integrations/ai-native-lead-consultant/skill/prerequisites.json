@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "project_id": "ai-native-lead-consultant",
+  "project_name": "AI-Native Lead Consultant skill",
+  "supported_operating_systems": ["macos", "windows", "linux"],
+  "minimum_disk_space_gb": 0,
+  "required_tools": [],
+  "required_runtimes": [
+    {
+      "name": "python",
+      "required": true,
+      "min_version": "3.9",
+      "detect": { "type": "python_interpreter" }
+    }
+  ],
+  "managed_sources": [],
+  "managed_environments": [],
+  "direct_dependencies": [],
+  "required_environment_variable_names": [],
+  "optional_tools": [],
+  "installation_approval": {
+    "user_may_install_software": false,
+    "project_package_approval_reference": null
+  },
+  "manual_checks": [
+    {
+      "name": "ChatGPT skill.zip installation",
+      "description": "Installing skill.zip into a ChatGPT account is a manual, per-user action taken outside this repository and outside this checker's scope. This check is informational only and never blocks repository work."
+    }
+  ],
+  "informational_checks": [
+    {
+      "name": "Canonical skill (SKILL.md) exists",
+      "path": "skill-foundry-central/integrations/ai-native-lead-consultant/skill/SKILL.md",
+      "description": "the canonical skill has not been copied into skill-foundry-central yet"
+    },
+    {
+      "name": "GitHub Copilot adapter exists",
+      "path": ".github/copilot-instructions.md",
+      "description": "the Copilot instructions file has not been created yet"
+    },
+    {
+      "name": "Cursor rule adapter exists",
+      "path": ".cursor/rules/ai-native-lead-consultant.mdc",
+      "description": "the Cursor project rule has not been copied yet"
+    }
+  ]
+}

@@ -68,6 +68,15 @@ rules in every session.
   revise a generated presentation, or validate a presentation, read and
   follow
   `skill-foundry-central/integrations/brand-presentation-agent/skill/SKILL.md`.
+- AI-Native Lead Consultant (`ai-native-lead-consultant`) — customer
+  transformation, discovery, architecture, value, and consulting-continuity
+  work. When a user asks for customer research, discovery, workshop or
+  meeting analysis, transformation strategy, solution architecture,
+  opportunity shaping, value definition, delivery leadership, executive
+  narratives, or roadmaps, read and follow
+  `skill-foundry-central/integrations/ai-native-lead-consultant/skill/SKILL.md`.
+  See `docs/AI_NATIVE_LEAD_CONSULTANT_ONBOARDING.md` for how this fits with
+  the rest of AI_Native_LC.
 
 ## Working practices
 

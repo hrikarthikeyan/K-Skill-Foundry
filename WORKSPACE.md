@@ -82,6 +82,12 @@ extra complexity "just in case." This keeps the system easier for you to
 understand and for any tool to safely change later, without ever cutting
 corners on security, correctness, or the safeguards described above.
 
+## Where do I learn about the AI-Native Lead Consultant capability?
+
+See `docs/AI_NATIVE_LEAD_CONSULTANT_ONBOARDING.md` for what it does, how it
+works across ChatGPT, GitHub Copilot, Cursor, and Claude Code, and how to
+start a customer engagement.
+
 ## What about sign-in and sign-off?
 
 A future phase will add a proper "sign-in and sign-off" mechanism — a way to

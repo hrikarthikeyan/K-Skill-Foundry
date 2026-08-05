@@ -1,0 +1,12 @@
+interface:
+  display_name: AI-Native Lead Consultant
+  short_description: Builds engagement context and turns it into transformation, architecture, value, and executive advisory outputs.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
