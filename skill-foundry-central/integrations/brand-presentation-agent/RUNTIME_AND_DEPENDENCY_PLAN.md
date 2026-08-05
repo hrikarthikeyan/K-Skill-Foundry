@@ -8,8 +8,41 @@ full engineering-change review this plan is based on.
 
 ## Status
 
-**Reviewed. Awaiting project-owner approval.** No environment created. No
-dependency installed. No upstream code executed.
+**Approved as a planning record.**
+
+**Environment creation not authorized. Dependency installation not
+authorized. Blocked pending license review.**
+
+No environment created. No dependency installed. No upstream code
+executed.
+
+## Approval note
+
+- **Project-owner approval date:** 2026-08-05.
+- **Approved review record:**
+  `governance/reviews/PHASE-5B-3-RUNTIME-DEPENDENCY-PREPARATION.md`.
+- **Approved source and commit:**
+  `https://git.autodesk.com/consulting/BrandPresentationAgent_01.git` at
+  `5ed17a3bde60dab4700aa1051f7724cd14abfb87` (unchanged).
+- **Recommended Python range:** 3.12 or 3.13 — unchanged by this
+  approval.
+- **Final Python selection:** Remains separately gated; not decided by
+  this approval.
+- **Isolated environment path:** Remains proposed only
+  (`~/.ai-native-lc/managed-envs/brand-presentation-agent-5ed17a3b`) —
+  not created.
+- **Proposed installation commands below:** Remain unauthorized.
+- **Package-license blockers:** Remain unresolved —
+  `pymupdf` (dual AGPL-3.0/commercial), `svglib` (LGPLv3), `numpy` and
+  `Pillow` (no PyPI license metadata).
+- **Transitive dependencies:** Remain unresolved.
+- **Dependency substitution or removal:** Not authorized by this
+  approval — none of the seven pinned packages may be changed without a
+  separate governed review.
+- **Next step:** A separate governed approval is required before any
+  installation command in this document is run. See this document's
+  "Approval required next" section and the review record's "Installation
+  gate" section for exactly what must be resolved first.
 
 ## Governed source
 
@@ -142,6 +175,10 @@ repository.
 
 **Not run in this review.** These are the exact commands a later,
 separately approved task would run, for a human to check in advance:
+
+**DO NOT RUN:** These commands are planning material only and are not
+authorized until all recorded installation blockers are resolved and the
+project owner approves the installation task.
 
 ```
 # 1. Create the isolated environment (using Python 3.12 or 3.13, not this

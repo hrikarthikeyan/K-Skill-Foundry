@@ -14,25 +14,27 @@ rules, environment preflight) **approved** — commit
 managed checkout exists outside `AI_Native_LC` at the governed default
 path, READY per preflight, pinned at
 `5ed17a3bde60dab4700aa1051f7724cd14abfb87`, confirmed clean and
-unchanged. Runtime and dependency review **completed, awaiting
-approval** — see
+unchanged. Runtime and dependency plan **approved as a planning record** (commit
+`1ec0e2156410718a9b8904b1c167bbf28bbd65a3`) — see
 `skill-foundry-central/integrations/brand-presentation-agent/RUNTIME_AND_DEPENDENCY_PLAN.md`
 and
 `governance/reviews/PHASE-5B-3-RUNTIME-DEPENDENCY-PREPARATION.md`.
+**Environment creation and dependency installation remain blocked and
+not authorized**, pending resolution of the recorded license blockers.
 Recommended Python runtime: 3.12 or 3.13 (not this machine's default
-3.14 — wheel availability for the newest Python was unconfirmed).
-Proposed isolated-environment path:
+3.14 — wheel availability for the newest Python was unconfirmed); final
+selection remains separately gated. Proposed isolated-environment path:
 `~/.ai-native-lc/managed-envs/brand-presentation-agent-5ed17a3b` (not yet
 created). Dependencies are not installed, no virtual environment exists,
 upstream code has not been executed, and the launcher and PowerPoint
-generation are not yet implemented. The plan flags `pymupdf`'s dual
-AGPL-3.0/commercial license, `svglib`'s LGPLv3 license, and missing
-PyPI license metadata for `numpy`/`Pillow` as needing project-owner
-and/or legal confirmation before installation is authorized. Next
-governed task: review and approve that plan, then (as its own separately
-governed task) create the isolated environment and install the pinned
-dependencies — without creating the launcher or running the presentation
-workflow.
+generation are not yet implemented. Installation is blocked until a
+governed record resolves: `pymupdf`'s dual AGPL-3.0/commercial license,
+`svglib`'s LGPLv3 license, missing PyPI license metadata for
+`numpy`/`Pillow`, the transitive-dependency inventory, and the Python
+3.12/3.13 selection. Next governed task: obtain and record those
+dispositions, then (as its own separately governed task) create the
+isolated environment and install the pinned dependencies — without
+creating the launcher or running the presentation workflow.
 
 ## Approval note
 

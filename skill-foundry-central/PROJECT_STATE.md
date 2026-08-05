@@ -13,16 +13,19 @@ Read this before doing any further work here.
   **approved** (commit `03828a09ee530f452d432b52901ef6148848044c`) — see
   `skill-foundry-central/integrations/brand-presentation-agent/`
   and `governance/reviews/PHASE-5B-3-CONNECTION-SLICE-02-BOOTSTRAP.md`.
-  Managed checkout: created outside AI_Native_LC at the governed default
-  path, READY per preflight, pinned at
-  `5ed17a3bde60dab4700aa1051f7724cd14abfb87`, confirmed clean and
-  unchanged. Runtime and dependency review: **completed, awaiting
-  approval** — see
+  Managed checkout: exists, pinned, detached, clean, and unchanged,
+  outside AI_Native_LC at the governed default path, at
+  `5ed17a3bde60dab4700aa1051f7724cd14abfb87`. Runtime and dependency
+  plan: **approved as a planning record** (commit
+  `1ec0e2156410718a9b8904b1c167bbf28bbd65a3`) — see
   `skill-foundry-central/integrations/brand-presentation-agent/RUNTIME_AND_DEPENDENCY_PLAN.md`
   and `governance/reviews/PHASE-5B-3-RUNTIME-DEPENDENCY-PREPARATION.md`.
-  Dependencies: not installed. Virtual environment: not created. Upstream
-  execution: not performed. Launcher: not created. PowerPoint execution:
-  not performed.
+  Installation: **blocked and not authorized**. Recommended future
+  Python: 3.12 or 3.13, final selection not yet approved. Runtime
+  environment: not created. Direct dependencies: not installed.
+  Transitive dependencies: not resolved or reviewed. License blockers:
+  open. Upstream execution: not performed. Launcher: not created.
+  PowerPoint generation: not performed.
 - **Approved upstream source:** BrandPresentationAgent_01 at
   `5ed17a3bde60dab4700aa1051f7724cd14abfb87`.
 - **Candidate status:** Inventoried.
@@ -64,13 +67,13 @@ Read this before doing any further work here.
   (commit `bd57ece02500e998833fe62154db6dbe7aae038e`); self-test
   strengthened from 13 to 19 checks. No mass refactoring performed.
   REG-003: Unimplemented. REG-007: Unimplemented.
-- **Next targeted activity:** Review and approve the runtime and
-  dependency plan (recommended Python 3.12/3.13, proposed isolated-
-  environment path, proposed install commands, and flagged license
-  questions — most notably `pymupdf`'s dual AGPL-3.0/commercial license)
-  before authorizing environment creation or dependency installation.
-  Nothing has been installed. No launcher or PowerPoint execution is
-  approved yet. Restructuring remains not approved.
+- **Next targeted activity:** Obtain and record the required
+  package-license dispositions (`pymupdf` dual AGPL-3.0/commercial,
+  `svglib` LGPLv3, `numpy`/`Pillow` license confirmation, transitive
+  dependencies) and the Python-runtime decision (3.12 or 3.13) before
+  authorizing environment creation or dependency installation. Nothing
+  has been installed. No launcher or PowerPoint execution is approved
+  yet. Restructuring remains not approved.
 - **Later activity:** Add the thin launcher and run one small end-to-end
   presentation, once the runtime environment is reviewed and approved.
 - **Last sign-off:** Not created yet

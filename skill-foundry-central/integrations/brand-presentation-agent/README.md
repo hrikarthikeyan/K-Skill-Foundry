@@ -56,14 +56,18 @@ not installed yet (expected before bootstrap, not an error); `1` = something
 is actually wrong (invalid lock, missing Git, wrong commit/origin, dirty
 checkout, or upstream drift).
 
-- **`RUNTIME_AND_DEPENDENCY_PLAN.md`** — a reviewed, not-yet-approved
-  plan covering the recommended Python version, direct dependencies and
-  their licenses, required system tools, network/configuration needs, a
-  proposed isolated-environment location, proposed installation
-  commands, validation, rollback, risks, and an effort estimate. This
-  document does not install, download, or execute anything — see
+- **`RUNTIME_AND_DEPENDENCY_PLAN.md`** — **approved as a planning
+  record.** Covers the recommended Python version, direct dependencies
+  and their licenses, required system tools, network/configuration
+  needs, a proposed isolated-environment location, proposed installation
+  commands, validation, rollback, risks, and an effort estimate.
+  **Environment creation and dependency installation remain blocked and
+  not authorized**, pending resolution of the recorded license blockers
+  (`pymupdf`, `svglib`, `numpy`, `Pillow`, transitive dependencies) and
+  the Python 3.12/3.13 selection. This document does not install,
+  download, or execute anything — see
   `governance/reviews/PHASE-5B-3-RUNTIME-DEPENDENCY-PREPARATION.md` for
-  the full review.
+  the full review and its "Installation gate" section.
 
 ## What this slice deliberately does not do
 

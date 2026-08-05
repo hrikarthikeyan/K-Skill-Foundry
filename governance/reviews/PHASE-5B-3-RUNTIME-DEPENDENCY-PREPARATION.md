@@ -13,6 +13,51 @@ This is a **read-only review**. It produces a reviewed installation plan
 only. It does not install anything, does not create a virtual environment,
 does not execute upstream code or tests, and does not create a launcher.
 
+## Review outcome
+
+**Approved as a planning record.**
+
+- **Approval date:** 2026-08-05.
+- **Approved by:** AI_Native_LC project owner.
+- **Review implementation commit** (verified via Git, matching both
+  local and remote `review/phase-5b-3-runtime-dependency-preparation`):
+  `1ec0e2156410718a9b8904b1c167bbf28bbd65a3`.
+- **Runtime environment status:** Not created.
+- **Dependency installation status:** Not authorized.
+- **License-review status:** Blocked pending documented resolution.
+- **Approved governed source:**
+  `https://git.autodesk.com/consulting/BrandPresentationAgent_01.git`
+  at `5ed17a3bde60dab4700aa1051f7724cd14abfb87` (unchanged).
+
+This approval covers the accuracy and usefulness of the planning record
+only. It does **not**:
+
+- authorize installing Python 3.12, 3.13, or any other version;
+- authorize creating a virtual environment;
+- authorize installing, downloading, or substituting any dependency;
+- determine the legal acceptability of any package's license;
+- authorize upstream execution, launcher development, or PowerPoint
+  generation;
+- authorize production or external/public promotion.
+
+**Installation blockers** (must all be resolved by a separate governed
+record before any environment-creation or installation command runs):
+
+1. `pymupdf` licensing disposition (dual AGPL-3.0/commercial) — not
+   accepted, licensed, or otherwise resolved yet.
+2. `svglib` (LGPLv3) obligations and suitability — not confirmed yet.
+3. `numpy` license/notice confirmation — PyPI metadata was empty; not
+   confirmed yet.
+4. `Pillow` license/notice confirmation — PyPI metadata was empty; not
+   confirmed yet.
+5. Transitive-dependency inventory and license review — not performed
+   yet.
+6. Selection and approved acquisition method for Python 3.12 or 3.13 —
+   not selected yet.
+
+Any additional blocker discovered later must also be resolved before
+installation is authorized — this list is not necessarily final.
+
 - **Component / files changed:** New review record (this file) and new
   `skill-foundry-central/integrations/brand-presentation-agent/RUNTIME_AND_DEPENDENCY_PLAN.md`.
   No code changed.
@@ -381,6 +426,76 @@ remains intact; the proposed environment is separate and disposable
 (deleting one directory fully removes it); the launcher and any
 presentation execution remain deferred to later, separately governed
 tasks.
+
+## Installation gate
+
+A later installation task cannot be authorized until a separate governed
+record confirms all of the following:
+
+1. `pymupdf` disposition is accepted, commercially licensed, replaced
+   through a separately approved change, or otherwise resolved by the
+   appropriate Autodesk reviewer (Legal, open-source, licensing, or
+   compliance owner, as applicable — no specific team is named here
+   because none is established in this repository).
+2. `svglib` obligations and usage are reviewed.
+3. `numpy` license and notice requirements are confirmed.
+4. `Pillow` license and notice requirements are confirmed.
+5. The method for inventorying and reviewing transitive dependencies is
+   approved.
+6. Python 3.12 or 3.13 is selected.
+7. The approved Python acquisition method is documented.
+8. The isolated environment location is approved.
+9. The exact installation commands are reviewed.
+10. The rollback steps are reviewed.
+11. No new material blocker has been discovered since this approval.
+
+Package substitution is **not** the default resolution — connection-first
+means preserving the existing engine's declared dependencies unless a
+separately governed decision approves a change. Resolving a blocker may
+mean confirming the license is acceptable, obtaining a commercial license,
+or another outcome decided by the appropriate reviewer — not automatically
+removing or replacing the package.
+
+## YAGNI and Ponytail review — this approval task
+
+Answering the task's 12 review questions for the approval action itself
+(distinct from the original review's own YAGNI answers above):
+
+1. **What was approved?** The runtime and dependency review and plan as
+   an accurate planning record — not installation, not any package's
+   legal acceptability.
+2. **What remains blocked?** Environment creation, dependency
+   installation, and all six installation blockers listed above.
+3. **Why is merging the plan useful before installation?** It gives the
+   project owner a single, reviewed, approved reference for what would
+   be installed and why, before committing to any irreversible action —
+   and it makes the open license questions visible and governed rather
+   than left implicit.
+4. **Was any code created?** No — this task only edited documentation
+   (this review record, the plan document, and status files).
+5. **Was any package installed?** No.
+6. **Was the managed checkout changed?** No — verified unchanged before
+   and after this approval task.
+7. **Was any upstream behavior duplicated?** No.
+8. **Was dependency substitution avoided?** Yes — all seven pinned
+   versions in `requirements.txt` remain exactly as upstream declares
+   them; none were removed, replaced, upgraded, or downgraded.
+9. **Was a runtime-management framework avoided?** Yes — no installer,
+   resolver, or environment-management script was written.
+10. **Are unresolved license findings clearly separated from legal
+    conclusions?** Yes — every finding is phrased as "requires
+    confirmation" or "not stated in PyPI metadata," never as "approved"
+    or "prohibited."
+11. **Are installation commands explicitly unauthorized?** Yes — see the
+    "DO NOT RUN" notice added directly above the proposed commands in
+    `RUNTIME_AND_DEPENDENCY_PLAN.md`.
+12. **Is this the smallest sufficient approval action?** Yes — one
+    approval section per document, plus minimal status-file updates; no
+    new document, script, or process was created.
+
+**Conclusion:** planning record approved; installation blocked; no
+package or environment created; no upstream execution; no dependency
+changed; connection-first preserved; launcher remains deferred.
 
 ## What is deliberately not resolved by this review
 
