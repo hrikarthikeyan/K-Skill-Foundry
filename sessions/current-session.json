@@ -1,10 +1,16 @@
 {
   "schema_version": 1,
-  "active": false,
-  "session_id": null,
-  "tool": null,
-  "objective": null,
-  "started_at": null,
-  "branch": null,
-  "start_commit": null
+  "active": true,
+  "session_id": "20260805-092207-claude-code",
+  "tool": "claude-code",
+  "objective": "Create the reusable Windows and macOS Project Start Gate, make it mandatory for Claude Code and Cursor, and use it to prepare this Mac.",
+  "started_at": "2026-08-05T09:22:07+02:00",
+  "branch": "feature/system-project-start-gate",
+  "start_commit": "507c6b0385c452164a3c99176cb463a6fa8d31ee",
+  "starting_git_status": "",
+  "takeover": {
+    "occurred": false,
+    "previous_tool": null,
+    "reason": null
+  }
 }
