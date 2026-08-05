@@ -31,10 +31,13 @@ Connection Slice 02: **Approved** — managed-checkout bootstrap (commit
 `skill-foundry-central/integrations/brand-presentation-agent/` and
 `governance/reviews/PHASE-5B-3-CONNECTION-SLICE-02-BOOTSTRAP.md`.
 Managed checkout: Created outside AI_Native_LC at the governed default
-path, READY per preflight. Pinned commit: `5ed17a3bde60dab4700aa1051f7724cd14abfb87`.
-Dependencies: Not installed. Virtual environment: Not created. Upstream
-execution: Not performed. Launcher: Not created. PowerPoint generation:
-Not performed.
+path, READY per preflight, clean, and unchanged. Pinned commit: `5ed17a3bde60dab4700aa1051f7724cd14abfb87`.
+Runtime and dependency review: Completed and awaiting approval — see
+`skill-foundry-central/integrations/brand-presentation-agent/RUNTIME_AND_DEPENDENCY_PLAN.md`
+and `governance/reviews/PHASE-5B-3-RUNTIME-DEPENDENCY-PREPARATION.md`.
+Runtime environment: Not created. Dependencies: Not installed. Virtual
+environment: Not created. Upstream execution: Not performed. Launcher:
+Not created. PowerPoint generation: Not performed.
 Approved upstream source: BrandPresentationAgent_01 at
 `5ed17a3bde60dab4700aa1051f7724cd14abfb87`.
 Previous decomposition direction: Superseded before execution — see
@@ -42,9 +45,9 @@ Previous decomposition direction: Superseded before execution — see
 (preserved as historical evidence, not deleted).
 Candidate status: Inventoried. Promotion status: Not approved. Production
 integration: None.
-Next action: Review Connection Slice 01 before authorizing the
-managed-checkout bootstrap task. Restructuring remains not approved.
-REG-003 and REG-007 remain unimplemented.
+Next action: Review and approve the runtime and dependency plan before
+authorizing environment creation or installation. Restructuring remains
+not approved. REG-003 and REG-007 remain unimplemented.
 
 ## Completed
 
@@ -119,12 +122,10 @@ ChatGPT automated repository monitoring is not currently active because the requ
 
 ## Next action
 
-Inspect and prepare the upstream runtime environment and dependencies —
-without creating the launcher or running the presentation workflow — as
-its own separately governed task, which must separately review
-requirements.txt, the required Python version, system tools, package
-licenses, installation location, virtual-environment strategy, exact
-installation commands, risks, and an effort estimate. Nothing may be
-installed during that review step itself. No launcher or PowerPoint
-execution is approved yet. REG-003
-and REG-007 remain unimplemented.
+Review and approve the runtime and dependency plan — see
+`skill-foundry-central/integrations/brand-presentation-agent/RUNTIME_AND_DEPENDENCY_PLAN.md`
+— before authorizing environment creation or dependency installation.
+That plan flags the `pymupdf` license (dual AGPL-3.0/commercial) as
+needing project-owner and/or legal confirmation. No launcher or
+PowerPoint execution is approved yet. REG-003 and REG-007 remain
+unimplemented.

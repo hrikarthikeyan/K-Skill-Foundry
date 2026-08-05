@@ -15,7 +15,11 @@ Read this before doing any further work here.
   and `governance/reviews/PHASE-5B-3-CONNECTION-SLICE-02-BOOTSTRAP.md`.
   Managed checkout: created outside AI_Native_LC at the governed default
   path, READY per preflight, pinned at
-  `5ed17a3bde60dab4700aa1051f7724cd14abfb87`.
+  `5ed17a3bde60dab4700aa1051f7724cd14abfb87`, confirmed clean and
+  unchanged. Runtime and dependency review: **completed, awaiting
+  approval** — see
+  `skill-foundry-central/integrations/brand-presentation-agent/RUNTIME_AND_DEPENDENCY_PLAN.md`
+  and `governance/reviews/PHASE-5B-3-RUNTIME-DEPENDENCY-PREPARATION.md`.
   Dependencies: not installed. Virtual environment: not created. Upstream
   execution: not performed. Launcher: not created. PowerPoint execution:
   not performed.
@@ -60,15 +64,13 @@ Read this before doing any further work here.
   (commit `bd57ece02500e998833fe62154db6dbe7aae038e`); self-test
   strengthened from 13 to 19 checks. No mass refactoring performed.
   REG-003: Unimplemented. REG-007: Unimplemented.
-- **Next targeted activity:** Inspect and prepare the upstream runtime
-  environment and dependencies — without creating the launcher or running
-  the presentation workflow — as its own separately governed task, which
-  must separately review `requirements.txt`, the required Python version,
-  system tools, package licenses, installation location,
-  virtual-environment strategy, exact installation commands, risks, and
-  an effort estimate. Nothing may be installed during that review step
-  itself. No launcher or PowerPoint execution is approved yet.
-  Restructuring remains not approved.
+- **Next targeted activity:** Review and approve the runtime and
+  dependency plan (recommended Python 3.12/3.13, proposed isolated-
+  environment path, proposed install commands, and flagged license
+  questions — most notably `pymupdf`'s dual AGPL-3.0/commercial license)
+  before authorizing environment creation or dependency installation.
+  Nothing has been installed. No launcher or PowerPoint execution is
+  approved yet. Restructuring remains not approved.
 - **Later activity:** Add the thin launcher and run one small end-to-end
   presentation, once the runtime environment is reviewed and approved.
 - **Last sign-off:** Not created yet

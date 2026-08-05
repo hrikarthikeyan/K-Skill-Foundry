@@ -56,9 +56,19 @@ not installed yet (expected before bootstrap, not an error); `1` = something
 is actually wrong (invalid lock, missing Git, wrong commit/origin, dirty
 checkout, or upstream drift).
 
+- **`RUNTIME_AND_DEPENDENCY_PLAN.md`** — a reviewed, not-yet-approved
+  plan covering the recommended Python version, direct dependencies and
+  their licenses, required system tools, network/configuration needs, a
+  proposed isolated-environment location, proposed installation
+  commands, validation, rollback, risks, and an effort estimate. This
+  document does not install, download, or execute anything — see
+  `governance/reviews/PHASE-5B-3-RUNTIME-DEPENDENCY-PREPARATION.md` for
+  the full review.
+
 ## What this slice deliberately does not do
 
-No managed checkout, launcher, presentation-request handling, PowerPoint
-generation, dependency installation, or virtual environment. Those are
-separate, later, governed tasks — see the whole-engine plan's "First working
-milestone" section.
+No launcher, presentation-request handling, PowerPoint generation,
+dependency installation, or virtual environment. Those are separate,
+later, governed tasks — see the whole-engine plan's "First working
+milestone" section and `RUNTIME_AND_DEPENDENCY_PLAN.md`'s "Approval
+required next" section.

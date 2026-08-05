@@ -13,17 +13,26 @@ rules, environment preflight) **approved** — commit
 `governance/reviews/PHASE-5B-3-CONNECTION-SLICE-02-BOOTSTRAP.md`. The
 managed checkout exists outside `AI_Native_LC` at the governed default
 path, READY per preflight, pinned at
-`5ed17a3bde60dab4700aa1051f7724cd14abfb87`. Dependencies are not
-installed, no virtual environment exists, upstream code has not been
-executed, and the launcher and PowerPoint generation are not yet
-implemented. Next governed task: inspect and prepare the upstream runtime
-environment and dependencies — without creating the launcher or running
-the presentation workflow — as its own separately governed task that must
-separately review `requirements.txt`, the required Python version,
-system tools, package licenses, installation location,
-virtual-environment strategy, exact installation commands, risks, and an
-effort estimate. Nothing may be installed during that review step
-itself.
+`5ed17a3bde60dab4700aa1051f7724cd14abfb87`, confirmed clean and
+unchanged. Runtime and dependency review **completed, awaiting
+approval** — see
+`skill-foundry-central/integrations/brand-presentation-agent/RUNTIME_AND_DEPENDENCY_PLAN.md`
+and
+`governance/reviews/PHASE-5B-3-RUNTIME-DEPENDENCY-PREPARATION.md`.
+Recommended Python runtime: 3.12 or 3.13 (not this machine's default
+3.14 — wheel availability for the newest Python was unconfirmed).
+Proposed isolated-environment path:
+`~/.ai-native-lc/managed-envs/brand-presentation-agent-5ed17a3b` (not yet
+created). Dependencies are not installed, no virtual environment exists,
+upstream code has not been executed, and the launcher and PowerPoint
+generation are not yet implemented. The plan flags `pymupdf`'s dual
+AGPL-3.0/commercial license, `svglib`'s LGPLv3 license, and missing
+PyPI license metadata for `numpy`/`Pillow` as needing project-owner
+and/or legal confirmation before installation is authorized. Next
+governed task: review and approve that plan, then (as its own separately
+governed task) create the isolated environment and install the pinned
+dependencies — without creating the launcher or running the presentation
+workflow.
 
 ## Approval note
 
