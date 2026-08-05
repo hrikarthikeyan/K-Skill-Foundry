@@ -8,13 +8,17 @@ Read this before doing any further work here.
   `governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md`.
 - **Previous decomposition direction:** Superseded before execution —
   preserved as historical evidence, not deleted.
-- **Current implementation status:** Not started. No launcher, source
-  lock, managed checkout, or environment preflight exists yet; no
-  PowerPoint has been generated from AI_Native_LC.
+- **Current implementation status:** Connection Slice 01 (source lock,
+  managed-checkout rules, environment preflight) implemented and awaiting
+  review — see `skill-foundry-central/integrations/brand-presentation-agent/`
+  and `governance/reviews/PHASE-5B-3-CONNECTION-SLICE-01-PREFLIGHT.md`.
+  Managed checkout: not created. Launcher: not created. PowerPoint
+  execution: not performed.
 - **Approved upstream source:** BrandPresentationAgent_01 at
   `5ed17a3bde60dab4700aa1051f7724cd14abfb87`.
 - **Candidate status:** Inventoried.
 - **Promotion status:** Not approved.
+- **Production integration:** None.
 - **Approved components:** None
 - **Active integrations:** None
 - **Active intake candidates:** CursorTemplateDevelopment was inventoried on
@@ -51,11 +55,10 @@ Read this before doing any further work here.
   (commit `bd57ece02500e998833fe62154db6dbe7aae038e`); self-test
   strengthened from 13 to 19 checks. No mass refactoring performed.
   REG-003: Unimplemented. REG-007: Unimplemented.
-- **Next targeted activity:** Create a dedicated implementation branch
-  for the minimum first connection slice: source lock, managed-checkout
-  rules, and environment preflight — as its own separately governed task.
-  No launcher or PowerPoint execution is approved for that first task.
-  Restructuring remains not approved.
+- **Next targeted activity:** Review Connection Slice 01 before
+  authorizing the separately governed managed-checkout bootstrap task. No
+  launcher or PowerPoint execution is approved yet. Restructuring remains
+  not approved.
 - **Later activity:** Add the thin launcher and run one small end-to-end
-  presentation, once the first connection slice is reviewed.
+  presentation, once the managed checkout exists and is reviewed.
 - **Last sign-off:** Not created yet

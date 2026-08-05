@@ -1,8 +1,8 @@
 # AI_Native_LC Project Status
 
-Last updated: 2026-08-05 06:48 CEST
-Current phase: Connection-first whole-engine integration approved
-(BrandPresentationAgent_01); implementation not started
+Last updated: 2026-08-05 07:04 CEST
+Current phase: Connection Slice 01 (source lock, managed-checkout rules,
+environment preflight) implemented; awaiting review
 Repository health: Healthy — single Git repository, working tree clean, connected to Autodesk Git
 Current branch: main
 Authoritative remote: https://git.autodesk.com/thirumk/AI_Native_LC.git
@@ -23,18 +23,21 @@ approved — see
 `skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE-ENGINE-INTEGRATION-PLAN.md`
 and `governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md` (both
 approved 2026-08-05).
-Current implementation status: Not started. No launcher, source lock,
-managed checkout, or environment preflight exists yet; no PowerPoint has
-been generated from AI_Native_LC.
+Connection Slice 01: Source lock, managed-checkout rules, and environment
+preflight implemented and awaiting review — see
+`skill-foundry-central/integrations/brand-presentation-agent/` and
+`governance/reviews/PHASE-5B-3-CONNECTION-SLICE-01-PREFLIGHT.md`.
+Managed checkout: Not created. Launcher: Not created. PowerPoint
+execution: Not performed.
 Approved upstream source: BrandPresentationAgent_01 at
 `5ed17a3bde60dab4700aa1051f7724cd14abfb87`.
 Previous decomposition direction: Superseded before execution — see
 `skill-foundry-intake/decomposition/PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md`
 (preserved as historical evidence, not deleted).
-Candidate status: Inventoried. Promotion status: Not approved.
-Next governed task: Create a dedicated implementation branch for the
-minimum first connection slice: 1. source lock; 2. managed-checkout
-rules; 3. environment preflight. Restructuring remains not approved.
+Candidate status: Inventoried. Promotion status: Not approved. Production
+integration: None.
+Next action: Review Connection Slice 01 before authorizing the
+managed-checkout bootstrap task. Restructuring remains not approved.
 REG-003 and REG-007 remain unimplemented.
 
 ## Completed
@@ -110,8 +113,7 @@ ChatGPT automated repository monitoring is not currently active because the requ
 
 ## Next action
 
-Create a dedicated implementation branch for the minimum first connection
-slice: 1. source lock; 2. managed-checkout rules; 3. environment
-preflight — as its own separately governed task. No launcher or
-PowerPoint execution is approved for that first task. REG-003 and REG-007
-remain unimplemented.
+Review Connection Slice 01 (source lock, managed-checkout rules,
+environment preflight) before authorizing the separately governed
+managed-checkout bootstrap task. No launcher or PowerPoint execution is
+approved yet. REG-003 and REG-007 remain unimplemented.

@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "integration_id": "brand-presentation-agent",
+  "source_name": "BrandPresentationAgent_01",
+  "source_repository": "https://git.autodesk.com/consulting/BrandPresentationAgent_01.git",
+  "source_owner": "Autodesk Consulting",
+  "source_branch": "main",
+  "source_commit": "5ed17a3bde60dab4700aa1051f7724cd14abfb87",
+  "use_classification": "controlled-autodesk-internal",
+  "connection_strategy": "whole-engine-connection-first",
+  "upgrade_policy": "Pinned commit changes require a new governed source review and source-lock update. Never silently follow upstream main.",
+  "managed_checkout_must_be_outside_repository": true,
+  "public_distribution_approved": false,
+  "production_promotion_status": "not-approved",
+  "approved_plan_path": "skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE-ENGINE-INTEGRATION-PLAN.md",
+  "approved_decision_path": "governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md"
+}
