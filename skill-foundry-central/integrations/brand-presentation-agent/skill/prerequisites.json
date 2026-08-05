@@ -61,7 +61,7 @@
   ],
   "installation_approval": {
     "user_may_install_software": true,
-    "project_package_approval_reference": null
+    "project_package_approval_reference": "Project-owner written confirmation, 2026-08-05: existing BrandPresentationAgent_01 approval covers controlled Autodesk-internal AI_Native_LC use for 2026."
   },
   "installation_methods": {
     "python": {
@@ -72,7 +72,7 @@
   "manual_checks": [
     {
       "name": "License disposition note",
-      "description": "pymupdf (AGPL-3.0/commercial) and svglib (LGPL-3.0-or-later) require a documented Autodesk Legal/licensing disposition before installation. A verbal internal-use statement exists (the solution owner said at an Autodesk all-hands that teams could use this internally) but this is recorded only as informal context, not a formal Autodesk Legal disposition, and does not set project_package_approval_reference above. See ../LICENSE_AND_PYTHON_DECISION.md."
+      "description": "pymupdf (AGPL-3.0/commercial) and svglib (LGPL-3.0-or-later): project-owner written confirmation recorded 2026-08-05 (see installation_approval.project_package_approval_reference) that existing approval covers controlled Autodesk-internal AI_Native_LC use for 2026. See ../LICENSE_AND_PYTHON_DECISION.md for the underlying evidence record."
     }
   ]
 }
