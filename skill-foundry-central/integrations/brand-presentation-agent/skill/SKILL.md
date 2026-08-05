@@ -59,17 +59,18 @@ environment, once created, is reused.
 
 ## Current runtime status
 
-**Setup-pending.** The managed environment does not exist yet. Two of the
-seven pinned upstream packages (`pymupdf`: AGPL-3.0/commercial;
-`svglib`: LGPL-3.0-or-later) require a documented Autodesk Legal/licensing
-disposition before installation — see
-`../LICENSE_AND_PYTHON_DECISION.md`. A verbal internal-use statement exists
-(the solution owner said at an Autodesk all-hands that teams could use this
-internally) but this is recorded here only as informal context, not as a
-formal Autodesk Legal disposition, and it does not satisfy the installation
-gate. Running `generate_presentation.py` before setup prints
-`RUNTIME SETUP REQUIRED` with the exact remaining steps; it does not install
-or execute anything on its own.
+**Active on this Mac.** Python 3.13, the isolated environment, and all 7
+pinned dependencies are installed and import-verified (see
+`prerequisites.json`'s `installation_approval.project_package_approval_reference`
+for the recorded project-owner approval covering `pymupdf` and `svglib` —
+informal, not a formal Autodesk Legal disposition; see
+`../LICENSE_AND_PYTHON_DECISION.md` for the underlying evidence record). A
+real 5-slide pilot deck has been generated end-to-end and verified to open
+in Microsoft PowerPoint, fully editable, with no corruption warning.
+
+On a machine where setup hasn't run yet, `generate_presentation.py` prints
+`RUNTIME SETUP REQUIRED` with the exact remaining steps instead of
+installing or executing anything on its own.
 
 ## Windows
 

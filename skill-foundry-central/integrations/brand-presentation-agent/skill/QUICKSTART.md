@@ -1,54 +1,86 @@
-# brand-presentation — team quick-start
+# brand-presentation — quick-start guide
 
-## 1. Start from the project template
+Ask Cursor or Claude Code for an Autodesk-branded PowerPoint, and get back a
+real, editable `.pptx` — native text and shapes, not a picture of a slide.
 
-Open your AI_Native_LC-based project in Cursor or Claude Code.
+This guide is for anyone using the capability, not just the person who set
+it up.
 
-## 2. Ask for a PowerPoint
+## What you get
 
-Ask your AI tool to create a PowerPoint, e.g.:
+- A `.pptx` you can open and keep editing in Microsoft PowerPoint.
+- Autodesk brand colors, fonts, and layouts applied automatically.
+- The same proven engine every time (BrandPresentationAgent_01, pinned
+  upstream commit `5ed17a3bde60dab4700aa1051f7724cd14abfb87`) — nothing
+  reinvented per request.
 
-> "Create an Autodesk-branded PowerPoint about <topic>, with these slides: ..."
+## One-time setup (per machine, not per deck)
 
-Cursor and Claude Code both recognize this request via the existing
-discovery mechanisms and route it to this skill — see
-`SKILL.md`.
-
-## 3. First-time setup (once per machine)
+Someone with access to a terminal runs this once per computer:
 
 ```bash
 sh skill-foundry-central/integrations/brand-presentation-agent/skill/setup.sh
 ```
 
-If this reports `BLOCKED`, run:
+- If it prints `PASS` or `WARNING` → you're ready, skip to "Ask for a deck" below.
+  (`WARNING` just means the optional automated visual-QA tools, LibreOffice
+  and Poppler, aren't installed — that's fine and doesn't block anything.)
+- If it prints `BLOCKED`, run `sh setup.sh --show-plan` to see exactly what's
+  missing (Python 3.13, the isolated environment, or the 7 pinned Python
+  packages), then `sh setup.sh --install --approve-install` to fix it. This
+  never touches your system Python and never installs anything globally.
 
-```bash
-sh skill-foundry-central/integrations/brand-presentation-agent/skill/setup.sh --show-plan
-```
+This machine has already completed setup and successfully generated a real
+pilot deck — see "Proven example" below.
 
-to see exactly what is missing. Installation only proceeds with
-`--install --approve-install`, and only once the license-disposition
-blocker recorded in `SKILL.md` and `../LICENSE_AND_PYTHON_DECISION.md` is
-actually resolved.
+## Ask for a deck
 
-## 4. Generate
+In Cursor or Claude Code, just ask in plain language, e.g.:
 
-Once your AI tool has produced a `deck.json` (upstream Narrative + Design
-passes — see the upstream `CLAUDE.md`):
+> "Create an Autodesk-branded PowerPoint about our Q3 roadmap, with slides
+> for: current state, what's changing, timeline, and next steps."
+
+The AI tool will:
+1. Ask you a few questions if it needs to (audience, the one thing to
+   remember, time limit) — same as talking to a human presentation designer.
+2. Show you the slide-by-slide story before building anything, so you can
+   redirect early and cheaply.
+3. Build the deck using this skill and hand you back the `.pptx` path, plus
+   the pinned upstream source commit for provenance.
+
+You don't need to know `deck.json`, Python, or any of the commands below —
+the AI tool handles that. The commands are here for reference/troubleshooting.
+
+### Reference: the underlying command
 
 ```bash
 python3 skill-foundry-central/integrations/brand-presentation-agent/skill/generate_presentation.py \
-    generate deck.json -o ~/Documents/AI_Native_LC_Output/my-deck.pptx --qa
+    generate <deck.json> -o <output.pptx> --qa
 ```
 
-## 5. Later uses
+Save output outside this Git repository, e.g. `~/Documents/AI_Native_LC_Output/`.
 
-Repeat step 3 only as a quick check — the managed environment, once
-created, is reused. Skip straight to step 4.
+## Proven example
+
+`~/Documents/AI_Native_LC_Output/AI_Native_LC_Pilot.pptx` — a real 5-slide
+"AI-Native Lifecycle Evolution" deck generated end-to-end through this skill,
+verified to open in Microsoft PowerPoint with no corruption warning and
+fully editable text/shapes.
+
+## Troubleshooting
+
+- **A network command fails with a connection error to `git.autodesk.com`:**
+  connect the VPN, then retry.
+- **Package installation (`setup.sh --install --approve-install`) fails
+  reaching `pypi.org` / `files.pythonhosted.org`:** disconnect the VPN, then
+  retry. (These two are opposite requirements — connect for Autodesk Git,
+  disconnect for public package downloads.)
+- **Automated visual QA is unavailable:** expected unless LibreOffice
+  (`soffice`) and Poppler (`pdftoppm`) are installed — optional, not
+  required. Open the `.pptx` in PowerPoint directly instead.
 
 ## Windows
 
 A PowerShell setup path exists (`scripts/project-start.ps1` against this
-skill's `prerequisites.json`), but it has not yet been run on a real
-Windows machine — treat it as requiring one real-machine pilot before
-team-wide use.
+skill's `prerequisites.json`) but has not yet been run on a real Windows
+machine — treat it as requiring one real-machine pilot before team-wide use.
