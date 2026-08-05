@@ -2,7 +2,14 @@
 
 ## Status
 
-Proposed for review.
+**Approved as an evidence and technical-decision record.**
+
+**Python 3.13 technically approved.**
+
+Python acquisition not authorized.
+Environment creation not authorized.
+Dependency installation not authorized.
+Installation blocked pending required dispositions.
 
 No legal disposition granted.
 No Python installed.
@@ -11,6 +18,47 @@ No dependency installed.
 
 See `governance/reviews/PHASE-5B-3-PACKAGE-LICENSE-AND-PYTHON-DECISION.md`
 for the full engineering-change review this document summarizes.
+
+## Approval note
+
+- **Project-owner approval date:** 2026-08-05.
+- **Approved governance review:**
+  `governance/reviews/PHASE-5B-3-PACKAGE-LICENSE-AND-PYTHON-DECISION.md`.
+- **Review implementation commit:**
+  `1cd0ebcda112848b2db07299b4d5b71b365860df`.
+- **Source repository and pinned commit:**
+  `https://git.autodesk.com/consulting/BrandPresentationAgent_01.git` at
+  `5ed17a3bde60dab4700aa1051f7724cd14abfb87` (unchanged).
+- **Python 3.13:** Technically selected — every one of the 7 pinned
+  packages is equally compatible with 3.12 and 3.13; 3.13 was chosen
+  because Python 3.12 has already moved into source-only security
+  patching while 3.13 remains in its regular, fully-supported bugfix
+  phase with a longer remaining runway. This is a technical decision
+  only — it is not a legal approval and does not authorize acquiring or
+  installing anything.
+- **Rejected technical alternatives:** Python 3.12 (shorter remaining
+  support runway); Python 3.14 (outside this review's requested
+  3.12-vs-3.13 comparison scope); Apple's system Python 3.9 (below the
+  `>=3.12` floor required by `numpy==2.5.0`).
+- **Proposed environment path:** Approved as a path convention only
+  (`~/.ai-native-lc/managed-envs/brand-presentation-agent-5ed17a3b`) —
+  the directory itself is not created by this approval.
+- **Python acquisition:** The official python.org installer remains
+  proposed as the preferred *candidate* and remains **unauthorized** —
+  no evidence in this repository shows any acquisition method
+  (python.org installer or Homebrew) is Autodesk-approved.
+- **PyMuPDF disposition:** Remains open — dual AGPL-3.0/commercial
+  license selection requires an Autodesk Legal/licensing/compliance
+  decision, not made by this approval.
+- **svglib disposition:** Remains open — LGPL-3.0-or-later obligations
+  and suitability require an Autodesk decision, not made by this
+  approval.
+- **Internal-policy confirmation:** Remains open.
+- **Transitive dependencies:** Remain unresolved.
+- **Package substitution:** Not authorized — none of the 7 pinned
+  packages may be changed without a separate governed review.
+- **Next step:** A separate governed approval is required before any
+  installation action — see this document's "Installation gate" section.
 
 ## Governed source
 
@@ -175,17 +223,38 @@ Proposed location (not created):
 All of the following must be resolved by a separate governed record
 before installation is authorized:
 
-1. `pymupdf` AGPL-3.0/commercial disposition.
-2. `svglib` LGPL-3.0-or-later obligations and suitability.
-3. Transitive-dependency inventory and license review method approved
-   and, later, executed.
-4. Internal Autodesk source-code policy verification.
-5. Project-owner approval of the Python 3.13 technical recommendation.
-6. Project-owner approval of an acquisition method (currently blocked
-   pending internal policy confirmation).
-7. Final review of the exact proposed installation commands.
-8. Final review of the rollback plan.
-9. No new material blocker discovered since this review.
+1. `pymupdf` AGPL-3.0/commercial licensing disposition.
+2. `svglib` LGPL-3.0-or-later obligations and usage disposition.
+3. Relevant Autodesk internal source-code, licensing, compliance, and
+   software-acquisition policy confirmation.
+4. Python 3.13 acquisition-method approval (currently blocked pending
+   internal policy confirmation — see "Proposed acquisition method"
+   above).
+5. Approval to create the isolated environment at the governed path
+   (`~/.ai-native-lc/managed-envs/brand-presentation-agent-5ed17a3b` —
+   the path convention itself is approved; creating the directory is
+   not).
+6. Approval of the exact proposed installation commands.
+7. Approval of the transitive-dependency inventory method (approved as
+   planning in this document; not yet executed).
+8. A defined stop condition: if the resolved transitive inventory (once
+   that later task runs) reveals a new material licensing or
+   compatibility blocker, installation work must stop and that blocker
+   must be routed the same way as the `pymupdf`/`svglib` questions above.
+9. Review of the rollback steps.
+10. No new material blocker discovered since this review.
+
+**Already satisfied by this approval:** item 5 above ("Python 3.13
+acquisition-method approval") should not be confused with the *technical*
+Python version choice — **Python 3.13 is now approved as the technical
+runtime selection** (see "Approval note" above). What remains open is
+*how* to acquire it, not *which version*.
+
+Package substitution is **not** the default resolution to any of the
+above. Connection-first means preserving the existing engine's declared
+dependencies unless a separately governed decision approves a change —
+any substitution would itself require its own connection-first-versus-
+restructuring review, since it changes the approved intact engine.
 
 ## Review handoff packet
 

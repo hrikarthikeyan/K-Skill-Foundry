@@ -19,27 +19,30 @@ unchanged. Runtime and dependency plan **approved as a planning record** (commit
 `skill-foundry-central/integrations/brand-presentation-agent/RUNTIME_AND_DEPENDENCY_PLAN.md`
 and
 `governance/reviews/PHASE-5B-3-RUNTIME-DEPENDENCY-PREPARATION.md`.
-**Environment creation and dependency installation remain blocked and
-not authorized**, pending Autodesk disposition of the recorded license
-blockers. The package-license and Python-runtime decision review is now
-**complete and awaiting approval or external disposition** — see
+**Python acquisition, environment creation, and dependency installation
+remain blocked and not authorized**, pending Autodesk disposition of the
+recorded license blockers. The package-license and Python-runtime
+decision packet is now **approved as an evidence and technical-decision
+record** (commit `1cd0ebcda112848b2db07299b4d5b71b365860df`) — see
 `skill-foundry-central/integrations/brand-presentation-agent/LICENSE_AND_PYTHON_DECISION.md`
 and
 `governance/reviews/PHASE-5B-3-PACKAGE-LICENSE-AND-PYTHON-DECISION.md`.
-Technical Python recommendation: **Python 3.13** (not 3.12, which is
-already in source-only security-fix mode; not this machine's default
-3.14, which was outside the requested comparison scope) — a technical
-recommendation only, separately gated for project-owner approval.
-`numpy` and `Pillow`'s licenses are now **factually resolved**
-(BSD-3-Clause; MIT-CMU); `pymupdf`'s dual AGPL-3.0/commercial license and
-`svglib`'s LGPL-3.0-or-later license remain **open, requiring a
-documented Autodesk Legal/licensing/compliance disposition**. Proposed
-isolated-environment path:
-`~/.ai-native-lc/managed-envs/brand-presentation-agent-5ed17a3b` (not yet
-created). Dependencies are not installed, no virtual environment exists,
-upstream code has not been executed, and the launcher and PowerPoint
-generation are not yet implemented. Next governed task: obtain the
-`pymupdf`/`svglib` dispositions and internal policy confirmation, then
+**Python 3.13 is approved as the technical runtime selection** (not
+3.12, which is already in source-only security-fix mode; not this
+machine's default 3.14, which was outside the requested comparison
+scope) — a technical decision only; it does not authorize acquiring or
+installing anything. `numpy` and `Pillow`'s licenses are now **factually
+resolved** (BSD-3-Clause; MIT-CMU); `pymupdf`'s dual AGPL-3.0/commercial
+license and `svglib`'s LGPL-3.0-or-later license remain **open,
+requiring a documented Autodesk Legal/licensing/compliance disposition**.
+Proposed isolated-environment path (**approved as a convention only, not
+created**):
+`~/.ai-native-lc/managed-envs/brand-presentation-agent-5ed17a3b`.
+Dependencies are not installed, no virtual environment exists, upstream
+code has not been executed, and the launcher and PowerPoint generation
+are not yet implemented. Next governed task: obtain the
+`pymupdf`/`svglib` dispositions, internal policy confirmation, and a
+Python 3.13 acquisition-method approval, then
 (as its own separately governed task) create the isolated environment
 and install the pinned dependencies — without creating the launcher or
 running the presentation workflow.

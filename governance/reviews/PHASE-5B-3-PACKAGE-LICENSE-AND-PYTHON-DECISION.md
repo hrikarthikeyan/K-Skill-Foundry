@@ -12,6 +12,48 @@ a technical Python-runtime recommendation. It does **not** make or invent
 any legal approval. Nothing was installed, downloaded, resolved, or
 executed.
 
+## Review outcome
+
+**Approved as an evidence and technical-decision record.**
+
+- **Approval date:** 2026-08-05.
+- **Approved by:** AI_Native_LC project owner.
+- **Review implementation commit** (verified via Git, matching both
+  local and remote `review/phase-5b-3-license-python-decision`):
+  `1cd0ebcda112848b2db07299b4d5b71b365860df`.
+- **Technical Python decision:** **Python 3.13 approved** as the
+  selected technical runtime for the future isolated environment.
+- **Python acquisition:** Not authorized.
+- **Proposed environment path:** Approved as a path convention only
+  (`~/.ai-native-lc/managed-envs/brand-presentation-agent-5ed17a3b`) —
+  not created.
+- **Environment creation:** Not authorized.
+- **Dependency installation:** Not authorized.
+- **Legal disposition:** Not granted.
+- **Installation gate:** Blocked.
+- **Approved source:**
+  `https://git.autodesk.com/consulting/BrandPresentationAgent_01.git`
+  at `5ed17a3bde60dab4700aa1051f7724cd14abfb87` (unchanged).
+
+This approval covers the evidence record and the technical Python
+choice only. It does **not**:
+
+- constitute Autodesk Legal or compliance approval of any package's
+  license;
+- select the PyMuPDF license path (AGPL-3.0 vs. commercial) on
+  Autodesk's behalf;
+- resolve `svglib`'s LGPL-3.0-or-later obligations;
+- authorize package substitution, removal, upgrade, or downgrade;
+- authorize acquiring or installing Python 3.13 (via python.org,
+  Homebrew, or any other method);
+- authorize creating the isolated environment;
+- authorize installing, downloading, building, or resolving any
+  package;
+- authorize resolving transitive dependencies;
+- authorize upstream execution, imports, scripts, or tests;
+- authorize launcher development;
+- authorize production promotion or public/external distribution.
+
 - **Verified current requirement:** Resolve or route the direct-package
   license questions and choose the technical Python runtime before
   installation can be considered.
@@ -418,3 +460,53 @@ acquisition command was run.**
 decision invented; a technical Python recommendation made where
 evidence supports it (Python 3.13); installation remains blocked; no
 package or source changed; connection-first preserved.
+
+## YAGNI and Ponytail review — this approval task
+
+Answering the task's 12 review questions for the approval action itself
+(distinct from the research task's own YAGNI answers above):
+
+1. **What was approved?** The license and Python decision packet as an
+   accurate, evidence-backed record, and Python 3.13 as the technical
+   runtime selection.
+2. **What was not approved?** Any legal disposition for `pymupdf` or
+   `svglib`; any Python acquisition method; environment creation; any
+   dependency installation, download, build, or resolution; upstream
+   execution; the launcher; PowerPoint generation; production or
+   external distribution.
+3. **Why can Python 3.13 be selected technically without installing
+   it?** Choosing a version is a compatibility judgment based on
+   published metadata (wheel availability, `requires_python`, official
+   CPython support lifecycle) — it requires no installation to evaluate,
+   and recording the choice now lets a later, separately authorized task
+   act on a decision instead of re-deriving it.
+4. **Why can the evidence packet be merged while legal dispositions
+   remain open?** The packet's value is as a governed, reviewable record
+   of what is factually known and what is not — merging it does not
+   itself install anything or grant any approval; leaving it unmerged
+   would not make the open questions resolve any faster and would only
+   delay the record being available to the appropriate reviewer.
+5. **Was any dependency changed?** No — `requirements.txt` re-verified
+   byte-for-byte unchanged.
+6. **Was any package installed or resolved?** No.
+7. **Was the managed checkout changed?** No — confirmed unchanged before
+   and after this approval (same origin, same pinned HEAD, detached,
+   clean).
+8. **Was a licensing framework created?** No.
+9. **Was a runtime-management framework created?** No.
+10. **Was dependency substitution avoided?** Yes — none of the 7 pinned
+    packages were changed, and this approval explicitly does not
+    authorize substitution.
+11. **Are legal decisions clearly separated from technical decisions?**
+    Yes — the "Required approval distinction" wording ("Python 3.13:
+    Approved as the technical runtime selection" alongside "Legal and
+    licensing disposition: Open") is carried through the review record,
+    the decision document, and all status-file updates.
+12. **Is this the smallest sufficient approval action?** Yes — one
+    approval section per document, plus minimal status-file updates; no
+    new document, script, or process was created.
+
+**Conclusion:** evidence packet approved; Python 3.13 technically
+approved; acquisition and installation blocked; no legal conclusion
+invented; no package or source changed; no environment created;
+connection-first preserved; launcher remains deferred.

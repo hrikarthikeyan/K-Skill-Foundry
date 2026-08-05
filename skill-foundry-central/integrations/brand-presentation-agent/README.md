@@ -66,14 +66,16 @@ checkout, or upstream drift).
   anything — see
   `governance/reviews/PHASE-5B-3-RUNTIME-DEPENDENCY-PREPARATION.md` for
   the full review and its "Installation gate" section.
-- **`LICENSE_AND_PYTHON_DECISION.md`** — **completed, awaiting approval
-  or external disposition.** Gathers authoritative license evidence for
-  all 7 direct dependencies (factually resolving `numpy` and `Pillow`;
-  leaving `pymupdf`'s dual AGPL-3.0/commercial license and `svglib`'s
-  LGPL-3.0-or-later license open for a documented Autodesk disposition),
-  compares Python 3.12 and 3.13, and recommends Python 3.13 on technical
-  grounds. It does not grant any legal approval and does not install,
-  download, or execute anything — see
+- **`LICENSE_AND_PYTHON_DECISION.md`** — **approved as an evidence and
+  technical-decision record. Python 3.13 approved as the technical
+  runtime selection.** Gathers authoritative license evidence for all 7
+  direct dependencies (factually resolving `numpy` and `Pillow`; leaving
+  `pymupdf`'s dual AGPL-3.0/commercial license and `svglib`'s
+  LGPL-3.0-or-later license **open** for a documented Autodesk
+  disposition). Python acquisition, environment creation, and dependency
+  installation remain **not authorized**. This document does not grant
+  any legal approval and does not install, download, or execute
+  anything — see
   `governance/reviews/PHASE-5B-3-PACKAGE-LICENSE-AND-PYTHON-DECISION.md`
   for the full review.
 

@@ -53,24 +53,32 @@ see
 and
 `governance/reviews/PHASE-5B-3-PACKAGE-LICENSE-AND-PYTHON-DECISION.md`.
 
-- **Package-license review status:** Completed and awaiting Autodesk
-  disposition. `numpy` and `Pillow`'s previously "requires confirmation"
-  license findings are now **factually resolved** (BSD-3-Clause;
-  MIT-CMU) via official PyPI `license_expression` metadata corroborated
-  by each project's own bundled license file. `pymupdf` (dual
-  AGPL-3.0/commercial) and `svglib` (LGPL-3.0-or-later) remain open,
-  requiring a documented Autodesk Legal/licensing/compliance disposition
-  — not resolved by this update.
-- **Technical Python recommendation:** **Python 3.13** (not 3.12) — both
-  versions are equally compatible with all 7 pinned packages, but Python
+- **License status:** Direct-package factual evidence complete. `numpy`
+  and `Pillow`'s previously "requires confirmation" license findings are
+  now **factually resolved** (BSD-3-Clause; MIT-CMU) via official PyPI
+  `license_expression` metadata corroborated by each project's own
+  bundled license file.
+- **Open dispositions:** `pymupdf` (dual AGPL-3.0/commercial); `svglib`
+  (LGPL-3.0-or-later); Autodesk internal-policy confirmation; transitive
+  dependency review (not yet executed).
+- **Technical Python selection:** **Python 3.13 approved** — both 3.12
+  and 3.13 are equally compatible with all 7 pinned packages, but Python
   3.12 has already moved into source-only security patching while 3.13
   remains in its regular, fully-supported bugfix phase with a longer
-  remaining runway. This is a technical recommendation only; it does not
-  resolve the license dispositions above.
-- **Acquisition decision status:** Unresolved — no evidence exists in
-  this repository that any acquisition method (python.org installer or
-  Homebrew) is Autodesk-approved.
-- **Installation remains blocked**, unchanged by this update.
+  remaining runway. This is a technical decision only; it does not
+  resolve the license dispositions above and does not authorize
+  installing anything.
+- **Python acquisition method:** Proposed official python.org installer
+  — **not authorized**. No evidence exists in this repository that any
+  acquisition method (python.org installer or Homebrew) is
+  Autodesk-approved.
+- **Environment path:** Approved as a convention only
+  (`~/.ai-native-lc/managed-envs/brand-presentation-agent-5ed17a3b`) —
+  not created.
+- **Installation: Blocked.** Unchanged by this update. The proposed
+  installation commands below remain behind the existing "DO NOT RUN"
+  notice, unmodified — no factual error was found in them during this
+  approval.
 
 ## Governed source
 

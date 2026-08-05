@@ -36,21 +36,26 @@ Runtime and dependency plan: Approved as a planning record (commit
 `1ec0e2156410718a9b8904b1c167bbf28bbd65a3`) — see
 `skill-foundry-central/integrations/brand-presentation-agent/RUNTIME_AND_DEPENDENCY_PLAN.md`
 and `governance/reviews/PHASE-5B-3-RUNTIME-DEPENDENCY-PREPARATION.md`.
-License and Python review: Completed and awaiting approval or external
-disposition — see
+License and Python decision packet: **Approved as an evidence and
+technical-decision record** (commit
+`1cd0ebcda112848b2db07299b4d5b71b365860df`) — see
 `skill-foundry-central/integrations/brand-presentation-agent/LICENSE_AND_PYTHON_DECISION.md`
 and `governance/reviews/PHASE-5B-3-PACKAGE-LICENSE-AND-PYTHON-DECISION.md`.
-Technical Python recommendation: Python 3.13 (not 3.12 — 3.12 already in
-source-only security-fix mode; both equally compatible with all 7
-packages). Python acquisition method: Proposed (python.org installer)
-but unresolved; not executed. Package-license status: `python-pptx`,
-matplotlib, numpy (BSD-3-Clause), Pillow (MIT-CMU), and reportlab are
-factually resolved with no factual blocker; `pymupdf` (dual
-AGPL-3.0/commercial) and `svglib` (LGPL-3.0-or-later) remain open,
-requiring Autodesk disposition. Installation: Blocked. Runtime
-environment: Not created. Dependencies: Not installed. Transitive
-dependencies: Not resolved. Launcher: Not created. PowerPoint
-generation: Not performed.
+Python technical selection: **Python 3.13 approved** (not 3.12 — already
+in source-only security-fix mode; both equally compatible with all 7
+packages). Python acquisition: **Not authorized** — python.org installer
+remains proposed only; no acquisition method is Autodesk-approved by
+anything in this repository. Proposed isolated-environment path:
+**Approved as a convention only**
+(`~/.ai-native-lc/managed-envs/brand-presentation-agent-5ed17a3b`) — not
+created. Direct package evidence: Factually documented (`python-pptx`,
+matplotlib, numpy [BSD-3-Clause], Pillow [MIT-CMU], and reportlab have no
+factual blocker; `pymupdf` [dual AGPL-3.0/commercial] and `svglib`
+[LGPL-3.0-or-later] remain **open**, requiring Autodesk disposition).
+Internal-policy confirmation: Open. Transitive dependencies: Not
+resolved. Installation: Blocked. Environment: Not created. Dependencies:
+Not installed. Upstream execution: Not performed. Launcher: Not created.
+PowerPoint generation: Not performed.
 Approved upstream source: BrandPresentationAgent_01 at
 `5ed17a3bde60dab4700aa1051f7724cd14abfb87`.
 Previous decomposition direction: Superseded before execution — see
@@ -58,12 +63,11 @@ Previous decomposition direction: Superseded before execution — see
 (preserved as historical evidence, not deleted).
 Candidate status: Inventoried. Promotion status: Not approved. Production
 integration: None.
-Next governed action: Obtain the appropriate Autodesk license
-dispositions for `pymupdf` and `svglib`, confirm internal source-code
-policy compliance, and have the project owner approve the Python 3.13
-recommendation and an acquisition method, before authorizing environment
-creation or dependency installation. Restructuring remains not approved.
-REG-003 and REG-007 remain unimplemented.
+Next governed action: Obtain and record the required Autodesk
+package-license dispositions (`pymupdf`, `svglib`) and internal-policy
+confirmation, and approve a Python 3.13 acquisition method, before
+authorizing environment creation or dependency installation. Restructuring
+remains not approved. REG-003 and REG-007 remain unimplemented.
 
 ## Completed
 
@@ -138,13 +142,15 @@ ChatGPT automated repository monitoring is not currently active because the requ
 
 ## Next action
 
-The package-license and Python-runtime decision review is complete and
-awaiting approval or external disposition — see
+The package-license and Python-runtime decision packet is **approved as
+an evidence and technical-decision record**, and **Python 3.13 is
+approved as the technical runtime selection** — see
 `skill-foundry-central/integrations/brand-presentation-agent/LICENSE_AND_PYTHON_DECISION.md`.
-Environment creation and dependency installation remain blocked and not
-authorized. Next governed action: obtain the appropriate Autodesk
-dispositions for `pymupdf` (dual AGPL-3.0/commercial) and `svglib`
-(LGPL-3.0-or-later), confirm internal source-code policy compliance, and
-have the project owner approve the Python 3.13 technical recommendation
-and an acquisition method. No launcher or PowerPoint execution is
-approved yet. REG-003 and REG-007 remain unimplemented.
+Python acquisition, environment creation, and dependency installation
+remain blocked and not authorized. Next governed action: obtain the
+appropriate Autodesk dispositions for `pymupdf` (dual
+AGPL-3.0/commercial) and `svglib` (LGPL-3.0-or-later), confirm internal
+source-code policy compliance, and approve a Python 3.13 acquisition
+method, before authorizing environment creation. No launcher or
+PowerPoint execution is approved yet. REG-003 and REG-007 remain
+unimplemented.
