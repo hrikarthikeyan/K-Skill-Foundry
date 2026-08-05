@@ -4,12 +4,14 @@ This file tracks the current, up-to-date status of the central repository.
 Read this before doing any further work here.
 
 - **Current PowerPoint direction:** Connection-first whole-engine
-  integration.
+  integration approved (2026-08-05) — see
+  `governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md`.
 - **Previous decomposition direction:** Superseded before execution —
   preserved as historical evidence, not deleted.
-- **Current implementation status (PowerPoint integration):** Not
-  started.
-- **Current source:** BrandPresentationAgent_01 at
+- **Current implementation status:** Not started. No launcher, source
+  lock, managed checkout, or environment preflight exists yet; no
+  PowerPoint has been generated from AI_Native_LC.
+- **Approved upstream source:** BrandPresentationAgent_01 at
   `5ed17a3bde60dab4700aa1051f7724cd14abfb87`.
 - **Candidate status:** Inventoried.
 - **Promotion status:** Not approved.
@@ -29,12 +31,13 @@ Read this before doing any further work here.
   `skill-foundry-intake/decomposition/PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md`
   (preserved as historical evidence) and
   `governance/reviews/PHASE-5B-3-DECOMPOSITION-PLAN-APPROVAL.md`. The
-  project owner selected **connection-first whole-engine integration**
+  project owner **approved connection-first whole-engine integration**
   instead — see
   `skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE-ENGINE-INTEGRATION-PLAN.md`
-  and `governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md`. The
-  internal source-reuse authorization remains valid for this new
-  direction. **No decomposition execution occurred and none remains** —
+  and `governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md`.
+  Implementation has not started. The internal source-reuse authorization
+  remains valid for this new direction. **No decomposition execution
+  occurred and none remains** —
   one attempted execution slice was stopped before commit or push and
   fully removed, along with its temporary upstream clone and abandoned
   branch. No component is promoted or production ready.
@@ -48,10 +51,11 @@ Read this before doing any further work here.
   (commit `bd57ece02500e998833fe62154db6dbe7aae038e`); self-test
   strengthened from 13 to 19 checks. No mass refactoring performed.
   REG-003: Unimplemented. REG-007: Unimplemented.
-- **Next targeted activity:** Review and approve the whole-engine
-  integration plan referenced above before any integration implementation
-  branch is created.
-- **Later activity:** Begin the first separately governed implementation
-  step (source lock and environment preflight) once the whole-engine plan
-  is approved.
+- **Next targeted activity:** Create a dedicated implementation branch
+  for the minimum first connection slice: source lock, managed-checkout
+  rules, and environment preflight — as its own separately governed task.
+  No launcher or PowerPoint execution is approved for that first task.
+  Restructuring remains not approved.
+- **Later activity:** Add the thin launcher and run one small end-to-end
+  presentation, once the first connection slice is reviewed.
 - **Last sign-off:** Not created yet

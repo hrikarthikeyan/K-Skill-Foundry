@@ -1,8 +1,8 @@
 # AI_Native_LC Project Status
 
-Last updated: 2026-08-04 23:43 CEST
-Current phase: Connection-first whole-engine integration planning
-(BrandPresentationAgent_01)
+Last updated: 2026-08-05 06:48 CEST
+Current phase: Connection-first whole-engine integration approved
+(BrandPresentationAgent_01); implementation not started
 Repository health: Healthy — single Git repository, working tree clean, connected to Autodesk Git
 Current branch: main
 Authoritative remote: https://git.autodesk.com/thirumk/AI_Native_LC.git
@@ -18,17 +18,24 @@ Current implementation status: REG-002 approved and merged into main
 (commit `bd57ece02500e998833fe62154db6dbe7aae038e`); self-test strengthened
 from 13 to 19 checks. No mass refactoring performed. REG-003: Unimplemented.
 REG-007: Unimplemented.
-Current PowerPoint direction: Connection-first whole-engine integration.
+Current PowerPoint direction: Connection-first whole-engine integration
+approved — see
+`skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE-ENGINE-INTEGRATION-PLAN.md`
+and `governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md` (both
+approved 2026-08-05).
+Current implementation status: Not started. No launcher, source lock,
+managed checkout, or environment preflight exists yet; no PowerPoint has
+been generated from AI_Native_LC.
+Approved upstream source: BrandPresentationAgent_01 at
+`5ed17a3bde60dab4700aa1051f7724cd14abfb87`.
 Previous decomposition direction: Superseded before execution — see
 `skill-foundry-intake/decomposition/PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md`
 (preserved as historical evidence, not deleted).
-Current implementation status (PowerPoint integration): Not started.
-Current source: BrandPresentationAgent_01 at
-`5ed17a3bde60dab4700aa1051f7724cd14abfb87`.
 Candidate status: Inventoried. Promotion status: Not approved.
-Next action: Review and approve the whole-engine integration plan at
-`skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE-ENGINE-INTEGRATION-PLAN.md`
-— see also `governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md`.
+Next governed task: Create a dedicated implementation branch for the
+minimum first connection slice: 1. source lock; 2. managed-checkout
+rules; 3. environment preflight. Restructuring remains not approved.
+REG-003 and REG-007 remain unimplemented.
 
 ## Completed
 
@@ -80,11 +87,12 @@ The Phase 5B-3 decomposition plan built on that intake work is now
 `skill-foundry-intake/decomposition/PHASE-5B-3-BRAND-PRESENTATION-AGENT-PLAN.md`
 (preserved as historical evidence) and
 `governance/reviews/PHASE-5B-3-DECOMPOSITION-PLAN-APPROVAL.md`. The
-project owner selected **connection-first whole-engine integration**
-instead — see
+project owner **approved connection-first whole-engine integration**
+instead (2026-08-05) — see
 `skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE-ENGINE-INTEGRATION-PLAN.md`
-and `governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md`. The
-internal source-reuse authorization remains valid for this new direction.
+and `governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md`.
+Implementation has not started. The internal source-reuse authorization
+remains valid for this new direction.
 **No decomposition execution occurred and none remains**: one attempted
 execution slice (story contract) was stopped before commit or push, and
 its files, the temporary upstream clone, and its abandoned branch were
@@ -102,7 +110,8 @@ ChatGPT automated repository monitoring is not currently active because the requ
 
 ## Next action
 
-Review and approve the connection-first whole-engine integration plan at
-`skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE-ENGINE-INTEGRATION-PLAN.md`
-before any integration implementation branch is created. REG-003 and
-REG-007 remain unimplemented.
+Create a dedicated implementation branch for the minimum first connection
+slice: 1. source lock; 2. managed-checkout rules; 3. environment
+preflight — as its own separately governed task. No launcher or
+PowerPoint execution is approved for that first task. REG-003 and REG-007
+remain unimplemented.

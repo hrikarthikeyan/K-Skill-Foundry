@@ -2,9 +2,27 @@
 
 ## Status
 
-Proposed for review.
+**Approved for governed implementation.**
 
 Implementation not started.
+
+## Approval note
+
+- **Project-owner approval date:** 2026-08-05
+- **Approved decision record:** `governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md`
+- **Selected approach:** Connection-first.
+- **Restructuring:** Not approved.
+- **Approved upstream repository and commit:**
+  `https://git.autodesk.com/consulting/BrandPresentationAgent_01.git` at
+  `5ed17a3bde60dab4700aa1051f7724cd14abfb87`.
+- Implementation must begin on a separate, dedicated branch — not this
+  planning branch and not the intake branch.
+- The first implementation task is limited to: source lock,
+  managed-checkout rules, and environment preflight (items 1–2 of the
+  "Connection architecture" section below). No launcher or PowerPoint
+  execution is approved in that first task unless a later explicit
+  instruction includes it.
+- Later implementation must continue following `ENGINEERING_RESTRAINT.md`.
 
 ## Current requirement
 

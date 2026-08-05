@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "session_id": "20260805-064702-claude-code",
+  "active": false,
+  "tool": "claude-code",
+  "objective": "Formally approve and activate the connection-first Phase 5B-3 whole-engine integration plan.",
+  "started_at": "2026-08-05T06:47:02+02:00",
+  "ended_at": "2026-08-05T06:50:41+02:00",
+  "branch": "plan/phase-5b-3-connection-first-correction",
+  "start_commit": "54f2a415f385550de5e7cf02c7a59d7832c216cb",
+  "end_commit": "54f2a415f385550de5e7cf02c7a59d7832c216cb",
+  "starting_git_status": "",
+  "ending_git_status": " M CURRENT_SESSION.md\n M PROJECT_STATUS.md\n M START_HERE.md\n M governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md\n M sessions/current-session.json\n M skill-foundry-central/PROJECT_STATE.md\n M skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE-ENGINE-INTEGRATION-PLAN.md",
+  "changed_files": [
+    "CURRENT_SESSION.md",
+    "PROJECT_STATUS.md",
+    "START_HERE.md",
+    "governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md",
+    "sessions/current-session.json",
+    "skill-foundry-central/PROJECT_STATE.md",
+    "skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE-ENGINE-INTEGRATION-PLAN.md"
+  ],
+  "completed": [
+    "Approved the connection-first decision record (governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md), marked the whole-engine plan approved for governed implementation (skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE-ENGINE-INTEGRATION-PLAN.md), preserved the old decomposition plan as superseded history, and updated PROJECT_STATUS.md, skill-foundry-central/PROJECT_STATE.md, and START_HERE.md."
+  ],
+  "decisions": [
+    "BrandPresentationAgent_01 will initially be reused as one complete working presentation engine through a minimum governed connection layer. Restructuring is not approved. No new ADR created."
+  ],
+  "tests": [
+    "git diff --check (no whitespace errors)",
+    "python3 -m py_compile scripts/check_engineering_restraint.py (pass)",
+    "python3 scripts/check_engineering_restraint.py --self-test (PASS)",
+    "python3 scripts/check_engineering_restraint.py (PASS)",
+    "python3 scripts/session_manager.py validate (PASS)",
+    "python3 scripts/session_manager.py self-test (PASS)."
+  ],
+  "risks": [
+    "The upstream execution environment and end-to-end presentation workflow have not yet been validated from AI_Native_LC. Token estimates remain rough planning ranges."
+  ],
+  "next_actions": [
+    "Fast-forward the approved planning records into main. Then create a separate implementation branch limited to source lock, managed-checkout rules, and environment preflight."
+  ],
+  "takeover": {
+    "occurred": false,
+    "previous_tool": null,
+    "reason": null
+  },
+  "notes": "Formally approved the connection-first Phase 5B-3 whole-engine integration plan and permanent integration-approach decision gate."
+}

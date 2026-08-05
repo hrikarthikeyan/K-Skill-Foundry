@@ -1,5 +1,35 @@
 # Connection-First Decision Record — BrandPresentationAgent_01 (Phase 5B-3)
 
+## Review outcome
+
+**Approved.**
+
+- **Approval date:** 2026-08-05
+- **Approved by:** AI_Native_LC project owner
+- **Selected approach:** Connection-first whole-engine integration.
+- **Restructuring status:** Not approved.
+- **Implementation status:** Not started.
+- **Approved source:** https://git.autodesk.com/consulting/BrandPresentationAgent_01.git
+- **Approved source commit:** `5ed17a3bde60dab4700aa1051f7724cd14abfb87`
+
+This approval covers the plan only. Implementation requires a separate
+governed branch and task. This approval does not authorize restructuring.
+This approval does not approve production promotion. This approval does
+not approve public or external distribution. The permanent
+connection-versus-restructuring gate (`ENGINEERING_RESTRAINT.md`,
+`CLAUDE.md`) applies to any later scope change. A governed decision now
+exists for this PowerPoint integration, so Claude Code should not
+repeatedly ask the same architectural question for this candidate unless
+new evidence materially changes the situation.
+
+**What could reopen the restructuring question:** any of the demonstrated
+reasons already listed in `ENGINEERING_RESTRAINT.md`'s "Refactoring
+rules" (e.g. a verified defect, a portability defect, a security or
+rights risk, a confirmed current requirement for independent reuse of one
+piece) — not a preference for a cleaner architecture on its own.
+
+## Original decision reasoning
+
 - **Current requirement:** Allow Autodesk colleagues and supported AI
   tools to create native, editable, Autodesk-branded PowerPoint
   presentations by invoking the existing BrandPresentationAgent_01

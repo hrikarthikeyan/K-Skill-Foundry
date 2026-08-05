@@ -11,9 +11,9 @@
 - Cross-tool session workflow: Complete after Phase 4
 - Active session: See CURRENT_SESSION.md for live status
 - Latest handoff: See LATEST_HANDOFF.md for the most recent completed session
-- Current phase: Connection-first whole-engine integration planning for
-  BrandPresentationAgent_01. Previous decomposition direction superseded
-  before execution.
+- Current phase: Connection-first whole-engine integration approved for
+  BrandPresentationAgent_01; implementation not started. Previous
+  decomposition direction superseded before execution.
 - Current governance status: System-wide YAGNI and Ponytail engineering
   governance accepted and active (ADR-0006), including a permanent
   connection-first-versus-restructuring decision gate for every future new
@@ -50,8 +50,8 @@ rights, or provenance protections.
 
 ## Next planned activity
 
-Review and approve the connection-first whole-engine integration plan at
-`skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE-ENGINE-INTEGRATION-PLAN.md`
-— see also `governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md` —
-before any integration implementation branch is created. REG-003 and
-REG-007 remain unimplemented.
+Create a dedicated implementation branch for the minimum first connection
+slice: source lock, managed-checkout rules, and environment preflight —
+as its own separately governed task. No launcher or PowerPoint execution
+is approved for that first task, and restructuring remains not approved.
+REG-003 and REG-007 remain unimplemented.
