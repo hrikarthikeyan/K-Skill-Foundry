@@ -5,6 +5,42 @@ authorized by `skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE
 (Approved for governed implementation) and
 `governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md` (Approved).
 
+## Review outcome
+
+**Approved.**
+
+- **Slice status:** Completed and approved for integration into `main`.
+- **Real implementation commit** (verified via Git, confirmed as a valid
+  40-character hexadecimal ID, matching both local and remote
+  `integrate/phase-5b-3-connection-slice-01-preflight`):
+  `9c3439cfddb2e7e47f5ee836246c5b1b1a323dcf`.
+- Source-lock validation: passed (all 15 required fields present; commit
+  format valid; strategy `whole-engine-connection-first`; managed checkout
+  required outside this repository). No credentials, tokens, DAM URLs, DAM
+  identifiers, personal paths, or mutable timestamp fields present.
+- Preflight self-test: passed 13/13.
+- Local preflight (no managed checkout): correctly reports the expected
+  "not installed yet" state (exit 2); creates no directory.
+- Remote-reference check: matched — upstream `main` still points to the
+  approved commit `5ed17a3bde60dab4700aa1051f7724cd14abfb87`.
+- No dependency was added. No BrandPresentationAgent_01 source, DAM
+  reference, asset, or font was copied. No managed checkout was created.
+  No launcher or PowerPoint execution exists.
+- The flaky-test correction found and fixed during implementation (see
+  below) was reviewed and confirmed to be limited entirely to the
+  self-test's own local fixture-building helper (`_build_fake_checkout`,
+  called only from `cmd_self_test`) — it changes no production check
+  logic (`run_checks`, `_check_existing_checkout`,
+  `remote_reference_check`, `cmd_local`, `cmd_remote_check`), and ensures
+  the "wrong commit" fixture always produces a genuinely different commit
+  hash rather than relying on timing.
+- Connection-first remains intact. Restructuring remains unapproved.
+- Candidate status: inventoried. Promotion status: not-approved. REG-003
+  and REG-007 remain unimplemented. Intake branch untouched.
+- **Next governed task:** create and validate the managed-checkout
+  bootstrap as a separate task. That future task must still require
+  explicit approval before cloning or installing anything.
+
 - **Component / files changed:**
   `skill-foundry-central/integrations/brand-presentation-agent/`
   (`source-lock.json`, `MANAGED_CHECKOUT_RULES.md`, `preflight.py`,

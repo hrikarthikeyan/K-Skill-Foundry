@@ -5,11 +5,14 @@
 **Approved for governed implementation.**
 
 **Execution status:** Connection Slice 01 (source lock, managed-checkout
-rules, environment preflight) implemented on branch
-`integrate/phase-5b-3-connection-slice-01-preflight` and awaiting review —
-see `skill-foundry-central/integrations/brand-presentation-agent/` and
+rules, environment preflight) **approved** — commit
+`9c3439cfddb2e7e47f5ee836246c5b1b1a323dcf` — see
+`skill-foundry-central/integrations/brand-presentation-agent/` and
 `governance/reviews/PHASE-5B-3-CONNECTION-SLICE-01-PREFLIGHT.md`. Managed
-checkout, launcher, and PowerPoint execution are not yet implemented.
+checkout, launcher, and PowerPoint execution are not yet implemented. Next
+governed task: create and validate the managed-checkout bootstrap as a
+separate task, which must still require explicit approval before cloning
+or installing anything.
 
 ## Approval note
 

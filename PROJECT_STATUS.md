@@ -1,8 +1,8 @@
 # AI_Native_LC Project Status
 
-Last updated: 2026-08-05 07:04 CEST
+Last updated: 2026-08-05 07:17 CEST
 Current phase: Connection Slice 01 (source lock, managed-checkout rules,
-environment preflight) implemented; awaiting review
+environment preflight) approved and active on main
 Repository health: Healthy — single Git repository, working tree clean, connected to Autodesk Git
 Current branch: main
 Authoritative remote: https://git.autodesk.com/thirumk/AI_Native_LC.git
@@ -23,8 +23,9 @@ approved — see
 `skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE-ENGINE-INTEGRATION-PLAN.md`
 and `governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md` (both
 approved 2026-08-05).
-Connection Slice 01: Source lock, managed-checkout rules, and environment
-preflight implemented and awaiting review — see
+Connection Slice 01: **Approved** — source lock, managed-checkout rules,
+and environment preflight (commit
+`9c3439cfddb2e7e47f5ee836246c5b1b1a323dcf`) — see
 `skill-foundry-central/integrations/brand-presentation-agent/` and
 `governance/reviews/PHASE-5B-3-CONNECTION-SLICE-01-PREFLIGHT.md`.
 Managed checkout: Not created. Launcher: Not created. PowerPoint
@@ -113,7 +114,7 @@ ChatGPT automated repository monitoring is not currently active because the requ
 
 ## Next action
 
-Review Connection Slice 01 (source lock, managed-checkout rules,
-environment preflight) before authorizing the separately governed
-managed-checkout bootstrap task. No launcher or PowerPoint execution is
+Create and validate the managed-checkout bootstrap as a separate,
+governed task. That future task must still require explicit approval
+before cloning or installing anything. No launcher or PowerPoint execution is
 approved yet. REG-003 and REG-007 remain unimplemented.

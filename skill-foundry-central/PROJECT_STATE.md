@@ -8,9 +8,10 @@ Read this before doing any further work here.
   `governance/reviews/PHASE-5B-3-CONNECTION-FIRST-DECISION.md`.
 - **Previous decomposition direction:** Superseded before execution —
   preserved as historical evidence, not deleted.
-- **Current implementation status:** Connection Slice 01 (source lock,
-  managed-checkout rules, environment preflight) implemented and awaiting
-  review — see `skill-foundry-central/integrations/brand-presentation-agent/`
+- **Current implementation status:** Connection Slice 01 **approved** —
+  source lock, managed-checkout rules, environment preflight (commit
+  `9c3439cfddb2e7e47f5ee836246c5b1b1a323dcf`) — see
+  `skill-foundry-central/integrations/brand-presentation-agent/`
   and `governance/reviews/PHASE-5B-3-CONNECTION-SLICE-01-PREFLIGHT.md`.
   Managed checkout: not created. Launcher: not created. PowerPoint
   execution: not performed.
@@ -55,10 +56,11 @@ Read this before doing any further work here.
   (commit `bd57ece02500e998833fe62154db6dbe7aae038e`); self-test
   strengthened from 13 to 19 checks. No mass refactoring performed.
   REG-003: Unimplemented. REG-007: Unimplemented.
-- **Next targeted activity:** Review Connection Slice 01 before
-  authorizing the separately governed managed-checkout bootstrap task. No
-  launcher or PowerPoint execution is approved yet. Restructuring remains
-  not approved.
+- **Next targeted activity:** Create and validate the managed-checkout
+  bootstrap as a separate, governed task, which must still require
+  explicit approval before cloning or installing anything. No launcher or
+  PowerPoint execution is approved yet. Restructuring remains not
+  approved.
 - **Later activity:** Add the thin launcher and run one small end-to-end
   presentation, once the managed checkout exists and is reviewed.
 - **Last sign-off:** Not created yet
