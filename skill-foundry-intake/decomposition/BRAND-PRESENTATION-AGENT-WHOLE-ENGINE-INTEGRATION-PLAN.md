@@ -6,17 +6,24 @@
 
 **Execution status:** Connection Slice 01 (source lock, managed-checkout
 rules, environment preflight) **approved** — commit
-`9c3439cfddb2e7e47f5ee836246c5b1b1a323dcf`. Connection Slice 02 (managed-
-checkout bootstrap) implemented and the exact approved checkout created
-locally, awaiting review — see
+`9c3439cfddb2e7e47f5ee836246c5b1b1a323dcf`. Connection Slice 02
+(managed-checkout bootstrap) **approved** — commit
+`03828a09ee530f452d432b52901ef6148848044c` — see
 `skill-foundry-central/integrations/brand-presentation-agent/` and
 `governance/reviews/PHASE-5B-3-CONNECTION-SLICE-02-BOOTSTRAP.md`. The
 managed checkout exists outside `AI_Native_LC` at the governed default
-path, pinned at `5ed17a3bde60dab4700aa1051f7724cd14abfb87`. Dependencies
-are not installed, no virtual environment exists, upstream code has not
-been executed, and the launcher and PowerPoint generation are not yet
-implemented. Next governed task: review Connection Slice 02 before
-authorizing dependency and runtime preparation.
+path, READY per preflight, pinned at
+`5ed17a3bde60dab4700aa1051f7724cd14abfb87`. Dependencies are not
+installed, no virtual environment exists, upstream code has not been
+executed, and the launcher and PowerPoint generation are not yet
+implemented. Next governed task: inspect and prepare the upstream runtime
+environment and dependencies — without creating the launcher or running
+the presentation workflow — as its own separately governed task that must
+separately review `requirements.txt`, the required Python version,
+system tools, package licenses, installation location,
+virtual-environment strategy, exact installation commands, risks, and an
+effort estimate. Nothing may be installed during that review step
+itself.
 
 ## Approval note
 

@@ -7,6 +7,49 @@ authorized by `skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE
 building on the approved Connection Slice 01
 (`governance/reviews/PHASE-5B-3-CONNECTION-SLICE-01-PREFLIGHT.md`).
 
+## Review outcome
+
+**Approved.**
+
+- **Slice status:** Completed and approved for integration into `main`.
+- **Real implementation commit** (verified via Git, confirmed as a valid
+  40-character hexadecimal ID, matching both local and remote
+  `integrate/phase-5b-3-connection-slice-02-bootstrap`):
+  `03828a09ee530f452d432b52901ef6148848044c`.
+- Bootstrap explicit-approval behavior: verified — refuses to clone and
+  creates nothing without `--approve-clone`.
+- Bootstrap self-test: passed **17/17** (independently recounted during
+  this review; the earlier report's "16/16" was a miscount, not a
+  truncation — corrected here).
+- Preflight self-test: passed 13/13 (unaffected).
+- Managed checkout: **READY** per preflight. Origin matches the source
+  lock exactly. HEAD matches the pinned commit
+  `5ed17a3bde60dab4700aa1051f7724cd14abfb87` exactly. Checkout is detached
+  and clean. Remote-reference check: MATCH (no upstream drift).
+- No dependency was added or installed. No virtual environment was
+  created. No upstream code or test was executed. No source was copied
+  into `AI_Native_LC`. No launcher or PowerPoint exists.
+- The two self-test corrections were reviewed. One nuance worth recording
+  precisely: the placeholder-path correction fixed `pre_clone_checks()`,
+  which is *shared* production/self-test validation logic (not a
+  test-only fixture) — but it was found and fixed during this same
+  implementation session, **before** the one authorized real clone ran,
+  so the actual managed checkout was built using the corrected code. The
+  second correction (the `ast`-based subprocess-executable check) is
+  genuinely self-test-only. Neither correction weakens bootstrap safety,
+  changes the already-observed successful clone behavior, or introduces
+  a dependency or broader refactor.
+- Connection-first remains intact. Restructuring remains unapproved.
+- Candidate status: inventoried. Promotion status: not-approved. REG-003
+  and REG-007 remain unimplemented. Intake branch untouched.
+- **Next governed task:** inspect and prepare the upstream runtime
+  environment and dependencies — without creating the launcher or running
+  the presentation workflow. That task must separately review
+  `requirements.txt`, the required Python version, system tools, package
+  licenses, installation location, virtual-environment strategy, exact
+  installation commands, risks, and an estimated Sonnet High effort and
+  session count. Nothing may be installed during that review step itself.
+
 - **Component / files changed:**
   `skill-foundry-central/integrations/brand-presentation-agent/bootstrap_managed_checkout.py`
   (with embedded `--self-test`, matching the Slice 01 convention).
@@ -61,7 +104,7 @@ building on the approved Connection Slice 01
 
 - **Tests executed:** `python3 -m py_compile` on `bootstrap_managed_checkout.py`
   and `preflight.py`; `bootstrap_managed_checkout.py --help`;
-  `bootstrap_managed_checkout.py --self-test` (16/16 PASS, confirmed
+  `bootstrap_managed_checkout.py --self-test` (17/17 PASS, confirmed
   stable across 10 consecutive runs); `preflight.py --self-test` (13/13
   PASS, unaffected); the real, authorized clone
   (`--approve-clone` against the governed default path) — succeeded,

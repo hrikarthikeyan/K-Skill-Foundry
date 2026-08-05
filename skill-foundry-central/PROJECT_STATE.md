@@ -10,12 +10,12 @@ Read this before doing any further work here.
   preserved as historical evidence, not deleted.
 - **Current implementation status:** Connection Slice 01 **approved**
   (commit `9c3439cfddb2e7e47f5ee836246c5b1b1a323dcf`). Connection Slice 02
-  (managed-checkout bootstrap) implemented and the exact approved
-  checkout created locally, awaiting review — see
+  **approved** (commit `03828a09ee530f452d432b52901ef6148848044c`) — see
   `skill-foundry-central/integrations/brand-presentation-agent/`
   and `governance/reviews/PHASE-5B-3-CONNECTION-SLICE-02-BOOTSTRAP.md`.
   Managed checkout: created outside AI_Native_LC at the governed default
-  path, pinned at `5ed17a3bde60dab4700aa1051f7724cd14abfb87`.
+  path, READY per preflight, pinned at
+  `5ed17a3bde60dab4700aa1051f7724cd14abfb87`.
   Dependencies: not installed. Virtual environment: not created. Upstream
   execution: not performed. Launcher: not created. PowerPoint execution:
   not performed.
@@ -60,11 +60,15 @@ Read this before doing any further work here.
   (commit `bd57ece02500e998833fe62154db6dbe7aae038e`); self-test
   strengthened from 13 to 19 checks. No mass refactoring performed.
   REG-003: Unimplemented. REG-007: Unimplemented.
-- **Next targeted activity:** Review Connection Slice 02 before
-  authorizing dependency and runtime preparation. No launcher or
-  PowerPoint execution is approved yet. Restructuring remains not
-  approved.
-- **Later activity:** Prepare the runtime environment (dependency
-  installation under its own separate governed review) and add the thin
-  launcher, once Slice 02 is reviewed.
+- **Next targeted activity:** Inspect and prepare the upstream runtime
+  environment and dependencies — without creating the launcher or running
+  the presentation workflow — as its own separately governed task, which
+  must separately review `requirements.txt`, the required Python version,
+  system tools, package licenses, installation location,
+  virtual-environment strategy, exact installation commands, risks, and
+  an effort estimate. Nothing may be installed during that review step
+  itself. No launcher or PowerPoint execution is approved yet.
+  Restructuring remains not approved.
+- **Later activity:** Add the thin launcher and run one small end-to-end
+  presentation, once the runtime environment is reviewed and approved.
 - **Last sign-off:** Not created yet

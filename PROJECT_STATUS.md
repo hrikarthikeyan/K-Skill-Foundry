@@ -1,8 +1,8 @@
 # AI_Native_LC Project Status
 
-Last updated: 2026-08-05 07:38 CEST
-Current phase: Connection Slice 02 (managed-checkout bootstrap) implemented;
-the approved checkout has been created locally, awaiting review
+Last updated: 2026-08-05 07:53 CEST
+Current phase: Connection Slice 02 (managed-checkout bootstrap) approved
+and active on main
 Repository health: Healthy — single Git repository, working tree clean, connected to Autodesk Git
 Current branch: main
 Authoritative remote: https://git.autodesk.com/thirumk/AI_Native_LC.git
@@ -26,12 +26,12 @@ approved 2026-08-05).
 Connection Slice 01: **Approved** — source lock, managed-checkout rules,
 and environment preflight (commit
 `9c3439cfddb2e7e47f5ee836246c5b1b1a323dcf`).
-Connection Slice 02: Managed-checkout bootstrap implemented and the exact
-approved checkout created locally, awaiting review — see
+Connection Slice 02: **Approved** — managed-checkout bootstrap (commit
+`03828a09ee530f452d432b52901ef6148848044c`) — see
 `skill-foundry-central/integrations/brand-presentation-agent/` and
 `governance/reviews/PHASE-5B-3-CONNECTION-SLICE-02-BOOTSTRAP.md`.
 Managed checkout: Created outside AI_Native_LC at the governed default
-path. Pinned commit: `5ed17a3bde60dab4700aa1051f7724cd14abfb87`.
+path, READY per preflight. Pinned commit: `5ed17a3bde60dab4700aa1051f7724cd14abfb87`.
 Dependencies: Not installed. Virtual environment: Not created. Upstream
 execution: Not performed. Launcher: Not created. PowerPoint generation:
 Not performed.
@@ -119,6 +119,12 @@ ChatGPT automated repository monitoring is not currently active because the requ
 
 ## Next action
 
-Review Connection Slice 02 before authorizing dependency and runtime
-preparation. No launcher or PowerPoint execution is approved yet. REG-003
+Inspect and prepare the upstream runtime environment and dependencies —
+without creating the launcher or running the presentation workflow — as
+its own separately governed task, which must separately review
+requirements.txt, the required Python version, system tools, package
+licenses, installation location, virtual-environment strategy, exact
+installation commands, risks, and an effort estimate. Nothing may be
+installed during that review step itself. No launcher or PowerPoint
+execution is approved yet. REG-003
 and REG-007 remain unimplemented.
