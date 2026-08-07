@@ -54,7 +54,7 @@ def here():
 
 
 def find_repo_root():
-    # skill-foundry-central/integrations/<name>/preflight.py -> repo root
+    # .cursor/skills/brand-presentation/preflight.py -> repo root
     return here().parents[2]
 
 

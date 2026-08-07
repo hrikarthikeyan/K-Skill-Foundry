@@ -8,7 +8,7 @@
 set -eu
 
 SKILL_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
-REPO_ROOT=$(CDPATH= cd -- "$SKILL_DIR/../../../.." && pwd)
+REPO_ROOT=$(CDPATH= cd -- "$SKILL_DIR/../../.." && pwd)
 
 exec python3 "$REPO_ROOT/scripts/project_start.py" \
     --manifest "$SKILL_DIR/prerequisites.json" \

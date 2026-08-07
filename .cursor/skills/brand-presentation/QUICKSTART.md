@@ -19,7 +19,7 @@ it up.
 Someone with access to a terminal runs this once per computer:
 
 ```bash
-sh skill-foundry-central/integrations/brand-presentation-agent/skill/setup.sh
+sh .cursor/skills/brand-presentation/setup.sh
 ```
 
 - If it prints `PASS` or `WARNING` → you're ready, skip to "Ask for a deck" below.
@@ -54,7 +54,7 @@ the AI tool handles that. The commands are here for reference/troubleshooting.
 ### Reference: the underlying command
 
 ```bash
-python3 skill-foundry-central/integrations/brand-presentation-agent/skill/generate_presentation.py \
+python3 .cursor/skills/brand-presentation/generate_presentation.py \
     generate <deck.json> -o <output.pptx> --qa
 ```
 

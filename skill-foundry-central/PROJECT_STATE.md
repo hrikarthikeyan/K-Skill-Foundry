@@ -11,19 +11,19 @@ Read this before doing any further work here.
 - **Current implementation status:** Connection Slice 01 **approved**
   (commit `9c3439cfddb2e7e47f5ee836246c5b1b1a323dcf`). Connection Slice 02
   **approved** (commit `03828a09ee530f452d432b52901ef6148848044c`) — see
-  `skill-foundry-central/integrations/brand-presentation-agent/`
+  `.cursor/skills/brand-presentation/`
   and `governance/reviews/PHASE-5B-3-CONNECTION-SLICE-02-BOOTSTRAP.md`.
   Managed checkout: exists, pinned, detached, clean, and unchanged,
   outside AI_Native_LC at the governed default path, at
   `5ed17a3bde60dab4700aa1051f7724cd14abfb87`. Runtime and dependency
   plan: **approved as a planning record** (commit
   `1ec0e2156410718a9b8904b1c167bbf28bbd65a3`) — see
-  `skill-foundry-central/integrations/brand-presentation-agent/RUNTIME_AND_DEPENDENCY_PLAN.md`
+  `.cursor/skills/brand-presentation/RUNTIME_AND_DEPENDENCY_PLAN.md`
   and `governance/reviews/PHASE-5B-3-RUNTIME-DEPENDENCY-PREPARATION.md`.
   License and Python decision packet: **approved as an evidence and
   technical-decision record** (commit
   `1cd0ebcda112848b2db07299b4d5b71b365860df`) — see
-  `skill-foundry-central/integrations/brand-presentation-agent/LICENSE_AND_PYTHON_DECISION.md`
+  `.cursor/skills/brand-presentation/LICENSE_AND_PYTHON_DECISION.md`
   and
   `governance/reviews/PHASE-5B-3-PACKAGE-LICENSE-AND-PYTHON-DECISION.md`.
   Python technical selection: **3.13 approved** (not 3.12 — already in

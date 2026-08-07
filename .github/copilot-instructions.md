@@ -36,10 +36,15 @@ protections.
 
 ## Available skills
 
+Skills live under `.cursor/skills/<name>/SKILL.md` (Cursor's native
+project-skill convention; see `.cursor/skills/README.md` for the full index).
+Copilot does not read that location automatically, so the operating
+instructions for each skill are included directly below.
+
 - Brand Presentation (`brand-presentation`) — PowerPoint generation. See
-  `skill-foundry-central/integrations/brand-presentation-agent/skill/SKILL.md`.
+  `.cursor/skills/brand-presentation/SKILL.md`.
 - AI-Native Lead Consultant (`ai-native-lead-consultant`) — see below and
-  `skill-foundry-central/integrations/ai-native-lead-consultant/skill/SKILL.md`.
+  `.cursor/skills/ai-native-lead-consultant/SKILL.md`.
 
 ## AI-Native Lead Consultant Instructions
 

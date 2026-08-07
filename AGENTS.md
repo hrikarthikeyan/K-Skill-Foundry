@@ -62,19 +62,23 @@ rules in every session.
 
 ## Available skills
 
+Skills for this repository live under `.cursor/skills/<name>/SKILL.md`,
+following Cursor's native project-skill convention (Cursor discovers them
+there automatically; this section exists for other agents that do not). See
+`.cursor/skills/README.md` for the full index.
+
 - Brand Presentation (`brand-presentation`) — PowerPoint generation. When a
   user asks to create a PowerPoint, generate an Autodesk-branded
   presentation, convert content into slides, create an editable PPTX,
   revise a generated presentation, or validate a presentation, read and
-  follow
-  `skill-foundry-central/integrations/brand-presentation-agent/skill/SKILL.md`.
+  follow `.cursor/skills/brand-presentation/SKILL.md`.
 - AI-Native Lead Consultant (`ai-native-lead-consultant`) — customer
   transformation, discovery, architecture, value, and consulting-continuity
   work. When a user asks for customer research, discovery, workshop or
   meeting analysis, transformation strategy, solution architecture,
   opportunity shaping, value definition, delivery leadership, executive
   narratives, or roadmaps, read and follow
-  `skill-foundry-central/integrations/ai-native-lead-consultant/skill/SKILL.md`.
+  `.cursor/skills/ai-native-lead-consultant/SKILL.md`.
   See `docs/AI_NATIVE_LEAD_CONSULTANT_ONBOARDING.md` for how this fits with
   the rest of AI_Native_LC.
 

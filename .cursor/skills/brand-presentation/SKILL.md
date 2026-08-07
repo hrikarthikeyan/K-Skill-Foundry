@@ -1,8 +1,19 @@
+---
+name: brand-presentation
+description: >
+  Generates an editable, Autodesk-branded PowerPoint by invoking the existing,
+  whole, unmodified BrandPresentationAgent_01 engine (managed checkout,
+  pinned commit -- see `source-lock.json`). Use when a user asks to create a
+  PowerPoint, generate an Autodesk-branded presentation, convert content into
+  slides, create an editable PPTX, revise a generated presentation, or
+  validate a presentation.
+---
+
 # brand-presentation
 
 Reusable AI_Native_LC skill: generate an editable, Autodesk-branded
 PowerPoint by invoking the existing, whole, unmodified BrandPresentationAgent_01
-engine (managed checkout, pinned commit — see `../source-lock.json`).
+engine (managed checkout, pinned commit — see `source-lock.json`).
 
 Trigger this skill when a user asks to:
 
@@ -64,7 +75,7 @@ pinned dependencies are installed and import-verified (see
 `prerequisites.json`'s `installation_approval.project_package_approval_reference`
 for the recorded project-owner approval covering `pymupdf` and `svglib` —
 informal, not a formal Autodesk Legal disposition; see
-`../LICENSE_AND_PYTHON_DECISION.md` for the underlying evidence record). A
+`LICENSE_AND_PYTHON_DECISION.md` for the underlying evidence record). A
 real 5-slide pilot deck has been generated end-to-end and verified to open
 in Microsoft PowerPoint, fully editable, with no corruption warning.
 
@@ -79,7 +90,7 @@ exists at `scripts/project-start.ps1` (repo root) and works the same way
 against this skill's manifest:
 
 ```powershell
-powershell -File ..\..\..\..\scripts\project-start.ps1 --manifest prerequisites.json
+powershell -File ..\..\..\scripts\project-start.ps1 --manifest prerequisites.json
 ```
 
 This has not been run on a real Windows machine and requires one

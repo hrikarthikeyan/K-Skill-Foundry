@@ -4,7 +4,7 @@ Plain-language guide to the `ai-native-lead-consultant` capability: what it
 is, how it works across tools, and how to start using it on a real customer
 engagement.
 
-Canonical skill: `skill-foundry-central/integrations/ai-native-lead-consultant/skill/SKILL.md`
+Canonical skill: `.cursor/skills/ai-native-lead-consultant/SKILL.md`
 (read this for the full operating model — this document only explains how to
 use it, it does not repeat or replace it).
 
@@ -52,7 +52,7 @@ index, customer/project/business context, stakeholders, evidence and
 insights, decisions, risks/assumptions/issues, actions and open questions, a
 value framework, architecture and operating model, a roadmap, and
 `meetings/`, `workshops/`, `sources/`, and `deliverables/` directories. See
-`skill-foundry-central/integrations/ai-native-lead-consultant/skill/references/engagement-memory.md`
+`.cursor/skills/ai-native-lead-consultant/references/engagement-memory.md`
 for the full structure and the read/write-back rules.
 
 Before substantive work, the assistant is expected to read the relevant
@@ -75,10 +75,12 @@ AI_Native_LC session/governance instructions with a compact "AI-Native Lead
 Consultant Instructions" section, so Copilot picks up both automatically —
 no separate installation step is needed inside this repository.
 
-Cursor works the same way through `.cursor/rules/ai-native-lead-consultant.mdc`,
-and Claude Code and other repository agents pick up a short discovery pointer
-already added to the root `CLAUDE.md` and `AGENTS.md` files, which tell the
-tool to read the full canonical `SKILL.md` when relevant work comes up.
+Cursor discovers the skill natively from `.cursor/skills/ai-native-lead-consultant/SKILL.md`
+(no separate rule file needed — this is Cursor's own project-skill
+convention; see `.cursor/skills/README.md`). Claude Code and other
+repository agents pick up a short discovery pointer already added to the
+root `CLAUDE.md` and `AGENTS.md` files, which tell the tool to read the same
+`SKILL.md` when relevant work comes up.
 
 ## 6. Initializing a customer engagement
 
@@ -88,7 +90,7 @@ Section 9):
 
 ```bash
 python3 \
-  skill-foundry-central/integrations/ai-native-lead-consultant/skill/scripts/init_engagement_workspace.py \
+  .cursor/skills/ai-native-lead-consultant/scripts/init_engagement_workspace.py \
   --root /path/to/engagements \
   --customer "Customer Name" \
   --initiative "Initiative Name"
@@ -123,7 +125,7 @@ The Lead Consultant capability produces analysis and narrative content
 render slides itself. When a deliverable needs to become a real, editable
 PowerPoint, hand the resulting narrative content to the
 `brand-presentation` skill (see
-`skill-foundry-central/integrations/brand-presentation-agent/skill/SKILL.md`)
+`.cursor/skills/brand-presentation/SKILL.md`)
 as its outline or brief input. The engagement workspace's `deliverables/`
 directory is a reasonable place to keep a record of what was produced and
 when, alongside the generated `.pptx` (or other artifact) itself.

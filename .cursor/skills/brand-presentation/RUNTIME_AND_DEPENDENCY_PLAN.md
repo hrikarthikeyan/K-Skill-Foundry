@@ -49,7 +49,7 @@ executed.
 A dedicated follow-up review has completed the factual license
 evidence-gathering and Python-runtime comparison this plan calls for —
 see
-`skill-foundry-central/integrations/brand-presentation-agent/LICENSE_AND_PYTHON_DECISION.md`
+`.cursor/skills/brand-presentation/LICENSE_AND_PYTHON_DECISION.md`
 and
 `governance/reviews/PHASE-5B-3-PACKAGE-LICENSE-AND-PYTHON-DECISION.md`.
 

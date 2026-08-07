@@ -31,18 +31,13 @@
   "informational_checks": [
     {
       "name": "Canonical skill (SKILL.md) exists",
-      "path": "skill-foundry-central/integrations/ai-native-lead-consultant/skill/SKILL.md",
-      "description": "the canonical skill has not been copied into skill-foundry-central yet"
+      "path": ".cursor/skills/ai-native-lead-consultant/SKILL.md",
+      "description": "the skill has not been placed under .cursor/skills/ yet; Cursor discovers it natively from this path"
     },
     {
       "name": "GitHub Copilot adapter exists",
       "path": ".github/copilot-instructions.md",
       "description": "the Copilot instructions file has not been created yet"
-    },
-    {
-      "name": "Cursor rule adapter exists",
-      "path": ".cursor/rules/ai-native-lead-consultant.mdc",
-      "description": "the Cursor project rule has not been copied yet"
     }
   ]
 }

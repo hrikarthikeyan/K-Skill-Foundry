@@ -17,7 +17,7 @@ import sys
 from pathlib import Path
 
 SKILL_DIR = Path(__file__).resolve().parent
-REPO_ROOT = SKILL_DIR.parents[3]
+REPO_ROOT = SKILL_DIR.parents[2]  # .cursor/skills/brand-presentation -> repo root
 
 SOURCE_CHECKOUT = Path.home() / ".ai-native-lc" / "managed-sources" / "brand-presentation-agent"
 ENV_DIR = Path.home() / ".ai-native-lc" / "managed-envs" / "brand-presentation-agent-5ed17a3b"
@@ -70,7 +70,7 @@ def print_setup_required():
     print("  A verbal internal-use statement exists (an all-hands mention that")
     print("  teams could use this internally) but is recorded only as informal")
     print("  context here, not a formal Autodesk Legal disposition. See")
-    print("  skill-foundry-central/integrations/brand-presentation-agent/LICENSE_AND_PYTHON_DECISION.md")
+    print("  .cursor/skills/brand-presentation/LICENSE_AND_PYTHON_DECISION.md")
 
 
 def cmd_check():

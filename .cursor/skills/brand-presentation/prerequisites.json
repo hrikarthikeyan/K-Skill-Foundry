@@ -72,7 +72,7 @@
   "manual_checks": [
     {
       "name": "License disposition note",
-      "description": "pymupdf (AGPL-3.0/commercial) and svglib (LGPL-3.0-or-later): project-owner written confirmation recorded 2026-08-05 (see installation_approval.project_package_approval_reference) that existing approval covers controlled Autodesk-internal AI_Native_LC use for 2026. See ../LICENSE_AND_PYTHON_DECISION.md for the underlying evidence record."
+      "description": "pymupdf (AGPL-3.0/commercial) and svglib (LGPL-3.0-or-later): project-owner written confirmation recorded 2026-08-05 (see installation_approval.project_package_approval_reference) that existing approval covers controlled Autodesk-internal AI_Native_LC use for 2026. See LICENSE_AND_PYTHON_DECISION.md for the underlying evidence record."
     }
   ]
 }
