@@ -29,6 +29,7 @@ MANIFEST_RELATIVE_PATH = Path(".project-start") / "prerequisites.json"
 
 MANAGED_SOURCES_ROOT = Path.home() / ".ai-native-lc" / "managed-sources"
 MANAGED_ENVS_ROOT = Path.home() / ".ai-native-lc" / "managed-envs"
+MANAGED_ASSETS_ROOT = Path.home() / ".ai-native-lc" / "assets"
 REPORTS_ROOT = Path.home() / ".ai-native-lc" / "reports"
 
 COMMIT_PATTERN = re.compile(r"^[0-9a-f]{40}$")
@@ -285,6 +286,20 @@ def check_path_writable(path):
         return False, str(exc)
 
 
+def check_local_asset(entry):
+    path = Path(entry["path"]).expanduser()
+    min_size = int(entry.get("min_size_bytes") or 0)
+    if not path.is_file():
+        return "BLOCKED", "not installed at %s" % path, "Run the install step shown in the project-start plan."
+    try:
+        size = path.stat().st_size
+    except OSError as exc:
+        return "BLOCKED", str(exc), "Verify permissions at the governed asset path."
+    if min_size and size < min_size:
+        return "BLOCKED", "file size %d bytes is below minimum %d" % (size, min_size), "Re-install from a valid .potx source."
+    return "PASS", "%s (%d bytes)" % (path, size), ""
+
+
 def git_in(path, args, timeout=15):
     return run_command(["git", "-C", str(path)] + args, timeout=timeout)
 
@@ -406,6 +421,7 @@ def run_all_checks(manifest, manifest_path):
     for label, path in (
         ("Managed sources location is writable", MANAGED_SOURCES_ROOT),
         ("Managed environments location is writable", MANAGED_ENVS_ROOT),
+        ("Managed assets location is writable", MANAGED_ASSETS_ROOT),
         ("Reports location is writable", REPORTS_ROOT),
     ):
         ok, detail = check_path_writable(path)
@@ -461,6 +477,17 @@ def run_all_checks(manifest, manifest_path):
                 "no interpreter satisfies >= %s%s" % (entry.get("min_version", "?"), (", < %s" % entry.get("max_version")) if max_v else ""),
                 "Run --install --approve-install to acquire it via an approved method.",
             )
+
+    # --- Governed local assets (for example the corporate PPT template) ---
+    for entry in manifest.get("required_local_assets", []):
+        status, detail, next_action = check_local_asset(entry)
+        add(
+            "local_assets",
+            "Local asset '%s' is ready" % entry["name"],
+            status,
+            detail,
+            next_action,
+        )
 
     # --- Managed sources ---
     for entry in manifest.get("managed_sources", []):
@@ -649,9 +676,23 @@ def build_plan(manifest, results):
             methods = manifest.get("installation_methods", {}).get("python", {}).get(detect_os(), [])
             plan.append({"action": "install_python", "min_version": min_v, "candidate_methods": methods})
 
-    for label, path in (("managed_sources_root", MANAGED_SOURCES_ROOT), ("managed_envs_root", MANAGED_ENVS_ROOT), ("reports_root", REPORTS_ROOT)):
+    for label, path in (("managed_sources_root", MANAGED_SOURCES_ROOT), ("managed_envs_root", MANAGED_ENVS_ROOT), ("managed_assets_root", MANAGED_ASSETS_ROOT), ("reports_root", REPORTS_ROOT)):
         if not path.exists():
             plan.append({"action": "create_directory", "path": str(path)})
+
+    for entry in manifest.get("required_local_assets", []):
+        ready = any(
+            n == ("Local asset '%s' is ready" % entry["name"]) and s == "PASS"
+            for _, n, s, _, _ in results
+        )
+        if not ready and entry.get("install_script"):
+            plan.append(
+                {
+                    "action": "install_local_asset",
+                    "name": entry["name"],
+                    "install_script": entry["install_script"],
+                }
+            )
 
     for entry in manifest.get("managed_environments", []):
         env_ready = any(n == ("Managed environment '%s' is ready" % entry["name"]) and s == "PASS" for _, n, s, _, _ in results)
@@ -682,6 +723,8 @@ def print_plan(plan):
             print("  %d. Create directory: %s" % (i, step["path"]))
         elif action == "create_environment":
             print("  %d. Create isolated environment '%s' at %s" % (i, step["name"], step["path"]))
+        elif action == "install_local_asset":
+            print("  %d. Install local asset '%s' via %s --approve-copy" % (i, step["name"], step["install_script"]))
         elif action == "install_dependencies":
             print("  %d. Install %d pinned direct dependencies (approval reference: %s)" % (i, step["count"], step["approval_reference"]))
         elif action == "blocked":
@@ -726,6 +769,13 @@ def cmd_install(manifest, manifest_path, approve, install_method):
             ok = _create_environment(step, project_root)
             if not ok:
                 print("[STOP] Environment creation failed.")
+                return EXIT_BLOCKED
+
+        elif action == "install_local_asset":
+            project_root = manifest_path.parent.parent if manifest_path.parent.name == ".project-start" else manifest_path.parent
+            ok = _install_local_asset(step, project_root)
+            if not ok:
+                print("[STOP] Local asset installation did not complete.")
                 return EXIT_BLOCKED
 
         elif action == "install_dependencies":
@@ -790,6 +840,26 @@ def _create_environment(step, project_root):
         print("[FAIL] %s" % (err or out))
         return False
     print("[DONE] Created environment at %s using %s" % (target, path))
+    return True
+
+
+def _install_local_asset(step, repo_root):
+    script_rel = step.get("install_script", "")
+    if not script_rel or ".." in Path(script_rel).parts:
+        print("[STOP] Invalid install_script for local asset.")
+        return False
+    script = (repo_root / script_rel).resolve()
+    if not script.is_file() or not is_inside(script, repo_root.resolve()):
+        print("[STOP] Install script not found or outside repository: %s" % script_rel)
+        return False
+    code, out, err = run_command([sys.executable, str(script), "--approve-copy"], timeout=120)
+    if out.strip():
+        print(out.strip())
+    if err.strip():
+        print(err.strip())
+    if code != 0:
+        return False
+    print("[DONE] Installed local asset '%s'" % step.get("name", ""))
     return True
 
 

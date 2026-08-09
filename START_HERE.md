@@ -33,6 +33,9 @@
 - TRACKED_REPOSITORIES.md - repositories being followed
 - PROJECT_STATUS.md - current overall project state
 - WORKSPACE.md - explanation of the repository model
+- docs/GETTING_STARTED.md - simple folder map and how to start using the project
+- .project-start/prerequisites.json - new-machine workspace onboarding manifest
+- .cursor/rules/new-laptop-setup.mdc - mandatory new-laptop project-start rule
 - CLAUDE.md - operating rules for Claude Code
 - AGENTS.md - shared instructions for Cursor and other AI coding tools
 - skill-foundry-central/PROJECT_STATE.md - state of approved central components

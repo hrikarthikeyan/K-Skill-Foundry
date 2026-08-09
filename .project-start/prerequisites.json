@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "project_id": "ai-native-lc-workspace",
+  "project_name": "AI_Native_LC workspace (new machine onboarding)",
+  "supported_operating_systems": ["macos", "windows", "linux"],
+  "minimum_disk_space_gb": 1,
+  "required_tools": [
+    {
+      "name": "git",
+      "required": true,
+      "detect": {"type": "command_exists", "command": ["git"]},
+      "purpose": "clone, status, and session handoff"
+    }
+  ],
+  "required_runtimes": [
+    {
+      "name": "python",
+      "required": true,
+      "min_version": "3.9",
+      "detect": {"type": "python_interpreter"}
+    }
+  ],
+  "required_local_assets": [
+    {
+      "name": "Autodesk 2025 corporate PPT template",
+      "path": "~/.ai-native-lc/assets/corporate-ppt/2025-PPT-Template.potx",
+      "min_size_bytes": 1000000,
+      "install_script": "scripts/install_corporate_ppt_template.py",
+      "purpose": "on-brand, editable PowerPoint generation using the official 2025 template slide library"
+    }
+  ],
+  "managed_sources": [],
+  "managed_environments": [],
+  "direct_dependencies": [],
+  "required_environment_variable_names": [],
+  "optional_tools": [],
+  "installation_approval": {
+    "user_may_install_software": true,
+    "project_package_approval_reference": "Workspace onboarding: copying the locally obtained Autodesk corporate PPT template into ~/.ai-native-lc/assets/ is authorized for AI_Native_LC use."
+  },
+  "manual_checks": [
+    {
+      "name": "Corporate template acquisition",
+      "description": "If no local copy is found, download 2025-PPT-Template.potx from Autodesk brand resources (or copy from an approved internal share), then run: python scripts/install_corporate_ppt_template.py --approve-copy"
+    },
+    {
+      "name": "Skill-specific setup",
+      "description": "After workspace onboarding passes, run each skill's own prerequisites check (for example brand-presentation) before generating presentations."
+    }
+  ]
+}

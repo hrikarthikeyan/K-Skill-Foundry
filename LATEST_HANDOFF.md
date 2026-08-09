@@ -1,49 +1,99 @@
-# Handoff — 20260805-090127-claude-code
+# Handoff — 20260809-123949-cursor
+
+_Note: this session took over from claude-code. Reason: Project owner requested sign-off from Cursor; prior claude-code session was stale from 2026-08-05._
 
 ## Session identity
 
-- Tool: claude-code
-- Session ID: 20260805-090127-claude-code
-- Started: 2026-08-05T09:01:27+02:00
-- Ended: 2026-08-05T09:05:56+02:00
+- Tool: cursor
+- Session ID: 20260809-123949-cursor
+- Started: 2026-08-09T12:39:49+02:00
+- Ended: 2026-08-09T12:43:21+02:00
 
 ## Objective
 
-Approve the Phase 5B-3 license and Python decision packet, select Python 3.13 technically, preserve all installation blockers, and fast-forward the approved records into main.
+Windows pilot, Python 3.14 operational range, corporate PPT template new-laptop dependency, and customer pitch deck preparation.
 
 ## Completed work
 
-- Verified the direct-package evidence, preserved the open PyMuPDF and svglib dispositions, approved Python 3.13 as the future technical runtime, approved the isolated-environment path convention, and updated project status.
+- Verified Git connectivity to origin/main
+- added PowerShell wrappers for sign-in sign-off session-status and project-start
+- fixed session_manager and project_start for Windows
+- recorded ADR-0007 and governance review
+- pushed commit 49cadc5
+- installed corporate PPT template to governed local path
+- added .project-start prerequisites install script new-laptop-setup rule and project_start local-asset checks
+- created 5-slide wastewater pitch in deliverables/.
 
 ## Files changed
 
+- .cursor/rules/engineering-restraint.mdc
+- .cursor/skills/README.md
+- .cursor/skills/ai-native-lead-consultant/README.md
+- .cursor/skills/ai-native-lead-consultant/SKILL.md
+- .cursor/skills/ai-native-lead-consultant/agents/openai.yaml
+- .cursor/skills/ai-native-lead-consultant/assets/AGENTS.md
+- .cursor/skills/ai-native-lead-consultant/assets/CLAUDE.md
+- .cursor/skills/ai-native-lead-consultant/assets/ai-native-lead-consultant.mdc
+- .cursor/skills/ai-native-lead-consultant/assets/copilot-instructions.md
+- .cursor/skills/ai-native-lead-consultant/assets/icon.svg
+- .cursor/skills/ai-native-lead-consultant/prerequisites.json
+- .cursor/skills/ai-native-lead-consultant/references/capability-model.md
+- .cursor/skills/ai-native-lead-consultant/references/engagement-memory.md
+- .cursor/skills/ai-native-lead-consultant/references/operating-model.md
+- .cursor/skills/ai-native-lead-consultant/references/output-patterns.md
+- .cursor/skills/ai-native-lead-consultant/references/platform-guidance.md
+- .cursor/skills/ai-native-lead-consultant/references/workflows.md
+- .cursor/skills/ai-native-lead-consultant/scripts/init_engagement_workspace.py
+- .cursor/skills/brand-presentation/INTEGRATION_NOTES.md
+- .cursor/skills/brand-presentation/LICENSE_AND_PYTHON_DECISION.md
+- .cursor/skills/brand-presentation/MANAGED_CHECKOUT_RULES.md
+- .cursor/skills/brand-presentation/RUNTIME_AND_DEPENDENCY_PLAN.md
+- .cursor/skills/brand-presentation/SKILL.md
+- .cursor/skills/brand-presentation/bootstrap_managed_checkout.py
+- .cursor/skills/brand-presentation/example-brief.json
+- .cursor/skills/brand-presentation/preflight.py
+- .cursor/skills/brand-presentation/source-lock.json
+- .github/copilot-instructions.md
+- AGENTS.md
+- CLAUDE.md
 - CURRENT_SESSION.md
-- PROJECT_STATUS.md
-- governance/reviews/PHASE-5B-3-PACKAGE-LICENSE-AND-PYTHON-DECISION.md
+- SESSION_PROTOCOL.md
+- START_HERE.md
+- WORKSPACE.md
+- docs/AI_NATIVE_LEAD_CONSULTANT_ONBOARDING.md
+- scripts/check_engineering_restraint.py
+- scripts/project_start.py
 - sessions/current-session.json
-- skill-foundry-central/PROJECT_STATE.md
-- skill-foundry-central/integrations/brand-presentation-agent/LICENSE_AND_PYTHON_DECISION.md
-- skill-foundry-central/integrations/brand-presentation-agent/README.md
-- skill-foundry-central/integrations/brand-presentation-agent/RUNTIME_AND_DEPENDENCY_PLAN.md
-- skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE-ENGINE-INTEGRATION-PLAN.md
+- .cursor/rules/new-laptop-setup.mdc
+- .project-start/
+- deliverables/
+- docs/GETTING_STARTED.md
+- scripts/install_corporate_ppt_template.py
 
 ## Decisions
 
-- Python 3.13 is technically selected. No Python acquisition, environment creation, dependency installation, legal disposition, upstream execution, launcher development, or production promotion is authorized.
+- Repo tooling supports Python 3.13-3.14.x
+- pinned brand-presentation stack still requires Python 3.13 on Windows due to pymupdf cp314 wheel gap
+- corporate PPT template is a governed local asset not stored in Git
+- wastewater deck used python-pptx fallback not official corporate-ppt engine.
 
 ## Tests run
 
-- git status/diff/diff --check (clean)
-- git rev-parse and git ls-remote for review branch, main, and intake branch (all matched expected, review-branch commit verified as valid 40-char hex)
-- managed-checkout read-only re-verification (origin, HEAD, status, no venv/pycache/node_modules/egg-info, no submodules, no LFS)
-- requirements.txt re-read and confirmed byte-identical
-- session_manager.py validate (PASS)
-- session_manager.py self-test (PASS)
-- check_engineering_restraint.py (PASS).
+- session_manager validate PASS
+- session_manager self-test PASS
+- check_engineering_restraint PASS
+- project_start --self-test PASS
+- project-start.ps1 --check PASS
+- install_corporate_ppt_template.py --approve-copy and --check PASS
+- git push origin main succeeded for 49cadc5.
 
 ## Risks and issues
 
-- PyMuPDF, svglib, applicable Autodesk policy, the Python acquisition method, and transitive dependencies remain unresolved. No executable runtime exists.
+- Many modified files show mode-only or line-ending noise from OneDrive sync
+- brand-presentation full runtime not ready on Windows without Python 3.13 side-by-side
+- corporate template install requires manual --approve-copy on each new machine
+- wastewater pitch is draft styling not official template
+- uncommitted work remains for corporate-template onboarding and deliverables.
 
 ## Unfinished work
 
@@ -51,27 +101,64 @@ Not separately recorded for this session — see 'Exact next action' below.
 
 ## Exact next action
 
-- Fast-forward the approved records into main, then obtain the required Autodesk dispositions and acquisition approval before authorizing environment creation.
+- Review uncommitted changes and filter line-ending noise
+- commit corporate PPT new-laptop onboarding if approved
+- regenerate wastewater pitch using governed template path and corporate-ppt skill
+- set up Python 3.13 for brand-presentation managed checkout when authorized.
 
 ## Git state
 
-- Branch: review/phase-5b-3-license-python-decision
-- Starting commit: 1cd0ebcda112848b2db07299b4d5b71b365860df
-- Ending commit: 1cd0ebcda112848b2db07299b4d5b71b365860df
+- Branch: main
+- Starting commit: 49cadc54eb9c90169bc5b89f49b729595fe9eea8
+- Ending commit: 49cadc54eb9c90169bc5b89f49b729595fe9eea8
 - Git status at sign-off:
 
 ```
+ M .cursor/rules/engineering-restraint.mdc
+ M .cursor/skills/README.md
+ M .cursor/skills/ai-native-lead-consultant/README.md
+ M .cursor/skills/ai-native-lead-consultant/SKILL.md
+ M .cursor/skills/ai-native-lead-consultant/agents/openai.yaml
+ M .cursor/skills/ai-native-lead-consultant/assets/AGENTS.md
+ M .cursor/skills/ai-native-lead-consultant/assets/CLAUDE.md
+ M .cursor/skills/ai-native-lead-consultant/assets/ai-native-lead-consultant.mdc
+ M .cursor/skills/ai-native-lead-consultant/assets/copilot-instructions.md
+ M .cursor/skills/ai-native-lead-consultant/assets/icon.svg
+ M .cursor/skills/ai-native-lead-consultant/prerequisites.json
+ M .cursor/skills/ai-native-lead-consultant/references/capability-model.md
+ M .cursor/skills/ai-native-lead-consultant/references/engagement-memory.md
+ M .cursor/skills/ai-native-lead-consultant/references/operating-model.md
+ M .cursor/skills/ai-native-lead-consultant/references/output-patterns.md
+ M .cursor/skills/ai-native-lead-consultant/references/platform-guidance.md
+ M .cursor/skills/ai-native-lead-consultant/references/workflows.md
+ M .cursor/skills/ai-native-lead-consultant/scripts/init_engagement_workspace.py
+ M .cursor/skills/brand-presentation/INTEGRATION_NOTES.md
+ M .cursor/skills/brand-presentation/LICENSE_AND_PYTHON_DECISION.md
+ M .cursor/skills/brand-presentation/MANAGED_CHECKOUT_RULES.md
+ M .cursor/skills/brand-presentation/RUNTIME_AND_DEPENDENCY_PLAN.md
+ M .cursor/skills/brand-presentation/SKILL.md
+ M .cursor/skills/brand-presentation/bootstrap_managed_checkout.py
+ M .cursor/skills/brand-presentation/example-brief.json
+ M .cursor/skills/brand-presentation/preflight.py
+ M .cursor/skills/brand-presentation/source-lock.json
+ M .github/copilot-instructions.md
+ M AGENTS.md
+ M CLAUDE.md
  M CURRENT_SESSION.md
- M PROJECT_STATUS.md
- M governance/reviews/PHASE-5B-3-PACKAGE-LICENSE-AND-PYTHON-DECISION.md
+ M SESSION_PROTOCOL.md
+ M START_HERE.md
+ M WORKSPACE.md
+ M docs/AI_NATIVE_LEAD_CONSULTANT_ONBOARDING.md
+ M scripts/check_engineering_restraint.py
+ M scripts/project_start.py
  M sessions/current-session.json
- M skill-foundry-central/PROJECT_STATE.md
- M skill-foundry-central/integrations/brand-presentation-agent/LICENSE_AND_PYTHON_DECISION.md
- M skill-foundry-central/integrations/brand-presentation-agent/README.md
- M skill-foundry-central/integrations/brand-presentation-agent/RUNTIME_AND_DEPENDENCY_PLAN.md
- M skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE-ENGINE-INTEGRATION-PLAN.md
+?? .cursor/rules/new-laptop-setup.mdc
+?? .project-start/
+?? deliverables/
+?? docs/GETTING_STARTED.md
+?? scripts/install_corporate_ppt_template.py
 ```
 
 ## Notes for the next tool
 
-Formally approved the Phase 5B-3 package-license and Python decision packet as an evidence and technical-decision record, selected Python 3.13 technically, and kept all acquisition and installation actions blocked.
+Windows pilot validated on this machine; Python 3.14 operational range recorded and pushed (49cadc5); corporate PPT template added as governed new-laptop dependency; draft wastewater pitch deck created.

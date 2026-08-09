@@ -31,6 +31,22 @@ The shared Python implementation is `scripts/session_manager.py`. Use
 For project prerequisites, use `powershell -File scripts/project-start.ps1`
 with the skill's `prerequisites.json` manifest.
 
+## New laptop / new machine
+
+Before other work on a fresh machine, run the **workspace** project-start check
+from the repository root (uses `.project-start/prerequisites.json`):
+
+- **Windows:** `powershell -File scripts/project-start.ps1 --check`
+- **macOS/Linux:** `./scripts/project-start.sh --check`
+
+This verifies Git, Python, and the governed **Autodesk 2025 corporate PPT
+template** at `~/.ai-native-lc/assets/corporate-ppt/2025-PPT-Template.potx`.
+If the template is missing, obtain it from Autodesk brand resources and run:
+
+`python scripts/install_corporate_ppt_template.py --approve-copy`
+
+See `.cursor/rules/new-laptop-setup.mdc` for the mandatory rule.
+
 ## Sign in
 
 Say to the active AI tool:

@@ -1,0 +1,36 @@
+---
+description: Mandatory new-laptop / new-machine onboarding for AI_Native_LC
+globs:
+alwaysApply: true
+---
+
+# New laptop setup — mandatory
+
+When the project owner starts on a **new machine** (new laptop, rebuilt OS, or
+fresh clone of this repository), run the workspace Project Start Gate **before**
+other project work:
+
+**macOS / Linux**
+
+```bash
+./scripts/project-start.sh --check
+```
+
+**Windows**
+
+```powershell
+powershell -File scripts/project-start.ps1 --check
+```
+
+If checks report BLOCKED for the **Autodesk 2025 corporate PPT template**, obtain
+`2025-PPT-Template.potx` from Autodesk brand resources (or copy from an approved
+internal location on the machine), then install it to the governed path:
+
+```bash
+python scripts/install_corporate_ppt_template.py --approve-copy
+```
+
+Re-run the project-start check until the workspace onboarding passes.
+
+Do not commit the `.potx` file into this Git repository. The governed local path
+is `~/.ai-native-lc/assets/corporate-ppt/2025-PPT-Template.potx`.

@@ -82,6 +82,11 @@ extra complexity "just in case." This keeps the system easier for you to
 understand and for any tool to safely change later, without ever cutting
 corners on security, correctness, or the safeguards described above.
 
+## Where do I get a simple overview and start using the project?
+
+See `docs/GETTING_STARTED.md` for the folder structure, the two live skills,
+example prompts, and how to sign in and sign off.
+
 ## Where do I learn about the AI-Native Lead Consultant capability?
 
 See `docs/AI_NATIVE_LEAD_CONSULTANT_ONBOARDING.md` for what it does, how it
