@@ -10,6 +10,15 @@ set -eu
 SKILL_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 REPO_ROOT=$(CDPATH= cd -- "$SKILL_DIR/../../.." && pwd)
 
-exec python3 "$REPO_ROOT/scripts/project_start.py" \
+if command -v python3 >/dev/null 2>&1; then
+    PYTHON_BIN=python3
+elif command -v python >/dev/null 2>&1; then
+    PYTHON_BIN=python
+else
+    echo "Error: python3 or python is required but was not found on this system." >&2
+    exit 1
+fi
+
+exec "$PYTHON_BIN" "$REPO_ROOT/scripts/project_start.py" \
     --manifest "$SKILL_DIR/prerequisites.json" \
     "$@"

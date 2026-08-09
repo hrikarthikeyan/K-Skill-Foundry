@@ -1,13 +1,22 @@
 # AI_Native_LC Project Status
 
-Last updated: 2026-08-05 07:53 CEST
+Last updated: 2026-08-09 12:10 CEST
 Current phase: Connection Slice 02 (managed-checkout bootstrap) approved
 and active on main
-Repository health: Healthy — single Git repository, working tree clean, connected to Autodesk Git
+Repository health: Healthy — single Git repository, connected to Autodesk Git
 Current branch: main
 Authoritative remote: https://git.autodesk.com/thirumk/AI_Native_LC.git
 Active session: See CURRENT_SESSION.md for live status
 Latest handoff: See LATEST_HANDOFF.md for the most recent completed session
+
+Windows and Python 3.14 (accepted 2026-08-09): Real-machine Windows 11
+pilot complete. PowerShell session wrappers added. Repository tooling runs on
+Python 3.13–3.14.x. The pinned Brand Presentation stack still requires
+Python 3.13 on Windows/macOS because `pymupdf==1.28.0` has no cp314 wheel
+there. See ADR-0007 and
+`governance/reviews/WINDOWS-PILOT-AND-PYTHON-3-14-OPERATIONAL-DECISION.md`.
+Phase 5B-3 Python 3.13 technical selection for the presentation environment
+is unchanged.
 
 Current governance status: System-wide YAGNI and Ponytail engineering
 governance accepted and active. A permanent connection-first-versus-

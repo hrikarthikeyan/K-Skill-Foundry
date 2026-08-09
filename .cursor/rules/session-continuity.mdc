@@ -12,9 +12,10 @@ alwaysApply: true
 - Read `LATEST_HANDOFF.md`.
 - Follow `SESSION_PROTOCOL.md`.
 - When the user says "sign me in", run the sign-in workflow
-  (`./scripts/sign-in --tool cursor --objective "..."`).
+  (`./scripts/sign-in --tool cursor --objective "..."` on macOS/Linux, or
+  `powershell -File scripts/sign-in.ps1 --tool cursor --objective "..."` on Windows).
 - When the user says "sign me off", run the sign-off workflow
-  (`./scripts/sign-off`).
+  (`./scripts/sign-off` on macOS/Linux, or `powershell -File scripts/sign-off.ps1` on Windows).
 - Do not start a second session while another tool owns an active session.
 - Do not take over without explicit approval.
 - Do not automatically commit or push.

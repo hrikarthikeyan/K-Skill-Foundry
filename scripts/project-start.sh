@@ -15,7 +15,7 @@ SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
 CORE="${SCRIPT_DIR}/project_start.py"
 
 find_python() {
-    for candidate in python3.13 python3.12 python3 python; do
+    for candidate in python3.14 python3.13 python3.12 python3 python; do
         if command -v "$candidate" >/dev/null 2>&1; then
             echo "$candidate"
             return 0
@@ -34,11 +34,12 @@ echo "No Python interpreter was found on this Mac."
 echo ""
 echo "Verified acquisition methods for this machine:"
 if command -v brew >/dev/null 2>&1; then
-    echo "  1. Homebrew (already installed on this Mac): brew install python@3.13"
+    echo "  1. Homebrew (already installed on this Mac): brew install python@3.14"
+    echo "     (or brew install python@3.13 if you need the pinned presentation stack today)"
 fi
 echo "  2. Official python.org installer (manual): https://www.python.org/downloads/"
 echo ""
-printf "Install Python 3.13 with Homebrew now? [y/N] "
+printf "Install Python 3.14 with Homebrew now? [y/N] "
 read -r REPLY
 case "$REPLY" in
     [yY]*)
@@ -47,8 +48,8 @@ case "$REPLY" in
             echo "  https://www.python.org/downloads/"
             exit 1
         fi
-        echo "Running: brew install python@3.13"
-        brew install python@3.13
+        echo "Running: brew install python@3.14"
+        brew install python@3.14
         ;;
     *)
         echo "No installation performed. Install Python yourself (e.g. via"

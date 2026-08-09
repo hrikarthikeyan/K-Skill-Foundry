@@ -53,7 +53,7 @@ def print_setup_required():
     print("  sh %s --install --approve-install" % (SKILL_DIR / "setup.sh"))
     print()
     print("Requirements:")
-    print("  Python: >=3.13,<3.14")
+    print("  Python: >=3.13,<3.15 (use 3.13 for the full pinned stack on Windows/macOS until pymupdf cp314 wheels exist)")
     print("  Isolated environment: %s" % ENV_DIR)
     print("  Requirements file (upstream, unmodified): %s" % (SOURCE_CHECKOUT / "requirements.txt"))
     print("  Exact direct dependencies:")

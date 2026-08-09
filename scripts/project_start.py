@@ -198,6 +198,30 @@ def check_command_exists(command_name):
     return shutil.which(command_name) is not None
 
 
+def python_candidate_names():
+    if detect_os() == "windows":
+        # Prefer `python` over `python3` to avoid Windows App Execution Aliases.
+        return ["python3.14", "python3.13", "python3.12", "python", "python3"]
+    return ["python3.14", "python3.13", "python3.12", "python3", "python"]
+
+
+def is_usable_python_executable(path):
+    candidate = Path(path)
+    if not candidate.is_file():
+        return False
+    if detect_os() == "windows":
+        lowered = str(candidate).lower().replace("\\", "/")
+        if "/windowsapps/" in lowered:
+            return False
+        try:
+            if candidate.stat().st_size == 0:
+                return False
+        except OSError:
+            return False
+    code, out, err = run_command([str(candidate), "--version"])
+    return code == 0 and parse_version(out or err) is not None
+
+
 def check_command_version(entry):
     command = entry["detect"]["command"]
     version_regex = entry["detect"].get("version_regex")
@@ -219,13 +243,15 @@ def check_command_version(entry):
 def find_python_interpreter(min_version, max_version, candidates=None):
     """Search common interpreter names/paths for one satisfying the
     manifest's version range. Returns (path_str_or_None, version_or_None)."""
-    names = candidates or ["python3.13", "python3.12", "python3", "python"]
+    names = candidates or python_candidate_names()
     seen = set()
     for name in names:
         path = shutil.which(name)
         if not path or path in seen:
             continue
         seen.add(path)
+        if not is_usable_python_executable(path):
+            continue
         code, out, err = run_command([path, "--version"])
         if code != 0:
             continue
@@ -315,6 +341,24 @@ def check_managed_environment_python(entry):
     return "PASS", "environment ready at %s (%s)" % (path, (out or err).strip()), python_bin
 
 
+def check_dependency_wheel_availability(dependency, python_version):
+    if python_version is None:
+        return "INFO", "skipped (no suitable Python interpreter selected yet)"
+    key = (
+        dependency["name"].lower(),
+        dependency.get("version", ""),
+        detect_os(),
+        tuple(python_version[:2]),
+    )
+    gap = PINNED_WHEEL_GAPS.get(key)
+    if gap:
+        return "BLOCKED", gap
+    return "PASS", "official PyPI wheels appear compatible for Python %s on %s" % (
+        ".".join(str(part) for part in python_version[:3]),
+        detect_os(),
+    )
+
+
 def check_dependency_import(python_bin, dependency):
     import_name = dependency.get("import_name", dependency["name"])
     code, out, err = run_command([str(python_bin), "-c", "import %s" % import_name], timeout=30)
@@ -397,6 +441,7 @@ def run_all_checks(manifest, manifest_path):
 
     # --- Runtimes ---
     default_python_bin = None
+    selected_python_version = None
     for entry in manifest.get("required_runtimes", []):
         if entry["name"].lower() != "python":
             add("runtimes", "%s (unsupported runtime type in this checker)" % entry["name"], "WARNING", "", "")
@@ -408,6 +453,7 @@ def run_all_checks(manifest, manifest_path):
         if path:
             add("runtimes", "Suitable Python interpreter found", "PASS", "%s (%s)" % (path, ".".join(str(p) for p in version)), "")
             default_python_bin = path
+            selected_python_version = version
         else:
             status = "BLOCKED" if required else "WARNING"
             add(
@@ -432,11 +478,24 @@ def run_all_checks(manifest, manifest_path):
 
     approval_ref = (manifest.get("installation_approval") or {}).get("project_package_approval_reference")
     for dep in manifest.get("direct_dependencies", []):
+        wheel_status, wheel_detail = check_dependency_wheel_availability(dep, selected_python_version)
+        add(
+            "dependencies",
+            "%s==%s wheel available on this OS" % (dep["name"], dep.get("version", "")),
+            wheel_status,
+            wheel_detail,
+            "" if wheel_status == "PASS" else "Use Python 3.13 for the pinned stack, or obtain a separate governed package-version review.",
+        )
+
         env_name = dep.get("environment")
         python_bin = env_python_bins.get(env_name)
         if python_bin is None:
             add("dependencies", "%s==%s importable" % (dep["name"], dep.get("version", "")), "BLOCKED",
                 "managed environment '%s' is not ready" % env_name, "Create the environment first.")
+            continue
+        if wheel_status == "BLOCKED":
+            add("dependencies", "%s==%s importable" % (dep["name"], dep.get("version", "")), "BLOCKED",
+                wheel_detail, "Resolve the wheel-availability blocker before installing this package.")
             continue
         status, detail = check_dependency_import(python_bin, dep)
         add("dependencies", "%s==%s importable" % (dep["name"], dep.get("version", "")), status, detail, "")
@@ -540,6 +599,20 @@ def write_report(project_name, results, overall, explicit_path=None):
 # --------------------------------------------------------------------------
 # Installation plan + install actions (only run with --install --approve-install)
 # --------------------------------------------------------------------------
+
+# Verified against official PyPI wheel metadata on 2026-08-09.
+# Keys: (package_name_lower, pinned_version, os, (major, minor))
+PINNED_WHEEL_GAPS = {
+    ("pymupdf", "1.28.0", "windows", (3, 14)): (
+        "No cp314 Windows wheel published for pymupdf==1.28.0; use Python 3.13 for the full pinned stack on Windows."
+    ),
+    ("pymupdf", "1.28.0", "macos", (3, 14)): (
+        "No cp314 macOS wheel published for pymupdf==1.28.0; use Python 3.13 for the full pinned stack on macOS."
+    ),
+    ("pymupdf", "1.28.0", "linux", (3, 14)): (
+        "Only a cp314t (free-threaded) Linux wheel is published for pymupdf==1.28.0; standard CPython 3.14 is not supported by the pinned wheel set."
+    ),
+}
 
 PYTHON_INSTALL_METHODS = {
     "homebrew": {
@@ -1002,7 +1075,9 @@ def cmd_self_test():
         # --- Case 15 + 16: wrong dependency version / missing import, using a real venv-like stub ---
         # Build a minimal fake "environment" using this machine's real Python
         # so the import-check code path is exercised without a real install.
-        real_python, real_version = find_python_interpreter((3, 0), None)
+        real_python = sys.executable if is_usable_python_executable(sys.executable) else None
+        if real_python is None:
+            real_python, _ = find_python_interpreter((3, 0), None)
         if real_python:
             fake_env = sandbox / "fake-env"
             bin_dir = fake_env / ("Scripts" if detect_os() == "windows" else "bin")
@@ -1012,7 +1087,7 @@ def cmd_self_test():
             try:
                 os.symlink(real_python, stub_path)
             except OSError:
-                shutil.copy(real_python, stub_path)
+                shutil.copy2(real_python, stub_path)
             status, detail = check_dependency_import(stub_path, {"name": "definitely_not_installed_xyz", "import_name": "definitely_not_installed_xyz"})
             record("Case 16: missing import is detected as BLOCKED", status == "BLOCKED")
             status, detail = check_dependency_import(stub_path, {"name": "sys-builtin-check", "import_name": "sys"})

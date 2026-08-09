@@ -16,6 +16,21 @@ alongside `python3 scripts/session_manager.py validate`, when verifying
 that governance is intact — the two checkers cover different concerns and
 are run independently by design.
 
+## Windows
+
+On Windows, use the PowerShell wrappers in `scripts/` instead of the POSIX
+shell scripts:
+
+- Sign in: `powershell -File scripts/sign-in.ps1 --tool <name> --objective "..."`
+- Status: `powershell -File scripts/session-status.ps1`
+- Sign off: `powershell -File scripts/sign-off.ps1`
+
+The shared Python implementation is `scripts/session_manager.py`. Use
+`python` (not only `python3`) if that is what your machine provides.
+
+For project prerequisites, use `powershell -File scripts/project-start.ps1`
+with the skill's `prerequisites.json` manifest.
+
 ## Sign in
 
 Say to the active AI tool:

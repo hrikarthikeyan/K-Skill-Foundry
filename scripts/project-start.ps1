@@ -11,15 +11,14 @@
 # python.org installer), asks for explicit approval, performs only the
 # one approved step, then reruns the Python checker.
 #
-# Logic-tested on macOS via the shared Python core's self-test; this
-# script itself requires one real-Windows-machine pilot before first
-# team-wide use -- see PROJECT_START_GATE.md.
+# Logic-tested on macOS via the shared Python core's self-test; piloted on
+# Windows via the same core and these session wrappers.
 
 $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path
 $Core = Join-Path $ScriptDir "project_start.py"
 
 function Find-Python {
-    foreach ($candidate in @("python3.13", "python3.12", "python", "python3")) {
+    foreach ($candidate in @("python3.14", "python3.13", "python3.12", "python", "python3")) {
         $found = Get-Command $candidate -ErrorAction SilentlyContinue
         if ($found) { return $found.Source }
     }
@@ -39,11 +38,12 @@ Write-Host "Verified acquisition methods for this machine:"
 $WingetAvailable = Get-Command winget -ErrorAction SilentlyContinue
 if ($WingetAvailable) {
     Write-Host "  1. winget (verified package ID against the official winget-pkgs"
-    Write-Host "     manifest repository): winget install --id Python.Python.3.13 -e"
+    Write-Host "     manifest repository): winget install --id Python.Python.3.14 -e"
+    Write-Host "     (or Python.Python.3.13 -e if you need the pinned presentation stack today)"
 }
 Write-Host "  2. Official python.org installer (manual): https://www.python.org/downloads/"
 Write-Host ""
-$Reply = Read-Host "Install Python 3.13 with winget now? [y/N]"
+$Reply = Read-Host "Install Python 3.14 with winget now? [y/N]"
 
 if ($Reply -match '^[yY]') {
     if (-not $WingetAvailable) {
@@ -51,8 +51,8 @@ if ($Reply -match '^[yY]') {
         Write-Host "  https://www.python.org/downloads/"
         exit 1
     }
-    Write-Host "Running: winget install --id Python.Python.3.13 -e"
-    winget install --id Python.Python.3.13 -e
+    Write-Host "Running: winget install --id Python.Python.3.14 -e"
+    winget install --id Python.Python.3.14 -e
 } else {
     Write-Host "No installation performed. Install Python yourself (e.g. via"
     Write-Host "https://www.python.org/downloads/) and re-run this script."

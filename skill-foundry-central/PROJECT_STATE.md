@@ -26,8 +26,10 @@ Read this before doing any further work here.
   `.cursor/skills/brand-presentation/LICENSE_AND_PYTHON_DECISION.md`
   and
   `governance/reviews/PHASE-5B-3-PACKAGE-LICENSE-AND-PYTHON-DECISION.md`.
-  Python technical selection: **3.13 approved** (not 3.12 — already in
-  source-only security-fix mode). Python acquisition: **not
+  Python technical selection: **3.13 approved** for the pinned presentation
+  environment (not 3.12 — already in source-only security-fix mode).
+  **Operational range for repository tooling:** Python 3.13–3.14.x accepted
+  (2026-08-09 Windows pilot — see ADR-0007). Python acquisition: **not
   authorized** — python.org installer remains proposed only. Proposed
   isolated-environment path: **approved as a convention only**, not
   created. Package-license status:

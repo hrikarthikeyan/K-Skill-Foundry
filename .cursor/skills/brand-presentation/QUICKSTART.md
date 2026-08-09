@@ -81,6 +81,16 @@ fully editable text/shapes.
 
 ## Windows
 
-A PowerShell setup path exists (`scripts/project-start.ps1` against this
-skill's `prerequisites.json`) but has not yet been run on a real Windows
-machine — treat it as requiring one real-machine pilot before team-wide use.
+Use the PowerShell project-start wrapper from the repository root:
+
+```powershell
+powershell -File scripts/project-start.ps1 --check --manifest ".cursor\skills\brand-presentation\prerequisites.json"
+```
+
+Session sign-in/sign-off on Windows uses the matching `scripts/*.ps1` wrappers
+documented in `SESSION_PROTOCOL.md`.
+
+This Windows path was piloted on a real Windows 11 machine with Python 3.14.
+Repository tooling works on 3.14. The full pinned presentation stack still
+needs Python 3.13 on Windows/macOS today because `pymupdf==1.28.0` has no
+cp314 wheel for those platforms on PyPI.

@@ -17,7 +17,7 @@
       "name": "python",
       "required": true,
       "min_version": "3.13",
-      "max_version": "3.14",
+      "max_version": "3.15",
       "detect": {"type": "python_interpreter"}
     }
   ],
@@ -70,6 +70,10 @@
     }
   },
   "manual_checks": [
+    {
+      "name": "Python 3.14 wheel note",
+      "description": "Python 3.13 or 3.14 may be used for repository tooling. For the full pinned presentation stack on Windows or macOS, pymupdf==1.28.0 still has no cp314 wheel on PyPI as of 2026-08-09 — use Python 3.13 for that stack until a governed package-version review changes the pin."
+    },
     {
       "name": "License disposition note",
       "description": "pymupdf (AGPL-3.0/commercial) and svglib (LGPL-3.0-or-later): project-owner written confirmation recorded 2026-08-05 (see installation_approval.project_package_approval_reference) that existing approval covers controlled Autodesk-internal AI_Native_LC use for 2026. See LICENSE_AND_PYTHON_DECISION.md for the underlying evidence record."

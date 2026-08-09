@@ -11,6 +11,7 @@ import json
 import os
 import re
 import shutil
+import stat
 import subprocess
 import sys
 import tempfile
@@ -56,6 +57,12 @@ REQUIRED_SCRIPTS = [
     "scripts/sign-in",
     "scripts/sign-off",
     "scripts/session-status",
+]
+
+WINDOWS_SCRIPT_WRAPPERS = [
+    "scripts/sign-in.ps1",
+    "scripts/sign-off.ps1",
+    "scripts/session-status.ps1",
 ]
 
 REQUIRED_TOOL_INSTRUCTION_FILES = [
@@ -117,6 +124,19 @@ def find_repo_root():
     script_path = Path(__file__).resolve()
     repo_root = script_path.parent.parent
     return repo_root
+
+
+def remove_tree(path):
+    """Delete a directory tree, clearing read-only files when needed (Windows)."""
+
+    def _onerror(func, target, _exc_info):
+        if not os.path.exists(target):
+            return
+        os.chmod(target, stat.S_IWRITE)
+        func(target)
+
+    if path.exists():
+        shutil.rmtree(path, onerror=_onerror)
 
 
 def git_rev_parse_show_toplevel(repo_root):
@@ -734,6 +754,11 @@ def cmd_validate(args, repo_root):
         p = repo_root / rel
         check("Wrapper executable: %s" % rel, p.exists() and os.access(str(p), os.X_OK))
 
+    if os.name == "nt":
+        for rel in WINDOWS_SCRIPT_WRAPPERS:
+            p = repo_root / rel
+            check("Windows wrapper exists: %s" % rel, p.is_file())
+
     archive_dir_resolved = (repo_root / "sessions" / "archive")
     check(
         "Archive path is inside the repository",
@@ -756,8 +781,11 @@ def cmd_validate(args, repo_root):
             check("current-session.json structure is valid", False, str(exc))
 
     nested_git = []
+    tmp_root = repo_root / "sessions" / ".tmp"
     for path in repo_root.rglob(".git"):
         if path == repo_root / ".git":
+            continue
+        if is_within(path, tmp_root):
             continue
         if ".git" in path.relative_to(repo_root).parts[:-1]:
             continue
@@ -859,6 +887,9 @@ def _build_fake_git_repo_with_known_changes(base_dir):
 
 def cmd_self_test(args, repo_root):
     tmp_root = repo_root / "sessions" / ".tmp"
+    tmp_root.mkdir(parents=True, exist_ok=True)
+    for stale in tmp_root.glob("selftest-*"):
+        remove_tree(stale)
     sandbox = tmp_root / ("selftest-" + now_local().strftime("%Y%m%d%H%M%S%f"))
     results = []
 
@@ -1033,7 +1064,7 @@ def cmd_self_test(args, repo_root):
             )
         finally:
             if fake_repo is not None and fake_repo.exists():
-                shutil.rmtree(fake_repo, ignore_errors=True)
+                remove_tree(fake_repo)
 
         final_current = load_json(paths.current_session_json)
         record("Sandbox session reset to inactive after sign-off", final_current.get("active") is False)
@@ -1047,7 +1078,7 @@ def cmd_self_test(args, repo_root):
 
     finally:
         if sandbox.exists():
-            shutil.rmtree(sandbox, ignore_errors=True)
+            remove_tree(sandbox)
         record("Temporary sandbox removed", not sandbox.exists())
 
     all_ok = all(ok for _, ok, _ in results)
