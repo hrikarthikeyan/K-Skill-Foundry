@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "deck_version": "1.7",
-  "generated_at": "2026-08-09T15:43:12+00:00",
+  "deck_version": "1.16",
+  "generated_at": "2026-08-09T16:58:27+00:00",
   "items": [
     {
       "slide_key": "discovery-preparation",
@@ -10,7 +10,25 @@
       "availability": "available",
       "group": "Consulting & analysis",
       "outcome": "Understand a customer/problem",
-      "example": "Help me structure this customer problem."
+      "example": "Help me understand what this customer really needs before we scope the work."
+    },
+    {
+      "slide_key": "evidence-governance",
+      "capability_id": "evidence-governance",
+      "display_name": "Evidence governance and confidence",
+      "availability": "available",
+      "group": "Consulting & analysis",
+      "outcome": "Govern evidence and confidence",
+      "example": "Separate facts, assumptions, unknowns, and contradictions in these files."
+    },
+    {
+      "slide_key": "progressive-research",
+      "capability_id": "progressive-research",
+      "display_name": "Progressive research",
+      "availability": "available",
+      "group": "Consulting & analysis",
+      "outcome": "Research in decision-led waves",
+      "example": "Research this industry so I can ask better discovery questions."
     },
     {
       "slide_key": "document-creation",
@@ -38,15 +56,6 @@
       "group": "Consulting & analysis",
       "outcome": "Develop a capability view",
       "example": "Help me map the capabilities needed for this outcome."
-    },
-    {
-      "slide_key": "operating-model-design",
-      "capability_id": "operating-model-design",
-      "display_name": "Operating model design",
-      "availability": "available",
-      "group": "Consulting & analysis",
-      "outcome": "Develop an operating model",
-      "example": "Help me structure an operating model for this initiative."
     },
     {
       "slide_key": "executive-narrative-development",

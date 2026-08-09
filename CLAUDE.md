@@ -141,6 +141,11 @@ maintainers), not the consultant-facing capability catalogue:
   `.cursor/skills/ai-native-lead-consultant/SKILL.md`.
   See `docs/AI_NATIVE_LEAD_CONSULTANT_ONBOARDING.md` for how this fits with
   the rest of SkillFoundry.
+- Customer Context Intelligence (`customer-context-intelligence`) — evidence-led
+  customer context, progressive research, discovery validation, current-state
+  assessment, opportunity reframing, and scope correction. When evidence quality,
+  contradictions, or opportunity hypothesis validation matter more than solution
+  design, read and follow `.cursor/skills/customer-context-intelligence/SKILL.md`.
 
 ## Working practices
 

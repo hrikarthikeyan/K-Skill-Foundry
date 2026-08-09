@@ -258,6 +258,7 @@ def answer_implementation_inventory() -> str:
         [
             "Technical implementation inventory (.cursor/skills skill packages):",
             "- ai-native-lead-consultant — advisory and engagement workflows",
+            "- customer-context-intelligence — evidence-led context and opportunity validation",
             "- brand-presentation — PowerPoint generation connection",
             "",
             "See .cursor/skills/README.md for the implementation inventory.",
@@ -413,7 +414,11 @@ def main() -> int:
         else:
             if ".cursor/skills" not in answer:
                 failures.append(f"Q{idx}: technical answer must mention .cursor/skills")
-            if "ai-native-lead-consultant" not in answer or "brand-presentation" not in answer:
+            if (
+                "ai-native-lead-consultant" not in answer
+                or "brand-presentation" not in answer
+                or "customer-context-intelligence" not in answer
+            ):
                 failures.append(f"Q{idx}: technical answer must list skill packages")
 
         if item["intent"] == "capability" and not normal_intent(item["q"]):

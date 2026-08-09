@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_sync_at": "2026-08-09T16:20:31+00:00",
+  "last_sync_at": "2026-08-09T16:58:27+00:00",
   "skills": {
     "ai-native-lead-consultant": {
       "fingerprint": "08ec2b204c4e37230f31e8dd6823716769d3993c90c283b19d4202b140b1b7e2",
@@ -8,19 +8,25 @@
       "include_in_onboarding": true
     },
     "brand-presentation": {
-      "fingerprint": "9fef706518cf511a8ba61147d9ae775aa73b43d4054d475a70694013189b49da",
+      "fingerprint": "ced00389cf8f0f3ac141dce0031e5061b516e6f52d6a824db89e2a814d2b9462",
+      "visibility": "user-facing",
+      "include_in_onboarding": true
+    },
+    "customer-context-intelligence": {
+      "fingerprint": "e09f08f55f86c67e565c5ddd96bb48955df55035f7a856b19cde8ea3d1daa04f",
       "visibility": "user-facing",
       "include_in_onboarding": true
     }
   },
   "capability_slide": {
-    "items_hash": "7e7a66fb6e04a73f23f3eb16ee84defdc4d02b6cced37d0521a58dc8cbdfe1aa",
+    "items_hash": "66acfad43218ce759bf9490c0355172da8fc3c7284b9e4011de70b4cafdfcaf2",
     "slide_keys": [
       "discovery-preparation",
+      "evidence-governance",
+      "progressive-research",
       "document-creation",
       "evidence-synthesis",
       "architecture-reasoning",
-      "operating-model-design",
       "executive-narrative-development",
       "decision-support",
       "branded-deliverable-generation",
@@ -31,8 +37,8 @@
       "continue-from-handoff",
       "work-continuity-done"
     ],
-    "sources_fingerprint": "b7b5aba3f3cc5a94feec7dfdd05b9483ded981f3599779d3606b3eb3a64a2a1a",
-    "deck_version": "1.7",
-    "item_count": 14
+    "sources_fingerprint": "6d453e07c11847c3062344a193591874dc00791e7855aa69b271989e07c96a8b",
+    "deck_version": "1.16",
+    "item_count": 15
   }
 }

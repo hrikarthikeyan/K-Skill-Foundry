@@ -12,7 +12,7 @@ outcome you need.
 
 ## How to begin
 
-1. Open **`AI_NATIVE_LC.code-workspace`** in Cursor (File → Open Workspace from File…).
+1. Open **`SkillFoundry.code-workspace`** in Cursor or Claude Code (File → Open Workspace from File…).
 2. Talk naturally in the chat. For example:
 
    ```text
@@ -39,20 +39,20 @@ You describe the outcome; the system routes your request.
 <!-- skillfoundry-onboarding-sync:start:examples -->
 SkillFoundry supports **many capabilities** organised by outcome — not by technical packages. Examples by area:
 
-- **Research & Discovery** — Customer and market research, discovery preparation
-  - *"Research this customer's industry and business model before our first meeting."*
+- **Research & Discovery** — Customer research, progressive research, discovery preparation
+  - *"Research this industry so I can ask better discovery questions."*
 - **Meetings & Workshops** — Meeting briefs, workshops, transcripts, minutes
   - *"Prepare me for tomorrow's steering committee with the CIO."*
-- **Analysis & Synthesis** — Evidence synthesis, stakeholders, requirements
-  - *"Synthesise what we know from the RFP, workshop notes, and customer interviews."*
-- **Strategy & Value** — Transformation shaping, value, opportunities, narratives
-  - *"Help shape the transformation North Star for this wastewater modernisation programme."*
+- **Analysis & Synthesis** — Evidence governance, synthesis, stakeholders, current state
+  - *"Review these files and tell me what is fact, assumption, unknown, or contradictory."*
+- **Strategy & Value** — Transformation shaping, value, opportunity reframing, narratives
+  - *"Are we solving the right problem, based on what we have learned?"*
 - **Architecture & Roadmaps** — Solution strategy, architecture, roadmaps
   - *"Propose a conceptual architecture for integrating design and operations data."*
 - **Deliverable Creation** — Documents, proposals, presentations, diagrams
   - *"Draft a customer context brief from the sources in the project folder."*
 
-See **`docs/CAPABILITIES.md`** for the full catalogue (36+ capabilities).
+See **`docs/CAPABILITIES.md`** for the full catalogue (40+ capabilities).
 <!-- skillfoundry-onboarding-sync:end:examples -->
 
 ---
@@ -114,6 +114,7 @@ More detail: **`docs/WORK_AREA.md`**.
 
 - **`docs/GETTING_STARTED.md`** — extended first-session walkthrough (includes ChatGPT and Copilot setup)
 - **`docs/CAPABILITIES.md`** — complete catalogue of what you can accomplish today
+- **`docs/CUSTOMER_CONTEXT_INTELLIGENCE_ONBOARDING.md`** — evidence-led customer context and opportunity validation
 - **`docs/WORK_AREA.md`** — projects, Inbox, Sources, and Deliverables
 - **`docs/AI_WORK_CONTINUITY.md`** — Continue, Do handoff, I'm done (all AI systems)
 - **`docs/SKILLFOUNDRY_ARCHITECTURE.md`** — architecture diagrams and how the platform fits together (onboarding / maintainer)

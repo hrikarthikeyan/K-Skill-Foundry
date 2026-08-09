@@ -97,11 +97,11 @@ flowchart TB
 
 ## 3. Workspace layout (what you see in Cursor)
 
-Open **`AI_NATIVE_LC.code-workspace`**. The sidebar shows two roots:
+Open **`SkillFoundry.code-workspace`**. The sidebar shows two roots:
 
 ```mermaid
 flowchart LR
-  subgraph ws["AI_NATIVE_LC.code-workspace"]
+  subgraph ws["SkillFoundry.code-workspace"]
     MW["My Work\n(../Work)"]
     SF["SkillFoundry\n(.)"]
   end
@@ -156,10 +156,12 @@ flowchart TB
   Cat --> Out["Outcome-oriented answer\n(Research, Strategy, Presentations…)"]
   Cat --> Impl[Approved implementations]
   Impl --> SK[".cursor/skills/ai-native-lead-consultant"]
+  Impl --> CCI[".cursor/skills/customer-context-intelligence"]
   Impl --> BP[".cursor/skills/brand-presentation"]
   Impl --> WF[Workflows · scripts · rules]
 
   SK -.->|"many capabilities"| Cat
+  CCI -.->|"evidence-led context capabilities"| Cat
   BP -.->|"presentation capabilities"| Cat
 ```
 
@@ -176,6 +178,15 @@ flowchart TB
 - Consultants ask for **outcomes**, not skill folder names.
 - Only capabilities with availability **available** or **limited** are advertised.
 
+**Current skill packages (implementations)**
+
+| Skill package | Primary role |
+|---------------|--------------|
+| `customer-context-intelligence` | Evidence-led context, progressive research, discovery validation, current-state assessment, opportunity reframing |
+| `ai-native-lead-consultant` | Broader advisory, transformation design, strategy, architecture, delivery leadership |
+| `brand-presentation` | Governed Autodesk-branded PowerPoint generation |
+
+Consultant guide for evidence-led work: **`docs/CUSTOMER_CONTEXT_INTELLIGENCE_ONBOARDING.md`**.  
 Consultant catalogue: **`docs/CAPABILITIES.md`**.
 
 ---
@@ -301,7 +312,7 @@ flowchart TB
     ST[START_HERE.md]
     GS[docs/GETTING_STARTED.md]
     CAP[docs/CAPABILITIES.md]
-    PPT[SkillFoundry-Onboarding-v1.5.pptx]
+    PPT[SkillFoundry-Onboarding-v*.pptx]
   end
 
   subgraph meta["Maintained metadata"]
@@ -336,6 +347,7 @@ flowchart TB
 | `docs/GETTING_STARTED.md` | Extended first-session walkthrough |
 | `docs/CAPABILITIES.md` | Full outcome catalogue for consultants |
 | `SkillFoundry-Onboarding-v*.pptx` | Visual onboarding deck (repo root) |
+| `docs/CUSTOMER_CONTEXT_INTELLIGENCE_ONBOARDING.md` | Evidence-led context and opportunity validation (consultants) |
 | `onboarding.yaml` per skill | User-facing vs internal; examples; catalogue linkage |
 | `capability-slide-manifest.yaml` | Ordered “What can I ask?” examples for the deck |
 | `onboarding-maintenance.mdc` | When to run onboarding-impact review |
@@ -496,7 +508,7 @@ only — not in customer deliverables unless explicitly requested.
 ### New consultant
 
 1. Read **`START_HERE.md`**
-2. Open **`AI_NATIVE_LC.code-workspace`**
+2. Open **`SkillFoundry.code-workspace`**
 3. Say *"I'm new. Help me get started."*
 4. Optional: **`SkillFoundry-Onboarding-v1.5.pptx`**, **`docs/GETTING_STARTED.md`**
 5. When stuck: **`docs/CAPABILITIES.md`**, **`docs/AI_WORK_CONTINUITY.md`**

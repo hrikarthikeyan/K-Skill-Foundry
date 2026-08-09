@@ -1,0 +1,174 @@
+schema_version: 1
+skill:
+  id: cci-skill
+  name: Customer Context Intelligence
+  source: .cursor/skills/customer-context-intelligence/
+  owner: AI_Native_LC
+
+# Merge this implementation into these existing capabilities after promotion.
+# Do not change their current default implementation automatically.
+existing_capability_links:
+  - capability_id: customer-research
+  - capability_id: discovery-preparation
+  - capability_id: transcript-analysis
+  - capability_id: evidence-synthesis
+  - capability_id: stakeholder-analysis
+  - capability_id: requirements-analysis
+  - capability_id: root-cause-analysis
+  - capability_id: opportunity-shaping
+  - capability_id: decision-support
+  - capability_id: engagement-context-management
+
+implementation_template:
+  id: cci-skill
+  type: skill
+  name: Customer Context Intelligence
+  source: .cursor/skills/customer-context-intelligence/
+  owner: AI_Native_LC
+  governance_status: approved
+  recommended: true
+  default: false
+  notes: >
+    Prefer when evidence quality, customer context, discovery, opportunity
+    validation, contradiction handling, or scope correction is the main need.
+
+# These are genuinely distinct consultant capabilities not represented explicitly
+# in the current catalogue. Add them only after successful promotion.
+new_capabilities:
+  - id: evidence-governance
+    display_name: Evidence governance and confidence
+    category: Analysis & Synthesis
+    description: >
+      Separate confirmed facts, customer claims, observations, external evidence,
+      inference, assumptions, unknowns, and contradictions, while preserving
+      confidence and source traceability for material conclusions.
+    example_requests:
+      - "Review these files and tell me what is fact, assumption, unknown, or contradictory."
+      - "How strong is the evidence behind our current conclusion?"
+      - "Create an evidence-backed view of what we know and still need to validate."
+    availability: available
+    default_implementation: cci-skill
+    project_context: recommended
+    input_types:
+      - project files
+      - customer documents
+      - transcripts
+      - research
+      - notes
+    output_types:
+      - evidence view
+      - facts-assumptions-unknowns
+      - contradiction log
+      - confidence assessment
+    implementations:
+      - id: cci-skill
+        type: skill
+        name: Customer Context Intelligence
+        source: .cursor/skills/customer-context-intelligence/
+        owner: AI_Native_LC
+        governance_status: approved
+        recommended: true
+        default: true
+
+  - id: progressive-research
+    display_name: Progressive research
+    category: Research & Discovery
+    description: >
+      Research the customer, industry, operating model, benchmarks, execution,
+      and value in decision-led waves so research becomes progressively more
+      relevant instead of producing a generic report.
+    example_requests:
+      - "Research this industry so I can ask better discovery questions."
+      - "Now that we understand the workflow, research the relevant leading operating practices."
+      - "Research how organizations pilot, govern, measure, and scale this type of change."
+    availability: available
+    default_implementation: cci-skill
+    project_context: recommended
+    input_types:
+      - customer context
+      - research questions
+      - current-state findings
+      - decision questions
+    output_types:
+      - research brief
+      - research synthesis
+      - benchmark comparison
+      - research gaps
+    implementations:
+      - id: cci-skill
+        type: skill
+        name: Customer Context Intelligence
+        source: .cursor/skills/customer-context-intelligence/
+        owner: AI_Native_LC
+        governance_status: approved
+        recommended: true
+        default: true
+
+  - id: opportunity-reframing
+    display_name: Opportunity reframing
+    category: Strategy & Value
+    description: >
+      Test an initial customer request against stronger evidence and explicitly
+      narrow, broaden, redirect, or defer scope when the real constraint differs
+      from the original opportunity label.
+    example_requests:
+      - "Are we solving the right problem, based on what we have learned?"
+      - "The new evidence contradicts the original brief. Reframe the opportunity."
+      - "Tell me how our scope should change and why."
+    availability: available
+    default_implementation: cci-skill
+    project_context: required
+    input_types:
+      - opportunity brief
+      - customer evidence
+      - discovery findings
+      - research
+    output_types:
+      - revised opportunity statement
+      - scope correction
+      - in-scope and out-of-scope boundaries
+      - recommended next engagement
+    implementations:
+      - id: cci-skill
+        type: skill
+        name: Customer Context Intelligence
+        source: .cursor/skills/customer-context-intelligence/
+        owner: AI_Native_LC
+        governance_status: approved
+        recommended: true
+        default: true
+
+  - id: current-state-assessment
+    display_name: Evidence-backed current-state assessment
+    category: Analysis & Synthesis
+    description: >
+      Build an integrated current-state view across process, organization, data,
+      technology, governance, skills, adoption, metrics, root causes, and value
+      leakage, using maturity scores only where criteria and evidence exist.
+    example_requests:
+      - "Create an evidence-backed current-state assessment from what we have learned."
+      - "What are the root causes behind the current performance?"
+      - "Compare the observed state with relevant leading practice and show the important gaps."
+    availability: available
+    default_implementation: cci-skill
+    project_context: required
+    input_types:
+      - discovery evidence
+      - workflow observations
+      - project sources
+      - research benchmarks
+    output_types:
+      - current-state assessment
+      - root-cause model
+      - pain-point heatmap
+      - maturity view
+      - value-leakage hypotheses
+    implementations:
+      - id: cci-skill
+        type: skill
+        name: Customer Context Intelligence
+        source: .cursor/skills/customer-context-intelligence/
+        owner: AI_Native_LC
+        governance_status: approved
+        recommended: true
+        default: true

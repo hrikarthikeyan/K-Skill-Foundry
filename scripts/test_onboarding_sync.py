@@ -277,7 +277,11 @@ def test_deck_chrome_spec_is_present():
     assert spec["chrome"]["page_number"]["x"] == 12.0
     assert spec["chrome"]["page_number"]["y"] == 7.13
     assert spec["title_slide_layout"]["main_title"]["y"] == 2.35
-    assert spec["title_slide_layout"]["subtitle_block"]["y"] == 3.075
+    assert spec["title_slide_layout"]["main_title"]["h"] == 0.547
+    assert spec["title_slide_layout"]["subtitle"]["y"] == 3.075
+    assert spec["title_slide_layout"]["author_line"]["y"] == 4.953
+    assert spec["layout_rules"]["prefer_multiple_slides_over_crowding"] is True
+    assert spec["layout_rules"]["max_capability_table_rows_per_slide"] == 5
     assert "Never use light colors" in spec["contrast"]["rule"]
     assert "No text may overlap" in spec["layout_rules"]["no_text_overlap_rule"]
 
@@ -329,6 +333,17 @@ def test_capability_table_cells_use_vertical_center_anchor():
             assert element.get("anchor") == required
 
 
+def test_consulting_capability_group_splits_across_slides():
+    mod = load_sync_module()
+    items = [i for i in mod.resolve_capability_slide_items() if i["group"] == "Consulting & analysis"]
+    slides = mod.build_capability_slide_objects(items)
+    assert len(slides) == 2
+    first_title = slides[0]["elements"][0]["paras"][0]["runs"][0]["t"]
+    second_title = slides[1]["elements"][0]["paras"][0]["runs"][0]["t"]
+    assert "(1 of 2)" in first_title
+    assert "(2 of 2)" in second_title
+
+
 def test_capability_table_respects_footer_clearance():
     mod = load_sync_module()
     items = mod.resolve_capability_slide_items()
@@ -337,13 +352,13 @@ def test_capability_table_respects_footer_clearance():
     slides = mod.build_capability_slide_objects(group_items)
     spec = mod.load_deck_chrome_spec()
     content_max = mod._content_bottom_limit(spec)
-    slide = slides[0]
-    for element in slide.get("elements", []):
-        bounds = mod._element_bounds(element)
-        if bounds is None or mod._is_chrome_element(element):
-            continue
-        _, y_pos, _, height = bounds
-        assert y_pos + height <= content_max + 0.001
+    for slide in slides:
+        for element in slide.get("elements", []):
+            bounds = mod._element_bounds(element)
+            if bounds is None or mod._is_chrome_element(element):
+                continue
+            _, y_pos, _, height = bounds
+            assert y_pos + height <= content_max + 0.001
 
 
 def test_capability_slides_avoid_low_contrast_fills():
@@ -399,6 +414,7 @@ def main() -> int:
         test_capability_slide_status_report,
         test_deck_chrome_spec_is_present,
         test_deck_overlap_audit_detects_colliding_text,
+        test_consulting_capability_group_splits_across_slides,
         test_capability_table_cells_use_vertical_center_anchor,
         test_capability_table_respects_footer_clearance,
         test_capability_slides_avoid_low_contrast_fills,

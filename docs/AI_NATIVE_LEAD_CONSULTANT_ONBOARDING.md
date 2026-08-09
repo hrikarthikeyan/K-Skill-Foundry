@@ -125,6 +125,13 @@ initialized engagement workspace):
 
 SkillFoundry produces analysis and narrative content (executive briefs,
 workshop outputs, roadmaps, value cases) as part of **one holistic system**.
+
+When the problem or scope is still being validated, **Customer Context
+Intelligence** handles evidence governance, discovery, and opportunity
+reframing (`docs/CUSTOMER_CONTEXT_INTELLIGENCE_ONBOARDING.md`). Once the
+opportunity is sufficiently understood, this skill owns broader transformation
+design, roadmaps, and executive narratives.
+
 When a deliverable needs to become a real, editable PowerPoint, ask
 SkillFoundry directly — for example:
 

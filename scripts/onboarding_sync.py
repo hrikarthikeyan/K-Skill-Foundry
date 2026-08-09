@@ -29,8 +29,12 @@ DECK_ONBOARDING = ROOT / "skill-foundry-central/onboarding/ppt/deck-onboarding.j
 ONBOARDING_PPT_MD = ROOT / "ONBOARDING_PPT.md"
 CAPABILITY_SLIDE_ID = "s04c what can i ask today"
 DECK_CHROME_SPEC = ROOT / "skill-foundry-central/onboarding/ppt/deck-chrome-spec.json"
-ONBOARDING_DECK_VERSION = "1.14"
+ONBOARDING_DECK_VERSION = "1.20"
 ONBOARDING_DECK_DATE = "9 August 2026"
+WORKSPACE_FILENAME = "SkillFoundry.code-workspace"
+WORKSPACE_LEGACY_FILENAME = "AI_NATIVE_LC.code-workspace"
+PLATFORM_CONTACT_EMAIL = "karthikeyan.thirumaran@autodesk.com"
+TITLE_SLIDE_REFERENCE_PPTX = ROOT / "SkillFoundry-Onboarding-v1.17.pptx"
 USABLE_AVAILABILITY = frozenset({"available", "limited"})
 CAPABILITY_TABLE_X = 0.6
 CAPABILITY_TABLE_W = 12.13
@@ -54,12 +58,18 @@ ONBOARDING_CATEGORIES = [
 ]
 
 CATEGORY_SUMMARIES = {
-    "Research & Discovery": "Customer and market research, discovery preparation",
+    "Research & Discovery": "Customer research, progressive research, discovery preparation",
     "Meetings & Workshops": "Meeting briefs, workshops, transcripts, minutes",
-    "Analysis & Synthesis": "Evidence synthesis, stakeholders, requirements",
-    "Strategy & Value": "Transformation shaping, value, opportunities, narratives",
+    "Analysis & Synthesis": "Evidence governance, synthesis, stakeholders, current state",
+    "Strategy & Value": "Transformation shaping, value, opportunity reframing, narratives",
     "Architecture & Roadmaps": "Solution strategy, architecture, roadmaps",
     "Deliverable Creation": "Documents, proposals, presentations, diagrams",
+}
+
+PREFERRED_EXAMPLE_CAPABILITY = {
+    "Research & Discovery": "progressive-research",
+    "Analysis & Synthesis": "evidence-governance",
+    "Strategy & Value": "opportunity-reframing",
 }
 
 CAPABILITY_SLIDE_GROUP_ORDER = [
@@ -483,8 +493,51 @@ def _group_slug(group: str) -> str:
     return slug or "capabilities"
 
 
-def _capability_slide_id(group: str) -> str:
-    return "%s — %s" % (CAPABILITY_SLIDE_ID, _group_slug(group))
+def _capability_slide_id(group: str, *, page: int = 1) -> str:
+    slug = _group_slug(group)
+    if page > 1:
+        slug = "%s-%d" % (slug, page)
+    return "%s — %s" % (CAPABILITY_SLIDE_ID, slug)
+
+
+def _max_capability_rows_per_slide(spec: dict | None = None) -> int:
+    spec = spec or load_deck_chrome_spec()
+    return int(spec.get("layout_rules", {}).get("max_capability_table_rows_per_slide", 5))
+
+
+CCI_SLIDE_IDS = frozenset(
+    {
+        "s04a evidence-led context",
+        "s04a2 evidence-led examples",
+    }
+)
+
+ONBOARDING_SLIDE_ORDER_BEFORE_CAPABILITY = [
+    "s01 title",
+    "s02 what is skillfoundry",
+    "s03 how to begin",
+    "s03b prerequisites check",
+    "s04 capabilities",
+    "s04a evidence-led context",
+    "s04a2 evidence-led examples",
+]
+
+ONBOARDING_SLIDE_ORDER_AFTER_CAPABILITY = [
+    "s04b chatgpt copilot",
+    "s05 my work",
+    "s06 useful phrases",
+    "s06b architecture guide",
+    "s07b go deeper",
+    "s07c start with your tool",
+    "s07 close",
+]
+
+CAPABILITY_GROUP_SLUG_ORDER = [
+    "consulting-analysis",
+    "deliverables",
+    "project-memory",
+    "work-continuity",
+]
 
 
 def _is_capability_slide(slide_id: str) -> bool:
@@ -521,8 +574,13 @@ def _capability_row_height(item_count: int, *, spec: dict | None = None) -> floa
     available = table_bottom - CAPABILITY_TABLE_TOP - CAPABILITY_TABLE_HEADER_H - 0.08
     if item_count <= 0:
         return 0.58
-    row_gap_total = max(0, item_count - 1) * 0.04
+    row_gap = 0.02 if item_count > 7 else 0.04
+    row_gap_total = max(0, item_count - 1) * row_gap
     return round(min(0.78, max(0.52, (available - row_gap_total) / item_count)), 2)
+
+
+def _capability_row_gap(item_count: int) -> float:
+    return 0.02 if item_count > 7 else 0.04
 
 
 def _table_header_row(y: float) -> list[dict]:
@@ -605,58 +663,105 @@ def _table_data_row(y: float, item: dict, *, row_h: float) -> list[dict]:
 
 
 def build_capability_slide_objects(items: list[dict]) -> list[dict]:
-    """Build one table-layout slide per capability segment (group)."""
+    """Build table-layout slides per capability segment (group), splitting when crowded."""
     if not items:
         raise OnboardingSyncError("Capability slide requires at least one item")
 
+    spec = load_deck_chrome_spec()
+    max_rows = _max_capability_rows_per_slide(spec)
     slides: list[dict] = []
     for group, chunk in _group_capability_items(items):
-        row_h = _capability_row_height(len(chunk))
-        title = "What can I ask — %s" % group
-        subtitle = "Describe the outcome — SkillFoundry routes the request."
+        pages = [chunk[offset : offset + max_rows] for offset in range(0, len(chunk), max_rows)]
+        total_pages = len(pages)
+        for page_num, subchunk in enumerate(pages, start=1):
+            row_h = _capability_row_height(len(subchunk))
+            if total_pages > 1:
+                title = "What can I ask — %s (%d of %d)" % (group, page_num, total_pages)
+            else:
+                title = "What can I ask — %s" % group
+            subtitle = "Describe the outcome — SkillFoundry routes the request."
 
-        elements: list[dict] = [
-            _slide_text_element(
-                0.6,
-                0.5,
-                12.1,
-                1.05,
-                [
-                    {
-                        "style": "title",
-                        "color": "$black",
-                        "runs": [{"t": title}],
-                    },
-                    {
-                        "style": "subhead",
-                        "color": "$slate_700",
-                        "space_before_pt": 4,
-                        "runs": [{"t": subtitle}],
-                    },
-                ],
+            elements: list[dict] = [
+                _slide_text_element(
+                    0.6,
+                    0.5,
+                    12.1,
+                    1.05,
+                    [
+                        {
+                            "style": "title",
+                            "color": "$black",
+                            "runs": [{"t": title}],
+                        },
+                        {
+                            "style": "subhead",
+                            "color": "$slate_700",
+                            "space_before_pt": 4,
+                            "runs": [{"t": subtitle}],
+                        },
+                    ],
+                )
+            ]
+
+            row_y = CAPABILITY_TABLE_TOP
+            elements.extend(_table_header_row(row_y))
+            row_y += CAPABILITY_TABLE_HEADER_H + 0.08
+            row_gap = _capability_row_gap(len(subchunk))
+            for item in subchunk:
+                elements.extend(_table_data_row(row_y, item, row_h=row_h))
+                row_y += row_h + row_gap
+
+            slides.append(
+                {
+                    "_id": _capability_slide_id(group, page=page_num),
+                    "bg": "$bone",
+                    "elements": elements,
+                }
             )
-        ]
-
-        row_y = CAPABILITY_TABLE_TOP
-        elements.extend(_table_header_row(row_y))
-        row_y += CAPABILITY_TABLE_HEADER_H + 0.08
-        for row_index, item in enumerate(chunk):
-            elements.extend(_table_data_row(row_y, item, row_h=row_h))
-            row_y += row_h + 0.04
-
-        slides.append(
-            {
-                "_id": _capability_slide_id(group),
-                "bg": "$bone",
-                "elements": elements,
-            }
-        )
     return slides
 
 
 def build_capability_slide_object(items: list[dict]) -> dict:
     """Backward-compatible single-slide accessor (first page only)."""
     return build_capability_slide_objects(items)[0]
+
+
+def _capability_slide_sort_key(slide_id: str) -> tuple[int, int]:
+    if not _is_capability_slide(slide_id):
+        return (9999, 0)
+    slug = slide_id.split(" — ", 1)[-1] if " — " in slide_id else slide_id
+    match = re.match(r"^(.+?)(?:-(\d+))?$", slug)
+    base = match.group(1) if match else slug
+    page = int(match.group(2)) if match and match.group(2) else 1
+    try:
+        group_idx = CAPABILITY_GROUP_SLUG_ORDER.index(base)
+    except ValueError:
+        group_idx = 999
+    return (group_idx, page)
+
+
+def reorder_onboarding_slides(slides: list[dict]) -> list[dict]:
+    """Place CCI and capability slides in consultant narrative order."""
+    by_id = {slide.get("_id"): slide for slide in slides}
+    capability_slides = sorted(
+        [slide for slide in slides if _is_capability_slide(str(slide.get("_id", "")))],
+        key=lambda slide: _capability_slide_sort_key(str(slide.get("_id", ""))),
+    )
+    ordered: list[dict] = []
+    for slide_id in ONBOARDING_SLIDE_ORDER_BEFORE_CAPABILITY:
+        slide = by_id.get(slide_id)
+        if slide is not None:
+            ordered.append(slide)
+    ordered.extend(capability_slides)
+    for slide_id in ONBOARDING_SLIDE_ORDER_AFTER_CAPABILITY:
+        slide = by_id.get(slide_id)
+        if slide is not None:
+            ordered.append(slide)
+    seen = {slide.get("_id") for slide in ordered}
+    for slide in slides:
+        if slide.get("_id") not in seen:
+            ordered.append(slide)
+    return ordered
 
 
 def upsert_capability_slides_in_deck(deck: dict, capability_slides: list[dict]) -> dict:
@@ -668,7 +773,7 @@ def upsert_capability_slides_in_deck(deck: dict, capability_slides: list[dict]) 
             break
     for offset, slide in enumerate(capability_slides):
         slides.insert(insert_at + offset, slide)
-    deck["slides"] = slides
+    deck["slides"] = reorder_onboarding_slides(slides)
     return deck
 
 
@@ -827,7 +932,16 @@ def _apply_title_slide_layout(slide: dict, spec: dict) -> None:
     layout = spec["title_slide_layout"]
     background = dict(layout["background"])
     main = layout["main_title"]
-    block = layout["subtitle_block"]
+    subtitle = layout["subtitle"]
+    author = layout["author_line"]
+    author_para = {
+        "style": author["style"],
+        "color": author["color"],
+        "align": "left",
+        "runs": [{"t": author["text"]}],
+    }
+    if author.get("size_pt"):
+        author_para["size_pt"] = author["size_pt"]
     slide["elements"] = [
         background,
         {
@@ -846,27 +960,29 @@ def _apply_title_slide_layout(slide: dict, spec: dict) -> None:
             ],
         },
         {
-            "_title_subtitle_block": True,
+            "_title_subtitle": True,
             "type": "text",
-            "x": block["x"],
-            "y": block["y"],
-            "w": block["w"],
-            "h": block["h"],
+            "x": subtitle["x"],
+            "y": subtitle["y"],
+            "w": subtitle["w"],
+            "h": subtitle["h"],
             "paras": [
                 {
-                    "style": block["subtitle_style"],
-                    "color": block["subtitle_color"],
+                    "style": subtitle["style"],
+                    "color": subtitle["color"],
                     "align": "left",
-                    "runs": [{"t": block["subtitle_text"]}],
-                },
-                {
-                    "style": block["author_style"],
-                    "color": block["author_color"],
-                    "align": "left",
-                    "space_before_pt": block["author_space_before_pt"],
-                    "runs": [{"t": block["author_text"]}],
-                },
+                    "runs": [{"t": subtitle["text"]}],
+                }
             ],
+        },
+        {
+            "_title_author": True,
+            "type": "text",
+            "x": author["x"],
+            "y": author["y"],
+            "w": author["w"],
+            "h": author["h"],
+            "paras": [author_para],
         },
     ]
 
@@ -916,8 +1032,10 @@ def _element_overlap_label(element: dict, index: int) -> str:
         return "page number"
     if element.get("_title_main"):
         return "title"
-    if element.get("_title_subtitle_block"):
-        return "subtitle block"
+    if element.get("_title_subtitle"):
+        return "subtitle"
+    if element.get("_title_author"):
+        return "author"
     for para in element.get("paras", []):
         for run in para.get("runs", []):
             text = run.get("t", "").strip()
@@ -1066,7 +1184,446 @@ def audit_deck_visual_issues(deck: dict) -> list[str]:
     return issues
 
 
+def _cci_callout_bar(y: float, text: str) -> dict:
+    return {
+        "type": "roundrect",
+        "x": 0.6,
+        "y": y,
+        "w": 12.133,
+        "h": 0.55,
+        "fill": "$black",
+        "line": "none",
+        "radius": 0.1,
+        "paras": [
+            {
+                "style": "body_sm",
+                "color": "$yellow",
+                "align": "center",
+                "anchor": "middle",
+                "runs": [{"t": text}],
+            }
+        ],
+        "anchor": "middle",
+    }
+
+
+def _build_evidence_led_context_slide() -> dict:
+    return {
+        "_id": "s04a evidence-led context",
+        "bg": "$bone",
+        "elements": [
+            _slide_text_element(
+                0.6,
+                0.55,
+                12.1,
+                1.1,
+                [
+                    {
+                        "style": "title",
+                        "color": "$black",
+                        "runs": [{"t": "Understand before you design."}],
+                    },
+                    {
+                        "style": "subhead",
+                        "color": "$slate_700",
+                        "space_before_pt": 6,
+                        "runs": [
+                            {
+                                "t": "Customer Context Intelligence — evidence-led discovery inside one SkillFoundry."
+                            }
+                        ],
+                    },
+                ],
+            ),
+            _slide_text_element(
+                0.6,
+                2.0,
+                12.0,
+                3.2,
+                [
+                    {
+                        "style": "body",
+                        "color": "$slate_700",
+                        "space_after_pt": 14,
+                        "runs": [
+                            {
+                                "t": "Separate facts, claims, assumptions, unknowns, and contradictions in your source material."
+                            }
+                        ],
+                    },
+                    {
+                        "style": "body",
+                        "color": "$slate_700",
+                        "space_after_pt": 14,
+                        "runs": [
+                            {
+                                "t": "Research in decision-led waves — not generic reports."
+                            }
+                        ],
+                    },
+                    {
+                        "style": "body",
+                        "color": "$slate_700",
+                        "runs": [
+                            {
+                                "t": "Validate and reframe the opportunity before solution design."
+                            }
+                        ],
+                    },
+                ],
+            ),
+        ],
+    }
+
+
+def _build_evidence_led_examples_slide() -> dict:
+    examples = [
+        "Help me understand what this customer really needs before we scope the work.",
+        "Separate facts, assumptions, unknowns, and contradictions in these files.",
+        "Research this industry so I can ask better discovery questions.",
+    ]
+    elements = [
+        _slide_text_element(
+            0.6,
+            0.55,
+            12.1,
+            1.1,
+            [
+                {
+                    "style": "title",
+                    "color": "$black",
+                    "runs": [{"t": "Say it naturally — evidence-led discovery."}],
+                },
+                {
+                    "style": "subhead",
+                    "color": "$slate_700",
+                    "space_before_pt": 6,
+                    "runs": [
+                        {
+                            "t": "Customer Context Intelligence activates from plain language — no special commands."
+                        }
+                    ],
+                },
+            ],
+        )
+    ]
+    callout_y = 2.05
+    for example in examples:
+        elements.append(_cci_callout_bar(callout_y, example))
+        callout_y += 0.72
+    elements.append(
+        _slide_text_element(
+            0.6,
+            callout_y + 0.15,
+            12.0,
+            0.55,
+            [
+                {
+                    "style": "body_sm",
+                    "color": "$slate_700",
+                    "runs": [
+                        {
+                            "t": "More examples: docs/CUSTOMER_CONTEXT_INTELLIGENCE_ONBOARDING.md"
+                        }
+                    ],
+                }
+            ],
+        )
+    )
+    return {
+        "_id": "s04a2 evidence-led examples",
+        "bg": "$bone",
+        "elements": elements,
+    }
+
+
+def _build_go_deeper_slide() -> dict:
+    guides = [
+        ("What SkillFoundry can do", "docs/CAPABILITIES.md"),
+        ("Your first week, step by step", "docs/GETTING_STARTED.md"),
+        ("Evidence-led customer research", "docs/CUSTOMER_CONTEXT_INTELLIGENCE_ONBOARDING.md"),
+    ]
+    guide_paras: list[dict] = []
+    for label, path in guides:
+        guide_paras.append(
+            {
+                "style": "body",
+                "color": "$slate_700",
+                "space_after_pt": 14,
+                "runs": [
+                    {"t": "• %s — " % label},
+                    {"t": path, "color": "$black"},
+                ],
+            }
+        )
+    return {
+        "_id": "s07b go deeper",
+        "bg": "$bone",
+        "elements": [
+            _slide_text_element(
+                0.6,
+                0.55,
+                12.1,
+                1.1,
+                [
+                    {
+                        "style": "title",
+                        "color": "$black",
+                        "runs": [{"t": "When you want more detail."}],
+                    },
+                    {
+                        "style": "subhead",
+                        "color": "$slate_700",
+                        "space_before_pt": 6,
+                        "runs": [
+                            {
+                                "t": "Open these guides in the SkillFoundry folder — only when you need them."
+                            }
+                        ],
+                    },
+                ],
+            ),
+            _slide_text_element(0.6, 2.05, 12.0, 3.5, guide_paras),
+        ],
+    }
+
+
+def _build_start_tool_slide() -> dict:
+    tools = [
+        (
+            "Cursor or Claude Code",
+            "Open %s — File → Open Workspace from File…" % WORKSPACE_FILENAME,
+        ),
+        (
+            "ChatGPT",
+            "Follow slide 13 — copy project instructions; connect via SharePoint or OneDrive",
+        ),
+        (
+            "Microsoft 365 Copilot",
+            "Follow slide 13 — paste Copilot instructions; open your project folder",
+        ),
+        (
+            "GitHub Copilot",
+            "Open this repository in VS Code with GitHub Copilot enabled",
+        ),
+    ]
+    tool_paras: list[dict] = []
+    for label, detail in tools:
+        tool_paras.append(
+            {
+                "style": "body",
+                "color": "$slate_700",
+                "space_after_pt": 14,
+                "runs": [
+                    {"t": "• %s — " % label, "color": "$black"},
+                    {"t": detail},
+                ],
+            }
+        )
+    return {
+        "_id": "s07c start with your tool",
+        "bg": "$bone",
+        "elements": [
+            _slide_text_element(
+                0.6,
+                0.55,
+                12.1,
+                1.15,
+                [
+                    {
+                        "style": "title",
+                        "color": "$black",
+                        "runs": [{"t": "Start with your AI tool."}],
+                    },
+                    {
+                        "style": "subhead",
+                        "color": "$slate_700",
+                        "space_before_pt": 6,
+                        "runs": [
+                            {
+                                "t": "SkillFoundry works in Cursor, Claude Code, ChatGPT, Copilot, and GitHub Copilot."
+                            }
+                        ],
+                    },
+                ],
+            ),
+            _slide_text_element(0.6, 2.0, 12.0, 4.2, tool_paras),
+        ],
+    }
+
+
+def _build_close_slide() -> dict:
+    return {
+        "_id": "s07 close",
+        "bg": "$black",
+        "elements": [
+            _slide_text_element(
+                0.6,
+                0.85,
+                12.0,
+                1.0,
+                [
+                    {
+                        "style": "title",
+                        "color": "$white",
+                        "runs": [
+                            {"t": "Your next steps — "},
+                            {"t": "start now", "color": "$yellow"},
+                        ],
+                    }
+                ],
+            ),
+            _slide_text_element(
+                0.6,
+                2.05,
+                12.0,
+                3.35,
+                [
+                    {
+                        "style": "body",
+                        "color": "$white",
+                        "space_after_pt": 12,
+                        "runs": [
+                            {
+                                "t": "1. Open SkillFoundry using the tool you chose on the previous slide."
+                            }
+                        ],
+                    },
+                    {
+                        "style": "body",
+                        "color": "$white",
+                        "space_after_pt": 12,
+                        "runs": [
+                            {
+                                "t": '2. In chat, say: "I\'m new. Help me get started."'
+                            }
+                        ],
+                    },
+                    {
+                        "style": "body",
+                        "color": "$white",
+                        "space_after_pt": 12,
+                        "runs": [
+                            {
+                                "t": "3. Read START_HERE.md in the SkillFoundry folder — about two minutes."
+                            }
+                        ],
+                    },
+                    {
+                        "style": "body",
+                        "color": "$white",
+                        "runs": [
+                            {
+                                "t": '4. When you finish a session, say Continue, Do handoff, or I\'m done.'
+                            }
+                        ],
+                    },
+                ],
+            ),
+            _slide_text_element(
+                0.6,
+                5.55,
+                12.0,
+                0.7,
+                [
+                    {
+                        "style": "body",
+                        "color": "$white",
+                        "runs": [
+                            {"t": "Need help with SkillFoundry? "},
+                            {
+                                "t": PLATFORM_CONTACT_EMAIL,
+                                "color": "$white",
+                                "bold": True,
+                            },
+                        ],
+                    }
+                ],
+            ),
+        ],
+    }
+
+
+def _set_run_text(element: dict, text: str) -> None:
+    for para in element.get("paras", []):
+        for run in para.get("runs", []):
+            if "t" in run:
+                run["t"] = text
+                return
+
+
+GO_DEEPER_SLIDE_ID = "s07b go deeper"
+START_TOOL_SLIDE_ID = "s07c start with your tool"
+
+
+def _replace_workspace_filename(text: str) -> str:
+    return text.replace(WORKSPACE_LEGACY_FILENAME, WORKSPACE_FILENAME)
+
+
+def update_onboarding_deck_content(deck: dict) -> None:
+    """Keep consultant-facing onboarding deck copy aligned with current capabilities."""
+    slides = deck.setdefault("slides", [])
+    cci_slides = [_build_evidence_led_context_slide(), _build_evidence_led_examples_slide()]
+    slides = [slide for slide in slides if slide.get("_id") not in CCI_SLIDE_IDS]
+    slides = [slide for slide in slides if slide.get("_id") not in {GO_DEEPER_SLIDE_ID, START_TOOL_SLIDE_ID}]
+    insert_at = 0
+    for index, slide in enumerate(slides):
+        if slide.get("_id") == "s04 capabilities":
+            insert_at = index + 1
+            break
+    for offset, cci_slide in enumerate(cci_slides):
+        slides.insert(insert_at + offset, cci_slide)
+
+    for index, slide in enumerate(slides):
+        if slide.get("_id") == "s07 close":
+            slides[index] = _build_close_slide()
+            slides.insert(index, _build_start_tool_slide())
+            slides.insert(index, _build_go_deeper_slide())
+            break
+    else:
+        slides.append(_build_go_deeper_slide())
+        slides.append(_build_start_tool_slide())
+        slides.append(_build_close_slide())
+
+    deck["slides"] = reorder_onboarding_slides(slides)
+
+    for slide in deck["slides"]:
+        slide_id = slide.get("_id", "")
+        for element in slide.get("elements", []):
+            for para in element.get("paras", []):
+                for run in para.get("runs", []):
+                    if "t" in run:
+                        run["t"] = _replace_workspace_filename(str(run["t"]))
+        if slide_id == "s03 how to begin":
+            for element in slide.get("elements", []):
+                for para in element.get("paras", []):
+                    for run in para.get("runs", []):
+                        if run.get("t") == "%s in Cursor" % WORKSPACE_FILENAME:
+                            run["t"] = "%s in Cursor or Claude Code" % WORKSPACE_FILENAME
+        elif slide_id == "s04 capabilities":
+            for element in slide.get("elements", []):
+                for para in element.get("paras", []):
+                    for run in para.get("runs", []):
+                        text = run.get("t", "")
+                        if text == "Customer research, discovery preparation":
+                            run["t"] = "Customer research, progressive research, discovery"
+                        elif text == "Evidence, stakeholders, requirements":
+                            run["t"] = "Evidence governance, synthesis, current state"
+                        elif text.startswith("35+ capabilities"):
+                            run["t"] = "40+ capabilities across 10 outcome areas · docs/CAPABILITIES.md"
+        elif slide_id == "s02 what is skillfoundry":
+            for element in slide.get("elements", []):
+                for para in element.get("paras", []):
+                    for run in para.get("runs", []):
+                        if run.get("t") == "Research customers, prepare for meetings, and develop strategy and roadmaps.":
+                            run["t"] = (
+                                "Research customers, govern evidence, prepare for meetings, "
+                                "and develop strategy and roadmaps."
+                            )
+
+
 def apply_deck_visual_standards(deck: dict) -> None:
+    update_onboarding_deck_content(deck)
     spec = load_deck_chrome_spec()
     contrast = spec["contrast"]
     for slide in deck.get("slides", []):
@@ -1137,7 +1694,7 @@ def sync_onboarding_ppt_md(slide_count: int, *, apply: bool) -> bool:
         count=1,
     )
     history_row = (
-        "| %s | %s | Vertically centered table cell text on capability slides 6–9 |"
+        "| %s | %s | Larger white email hyperlink on close slide |"
         % (ONBOARDING_DECK_VERSION, ONBOARDING_DECK_DATE)
     )
     if history_row not in updated:
@@ -1176,6 +1733,21 @@ def regenerate_onboarding_ppt() -> None:
             str(DECK_ONBOARDING),
             "-o",
             str(output),
+        ],
+        check=True,
+        cwd=str(ROOT),
+    )
+    footer = "SkillFoundry Onboarding v%s · %s" % (ONBOARDING_DECK_VERSION, ONBOARDING_DECK_DATE)
+    enhancer = ROOT / "scripts/enhance_onboarding_pptx.py"
+    if not enhancer.is_file():
+        raise OnboardingSyncError("Onboarding PPT enhancer not found: %s" % enhancer)
+    subprocess.run(
+        [
+            sys.executable,
+            str(enhancer),
+            str(output),
+            footer,
+            PLATFORM_CONTACT_EMAIL,
         ],
         check=True,
         cwd=str(ROOT),
@@ -1270,6 +1842,14 @@ def render_examples_block(_records: list[SkillRecord]) -> str:
             continue
         summary = CATEGORY_SUMMARIES.get(category, category)
         example = ""
+        preferred_id = PREFERRED_EXAMPLE_CAPABILITY.get(category)
+        if preferred_id:
+            for item in items:
+                if item.get("id") == preferred_id:
+                    reqs = item.get("example_requests", [])
+                    if reqs:
+                        example = reqs[0]
+                    break
         for item in items:
             for req in item.get("example_requests", []):
                 if category == "Deliverable Creation" and "PowerPoint" in req:

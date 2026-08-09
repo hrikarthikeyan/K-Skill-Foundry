@@ -55,6 +55,9 @@ instructions are included below for maintainers.
 - Brand Presentation (`brand-presentation`) — presentation generation
   implementation; consultants ask SkillFoundry for the outcome, not this
   package name. See `.cursor/skills/brand-presentation/SKILL.md`.
+- Customer Context Intelligence (`customer-context-intelligence`) — evidence-led
+  context, progressive research, discovery validation, current-state assessment,
+  and opportunity reframing. See `.cursor/skills/customer-context-intelligence/SKILL.md`.
 
 ## AI-Native Lead Consultant Instructions
 

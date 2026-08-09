@@ -24,7 +24,7 @@
           "x": 0.6,
           "y": 2.35,
           "w": 12.133,
-          "h": 0.652,
+          "h": 0.547,
           "paras": [
             {
               "style": "title",
@@ -43,12 +43,12 @@
           ]
         },
         {
-          "_title_subtitle_block": true,
+          "_title_subtitle": true,
           "type": "text",
           "x": 0.6,
           "y": 3.075,
           "w": 12.13,
-          "h": 2.101,
+          "h": 0.278,
           "paras": [
             {
               "style": "subhead",
@@ -59,17 +59,27 @@
                   "t": "One holistic AI-native consulting workspace"
                 }
               ]
-            },
+            }
+          ]
+        },
+        {
+          "_title_author": true,
+          "type": "text",
+          "x": 0.6,
+          "y": 4.953,
+          "w": 12.13,
+          "h": 0.35,
+          "paras": [
             {
               "style": "subhead",
               "color": "$white",
               "align": "left",
-              "space_before_pt": 18,
               "runs": [
                 {
                   "t": "Karthikeyan Thirumaran"
                 }
-              ]
+              ],
+              "size_pt": 20
             }
           ]
         },
@@ -87,7 +97,7 @@
               "align": "left",
               "runs": [
                 {
-                  "t": "SkillFoundry Onboarding v1.14 \u00b7 9 August 2026"
+                  "t": "SkillFoundry Onboarding v1.20 \u00b7 9 August 2026"
                 }
               ]
             }
@@ -153,7 +163,7 @@
               "space_after_pt": 14,
               "runs": [
                 {
-                  "t": "Research customers, prepare for meetings, and develop strategy and roadmaps."
+                  "t": "Research customers, govern evidence, prepare for meetings, and develop strategy and roadmaps."
                 }
               ]
             },
@@ -202,7 +212,7 @@
               "align": "left",
               "runs": [
                 {
-                  "t": "SkillFoundry Onboarding v1.14 \u00b7 9 August 2026"
+                  "t": "SkillFoundry Onboarding v1.20 \u00b7 9 August 2026"
                 }
               ]
             }
@@ -295,7 +305,7 @@
               "space_before_pt": 8,
               "runs": [
                 {
-                  "t": "AI_NATIVE_LC.code-workspace in Cursor"
+                  "t": "SkillFoundry.code-workspace in Cursor or Claude Code"
                 }
               ]
             }
@@ -407,7 +417,7 @@
               "align": "left",
               "runs": [
                 {
-                  "t": "SkillFoundry Onboarding v1.14 \u00b7 9 August 2026"
+                  "t": "SkillFoundry Onboarding v1.20 \u00b7 9 August 2026"
                 }
               ]
             }
@@ -624,7 +634,7 @@
               "align": "left",
               "runs": [
                 {
-                  "t": "SkillFoundry Onboarding v1.14 \u00b7 9 August 2026"
+                  "t": "SkillFoundry Onboarding v1.20 \u00b7 9 August 2026"
                 }
               ]
             }
@@ -727,7 +737,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "Customer research, discovery preparation"
+                  "t": "Customer research, progressive research, discovery"
                 }
               ]
             }
@@ -819,7 +829,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "Evidence, stakeholders, requirements"
+                  "t": "Evidence governance, synthesis, current state"
                 }
               ]
             }
@@ -980,7 +990,7 @@
               "anchor": "middle",
               "runs": [
                 {
-                  "t": "35+ capabilities across 10 outcome areas \u00b7 docs/CAPABILITIES.md"
+                  "t": "40+ capabilities across 10 outcome areas \u00b7 docs/CAPABILITIES.md"
                 }
               ]
             }
@@ -1001,7 +1011,7 @@
               "align": "left",
               "runs": [
                 {
-                  "t": "SkillFoundry Onboarding v1.14 \u00b7 9 August 2026"
+                  "t": "SkillFoundry Onboarding v1.20 \u00b7 9 August 2026"
                 }
               ]
             }
@@ -1033,6 +1043,288 @@
       }
     },
     {
+      "_id": "s04a evidence-led context",
+      "bg": "$bone",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.6,
+          "y": 0.55,
+          "w": 12.1,
+          "h": 1.1,
+          "paras": [
+            {
+              "style": "title",
+              "color": "$black",
+              "runs": [
+                {
+                  "t": "Understand before you design."
+                }
+              ]
+            },
+            {
+              "style": "subhead",
+              "color": "$slate_700",
+              "space_before_pt": 6,
+              "runs": [
+                {
+                  "t": "Customer Context Intelligence \u2014 evidence-led discovery inside one SkillFoundry."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 0.6,
+          "y": 2.0,
+          "w": 12.0,
+          "h": 3.2,
+          "paras": [
+            {
+              "style": "body",
+              "color": "$slate_700",
+              "space_after_pt": 14,
+              "runs": [
+                {
+                  "t": "Separate facts, claims, assumptions, unknowns, and contradictions in your source material."
+                }
+              ]
+            },
+            {
+              "style": "body",
+              "color": "$slate_700",
+              "space_after_pt": 14,
+              "runs": [
+                {
+                  "t": "Research in decision-led waves \u2014 not generic reports."
+                }
+              ]
+            },
+            {
+              "style": "body",
+              "color": "$slate_700",
+              "runs": [
+                {
+                  "t": "Validate and reframe the opportunity before solution design."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_deck_footer": true,
+          "type": "text",
+          "x": 0.18,
+          "y": 7.13,
+          "w": 9.0,
+          "h": 0.28,
+          "paras": [
+            {
+              "style": "caption",
+              "color": "$slate_700",
+              "align": "left",
+              "runs": [
+                {
+                  "t": "SkillFoundry Onboarding v1.20 \u00b7 9 August 2026"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_deck_page": true,
+          "type": "text",
+          "x": 12.0,
+          "y": 7.13,
+          "w": 0.8,
+          "h": 0.28,
+          "paras": [
+            {
+              "style": "caption",
+              "color": "$slate_700",
+              "align": "right",
+              "runs": [
+                {
+                  "t": "6"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "chrome": {
+        "page_number": false
+      }
+    },
+    {
+      "_id": "s04a2 evidence-led examples",
+      "bg": "$bone",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.6,
+          "y": 0.55,
+          "w": 12.1,
+          "h": 1.1,
+          "paras": [
+            {
+              "style": "title",
+              "color": "$black",
+              "runs": [
+                {
+                  "t": "Say it naturally \u2014 evidence-led discovery."
+                }
+              ]
+            },
+            {
+              "style": "subhead",
+              "color": "$slate_700",
+              "space_before_pt": 6,
+              "runs": [
+                {
+                  "t": "Customer Context Intelligence activates from plain language \u2014 no special commands."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "roundrect",
+          "x": 0.6,
+          "y": 2.05,
+          "w": 12.133,
+          "h": 0.55,
+          "fill": "$black",
+          "line": "none",
+          "radius": 0.1,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$yellow",
+              "align": "center",
+              "anchor": "middle",
+              "runs": [
+                {
+                  "t": "Help me understand what this customer really needs before we scope the work."
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "roundrect",
+          "x": 0.6,
+          "y": 2.7699999999999996,
+          "w": 12.133,
+          "h": 0.55,
+          "fill": "$black",
+          "line": "none",
+          "radius": 0.1,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$yellow",
+              "align": "center",
+              "anchor": "middle",
+              "runs": [
+                {
+                  "t": "Separate facts, assumptions, unknowns, and contradictions in these files."
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "roundrect",
+          "x": 0.6,
+          "y": 3.4899999999999993,
+          "w": 12.133,
+          "h": 0.55,
+          "fill": "$black",
+          "line": "none",
+          "radius": 0.1,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$yellow",
+              "align": "center",
+              "anchor": "middle",
+              "runs": [
+                {
+                  "t": "Research this industry so I can ask better discovery questions."
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 0.6,
+          "y": 4.359999999999999,
+          "w": 12.0,
+          "h": 0.55,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$slate_700",
+              "runs": [
+                {
+                  "t": "More examples: docs/CUSTOMER_CONTEXT_INTELLIGENCE_ONBOARDING.md"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_deck_footer": true,
+          "type": "text",
+          "x": 0.18,
+          "y": 7.13,
+          "w": 9.0,
+          "h": 0.28,
+          "paras": [
+            {
+              "style": "caption",
+              "color": "$slate_700",
+              "align": "left",
+              "runs": [
+                {
+                  "t": "SkillFoundry Onboarding v1.20 \u00b7 9 August 2026"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_deck_page": true,
+          "type": "text",
+          "x": 12.0,
+          "y": 7.13,
+          "w": 0.8,
+          "h": 0.28,
+          "paras": [
+            {
+              "style": "caption",
+              "color": "$slate_700",
+              "align": "right",
+              "runs": [
+                {
+                  "t": "7"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "chrome": {
+        "page_number": false
+      }
+    },
+    {
       "_id": "s04c what can i ask today \u2014 consulting-analysis",
       "bg": "$bone",
       "elements": [
@@ -1048,7 +1340,7 @@
               "color": "$black",
               "runs": [
                 {
-                  "t": "What can I ask \u2014 Consulting & analysis"
+                  "t": "What can I ask \u2014 Consulting & analysis (1 of 2)"
                 }
               ]
             },
@@ -1117,7 +1409,7 @@
           "x": 0.6,
           "y": 2.26,
           "w": 12.13,
-          "h": 0.64,
+          "h": 0.78,
           "fill": "$white",
           "line": "none",
           "radius": 0.06
@@ -1127,7 +1419,7 @@
           "x": 0.9,
           "y": 2.26,
           "w": 4.55,
-          "h": 0.64,
+          "h": 0.78,
           "paras": [
             {
               "style": "body_sm",
@@ -1146,14 +1438,14 @@
           "x": 5.55,
           "y": 2.26,
           "w": 7.05,
-          "h": 0.64,
+          "h": 0.78,
           "paras": [
             {
               "style": "body_sm",
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"Help me structure this customer problem.\""
+                  "t": "\"Help me understand what this customer really needs before we scope the work.\""
                 }
               ]
             }
@@ -1163,9 +1455,9 @@
         {
           "type": "roundrect",
           "x": 0.6,
-          "y": 2.94,
+          "y": 3.08,
           "w": 12.13,
-          "h": 0.64,
+          "h": 0.78,
           "fill": "$white",
           "line": "none",
           "radius": 0.06
@@ -1173,9 +1465,105 @@
         {
           "type": "text",
           "x": 0.9,
-          "y": 2.94,
+          "y": 3.08,
           "w": 4.55,
-          "h": 0.64,
+          "h": 0.78,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$black",
+              "runs": [
+                {
+                  "t": "Govern evidence and confidence"
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 5.55,
+          "y": 3.08,
+          "w": 7.05,
+          "h": 0.78,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$slate_700",
+              "runs": [
+                {
+                  "t": "\"Separate facts, assumptions, unknowns, and contradictions in these files.\""
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "roundrect",
+          "x": 0.6,
+          "y": 3.9000000000000004,
+          "w": 12.13,
+          "h": 0.78,
+          "fill": "$white",
+          "line": "none",
+          "radius": 0.06
+        },
+        {
+          "type": "text",
+          "x": 0.9,
+          "y": 3.9000000000000004,
+          "w": 4.55,
+          "h": 0.78,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$black",
+              "runs": [
+                {
+                  "t": "Research in decision-led waves"
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 5.55,
+          "y": 3.9000000000000004,
+          "w": 7.05,
+          "h": 0.78,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$slate_700",
+              "runs": [
+                {
+                  "t": "\"Research this industry so I can ask better discovery questions.\""
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "roundrect",
+          "x": 0.6,
+          "y": 4.720000000000001,
+          "w": 12.13,
+          "h": 0.78,
+          "fill": "$white",
+          "line": "none",
+          "radius": 0.06
+        },
+        {
+          "type": "text",
+          "x": 0.9,
+          "y": 4.720000000000001,
+          "w": 4.55,
+          "h": 0.78,
           "paras": [
             {
               "style": "body_sm",
@@ -1192,9 +1580,9 @@
         {
           "type": "text",
           "x": 5.55,
-          "y": 2.94,
+          "y": 4.720000000000001,
           "w": 7.05,
-          "h": 0.64,
+          "h": 0.78,
           "paras": [
             {
               "style": "body_sm",
@@ -1211,9 +1599,9 @@
         {
           "type": "roundrect",
           "x": 0.6,
-          "y": 3.62,
+          "y": 5.540000000000001,
           "w": 12.13,
-          "h": 0.64,
+          "h": 0.78,
           "fill": "$white",
           "line": "none",
           "radius": 0.06
@@ -1221,9 +1609,9 @@
         {
           "type": "text",
           "x": 0.9,
-          "y": 3.62,
+          "y": 5.540000000000001,
           "w": 4.55,
-          "h": 0.64,
+          "h": 0.78,
           "paras": [
             {
               "style": "body_sm",
@@ -1240,9 +1628,9 @@
         {
           "type": "text",
           "x": 5.55,
-          "y": 3.62,
+          "y": 5.540000000000001,
           "w": 7.05,
-          "h": 0.64,
+          "h": 0.78,
           "paras": [
             {
               "style": "body_sm",
@@ -1257,11 +1645,136 @@
           "anchor": "middle"
         },
         {
+          "_deck_footer": true,
+          "type": "text",
+          "x": 0.18,
+          "y": 7.13,
+          "w": 9.0,
+          "h": 0.28,
+          "paras": [
+            {
+              "style": "caption",
+              "color": "$slate_700",
+              "align": "left",
+              "runs": [
+                {
+                  "t": "SkillFoundry Onboarding v1.20 \u00b7 9 August 2026"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_deck_page": true,
+          "type": "text",
+          "x": 12.0,
+          "y": 7.13,
+          "w": 0.8,
+          "h": 0.28,
+          "paras": [
+            {
+              "style": "caption",
+              "color": "$slate_700",
+              "align": "right",
+              "runs": [
+                {
+                  "t": "8"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "chrome": {
+        "page_number": false
+      }
+    },
+    {
+      "_id": "s04c what can i ask today \u2014 consulting-analysis-2",
+      "bg": "$bone",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.6,
+          "y": 0.5,
+          "w": 12.1,
+          "h": 1.05,
+          "paras": [
+            {
+              "style": "title",
+              "color": "$black",
+              "runs": [
+                {
+                  "t": "What can I ask \u2014 Consulting & analysis (2 of 2)"
+                }
+              ]
+            },
+            {
+              "style": "subhead",
+              "color": "$slate_700",
+              "space_before_pt": 4,
+              "runs": [
+                {
+                  "t": "Describe the outcome \u2014 SkillFoundry routes the request."
+                }
+              ]
+            }
+          ]
+        },
+        {
           "type": "roundrect",
           "x": 0.6,
-          "y": 4.3,
+          "y": 1.68,
           "w": 12.13,
-          "h": 0.64,
+          "h": 0.5,
+          "fill": "$black",
+          "line": "none",
+          "radius": 0.08
+        },
+        {
+          "type": "text",
+          "x": 0.9,
+          "y": 1.68,
+          "w": 4.55,
+          "h": 0.5,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$yellow",
+              "runs": [
+                {
+                  "t": "WHAT YOU CAN ASK"
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 5.55,
+          "y": 1.68,
+          "w": 7.05,
+          "h": 0.5,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$yellow",
+              "runs": [
+                {
+                  "t": "EXAMPLE PHRASE"
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "roundrect",
+          "x": 0.6,
+          "y": 2.26,
+          "w": 12.13,
+          "h": 0.78,
           "fill": "$white",
           "line": "none",
           "radius": 0.06
@@ -1269,9 +1782,9 @@
         {
           "type": "text",
           "x": 0.9,
-          "y": 4.3,
+          "y": 2.26,
           "w": 4.55,
-          "h": 0.64,
+          "h": 0.78,
           "paras": [
             {
               "style": "body_sm",
@@ -1288,9 +1801,9 @@
         {
           "type": "text",
           "x": 5.55,
-          "y": 4.3,
+          "y": 2.26,
           "w": 7.05,
-          "h": 0.64,
+          "h": 0.78,
           "paras": [
             {
               "style": "body_sm",
@@ -1307,9 +1820,9 @@
         {
           "type": "roundrect",
           "x": 0.6,
-          "y": 4.9799999999999995,
+          "y": 3.08,
           "w": 12.13,
-          "h": 0.64,
+          "h": 0.78,
           "fill": "$white",
           "line": "none",
           "radius": 0.06
@@ -1317,57 +1830,9 @@
         {
           "type": "text",
           "x": 0.9,
-          "y": 4.9799999999999995,
+          "y": 3.08,
           "w": 4.55,
-          "h": 0.64,
-          "paras": [
-            {
-              "style": "body_sm",
-              "color": "$black",
-              "runs": [
-                {
-                  "t": "Develop an operating model"
-                }
-              ]
-            }
-          ],
-          "anchor": "middle"
-        },
-        {
-          "type": "text",
-          "x": 5.55,
-          "y": 4.9799999999999995,
-          "w": 7.05,
-          "h": 0.64,
-          "paras": [
-            {
-              "style": "body_sm",
-              "color": "$slate_700",
-              "runs": [
-                {
-                  "t": "\"Help me structure an operating model for this initiative.\""
-                }
-              ]
-            }
-          ],
-          "anchor": "middle"
-        },
-        {
-          "type": "roundrect",
-          "x": 0.6,
-          "y": 5.659999999999999,
-          "w": 12.13,
-          "h": 0.64,
-          "fill": "$white",
-          "line": "none",
-          "radius": 0.06
-        },
-        {
-          "type": "text",
-          "x": 0.9,
-          "y": 5.659999999999999,
-          "w": 4.55,
-          "h": 0.64,
+          "h": 0.78,
           "paras": [
             {
               "style": "body_sm",
@@ -1384,9 +1849,9 @@
         {
           "type": "text",
           "x": 5.55,
-          "y": 5.659999999999999,
+          "y": 3.08,
           "w": 7.05,
-          "h": 0.64,
+          "h": 0.78,
           "paras": [
             {
               "style": "body_sm",
@@ -1403,9 +1868,9 @@
         {
           "type": "roundrect",
           "x": 0.6,
-          "y": 6.339999999999999,
+          "y": 3.9000000000000004,
           "w": 12.13,
-          "h": 0.64,
+          "h": 0.78,
           "fill": "$white",
           "line": "none",
           "radius": 0.06
@@ -1413,9 +1878,9 @@
         {
           "type": "text",
           "x": 0.9,
-          "y": 6.339999999999999,
+          "y": 3.9000000000000004,
           "w": 4.55,
-          "h": 0.64,
+          "h": 0.78,
           "paras": [
             {
               "style": "body_sm",
@@ -1432,9 +1897,9 @@
         {
           "type": "text",
           "x": 5.55,
-          "y": 6.339999999999999,
+          "y": 3.9000000000000004,
           "w": 7.05,
-          "h": 0.64,
+          "h": 0.78,
           "paras": [
             {
               "style": "body_sm",
@@ -1462,7 +1927,7 @@
               "align": "left",
               "runs": [
                 {
-                  "t": "SkillFoundry Onboarding v1.14 \u00b7 9 August 2026"
+                  "t": "SkillFoundry Onboarding v1.20 \u00b7 9 August 2026"
                 }
               ]
             }
@@ -1482,7 +1947,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "6"
+                  "t": "9"
                 }
               ]
             }
@@ -1635,7 +2100,7 @@
               "align": "left",
               "runs": [
                 {
-                  "t": "SkillFoundry Onboarding v1.14 \u00b7 9 August 2026"
+                  "t": "SkillFoundry Onboarding v1.20 \u00b7 9 August 2026"
                 }
               ]
             }
@@ -1655,7 +2120,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "7"
+                  "t": "10"
                 }
               ]
             }
@@ -1856,7 +2321,7 @@
               "align": "left",
               "runs": [
                 {
-                  "t": "SkillFoundry Onboarding v1.14 \u00b7 9 August 2026"
+                  "t": "SkillFoundry Onboarding v1.20 \u00b7 9 August 2026"
                 }
               ]
             }
@@ -1876,7 +2341,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "8"
+                  "t": "11"
                 }
               ]
             }
@@ -2173,7 +2638,7 @@
               "align": "left",
               "runs": [
                 {
-                  "t": "SkillFoundry Onboarding v1.14 \u00b7 9 August 2026"
+                  "t": "SkillFoundry Onboarding v1.20 \u00b7 9 August 2026"
                 }
               ]
             }
@@ -2193,7 +2658,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "9"
+                  "t": "12"
                 }
               ]
             }
@@ -2380,7 +2845,7 @@
               "align": "left",
               "runs": [
                 {
-                  "t": "SkillFoundry Onboarding v1.14 \u00b7 9 August 2026"
+                  "t": "SkillFoundry Onboarding v1.20 \u00b7 9 August 2026"
                 }
               ]
             }
@@ -2400,7 +2865,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "10"
+                  "t": "13"
                 }
               ]
             }
@@ -2518,7 +2983,7 @@
               "align": "left",
               "runs": [
                 {
-                  "t": "SkillFoundry Onboarding v1.14 \u00b7 9 August 2026"
+                  "t": "SkillFoundry Onboarding v1.20 \u00b7 9 August 2026"
                 }
               ]
             }
@@ -2538,7 +3003,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "11"
+                  "t": "14"
                 }
               ]
             }
@@ -2623,7 +3088,7 @@
               "align": "left",
               "runs": [
                 {
-                  "t": "SkillFoundry Onboarding v1.14 \u00b7 9 August 2026"
+                  "t": "SkillFoundry Onboarding v1.20 \u00b7 9 August 2026"
                 }
               ]
             }
@@ -2643,7 +3108,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "12"
+                  "t": "15"
                 }
               ]
             }
@@ -2769,7 +3234,7 @@
               "align": "left",
               "runs": [
                 {
-                  "t": "SkillFoundry Onboarding v1.14 \u00b7 9 August 2026"
+                  "t": "SkillFoundry Onboarding v1.20 \u00b7 9 August 2026"
                 }
               ]
             }
@@ -2789,7 +3254,277 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "13"
+                  "t": "16"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "chrome": {
+        "page_number": false
+      }
+    },
+    {
+      "_id": "s07b go deeper",
+      "bg": "$bone",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.6,
+          "y": 0.55,
+          "w": 12.1,
+          "h": 1.1,
+          "paras": [
+            {
+              "style": "title",
+              "color": "$black",
+              "runs": [
+                {
+                  "t": "When you want more detail."
+                }
+              ]
+            },
+            {
+              "style": "subhead",
+              "color": "$slate_700",
+              "space_before_pt": 6,
+              "runs": [
+                {
+                  "t": "Open these guides in the SkillFoundry folder \u2014 only when you need them."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 0.6,
+          "y": 2.05,
+          "w": 12.0,
+          "h": 3.5,
+          "paras": [
+            {
+              "style": "body",
+              "color": "$slate_700",
+              "space_after_pt": 14,
+              "runs": [
+                {
+                  "t": "\u2022 What SkillFoundry can do \u2014 "
+                },
+                {
+                  "t": "docs/CAPABILITIES.md",
+                  "color": "$black"
+                }
+              ]
+            },
+            {
+              "style": "body",
+              "color": "$slate_700",
+              "space_after_pt": 14,
+              "runs": [
+                {
+                  "t": "\u2022 Your first week, step by step \u2014 "
+                },
+                {
+                  "t": "docs/GETTING_STARTED.md",
+                  "color": "$black"
+                }
+              ]
+            },
+            {
+              "style": "body",
+              "color": "$slate_700",
+              "space_after_pt": 14,
+              "runs": [
+                {
+                  "t": "\u2022 Evidence-led customer research \u2014 "
+                },
+                {
+                  "t": "docs/CUSTOMER_CONTEXT_INTELLIGENCE_ONBOARDING.md",
+                  "color": "$black"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_deck_footer": true,
+          "type": "text",
+          "x": 0.18,
+          "y": 7.13,
+          "w": 9.0,
+          "h": 0.28,
+          "paras": [
+            {
+              "style": "caption",
+              "color": "$slate_700",
+              "align": "left",
+              "runs": [
+                {
+                  "t": "SkillFoundry Onboarding v1.20 \u00b7 9 August 2026"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_deck_page": true,
+          "type": "text",
+          "x": 12.0,
+          "y": 7.13,
+          "w": 0.8,
+          "h": 0.28,
+          "paras": [
+            {
+              "style": "caption",
+              "color": "$slate_700",
+              "align": "right",
+              "runs": [
+                {
+                  "t": "17"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "chrome": {
+        "page_number": false
+      }
+    },
+    {
+      "_id": "s07c start with your tool",
+      "bg": "$bone",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.6,
+          "y": 0.55,
+          "w": 12.1,
+          "h": 1.15,
+          "paras": [
+            {
+              "style": "title",
+              "color": "$black",
+              "runs": [
+                {
+                  "t": "Start with your AI tool."
+                }
+              ]
+            },
+            {
+              "style": "subhead",
+              "color": "$slate_700",
+              "space_before_pt": 6,
+              "runs": [
+                {
+                  "t": "SkillFoundry works in Cursor, Claude Code, ChatGPT, Copilot, and GitHub Copilot."
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "text",
+          "x": 0.6,
+          "y": 2.0,
+          "w": 12.0,
+          "h": 4.2,
+          "paras": [
+            {
+              "style": "body",
+              "color": "$slate_700",
+              "space_after_pt": 14,
+              "runs": [
+                {
+                  "t": "\u2022 Cursor or Claude Code \u2014 ",
+                  "color": "$black"
+                },
+                {
+                  "t": "Open SkillFoundry.code-workspace \u2014 File \u2192 Open Workspace from File\u2026"
+                }
+              ]
+            },
+            {
+              "style": "body",
+              "color": "$slate_700",
+              "space_after_pt": 14,
+              "runs": [
+                {
+                  "t": "\u2022 ChatGPT \u2014 ",
+                  "color": "$black"
+                },
+                {
+                  "t": "Follow slide 13 \u2014 copy project instructions; connect via SharePoint or OneDrive"
+                }
+              ]
+            },
+            {
+              "style": "body",
+              "color": "$slate_700",
+              "space_after_pt": 14,
+              "runs": [
+                {
+                  "t": "\u2022 Microsoft 365 Copilot \u2014 ",
+                  "color": "$black"
+                },
+                {
+                  "t": "Follow slide 13 \u2014 paste Copilot instructions; open your project folder"
+                }
+              ]
+            },
+            {
+              "style": "body",
+              "color": "$slate_700",
+              "space_after_pt": 14,
+              "runs": [
+                {
+                  "t": "\u2022 GitHub Copilot \u2014 ",
+                  "color": "$black"
+                },
+                {
+                  "t": "Open this repository in VS Code with GitHub Copilot enabled"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_deck_footer": true,
+          "type": "text",
+          "x": 0.18,
+          "y": 7.13,
+          "w": 9.0,
+          "h": 0.28,
+          "paras": [
+            {
+              "style": "caption",
+              "color": "$slate_700",
+              "align": "left",
+              "runs": [
+                {
+                  "t": "SkillFoundry Onboarding v1.20 \u00b7 9 August 2026"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_deck_page": true,
+          "type": "text",
+          "x": 12.0,
+          "y": 7.13,
+          "w": 0.8,
+          "h": 0.28,
+          "paras": [
+            {
+              "style": "caption",
+              "color": "$slate_700",
+              "align": "right",
+              "runs": [
+                {
+                  "t": "18"
                 }
               ]
             }
@@ -2807,23 +3542,20 @@
         {
           "type": "text",
           "x": 0.6,
-          "y": 1.2,
+          "y": 0.85,
           "w": 12.0,
-          "h": 1.8,
+          "h": 1.0,
           "paras": [
             {
               "style": "title",
               "color": "$white",
               "runs": [
                 {
-                  "t": "Read "
+                  "t": "Your next steps \u2014 "
                 },
                 {
-                  "t": "START_HERE.md",
+                  "t": "start now",
                   "color": "$yellow"
-                },
-                {
-                  "t": " \u2014 about two minutes."
                 }
               ]
             }
@@ -2832,16 +3564,46 @@
         {
           "type": "text",
           "x": 0.6,
-          "y": 3.4,
+          "y": 2.05,
           "w": 12.0,
-          "h": 1.0,
+          "h": 3.35,
           "paras": [
             {
               "style": "body",
-              "color": "$warm_slate",
+              "color": "$white",
+              "space_after_pt": 12,
               "runs": [
                 {
-                  "t": "docs/CAPABILITIES.md \u00b7 docs/GETTING_STARTED.md \u00b7 docs/SKILLFOUNDRY_ARCHITECTURE.md"
+                  "t": "1. Open SkillFoundry using the tool you chose on the previous slide."
+                }
+              ]
+            },
+            {
+              "style": "body",
+              "color": "$white",
+              "space_after_pt": 12,
+              "runs": [
+                {
+                  "t": "2. In chat, say: \"I'm new. Help me get started.\""
+                }
+              ]
+            },
+            {
+              "style": "body",
+              "color": "$white",
+              "space_after_pt": 12,
+              "runs": [
+                {
+                  "t": "3. Read START_HERE.md in the SkillFoundry folder \u2014 about two minutes."
+                }
+              ]
+            },
+            {
+              "style": "body",
+              "color": "$white",
+              "runs": [
+                {
+                  "t": "4. When you finish a session, say Continue, Do handoff, or I'm done."
                 }
               ]
             }
@@ -2850,34 +3612,21 @@
         {
           "type": "text",
           "x": 0.6,
-          "y": 4.55,
+          "y": 5.55,
           "w": 12.0,
           "h": 0.7,
           "paras": [
             {
               "style": "body",
-              "color": "$warm_slate",
+              "color": "$white",
               "runs": [
                 {
-                  "t": "Questions: karthikeyan.thirumaran@autodesk.com"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "text",
-          "x": 0.6,
-          "y": 5.4,
-          "w": 12.0,
-          "h": 0.55,
-          "paras": [
-            {
-              "style": "caption",
-              "color": "$warm_slate",
-              "runs": [
+                  "t": "Need help with SkillFoundry? "
+                },
                 {
-                  "t": "Onboarding deck version 1.14 \u00b7 Created 9 August 2026 \u00b7 SkillFoundry"
+                  "t": "karthikeyan.thirumaran@autodesk.com",
+                  "color": "$white",
+                  "bold": true
                 }
               ]
             }
@@ -2897,7 +3646,7 @@
               "align": "left",
               "runs": [
                 {
-                  "t": "SkillFoundry Onboarding v1.14 \u00b7 9 August 2026"
+                  "t": "SkillFoundry Onboarding v1.20 \u00b7 9 August 2026"
                 }
               ]
             }
@@ -2917,7 +3666,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "14"
+                  "t": "19"
                 }
               ]
             }
@@ -2925,7 +3674,6 @@
         }
       ],
       "chrome": {
-        "logo": "white",
         "page_number": false
       }
     }

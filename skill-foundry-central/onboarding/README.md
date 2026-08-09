@@ -62,6 +62,14 @@ The consultant onboarding deck lives in the **repository root**:
 Regenerate from `skill-foundry-central/onboarding/ppt/deck-onboarding.json` when
 onboarding content materially changes.
 
+**Customer Context Intelligence** (evidence-led context and opportunity
+validation) is documented in `docs/CUSTOMER_CONTEXT_INTELLIGENCE_ONBOARDING.md`
+and reflected on the onboarding deck from v1.16 onward.
+
+**Slide density:** prefer multiple slides over crowded content. Capability tables
+split when a group exceeds `max_capability_table_rows_per_slide` (5) in
+`deck-chrome-spec.json`. Topics such as CCI may use two or more slides.
+
 ### Deck quality gate (before every PPT render)
 
 Rules live in `deck-chrome-spec.json` (`contrast`, `layout_rules`, `table_layout`).

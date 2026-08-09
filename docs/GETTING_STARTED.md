@@ -19,8 +19,10 @@ understand Git, Python, or how it is built underneath.
 | **My Work** | Where your customer material lives and where deliverables are saved — the **My Work** area in your Cursor sidebar. |
 
 Presentations, documents, and advisory work are **capabilities inside
-SkillFoundry**, not separate tools. See **`docs/CAPABILITIES.md`** for the full
-outcome-oriented catalogue.
+SkillFoundry**, not separate tools. Evidence-led discovery and opportunity
+validation are part of the same system — see
+**`docs/CUSTOMER_CONTEXT_INTELLIGENCE_ONBOARDING.md`**. The full
+outcome-oriented catalogue is in **`docs/CAPABILITIES.md`**.
 
 ---
 
@@ -28,11 +30,14 @@ outcome-oriented catalogue.
 
 ### 1. Open the workspace
 
-In Cursor, open:
+In **Cursor** or **Claude Code**, open:
 
-**`AI_NATIVE_LC.code-workspace`**
+**`SkillFoundry.code-workspace`**
 
 (in the SkillFoundry folder — use **File → Open Workspace from File…**).
+
+For **ChatGPT**, **Microsoft 365 Copilot**, or **GitHub Copilot**, see
+**`docs/GETTING_STARTED.md`** — the same SkillFoundry folder works in each tool.
 
 You should see two areas in the sidebar:
 
@@ -212,7 +217,7 @@ See **`docs/CONTACT.md`**.
 
 | I want to… | Say or do… |
 |------------|------------|
-| Get started | Open `AI_NATIVE_LC.code-workspace`, then *"I'm new. Help me get started."* |
+| Get started | Open `SkillFoundry.code-workspace`, then *"I'm new. Help me get started."* |
 | Start a project | *"Set up a new project for [Customer] — [Initiative]."* |
 | Continue work | *"Continue"* |
 | Hand off to another AI | *"Do handoff"* |

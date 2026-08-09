@@ -4,15 +4,21 @@
 
 | Field | Value |
 |-------|--------|
-| **File** | `SkillFoundry-Onboarding-v1.14.pptx` (repository root) |
-| **Version** | 1.14 |
+| **File** | `SkillFoundry-Onboarding-v1.20.pptx` (repository root) |
+| **Version** | 1.20 |
 | **Created** | 9 August 2026 |
-| **Slides** | 14 |
+| **Slides** | 19 |
 
 ### Version history
 
 | Version | Date | Notes |
 |---------|------|-------|
+| 1.20 | 9 August 2026 | Larger white email hyperlink on close slide |
+| 1.19 | 9 August 2026 | SkillFoundry workspace rename; multi-tool start; email hyperlink; slide 1 lock |
+| 1.18 | 9 August 2026 | Clearer close-slide steps; separate go-deeper guide slide |
+| 1.17 | 9 August 2026 | Split crowded slides; v1.16 title layout; clear close-slide next steps |
+| 1.16 | 9 August 2026 | Customer Context Intelligence slide; 40+ capabilities; CCI onboarding docs |
+| 1.15 | 9 August 2026 | Customer Context Intelligence capability slide item; 8-row table layout |
 | 1.14 | 9 August 2026 | Vertically centered table cell text on capability slides 6–9 |
 | 1.13 | 9 August 2026 | Contrast + text-overlap audit before render; capability table footer clearance |
 | 1.12 | 9 August 2026 | Fix Riverside example contrast on slide 11; audit before every render |
@@ -61,7 +67,7 @@ Run the audit manually:
 ```bash
 python3 .cursor/skills/brand-presentation/generate_presentation.py generate \
   skill-foundry-central/onboarding/ppt/deck-onboarding.json \
-  -o SkillFoundry-Onboarding-v1.14.pptx
+  -o SkillFoundry-Onboarding-v1.20.pptx
 ```
 
 Or run `./scripts/onboarding-sync` when capability slide content changes (updates deck JSON and regenerates the PPT).

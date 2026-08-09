@@ -23,7 +23,7 @@
       "role": "resolution",
       "message": "Begin in three simple steps.",
       "support": [
-        "Open AI_NATIVE_LC.code-workspace in Cursor",
+        "Open SkillFoundry.code-workspace in Cursor or Claude Code",
         "Say: I'm new. Help me get started.",
         "Choose a customer project and drop material in Inbox"
       ]
@@ -35,7 +35,17 @@
       "support": [
         "Research & Discovery, Meetings & Workshops, Analysis & Synthesis",
         "Strategy & Value, Architecture & Roadmaps, Deliverable Creation",
-        "35+ capabilities — not two skill packages"
+        "40+ capabilities — evidence-led context, advisory, and presentations"
+      ]
+    },
+    {
+      "id": "s04a",
+      "role": "resolution",
+      "message": "Understand before you design — evidence-led customer context.",
+      "support": [
+        "Separate facts, claims, assumptions, unknowns, and contradictions",
+        "Progressive research and discovery that tests the opportunity hypothesis",
+        "Reframe scope from evidence — part of one holistic SkillFoundry"
       ]
     },
     {

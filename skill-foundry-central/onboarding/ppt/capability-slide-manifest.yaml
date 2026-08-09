@@ -18,7 +18,17 @@ items:
   - capability_id: discovery-preparation
     group: Consulting & analysis
     outcome: Understand a customer/problem
-    example: Help me structure this customer problem.
+    example: Help me understand what this customer really needs before we scope the work.
+
+  - capability_id: evidence-governance
+    group: Consulting & analysis
+    outcome: Govern evidence and confidence
+    example: Separate facts, assumptions, unknowns, and contradictions in these files.
+
+  - capability_id: progressive-research
+    group: Consulting & analysis
+    outcome: Research in decision-led waves
+    example: Research this industry so I can ask better discovery questions.
 
   - capability_id: document-creation
     group: Consulting & analysis
@@ -34,11 +44,6 @@ items:
     group: Consulting & analysis
     outcome: Develop a capability view
     example: Help me map the capabilities needed for this outcome.
-
-  - capability_id: operating-model-design
-    group: Consulting & analysis
-    outcome: Develop an operating model
-    example: Help me structure an operating model for this initiative.
 
   - capability_id: executive-narrative-development
     group: Consulting & analysis

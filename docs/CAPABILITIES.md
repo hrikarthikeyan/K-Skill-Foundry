@@ -32,7 +32,7 @@ See `START_HERE.md` for your first session in Cursor.
 
 | Status | Count |
 |--------|------:|
-| Available | 30 |
+| Available | 35 |
 | Limited | 5 |
 | Planned | 1 |
 
@@ -81,9 +81,11 @@ helps the assistant build on prior work instead of starting from scratch.
   account information into implications, not a fact dump. `[Available]`
 - **Prepare for a discovery conversation** — objectives, stakeholder
   questions, information gaps, validation plans. `[Available]`
+- **Progressive research** — decision-led research waves on customer,
+  industry, operating practice, and value as understanding deepens.
+  `[Available]`
 
-*Example:* “Research this customer’s industry and business model before our
-first meeting.”
+*Example:* “Research this industry so I can ask better discovery questions.”
 
 ---
 
@@ -106,6 +108,9 @@ stakeholder positions.”
 
 ## Analysis & Synthesis
 
+- **Govern evidence and confidence** — separate facts, customer claims,
+  observations, inference, assumptions, unknowns, and contradictions with
+  source traceability. `[Available]`
 - **Synthesise evidence from multiple sources** — separate facts,
   interpretation, hypotheses, and recommendations with traceability.
   `[Available]`
@@ -115,9 +120,11 @@ stakeholder positions.”
   must-haves vs nice-to-haves. `[Available]`
 - **Analyse root causes** — symptoms vs underlying causes and
   organisational barriers. `[Available]`
+- **Evidence-backed current-state assessment** — integrated view across
+  process, organisation, data, technology, governance, and value leakage.
+  `[Available]`
 
-*Example:* “What is supported by evidence versus still hypothesis in our
-current view?”
+*Example:* “Review these files and tell me what is fact, assumption, unknown, or contradictory.”
 
 ---
 
@@ -130,6 +137,9 @@ current view?”
   `[Available]`
 - **Shape opportunities** — qualify maturity, advisory scope, effort view,
   pursue/nurture/stop recommendation. `[Available]`
+- **Reframe opportunities from evidence** — narrow, broaden, redirect, or
+  defer scope when the real constraint differs from the original brief.
+  `[Available]`
 - **Develop business cases** — investment, benefits, risks, assumptions,
   decision gates for executive approval. `[Available]`
 
@@ -323,5 +333,5 @@ Implementation governance and promotion rules:
 For technical skill packages (implementations), see `.cursor/skills/README.md`.
 
 <!-- skillfoundry-onboarding-sync:start:footer -->
-_Onboarding alignment note (maintained by `./scripts/onboarding-sync`): 36 capabilities across 10 outcome areas. Capabilities describe what you can accomplish — not skill folder counts._
+_Onboarding alignment note (maintained by `./scripts/onboarding-sync`): 40 capabilities across 10 outcome areas. Capabilities describe what you can accomplish — not skill folder counts._
 <!-- skillfoundry-onboarding-sync:end:footer -->

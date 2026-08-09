@@ -1,0 +1,10 @@
+interface:
+  display_name: Customer Context Intelligence
+  short_description: Evidence-led customer context, discovery, research, opportunity reframing, and current-state assessment.
+policy:
+  products:
+    - chatgpt
+    - codex
+    - api
+    - atlas
+  allow_implicit_invocation: true

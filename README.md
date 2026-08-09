@@ -8,6 +8,8 @@ Copilot, and ChatGPT.
 **New consultants:** start with **`START_HERE.md`** (about two to three
 minutes).
 
+Open **`SkillFoundry.code-workspace`** in Cursor or Claude Code to begin.
+
 **Questions or help:** **karthikeyan.thirumaran@autodesk.com** — see
 **`docs/CONTACT.md`**.
 

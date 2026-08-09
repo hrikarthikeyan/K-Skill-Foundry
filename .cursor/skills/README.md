@@ -17,7 +17,8 @@ SkillFoundry** — not separate products. Consultants should think in terms of
 .cursor/skills/
 ├── README.md                      ← you are here (implementations)
 ├── brand-presentation/            ← PowerPoint generation connection
-└── ai-native-lead-consultant/     ← advisory and engagement workflows
+├── ai-native-lead-consultant/     ← advisory and engagement workflows
+└── customer-context-intelligence/ ← evidence-led context and opportunity validation
 ```
 
 ## Current skill packages
@@ -25,6 +26,7 @@ SkillFoundry** — not separate products. Consultants should think in terms of
 | Skill | Implements (examples) | Deep dive |
 |-------|----------------------|-----------|
 | **ai-native-lead-consultant** | Most advisory capabilities — research, discovery, analysis, strategy, architecture, engagement management, documents | `docs/AI_NATIVE_LEAD_CONSULTANT_ONBOARDING.md` |
+| **customer-context-intelligence** | Evidence governance, progressive research, discovery validation, current-state assessment, opportunity reframing, and linked analysis capabilities when scope learning matters | `.cursor/skills/customer-context-intelligence/SKILL.md` |
 | **brand-presentation** | Presentation creation, branded deliverables, presentation QA (limited — machine setup required) | `QUICKSTART.md` in skill folder |
 
 ## Example prompts
@@ -33,6 +35,12 @@ SkillFoundry** — not separate products. Consultants should think in terms of
 
 ```text
 Research this customer's industry and business model, and turn that into tailored discovery questions for next week's workshop.
+```
+
+**Evidence-led context and opportunity validation**
+
+```text
+Review these files and separate facts, customer claims, assumptions, unknowns, and contradictions before we scope the work.
 ```
 
 **Presentation (limited — see QUICKSTART.md for setup)**
