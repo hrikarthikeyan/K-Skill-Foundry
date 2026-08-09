@@ -84,3 +84,26 @@ versus restructuring decision gate" (mandatory).
   (Pick from the demonstrated reasons in `../../ENGINEERING_RESTRAINT.md`'s
   "Refactoring rules" section. "A potentially cleaner architecture" is not
   sufficient.)
+
+## Capability registration — when a skill becomes operational
+
+Fill in this section when the change connects a skill, workflow, or connector
+to one or more consultant capabilities. See
+`skill-foundry-central/policies/CAPABILITY_REGISTRATION_POLICY.md`.
+
+- **Capability IDs implemented:**
+
+- **Owner and source recorded:**
+
+- **Governance status declared** (approved / approved-connection /
+  experimental / planned):
+
+- **Recommended:** (true / false)
+
+- **Default implementation:** (true / false — if true, confirm explicit
+  human approval to set or replace default)
+
+- **`catalog/capabilities.yaml` updated:** (yes / no)
+
+- **Existing default silently replaced:** (must be **no** — if replacing,
+  link to approval record)

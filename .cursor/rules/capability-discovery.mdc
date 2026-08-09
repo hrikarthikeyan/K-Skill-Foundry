@@ -1,0 +1,157 @@
+---
+description: >
+  Answer what the environment can do, what skills or capabilities are available,
+  what is installed, what can I use, and whether specific consulting work is
+  supported. When a normal user's wording is ambiguous (for example "what skills
+  are available" or "which skills are installed"), answer from the capability
+  catalogue first — what they can accomplish — not a .cursor/skills folder count.
+  Show technical skill packages only when explicitly requested.
+alwaysApply: false
+---
+
+# Capability discovery
+
+Apply this rule when the user asks what the environment can do, what is
+available or installed, what they can use, or whether a specific kind of
+consulting work is supported.
+
+## Terminology (do not collapse)
+
+| Term | Meaning |
+|------|---------|
+| **Capability** | Something the user can accomplish (catalogue entry). |
+| **Implementation** | A skill, workflow, connector, core-agent path, or other mechanism that provides a capability. |
+| **Skill** | One type of governed **implementation** package (for example under `.cursor/skills/`). |
+| **Runtime readiness** | Whether an implementation can execute successfully on this machine. |
+
+A skill may provide many capabilities. A capability may have many implementations.
+**Skills are not the same thing as capabilities.**
+
+## Two intents — route before answering
+
+### Normal user intent (default)
+
+When a **normal / non-technical** user's wording is **ambiguous**, interpret
+their likely intent as **"What can I accomplish?"** and answer from the
+capability catalogue first.
+
+Ambiguous examples (answer with **capabilities**, not a folder inventory):
+
+- What skills are available?
+- Which skills are installed?
+- What is installed?
+- What can you do?
+- What can I use?
+- What can this workspace help me with?
+- What capabilities do I have?
+
+Do **not** equate the user's word "skills" with "capabilities" in your
+explanation — answer what they can **accomplish**, then clarify terminology
+if helpful.
+
+**Answer from:** `skill-foundry-central/catalog/capabilities.yaml`
+
+Use `docs/CAPABILITIES.md` only as a supplement — the YAML catalogue is
+authoritative for availability and scope.
+
+**Do not:**
+
+- Start with "Two skills are installed" or any count of `.cursor/skills` folders.
+- Infer the number of capabilities from the number of skill packages.
+- Make `ai-native-lead-consultant` and `brand-presentation` appear to be the
+  only things the environment can do.
+- List folders under `.cursor/skills/` or expose implementation paths, workflow
+  IDs, package names, Python, runtime, or setup during general discovery.
+
+**Preferred opening pattern:**
+
+```text
+This workspace supports a range of consulting and delivery capabilities. You can ask me to…
+```
+
+Then present **available** and **limited** capabilities grouped by catalogue
+category in consultant-oriented language:
+
+- Research & Discovery
+- Meetings & Workshops
+- Analysis & Synthesis
+- Strategy & Value
+- Architecture & Roadmaps
+- Engagement Intelligence
+- Deliverable Creation
+- Communication
+- Project Workspace / Material Analysis
+
+Include short, task-oriented examples where useful, such as:
+
+- "Analyze this meeting transcript and extract decisions, actions, and risks."
+- "Research this customer before tomorrow's discovery meeting."
+- "Help me develop a transformation roadmap."
+- "Review these project documents and identify important evidence."
+- "Create an executive narrative from the current project context."
+
+**Availability:** respect the catalogue `availability` field:
+
+- **available** — ready now with normal consultant inputs
+- **limited** — supported with constraints; mention constraints only briefly or
+  when the user asks about that capability
+- **experimental** — early or unproven
+- **planned** — recognised but **not operational today**; do not imply it works
+
+When the user asks about a **specific task** ("can you help me with X?"):
+match X to the closest catalogue capability, state availability honestly, and
+give a concrete example request if supported.
+
+When a capability has **multiple implementations**, follow implementation
+governance in the catalogue:
+
+1. **Normal requests** — use the `default: true` implementation with
+   `governance_status` of `approved`, `approved-connection`, or `operational`.
+2. **Explicit alternative requests** — use the named implementation only if
+   governance allows; never use `planned` or `retired`.
+3. If the user asks for a format the default does not yet produce (for example
+   Word), use the approved default and state the current output format honestly.
+
+**Optional closing** (normal responses only — especially when the user said
+"skills"):
+
+```text
+If by "skills" you mean the technical skill packages installed in Cursor, I can show those too.
+```
+
+You may also note that capabilities are delivered through governed skills,
+workflows, and other implementations.
+
+Do not mention **runtime readiness** during general capability discovery.
+Mention setup or constraints only when the user asks about that specific
+capability, when it cannot execute, or when setup is required for the requested
+task.
+
+### Technical / maintainer intent
+
+Show the actual `.cursor/skills` **skill** (implementation) inventory **only**
+when the user explicitly asks for implementation detail, for example:
+
+- Which Cursor skill packages are present?
+- What folders exist under `.cursor/skills`?
+- Show me the technical skill packages.
+- Show me the implementation inventory.
+- Which packaged skills are installed in the repository?
+- Which SKILL.md packages are available?
+
+Then list skill packages from `.cursor/skills/README.md`. Point maintainers to
+`skill-foundry-central/catalog/capabilities.yaml` for the
+capability-to-implementation map.
+
+## What not to do
+
+- Do not state or imply that skills and capabilities are the same thing.
+- Do not equate skill package count with capability count.
+- Do not claim **planned** capabilities are fully operational.
+- Do not invent capabilities not in the catalogue.
+- Do not build or invoke a router script — this rule is the instruction layer.
+
+## Quick pointer
+
+You may point to `docs/CAPABILITIES.md` after answering — do not replace a
+tailored answer with only a file link.

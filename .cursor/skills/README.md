@@ -1,40 +1,49 @@
-# Project Skills
+# Project Skills — Implementation Inventory
 
-Cursor Agent Skills for this repository. Skills teach the agent specialized
-workflows beyond what workspace rules provide. This is the promoted-skill
-backbone for AI_Native_LC: every approved, ready-to-use capability lives
-here, in Cursor's native project-skill format, so Cursor discovers it
-automatically and every other supported tool (Claude Code, GitHub Copilot,
-ChatGPT) can reach it through a small adapter.
+This folder holds **skill packages** — governed implementations that Cursor
+discovers automatically. It is **not** the consultant-facing capability
+catalogue.
+
+**Capabilities** describe what a consultant can accomplish (customer research,
+roadmaps, presentations, and so on). **Skills** are the technical packages
+used underneath. One skill may provide many capabilities; one capability may
+eventually be served by more than one skill or connector.
+
+**Consultants:** see `docs/CAPABILITIES.md` for what you can accomplish,
+availability status, and example requests.
+
+**Canonical registry:** `skill-foundry-central/catalog/capabilities.yaml`
+
+---
 
 ## Layout
 
 ```text
 .cursor/skills/
-├── README.md                      ← you are here
-├── brand-presentation/            ← Autodesk-branded, editable PowerPoint generation
-└── ai-native-lead-consultant/     ← customer transformation, discovery, and advisory work
+├── README.md                      ← you are here (implementations)
+├── brand-presentation/            ← PowerPoint generation connection
+└── ai-native-lead-consultant/     ← advisory and engagement workflows
 ```
 
-## Skills
+## Current skill packages
 
-| Skill | Use when |
-|-------|----------|
-| **brand-presentation** | Creating, revising, or validating an Autodesk-branded, editable PowerPoint |
-| **ai-native-lead-consultant** | Customer research, discovery, transformation strategy, solution architecture, opportunity shaping, value definition, delivery leadership, or executive narratives |
+| Skill | Implements (examples) | Deep dive |
+|-------|----------------------|-----------|
+| **ai-native-lead-consultant** | Most advisory capabilities — research, discovery, analysis, strategy, architecture, engagement management, documents | `docs/AI_NATIVE_LEAD_CONSULTANT_ONBOARDING.md` |
+| **brand-presentation** | Presentation creation, branded deliverables, presentation QA (limited — machine setup required) | `QUICKSTART.md` in skill folder |
 
 ## Example prompts
 
-**Build a presentation**
-
-```text
-Create a PowerPoint on our AI-native transformation for an executive audience — 8 slides, focus on outcomes and roadmap.
-```
-
-**Lead consultant work**
+**Advisory work**
 
 ```text
 Research this customer's industry and business model, and turn that into tailored discovery questions for next week's workshop.
+```
+
+**Presentation (limited — see QUICKSTART.md for setup)**
+
+```text
+Create a PowerPoint on our AI-native transformation for an executive audience — 8 slides, focus on outcomes and roadmap.
 ```
 
 ## Adding new skills
@@ -46,11 +55,14 @@ Follow Cursor skill conventions:
 3. Keep `SKILL.md` under ~500 lines; link supporting files for detail.
 4. Write the description in third person with both **what** the skill does
    and **when** to use it.
-5. Add a short pointer to the skill in `CLAUDE.md` and `AGENTS.md` (for
+5. Register new capabilities served by the skill in
+   `skill-foundry-central/catalog/capabilities.yaml`, then update
+   `docs/CAPABILITIES.md`.
+6. Add a short pointer to the skill in `CLAUDE.md` and `AGENTS.md` (for
    tools that don't read `.cursor/skills/` natively), and merge a compact,
    self-contained version into `.github/copilot-instructions.md` for GitHub
    Copilot.
-6. Where the skill needs to work from ChatGPT too, keep a `skill.zip`-ready
+7. Where the skill needs to work from ChatGPT too, keep a `skill.zip`-ready
    copy of the same `SKILL.md` and supporting files, packaged outside this
    Git repository (see each skill's own notes).
 

@@ -41,7 +41,8 @@ repository, that is a mistake and should be treated as a policy violation.
 - History of changes: `CHANGELOG.md`
 - What sources are registered: `registry/sources.yaml` and
   `registry/sources.lock.yaml`
-- What components exist: `catalog/components.yaml`
+- What components exist: `catalog/components.yaml` and `catalog/capabilities.yaml`
+- Capability implementation governance: `policies/CAPABILITY_REGISTRATION_POLICY.md`
 - Rules for entry: `policies/PROMOTION_POLICY.md`,
   `policies/SECURITY_POLICY.md`, `policies/PROVENANCE_POLICY.md`
 - Mandatory engineering-restraint policy for any component code:

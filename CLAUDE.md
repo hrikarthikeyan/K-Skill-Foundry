@@ -109,6 +109,15 @@ following Cursor's native project-skill convention (Cursor discovers them
 there automatically; this section exists for tools, like Claude Code, that
 do not). See `.cursor/skills/README.md` for the full index.
 
+When a consultant asks what skills or capabilities are available, what is
+installed, what they can use, or what this environment can do, read and follow
+`.cursor/rules/capability-discovery.mdc` before answering. Do not answer using
+the number of folders under `.cursor/skills` unless the user explicitly asks
+for the technical implementation or package inventory.
+
+The packages below are the **implementation inventory** (execution routing for
+maintainers), not the consultant-facing capability catalogue:
+
 - Brand Presentation (`brand-presentation`) — PowerPoint generation. When a
   user asks to create a PowerPoint, generate an Autodesk-branded
   presentation, convert content into slides, create an editable PPTX,

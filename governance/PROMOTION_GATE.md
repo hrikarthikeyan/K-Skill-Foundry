@@ -22,6 +22,11 @@ confirm one already exists and is current), and confirm every item in the
 - security, rights, provenance, accessibility, deterministic behavior, and
   portability are preserved.
 
+If the component implements consultant capabilities, also confirm the
+capability registration checklist in
+`skill-foundry-central/policies/CAPABILITY_REGISTRATION_POLICY.md` is
+complete or honestly records outstanding items.
+
 ## How to use this
 
 1. Fill in `governance/templates/ENGINEERING_CHANGE_REVIEW.md` for the

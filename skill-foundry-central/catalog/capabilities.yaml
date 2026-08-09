@@ -1,0 +1,1380 @@
+# SkillFoundry Capability Catalogue
+#
+# Models what a consultant can accomplish — not which skill folders exist.
+# A capability may have many implementations; a skill may provide many capabilities.
+#
+# Schema (schema_version: 2):
+#   capabilities[]:
+#     id                  — stable identifier (kebab-case)
+#     display_name        — consultant-facing name
+#     category            — consultant-oriented grouping
+#     description         — plain-language what this accomplishes
+#     example_requests    — natural-language prompts a consultant might use
+#     availability        — available | limited | experimental | planned
+#     default_implementation — id of the governed default (must match one entry)
+#     project_context     — optional | recommended | required
+#     input_types         — kinds of material the capability consumes
+#     output_types        — kinds of material the capability produces
+#     implementations[]:
+#       id                — stable identifier for this implementation path
+#       type              — core-agent | skill | workflow | connector
+#       name              — consultant-facing implementation label
+#       source            — path, package, or "planned" when not yet connected
+#       owner             — team, contributor, or component owner
+#       governance_status — see Implementation governance below
+#       recommended       — true when suitable for general consultant use
+#       default           — true for exactly one operational default per capability
+#       notes             — optional constraints or caveats
+#
+# Implementation governance (per implementation entry):
+#   approved            — operational; eligible to be default; used for normal requests
+#   approved-connection — operational with runtime or connection constraints
+#   experimental        — operational only when the user explicitly requests it
+#   planned             — registered but not connected; must not be used
+#   retired             — superseded; must not be used
+#   operational         — legacy alias for approved (existing entries only)
+#
+# Implementation selection (for agents — see also capability-discovery rule):
+#   1. Normal request (e.g. "Create a Word document from these notes"):
+#      use the implementation with default: true whose governance_status is
+#      approved, approved-connection, or operational.
+#   2. Explicit alternative request (e.g. "use the contributor path"):
+#      use the named implementation only if governance_status is approved,
+#      approved-connection, operational, or experimental.
+#   3. Never use planned or retired implementations.
+#   4. Never silently replace an existing default — default changes require
+#      human approval and a catalogue update (see CAPABILITY_REGISTRATION_POLICY.md).
+#   5. For capabilities with availability: planned, the default implementation
+#      may be planned (registered future default, not used until connected).
+#
+# Capability registration when a skill becomes operational:
+#   See skill-foundry-central/policies/CAPABILITY_REGISTRATION_POLICY.md
+#
+# Implementation types:
+#   core-agent  — general AI assistant behaviour guided by project rules
+#   skill       — a packaged skill under .cursor/skills/ or equivalent
+#   workflow    — a named workflow inside a skill's references
+#   connector   — external tool or service integration
+
+schema_version: 2
+
+capabilities:
+
+  # ---------------------------------------------------------------------------
+  # Research & Discovery
+  # ---------------------------------------------------------------------------
+
+  - id: customer-research
+    display_name: Customer research
+    category: Research & Discovery
+    description: >
+      Research a customer's company, industry, business model, competitors, and
+      executive priorities, and translate findings into implications for the
+      engagement — not a raw fact dump.
+    example_requests:
+      - "Research this customer's industry and business model before our first meeting."
+      - "Summarise what we know about Acme Corp's digital initiatives and likely executive priorities."
+      - "What public signals suggest this account is ready for a transformation conversation?"
+    availability: available
+    default_implementation: alc-workflow-research-and-meeting-preparation
+    project_context: recommended
+    input_types:
+      - customer name
+      - industry hints
+      - public web sources
+      - account notes
+      - prior engagement context
+    output_types:
+      - customer context brief
+      - hypotheses
+      - research implications
+      - tailored questions
+    implementations:
+      - id: alc-skill
+        type: skill
+        name: AI-Native Lead Consultant
+        source: .cursor/skills/ai-native-lead-consultant/
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: false
+      - id: alc-workflow-research-and-meeting-preparation
+        type: workflow
+        name: Research and Meeting Preparation
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#1-research-and-meeting-preparation
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+
+  - id: discovery-preparation
+    display_name: Discovery preparation
+    category: Research & Discovery
+    description: >
+      Prepare structured discovery for interviews or workshops — objectives,
+      stakeholder-specific questions, information gaps, and validation plans —
+      when the customer problem is not yet clear enough for solution design.
+    example_requests:
+      - "Prepare discovery questions for next week's executive workshop."
+      - "Create a discovery guide for IT and operations stakeholders."
+      - "What do we still need to learn before we can recommend an approach?"
+    availability: available
+    default_implementation: alc-workflow-strategic-discovery
+    project_context: recommended
+    input_types:
+      - engagement charter
+      - stakeholder list
+      - known pain points
+      - workshop objectives
+    output_types:
+      - discovery guide
+      - interview question set
+      - validation plan
+      - information-gap list
+    implementations:
+      - id: alc-skill
+        type: skill
+        name: AI-Native Lead Consultant
+        source: .cursor/skills/ai-native-lead-consultant/
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: false
+      - id: alc-workflow-strategic-discovery
+        type: workflow
+        name: Strategic Discovery
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#2-strategic-discovery
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+
+  # ---------------------------------------------------------------------------
+  # Meetings & Workshops
+  # ---------------------------------------------------------------------------
+
+  - id: meeting-preparation
+    display_name: Meeting preparation
+    category: Meetings & Workshops
+    description: >
+      Prepare for a specific customer or internal meeting with objectives,
+      participant context, key messages, tailored questions, watch-outs, and a
+      desired next commitment.
+    example_requests:
+      - "Prepare me for tomorrow's steering committee with the CIO."
+      - "Draft a meeting brief with three messages to land and questions by stakeholder."
+      - "What should we aim to decide or learn in the next sponsor call?"
+    availability: available
+    default_implementation: alc-workflow-research-and-meeting-preparation
+    project_context: recommended
+    input_types:
+      - meeting purpose
+      - participant roles
+      - prior context
+      - stakeholder map
+    output_types:
+      - executive meeting brief
+      - meeting objectives
+      - question plan
+      - follow-up plan
+    implementations:
+      - id: alc-workflow-research-and-meeting-preparation
+        type: workflow
+        name: Research and Meeting Preparation
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#1-research-and-meeting-preparation
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+      - id: alc-output-meeting-brief
+        type: workflow
+        name: Executive Meeting Brief pattern
+        source: .cursor/skills/ai-native-lead-consultant/references/output-patterns.md#executive-meeting-brief
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: false
+
+  - id: workshop-preparation
+    display_name: Workshop preparation
+    category: Meetings & Workshops
+    description: >
+      Design a workshop or working session with purpose, participants, agenda,
+      facilitation method, questions by theme, and expected outputs.
+    example_requests:
+      - "Design a half-day discovery workshop for process owners and IT."
+      - "Create an agenda and facilitation plan for a future-state operating model session."
+      - "What pre-reads and outputs should we define for the value workshop?"
+    availability: available
+    default_implementation: alc-output-workshop-plan
+    project_context: recommended
+    input_types:
+      - workshop objective
+      - participant roles
+      - time box
+      - prior findings
+    output_types:
+      - workshop plan
+      - agenda
+      - facilitation notes
+      - expected outputs
+    implementations:
+      - id: alc-workflow-strategic-discovery
+        type: workflow
+        name: Strategic Discovery
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#2-strategic-discovery
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: false
+      - id: alc-output-workshop-plan
+        type: workflow
+        name: Discovery or Workshop Plan pattern
+        source: .cursor/skills/ai-native-lead-consultant/references/output-patterns.md#discovery-or-workshop-plan
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+
+  - id: transcript-analysis
+    display_name: Transcript and conversation analysis
+    category: Meetings & Workshops
+    description: >
+      Analyse meeting notes or transcripts to extract decisions, actions,
+      risks, stakeholder signals, contradictions, and implications beyond a
+      simple summary.
+    example_requests:
+      - "Analyse this workshop transcript and tell me what changed in stakeholder positions."
+      - "Extract decisions, actions, and open questions from yesterday's call notes."
+      - "What risks or hidden requirements surfaced in this conversation?"
+    availability: available
+    default_implementation: alc-workflow-conversation-intelligence
+    project_context: recommended
+    input_types:
+      - meeting transcript
+      - meeting notes
+      - participant list
+      - prior engagement context
+    output_types:
+      - insight summary
+      - decision and action log
+      - stakeholder signals
+      - implications brief
+    implementations:
+      - id: alc-workflow-conversation-intelligence
+        type: workflow
+        name: Conversation Intelligence
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#3-conversation-intelligence
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+
+  - id: meeting-minutes-and-follow-up
+    display_name: Meeting minutes and follow-up
+    category: Meetings & Workshops
+    description: >
+      Produce concise minutes, decision records, action items, and follow-up
+      plans from a meeting, distinguishing evidence from interpretation.
+    example_requests:
+      - "Turn these notes into minutes with decisions, owners, and due dates."
+      - "Summarise the meeting and list what we need to do before the next session."
+      - "Update the engagement decision log from this workshop output."
+    availability: available
+    default_implementation: alc-workflow-conversation-intelligence
+    project_context: recommended
+    input_types:
+      - meeting notes
+      - transcript
+      - attendee list
+    output_types:
+      - meeting minutes
+      - action list
+      - decision log entries
+      - open questions
+    implementations:
+      - id: alc-workflow-conversation-intelligence
+        type: workflow
+        name: Conversation Intelligence
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#3-conversation-intelligence
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+
+  # ---------------------------------------------------------------------------
+  # Analysis & Synthesis
+  # ---------------------------------------------------------------------------
+
+  - id: evidence-synthesis
+    display_name: Evidence synthesis
+    category: Analysis & Synthesis
+    description: >
+      Combine multiple sources into evidence-grounded insights, separating
+      facts, interpretation, hypotheses, and recommendations with traceability.
+    example_requests:
+      - "Synthesise what we know from the RFP, workshop notes, and customer interviews."
+      - "What is supported by evidence versus still hypothesis in our current view?"
+      - "Create an evidence and insights summary linked to source material."
+    availability: available
+    default_implementation: alc-engagement-memory-writeback
+    project_context: recommended
+    input_types:
+      - source documents
+      - interview notes
+      - workshop outputs
+      - prior summaries
+    output_types:
+      - evidence summary
+      - insight brief
+      - source traceability notes
+      - updated evidence register
+    implementations:
+      - id: alc-skill
+        type: skill
+        name: AI-Native Lead Consultant
+        source: .cursor/skills/ai-native-lead-consultant/
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: false
+      - id: alc-engagement-memory-writeback
+        type: workflow
+        name: Evidence and Insights write-back
+        source: .cursor/skills/ai-native-lead-consultant/references/engagement-memory.md#evidence-and-insights
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+
+  - id: stakeholder-analysis
+    display_name: Stakeholder analysis
+    category: Analysis & Synthesis
+    description: >
+      Map stakeholders by role, influence, interests, concerns, decision
+      authority, change impact, and recommended engagement approach.
+    example_requests:
+      - "Build a stakeholder map for this transformation programme."
+      - "Who are the key decision makers and what does each care about?"
+      - "How should we engage sceptical operations leaders?"
+    availability: available
+    default_implementation: alc-workflow-strategic-discovery
+    project_context: recommended
+    input_types:
+      - org chart hints
+      - meeting notes
+      - role descriptions
+      - prior stakeholder notes
+    output_types:
+      - stakeholder map
+      - engagement approach
+      - influence and interest view
+    implementations:
+      - id: alc-workflow-strategic-discovery
+        type: workflow
+        name: Strategic Discovery
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#2-strategic-discovery
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+      - id: alc-project-stakeholders-file
+        type: workflow
+        name: Stakeholders context file
+        source: .cursor/skills/ai-native-lead-consultant/references/engagement-memory.md#stakeholders
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: false
+
+  - id: requirements-analysis
+    display_name: Requirements analysis
+    category: Analysis & Synthesis
+    description: >
+      Capture and structure business requirements, pain points, constraints,
+      and hidden needs from discovery material without jumping prematurely to
+      solution design.
+    example_requests:
+      - "Extract business requirements from the discovery workshop notes."
+      - "What functional and non-functional needs are implied by these pain points?"
+      - "Separate must-haves from nice-to-haves for the next phase."
+    availability: available
+    default_implementation: alc-workflow-strategic-discovery
+    project_context: recommended
+    input_types:
+      - discovery notes
+      - workshop outputs
+      - process descriptions
+      - current-state assessments
+    output_types:
+      - requirements list
+      - pain-point map
+      - constraints summary
+      - validation questions
+    implementations:
+      - id: alc-workflow-strategic-discovery
+        type: workflow
+        name: Strategic Discovery
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#2-strategic-discovery
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+
+  - id: root-cause-analysis
+    display_name: Root-cause analysis
+    category: Analysis & Synthesis
+    description: >
+      Distinguish symptoms from underlying causes, organisational barriers,
+      and systemic constraints affecting the customer's problem.
+    example_requests:
+      - "What root causes sit behind these recurring delivery delays?"
+      - "Separate symptoms from causes in the current-state assessment."
+      - "Why has prior improvement work failed to stick?"
+    availability: available
+    default_implementation: alc-workflow-strategic-discovery
+    project_context: recommended
+    input_types:
+      - pain-point descriptions
+      - process maps
+      - interview findings
+      - incident history
+    output_types:
+      - root-cause view
+      - causal chain summary
+      - organisational barrier analysis
+    implementations:
+      - id: alc-workflow-strategic-discovery
+        type: workflow
+        name: Strategic Discovery
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#2-strategic-discovery
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+
+  # ---------------------------------------------------------------------------
+  # Strategy & Value
+  # ---------------------------------------------------------------------------
+
+  - id: strategy-development
+    display_name: Strategy and transformation shaping
+    category: Strategy & Value
+    description: >
+      Define North Star, future-state direction, transformation principles,
+      outcome maps, and the executive story for why change is needed now.
+    example_requests:
+      - "Help shape the transformation North Star for this wastewater modernisation programme."
+      - "Draft an outcome map linking goals, initiatives, and expected value."
+      - "What future-state operating model changes are implied by these objectives?"
+    availability: available
+    default_implementation: alc-workflow-transformation-shaping
+    project_context: recommended
+    input_types:
+      - business goals
+      - current-state constraints
+      - stakeholder alignment
+      - discovery findings
+    output_types:
+      - North Star statement
+      - outcome map
+      - future-state operating model outline
+      - transformation principles
+    implementations:
+      - id: alc-capability-transformation-leadership
+        type: workflow
+        name: Customer Transformation Leadership
+        source: .cursor/skills/ai-native-lead-consultant/references/capability-model.md#capability-1-customer-transformation-leadership
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: false
+      - id: alc-workflow-transformation-shaping
+        type: workflow
+        name: Transformation Shaping
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#4-transformation-shaping
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+
+  - id: value-modelling
+    display_name: Value modelling
+    category: Strategy & Value
+    description: >
+      Define measurable outcomes, baselines, KPIs, benefit hypotheses, ROI
+      logic, and value-review approaches — clearly separating forecast from
+      realised value.
+    example_requests:
+      - "Build a value framework with KPIs and benefit hypotheses for this initiative."
+      - "What baselines and measures should we use for adoption and efficiency gains?"
+      - "Draft an ROI logic model with explicit assumptions."
+    availability: available
+    default_implementation: alc-workflow-value-definition
+    project_context: recommended
+    input_types:
+      - business outcomes
+      - baseline data
+      - benefit hypotheses
+      - financial constraints
+    output_types:
+      - value framework
+      - KPI tree
+      - ROI model (structured narrative or tables)
+      - benefits-realisation plan
+    implementations:
+      - id: alc-workflow-value-definition
+        type: workflow
+        name: Value Definition and Realization
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#7-value-definition-and-realization
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+      - id: alc-capability-value-realization
+        type: workflow
+        name: Value Definition and Value Realization
+        source: .cursor/skills/ai-native-lead-consultant/references/capability-model.md#capability-5-value-definition-and-value-realization
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: false
+
+  - id: opportunity-shaping
+    display_name: Opportunity shaping
+    category: Strategy & Value
+    description: >
+      Qualify, mature, and scope a consulting opportunity — including value
+      hypothesis, advisory scope, effort view, and pursue/nurture/stop
+      recommendation.
+    example_requests:
+      - "Assess whether this opportunity is mature enough for a proposal."
+      - "Shape an advisory scope for a 6-week discovery and value definition phase."
+      - "What is the smallest useful next commitment with this customer?"
+    availability: available
+    default_implementation: alc-workflow-opportunity-shaping
+    project_context: recommended
+    input_types:
+      - customer problem statement
+      - stakeholder sponsorship signals
+      - account context
+      - delivery constraints
+    output_types:
+      - opportunity brief
+      - maturity assessment
+      - advisory scope
+      - effort estimate narrative
+    implementations:
+      - id: alc-workflow-opportunity-shaping
+        type: workflow
+        name: Opportunity Shaping
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#6-opportunity-shaping
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+      - id: alc-capability-opportunity-development
+        type: workflow
+        name: Opportunity Development and Consulting Growth
+        source: .cursor/skills/ai-native-lead-consultant/references/capability-model.md#capability-3-opportunity-development-and-consulting-growth
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: false
+
+  - id: business-case-development
+    display_name: Business case development
+    category: Strategy & Value
+    description: >
+      Develop a structured business-case outline linking investment, benefits,
+      risks, assumptions, and decision gates for executive approval.
+    example_requests:
+      - "Draft a business-case outline for the proposed transformation programme."
+      - "What costs, benefits, and risks should executives see before approving phase 1?"
+      - "Summarise the investment case in one executive page."
+    availability: available
+    default_implementation: alc-workflow-transformation-shaping
+    project_context: recommended
+    input_types:
+      - outcome map
+      - cost estimates
+      - benefit hypotheses
+      - risk register
+    output_types:
+      - business-case outline
+      - executive one-pager
+      - investment summary
+    implementations:
+      - id: alc-workflow-transformation-shaping
+        type: workflow
+        name: Transformation Shaping
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#4-transformation-shaping
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+      - id: alc-workflow-opportunity-shaping
+        type: workflow
+        name: Opportunity Shaping
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#6-opportunity-shaping
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: false
+
+  # ---------------------------------------------------------------------------
+  # Architecture & Roadmaps
+  # ---------------------------------------------------------------------------
+
+  - id: architecture-reasoning
+    display_name: Architecture reasoning
+    category: Architecture & Roadmaps
+    description: >
+      Translate business outcomes into implementable solution concepts,
+      capability maps, conceptual architecture, workflows, dependencies, and
+      architecture decisions — without inventing product capabilities.
+    example_requests:
+      - "Propose a conceptual architecture for integrating design and operations data."
+      - "Map business goals to solution capabilities and major dependencies."
+      - "What architecture decisions do we need before detailed design?"
+    availability: available
+    default_implementation: alc-workflow-solution-strategy
+    project_context: recommended
+    input_types:
+      - business requirements
+      - constraints
+      - current-state architecture notes
+      - integration landscape
+    output_types:
+      - solution concept
+      - capability map
+      - conceptual architecture
+      - architecture decision log entries
+    implementations:
+      - id: alc-workflow-solution-strategy
+        type: workflow
+        name: Solution Strategy and Architecture
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#5-solution-strategy-and-architecture
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+      - id: alc-capability-solution-architecture
+        type: workflow
+        name: Solution Strategy and Architecture
+        source: .cursor/skills/ai-native-lead-consultant/references/capability-model.md#capability-2-solution-strategy-and-architecture
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: false
+
+  - id: roadmap-development
+    display_name: Roadmap development
+    category: Architecture & Roadmaps
+    description: >
+      Sequence initiatives into phased roadmaps with dependencies, decision
+      gates, ownership, risks, and value milestones.
+    example_requests:
+      - "Create a phased roadmap for the next 18 months with decision gates."
+      - "What should be in wave 1 versus wave 2 given these dependencies?"
+      - "Update the engagement roadmap after the steering committee decisions."
+    availability: available
+    default_implementation: alc-project-roadmap-file
+    project_context: recommended
+    input_types:
+      - outcome map
+      - dependencies
+      - resource constraints
+      - architecture decisions
+    output_types:
+      - phased roadmap
+      - workstream view
+      - milestone plan
+      - decision-gate schedule
+    implementations:
+      - id: alc-workflow-solution-strategy
+        type: workflow
+        name: Solution Strategy and Architecture
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#5-solution-strategy-and-architecture
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: false
+      - id: alc-workflow-transformation-shaping
+        type: workflow
+        name: Transformation Shaping
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#4-transformation-shaping
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: false
+      - id: alc-project-roadmap-file
+        type: workflow
+        name: Roadmap context file
+        source: .cursor/skills/ai-native-lead-consultant/references/engagement-memory.md#roadmap
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+
+  - id: operating-model-design
+    display_name: Operating model design
+    category: Architecture & Roadmaps
+    description: >
+      Describe future-state operating models across people, process, data,
+      technology, governance, and change — linked to measurable outcomes.
+    example_requests:
+      - "Draft the future-state operating model for network planning and delivery."
+      - "Who should own what across design, construction, and operations?"
+      - "What governance and change impacts follow from this target model?"
+    availability: available
+    default_implementation: alc-workflow-transformation-shaping
+    project_context: recommended
+    input_types:
+      - current-state processes
+      - organisational structure
+      - governance constraints
+      - transformation goals
+    output_types:
+      - operating model outline
+      - responsibility matrix
+      - governance view
+      - change-impact notes
+    implementations:
+      - id: alc-workflow-transformation-shaping
+        type: workflow
+        name: Transformation Shaping
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#4-transformation-shaping
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+      - id: alc-project-architecture-file
+        type: workflow
+        name: Architecture and Operating Model context file
+        source: .cursor/skills/ai-native-lead-consultant/references/engagement-memory.md#architecture-and-operating-model
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: false
+
+  # ---------------------------------------------------------------------------
+  # Customer / Engagement Management
+  # ---------------------------------------------------------------------------
+
+  - id: decision-support
+    display_name: Decision support
+    category: Customer / Engagement Management
+    description: >
+      Frame choices, trade-offs, evidence, and recommendations to help
+      customers or engagement teams reach a decision with clear ownership.
+    example_requests:
+      - "What are the trade-offs between option A and option B for the steering committee?"
+      - "Prepare a decision brief on whether to centralise asset data now or in phase 2."
+      - "What do we need to decide before procurement can proceed?"
+    availability: available
+    default_implementation: alc-workflow-trusted-advisor
+    project_context: recommended
+    input_types:
+      - options under consideration
+      - constraints
+      - stakeholder positions
+      - evidence summaries
+    output_types:
+      - decision brief
+      - options comparison
+      - recommendation
+      - decision log entry
+    implementations:
+      - id: alc-workflow-trusted-advisor
+        type: workflow
+        name: Trusted Advisor and Executive Communication
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#9-trusted-advisor-and-executive-communication
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+      - id: alc-project-decisions-file
+        type: workflow
+        name: Decision log
+        source: .cursor/skills/ai-native-lead-consultant/references/engagement-memory.md#decisions
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: false
+
+  - id: risks-actions-decisions-management
+    display_name: Risks, actions, and decisions management
+    category: Customer / Engagement Management
+    description: >
+      Maintain engagement registers for risks, assumptions, issues, actions,
+      and open questions with owners, status, and links to decisions.
+    example_requests:
+      - "Update the risk register from this week's delivery review."
+      - "What open actions and decisions are still unresolved for this engagement?"
+      - "Summarise our top five risks and mitigations for the sponsor."
+    availability: available
+    default_implementation: alc-engagement-raid-registers
+    project_context: recommended
+    input_types:
+      - meeting outputs
+      - delivery status
+      - issue reports
+      - prior registers
+    output_types:
+      - risk register updates
+      - action list
+      - open-question log
+      - decision log updates
+    implementations:
+      - id: alc-workflow-conversation-intelligence
+        type: workflow
+        name: Conversation Intelligence
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#3-conversation-intelligence
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: false
+      - id: alc-workflow-delivery-leadership
+        type: workflow
+        name: Delivery Leadership
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#8-delivery-leadership
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: false
+      - id: alc-engagement-raid-registers
+        type: workflow
+        name: Risks, actions, and decisions registers
+        source: .cursor/skills/ai-native-lead-consultant/references/engagement-memory.md
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+
+  - id: delivery-leadership
+    display_name: Delivery leadership
+    category: Customer / Engagement Management
+    description: >
+      Guide an active engagement's shape, team briefing, quality review, and
+      strategic risk escalation without replacing detailed project management
+      unless explicitly assigned.
+    example_requests:
+      - "Brief the delivery team on customer context, risks, and solution intent."
+      - "Review this deliverable for traceability to business outcomes."
+      - "What strategic risks should we escalate before the next governance forum?"
+    availability: available
+    default_implementation: alc-workflow-delivery-leadership
+    project_context: recommended
+    input_types:
+      - engagement charter
+      - delivery plan
+      - team outputs
+      - risk register
+    output_types:
+      - delivery brief
+      - quality review notes
+      - escalation summary
+      - handoff brief
+    implementations:
+      - id: alc-workflow-delivery-leadership
+        type: workflow
+        name: Delivery Leadership
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#8-delivery-leadership
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+      - id: alc-capability-delivery-leadership
+        type: workflow
+        name: Consulting Delivery Leadership
+        source: .cursor/skills/ai-native-lead-consultant/references/capability-model.md#capability-6-consulting-delivery-leadership
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: false
+
+  # ---------------------------------------------------------------------------
+  # Communication
+  # ---------------------------------------------------------------------------
+
+  - id: executive-narrative-development
+    display_name: Executive narrative development
+    category: Communication
+    description: >
+      Create executive-ready storylines, one-pagers, and steering narratives
+      that explain why change, what future state, and how to move — with
+      evidence discipline and appropriate candour.
+    example_requests:
+      - "Draft an executive one-pager on the transformation case for the COO."
+      - "Create a steering-committee narrative with choices, trade-offs, and recommendation."
+      - "Turn our findings into a compelling transformation story for senior leadership."
+    availability: available
+    default_implementation: alc-workflow-trusted-advisor
+    project_context: recommended
+    input_types:
+      - engagement findings
+      - outcome map
+      - stakeholder context
+      - decisions and risks
+    output_types:
+      - executive one-pager
+      - steering narrative
+      - presentation storyline
+      - talking points
+    implementations:
+      - id: alc-workflow-trusted-advisor
+        type: workflow
+        name: Trusted Advisor and Executive Communication
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#9-trusted-advisor-and-executive-communication
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+      - id: alc-workflow-transformation-shaping
+        type: workflow
+        name: Transformation Shaping
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#4-transformation-shaping
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: false
+
+  - id: trusted-advisor-engagement
+    display_name: Trusted advisor engagement
+    category: Communication
+    description: >
+      Prepare for difficult conversations, stakeholder alignment, and
+      influence without authority while preserving trust and follow-through.
+    example_requests:
+      - "Help me plan a difficult conversation with the operations director about scope."
+      - "How should we navigate conflicting priorities between IT and the business?"
+      - "Prepare talking points for a candid executive update on delivery risk."
+    availability: available
+    default_implementation: alc-workflow-trusted-advisor
+    project_context: recommended
+    input_types:
+      - stakeholder map
+      - conflict description
+      - engagement history
+      - desired outcome
+    output_types:
+      - conversation plan
+      - alignment approach
+      - executive talking points
+      - follow-through actions
+    implementations:
+      - id: alc-workflow-trusted-advisor
+        type: workflow
+        name: Trusted Advisor and Executive Communication
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#9-trusted-advisor-and-executive-communication
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+      - id: alc-capability-trusted-advisor
+        type: workflow
+        name: Trusted Advisor Relationships
+        source: .cursor/skills/ai-native-lead-consultant/references/capability-model.md#capability-7-trusted-advisor-relationships
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: false
+
+  # ---------------------------------------------------------------------------
+  # Deliverable Creation
+  # ---------------------------------------------------------------------------
+
+  - id: document-creation
+    display_name: Document creation
+    category: Deliverable Creation
+    description: >
+      Produce structured consulting documents — briefs, analyses, plans,
+      proposals, and registers. The output format depends on the governed
+      implementation used (Markdown and text today; Word and other formats when
+      an approved specialist implementation is connected).
+    example_requests:
+      - "Draft a customer context brief from the sources in the project folder."
+      - "Create a discovery findings document for the team."
+      - "Create a Word document from these notes."
+      - "Write an opportunity brief we can refine in the engagement workspace."
+    availability: available
+    default_implementation: doc-impl-consulting-markdown
+    project_context: recommended
+    input_types:
+      - engagement context files
+      - source material
+      - conversation inputs
+      - notes and outlines
+    output_types:
+      - markdown documents
+      - structured briefs
+      - tables and registers
+      - word documents
+    implementations:
+      - id: doc-impl-consulting-markdown
+        type: workflow
+        name: Consulting document creation
+        source: .cursor/skills/ai-native-lead-consultant/references/output-patterns.md
+        owner: AI_Native_LC
+        governance_status: approved
+        recommended: true
+        default: true
+        notes: >
+          Current approved default. Produces Markdown and structured text
+          documents in chat or the engagement workspace. A request such as
+          "Create a Word document from these notes" should use this path until
+          an approved Word implementation is connected and set as default.
+      - id: doc-impl-autodesk-official
+        type: skill
+        name: Official Autodesk Document Creation
+        source: planned
+        owner: AI_Native_LC
+        governance_status: planned
+        recommended: true
+        default: false
+        notes: >
+          Future governed path for official branded Word and other Autodesk
+          document formats. Not connected. When promoted, may become the
+          default only through an explicit catalogue change with human approval.
+      - id: doc-impl-contributor
+        type: skill
+        name: Contributor Document Creation
+        source: planned
+        owner: contributor
+        governance_status: experimental
+        recommended: false
+        default: false
+        notes: >
+          Future non-official experimental path. Even when connected, use only
+          when the user explicitly requests the contributor implementation.
+      - id: alc-skill
+        type: skill
+        name: AI-Native Lead Consultant
+        source: .cursor/skills/ai-native-lead-consultant/
+        owner: AI_Native_LC
+        governance_status: approved
+        recommended: true
+        default: false
+
+  - id: presentation-creation
+    display_name: Presentation creation
+    category: Deliverable Creation
+    description: >
+      Generate an editable, Autodesk-branded PowerPoint presentation using the
+      governed Brand Presentation connection and upstream presentation engine.
+    example_requests:
+      - "Create an 8-slide executive PowerPoint on our transformation roadmap."
+      - "Turn this executive brief into an Autodesk-branded deck."
+      - "Revise the presentation to add a comparison slide for the two options."
+    availability: limited
+    default_implementation: bp-skill
+    project_context: recommended
+    input_types:
+      - presentation brief
+      - story outline
+      - narrative content
+      - engagement context
+    output_types:
+      - editable PPTX
+      - QA render output
+    implementations:
+      - id: bp-skill
+        type: skill
+        name: Brand Presentation
+        source: .cursor/skills/brand-presentation/
+        owner: AI_Native_LC
+        governance_status: approved-connection
+        recommended: true
+        default: true
+        notes: >
+          Requires Python 3.13, managed source checkout, managed environment,
+          corporate PPT template at ~/.ai-native-lc/assets/corporate-ppt/, and
+          agent execution of upstream Narrative and Design passes. Ready on
+          configured machines; blocked or incomplete on others.
+      - id: bp-generate-script
+        type: workflow
+        name: Presentation assembly and QA
+        source: .cursor/skills/brand-presentation/generate_presentation.py
+        owner: AI_Native_LC
+        governance_status: approved-connection
+        recommended: true
+        default: false
+        notes: Assembles deck.json to PPTX; does not replace upstream narrative or design passes.
+
+  - id: branded-deliverable-generation
+    display_name: Branded deliverable generation
+    category: Deliverable Creation
+    description: >
+      Produce customer-facing deliverables that follow Autodesk brand rules —
+      today primarily PowerPoint via the Brand Presentation connection.
+    example_requests:
+      - "Generate a branded executive deck for the customer workshop."
+      - "Create an on-brand presentation from our approved storyline."
+    availability: limited
+    default_implementation: bp-skill
+    project_context: recommended
+    input_types:
+      - approved content
+      - brand constraints
+      - presentation brief
+    output_types:
+      - branded PPTX
+    implementations:
+      - id: bp-skill
+        type: skill
+        name: Brand Presentation
+        source: .cursor/skills/brand-presentation/
+        owner: AI_Native_LC
+        governance_status: approved-connection
+        recommended: true
+        default: true
+        notes: PowerPoint only today. Other branded formats are not yet connected.
+
+  - id: deliverable-qa
+    display_name: Deliverable QA
+    category: Deliverable Creation
+    description: >
+      Validate a generated presentation through the governed render-and-QA
+      path before customer delivery.
+    example_requests:
+      - "Run QA on the deck before we send it to the customer."
+      - "Check whether the generated PowerPoint passes the brand QA render."
+    availability: limited
+    default_implementation: bp-generate-script
+    project_context: optional
+    input_types:
+      - deck.json
+      - generated PPTX
+    output_types:
+      - QA result
+      - render artefacts
+    implementations:
+      - id: bp-generate-script
+        type: workflow
+        name: Presentation assembly and QA
+        source: .cursor/skills/brand-presentation/generate_presentation.py
+        owner: AI_Native_LC
+        governance_status: approved-connection
+        recommended: true
+        default: true
+        notes: QA path exists for presentations only; broader deliverable QA is not yet catalogued.
+
+  - id: architecture-diagram-creation
+    display_name: Architecture diagram creation
+    category: Deliverable Creation
+    description: >
+      Create architecture or process diagrams as part of consulting outputs.
+      Today supported as descriptive text or diagram markup in documents; formal
+      diagram tooling is not yet connected.
+    example_requests:
+      - "Describe a conceptual architecture diagram for the target integration landscape."
+      - "Draft a Mermaid diagram for the future-state workflow."
+    availability: limited
+    default_implementation: alc-core-agent-diagram-draft
+    project_context: recommended
+    input_types:
+      - architecture notes
+      - workflow descriptions
+      - conceptual architecture
+    output_types:
+      - diagram description
+      - mermaid or text diagram in markdown
+    implementations:
+      - id: alc-core-agent-diagram-draft
+        type: core-agent
+        name: Agent-authored diagram drafts
+        source: .cursor/skills/ai-native-lead-consultant/SKILL.md
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+        notes: Produces diagram descriptions or markdown/Mermaid only; no governed diagram connector yet.
+      - id: miro-connector-planned
+        type: connector
+        name: Miro diagram connector
+        source: planned
+        owner: AI_Native_LC
+        governance_status: planned
+        recommended: false
+        default: false
+        notes: Not implemented in the current environment.
+
+  - id: spreadsheet-model-creation
+    display_name: Spreadsheet and model creation
+    category: Deliverable Creation
+    description: >
+      Build structured financial or value models. Structured ROI and value
+      tables are supported in Markdown; native spreadsheet files are not yet
+      connected.
+    example_requests:
+      - "Create a simple ROI table with assumptions and scenarios in the value framework."
+      - "Build an Excel model for the business case."
+    availability: limited
+    default_implementation: alc-workflow-value-definition
+    project_context: recommended
+    input_types:
+      - benefit hypotheses
+      - baselines
+      - assumptions
+      - cost estimates
+    output_types:
+      - markdown tables
+      - structured ROI narrative
+    implementations:
+      - id: alc-workflow-value-definition
+        type: workflow
+        name: Value Definition and Realization
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#7-value-definition-and-realization
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+        notes: Supports structured tables in Markdown, not native XLSX generation.
+      - id: spreadsheet-skill-planned
+        type: skill
+        name: Spreadsheet specialist skill
+        source: planned
+        owner: AI_Native_LC
+        governance_status: planned
+        recommended: false
+        default: false
+
+  - id: pdf-creation
+    display_name: PDF creation
+    category: Deliverable Creation
+    description: >
+      Generate customer-ready PDF documents from approved content. No governed
+      PDF specialist implementation is connected yet.
+    example_requests:
+      - "Export this executive brief as a customer-ready PDF."
+      - "Create a PDF version of the proposal for email distribution."
+    availability: planned
+    default_implementation: pdf-skill-planned
+    project_context: recommended
+    input_types:
+      - approved markdown or document content
+      - brand constraints
+    output_types:
+      - PDF
+    implementations:
+      - id: pdf-skill-planned
+        type: skill
+        name: PDF specialist skill
+        source: planned
+        owner: AI_Native_LC
+        governance_status: planned
+        recommended: true
+        default: true
+
+  - id: proposal-development
+    display_name: Proposal development
+    category: Deliverable Creation
+    description: >
+      Draft consulting proposals and advisory scopes with explicit assumptions,
+      exclusions, dependencies, and value logic.
+    example_requests:
+      - "Draft a proposal for a 6-week discovery and value-definition phase."
+      - "Turn the opportunity brief into proposal content with scope and exclusions."
+    availability: available
+    default_implementation: alc-workflow-opportunity-shaping
+    project_context: recommended
+    input_types:
+      - opportunity brief
+      - scope constraints
+      - effort estimates
+      - value hypothesis
+    output_types:
+      - proposal draft
+      - scope of work
+      - assumptions and exclusions
+    implementations:
+      - id: alc-workflow-opportunity-shaping
+        type: workflow
+        name: Opportunity Shaping
+        source: .cursor/skills/ai-native-lead-consultant/references/workflows.md#6-opportunity-shaping
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+      - id: alc-output-proposal-pattern
+        type: workflow
+        name: Proposal pattern
+        source: .cursor/skills/ai-native-lead-consultant/references/output-patterns.md
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: false
+
+  # ---------------------------------------------------------------------------
+  # Project Workspace
+  # ---------------------------------------------------------------------------
+
+  - id: engagement-workspace-initialization
+    display_name: Engagement workspace initialization
+    category: Project Workspace
+    description: >
+      Create a durable Markdown project workspace for a customer engagement,
+      with standard context files and folders for meetings, workshops, sources,
+      and deliverables.
+    example_requests:
+      - "Set up a new engagement workspace for Acme Corp digital transformation."
+      - "Initialize the project folder structure for this customer initiative."
+    availability: available
+    default_implementation: alc-init-workspace-script
+    project_context: optional
+    input_types:
+      - customer name
+      - initiative name
+      - parent folder path
+    output_types:
+      - engagement workspace folder
+      - starter context files
+    implementations:
+      - id: alc-init-workspace-script
+        type: skill
+        name: Engagement workspace initializer
+        source: .cursor/skills/ai-native-lead-consultant/scripts/init_engagement_workspace.py
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+
+  - id: engagement-context-management
+    display_name: Engagement context management
+    category: Project Workspace
+    description: >
+      Read, update, and maintain the engagement knowledge base over time —
+      charter, context files, registers, and write-back after substantive work.
+    example_requests:
+      - "Read the engagement workspace and summarise open decisions and risks."
+      - "Update the customer context file with what we learned today."
+      - "Write back the new decisions and actions from this session."
+    availability: available
+    default_implementation: alc-engagement-memory-protocol
+    project_context: required
+    input_types:
+      - engagement workspace files
+      - new evidence
+      - meeting outputs
+    output_types:
+      - updated context files
+      - registers
+      - source index updates
+    implementations:
+      - id: alc-engagement-memory-protocol
+        type: workflow
+        name: Engagement memory read/write protocol
+        source: .cursor/skills/ai-native-lead-consultant/references/engagement-memory.md
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+      - id: alc-skill
+        type: skill
+        name: AI-Native Lead Consultant
+        source: .cursor/skills/ai-native-lead-consultant/
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: false

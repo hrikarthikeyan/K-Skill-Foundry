@@ -23,6 +23,12 @@ the following have been completed, in this order, and recorded in writing:
    that someone else could understand what it does and how to use it.
 10. **Human approval** — a person explicitly reviews and approves the
     promotion. No component is promoted automatically.
+11. **Capability registration** — if the component implements one or more
+    consultant capabilities, complete the checklist in
+    `CAPABILITY_REGISTRATION_POLICY.md`: declare capabilities, owner,
+    source, governance status, recommended and default flags; update
+    `catalog/capabilities.yaml`; never silently replace an existing default
+    implementation.
 
 If any step has not been completed, the component is not ready for
 promotion, regardless of how good it appears.
