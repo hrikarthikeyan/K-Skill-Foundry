@@ -62,7 +62,11 @@ Follow Cursor skill conventions:
    tools that don't read `.cursor/skills/` natively), and merge a compact,
    self-contained version into `.github/copilot-instructions.md` for GitHub
    Copilot.
-7. Where the skill needs to work from ChatGPT too, keep a `skill.zip`-ready
+7. If the skill produces customer artifacts, follow
+   `skill-foundry-central/contracts/ARTIFACT_OUTPUT.md` and use
+   `./scripts/artifact-output resolve <type> -f "<filename>"` when the user
+   has an active project.
+8. Where the skill needs to work from ChatGPT too, keep a `skill.zip`-ready
    copy of the same `SKILL.md` and supporting files, packaged outside this
    Git repository (see each skill's own notes).
 

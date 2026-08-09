@@ -47,17 +47,51 @@ Ask only questions that materially change the analysis or output. When informati
 
 ## Context-First Protocol
 
-When an engagement workspace or project repository exists:
+When an engagement workspace or project folder exists:
 
-1. Read the engagement charter and source index.
-2. Read current customer, project, business, stakeholder, decision, risk, value, architecture, and roadmap summaries.
-3. Inspect the most relevant source material rather than relying only on summaries.
-4. Identify what changed since the last relevant output.
-5. Preserve existing terminology unless there is a clear reason to recommend a change.
+1. Resolve the context directory — `Context/` if present (work layout), else the project root if numbered files exist (legacy layout). See `references/engagement-memory.md`.
+2. Read the engagement charter and source index.
+3. Read current customer, project, business, stakeholder, decision, risk, value, architecture, and roadmap summaries.
+4. Inspect the most relevant source material rather than relying only on summaries.
+5. Identify what changed since the last relevant output.
+6. Preserve existing terminology unless there is a clear reason to recommend a change.
 
-When no workspace exists, build a temporary context brief from the conversation and available files. When the user asks to establish persistent engagement context and a filesystem is available, run `scripts/init_engagement_workspace.py` and then populate the generated files.
+When no workspace exists, build a temporary context brief from the conversation and available files.
 
-See `references/engagement-memory.md` for the repository structure and write-back rules.
+### Active project (open / switch / continue)
+
+When the user asks to open, switch to, or continue a customer project, or asks
+which project is active, run `./scripts/project-context` — not session sign-in.
+
+Examples:
+
+- `./scripts/project-context open "AECOM"`
+- `./scripts/project-context continue`
+- `./scripts/project-context status`
+
+See `.cursor/rules/active-project.mdc`.
+
+### Creating a new project (conversational)
+
+When the user asks to create, set up, or start a new customer project or
+engagement workspace, **run the initializer yourself** — do not ask the
+consultant to run Python.
+
+Required information: **customer name** and **initiative / project name** only.
+Infer everything else (default location `Work/Projects/` beside SkillFoundry).
+
+From the SkillFoundry repository root:
+
+```bash
+python3 .cursor/skills/ai-native-lead-consultant/scripts/init_engagement_workspace.py \
+  --customer "<Customer Name>" \
+  --initiative "<Initiative Name>"
+```
+
+Then confirm the project path and tell the consultant they can drop files in
+**Inbox** without classifying them first.
+
+See `references/engagement-memory.md` for structure and write-back rules.
 
 ## Evidence and Reasoning Discipline
 

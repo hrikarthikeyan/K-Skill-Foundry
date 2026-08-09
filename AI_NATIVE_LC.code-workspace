@@ -1,0 +1,29 @@
+{
+  "folders": [
+    {
+      "name": "My Work",
+      "path": "../Work"
+    },
+    {
+      "name": "AI System",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.cursor": true,
+      "**/.git": true,
+      "**/__pycache__": true,
+      "**/node_modules": true,
+      "**/.DS_Store": true
+    },
+    "search.exclude": {
+      "**/.cursor": true,
+      "**/node_modules": true,
+      "**/__pycache__": true,
+      "**/.git": true
+    },
+    "git.autoRepositoryDetection": "subFolders",
+    "git.ignoreLimitWarning": true
+  }
+}

@@ -81,14 +81,26 @@ def cmd_check():
     return 2
 
 
-def cmd_generate(deck_json, out_pptx, brand_json, run_qa):
+def cmd_generate(deck_json, out_pptx, project_output, brand_json, run_qa):
     if not runtime_ready():
         print_setup_required()
         return 2
 
+    if project_output:
+        scripts_dir = REPO_ROOT / "scripts"
+        if str(scripts_dir) not in sys.path:
+            sys.path.insert(0, str(scripts_dir))
+        try:
+            from artifact_output import ArtifactOutputError, resolve_artifact_path
+
+            out_path = resolve_artifact_path("presentation", project_output)
+        except ArtifactOutputError as exc:
+            print("Error: %s" % exc, file=sys.stderr)
+            return 2
+    else:
+        out_path = Path(out_pptx).expanduser().resolve()
+        out_path.parent.mkdir(parents=True, exist_ok=True)
     render_script = SOURCE_CHECKOUT / "scripts" / "render_deck.py"
-    out_path = Path(out_pptx).expanduser().resolve()
-    out_path.parent.mkdir(parents=True, exist_ok=True)
 
     cmd = [str(env_python()), str(render_script), str(Path(deck_json).resolve()), "-o", str(out_path)]
     if brand_json:
@@ -139,7 +151,13 @@ def main(argv=None):
 
     gen = sub.add_parser("generate", help="Render an existing deck.json to .pptx via the upstream renderer.")
     gen.add_argument("deck_json", help="path to a design-contract deck.json (produced by the upstream Narrative+Design passes)")
-    gen.add_argument("-o", "--out", required=True, help="output .pptx path")
+    out_group = gen.add_mutually_exclusive_group(required=True)
+    out_group.add_argument("-o", "--out", help="explicit output .pptx path")
+    out_group.add_argument(
+        "--project-output",
+        metavar="FILENAME",
+        help="write to active project's Deliverables/Presentations/ (see skill-foundry-central/contracts/ARTIFACT_OUTPUT.md)",
+    )
     gen.add_argument("--brand", help="path to brand.json (defaults to upstream's own)")
     gen.add_argument("--qa", action="store_true", help="also run the upstream portable QA render path")
 
@@ -152,7 +170,7 @@ def main(argv=None):
         return cmd_check()
     if args.command == "qa":
         return cmd_qa(args.pptx)
-    return cmd_generate(args.deck_json, args.out, args.brand, args.qa)
+    return cmd_generate(args.deck_json, args.out, args.project_output, args.brand, args.qa)
 
 
 if __name__ == "__main__":

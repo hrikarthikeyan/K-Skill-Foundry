@@ -1,248 +1,238 @@
 # Getting Started — AI_Native_LC
 
-A short guide to the folder layout and how to start using this project.
-Written for non-developers. For deeper detail, see `WORKSPACE.md` and
-`SESSION_PROTOCOL.md`.
+Welcome. This page is for **consultants** starting with AI_Native_LC in Cursor.
 
-## What is this project?
-
-**AI_Native_LC** is one Git repository that holds:
-
-1. **Ready-to-use AI skills** (PowerPoint generation and lead-consultant work)
-2. **A safe process** for inspecting and approving new skills before they go live
-3. **Session handoff** so Cursor, Claude Code, GitHub Copilot, and ChatGPT can
-   pick up where the last tool left off
-
-Authoritative copy: `https://git.autodesk.com/thirumk/AI_Native_LC.git`
+You do not need to understand Git, Python, or how the system is built underneath.
+Just open the workspace, say hello, and work in plain language.
 
 ---
 
-## Folder structure (what matters day to day)
+## Four ideas (the whole model)
 
-```text
-AI_Native_LC/
-│
-├── .cursor/skills/              ← LIVE SKILLS (start here for using capabilities)
-│   ├── README.md                ← index of all skills
-│   ├── brand-presentation/      ← create / revise Autodesk-branded PowerPoints
-│   └── ai-native-lead-consultant/ ← customer discovery, strategy, architecture, value
-│
-├── docs/                        ← user guides (this file, onboarding docs)
-├── scripts/                     ← sign-in, sign-off, environment checks
-├── sessions/                    ← session history and handoff archives
-│
-├── skill-foundry-intake/        ← "loading dock" — inspect new external material
-│   └── inbox/                   ← drop ZIPs / candidates here (never in central)
-│
-├── skill-foundry-central/       ← "trusted warehouse" — policies, decisions, registry
-│   ├── decisions/               ← architecture decision records (ADRs)
-│   └── policies/                ← promotion, security, provenance rules
-│
-├── governance/                  ← engineering reviews and audit records
-├── tracked-repos/               ← list of external repos we read (never push to)
-│
-├── START_HERE.md                ← first file any AI tool should read
-├── PROJECT_STATUS.md            ← what is done and what is next
-├── CURRENT_SESSION.md           ← who is working right now (if anyone)
-├── LATEST_HANDOFF.md            ← what the last session finished
-├── WORKSPACE.md                 ← plain-language explanation of intake vs central
-└── SESSION_PROTOCOL.md          ← how sign-in and sign-off work
-```
+| Concept | What it means for you |
+|---------|----------------------|
+| **Capabilities** | Things AI_Native_LC can help you accomplish — research, discovery, strategy, roadmaps, presentations, documents, and more. |
+| **Project** | The customer and initiative you are working on right now (for example, *Acme Corp — Digital Transformation*). |
+| **My Work** | Where your customer material lives and where deliverables are saved — in the **My Work** area of your Cursor window. |
+| **SkillFoundry** | The governed system underneath (in the **AI System** area). Most consultants never need to browse it. |
 
-### Three areas to remember
-
-| Area | Think of it as | You use it when… |
-|------|----------------|------------------|
-| **`.cursor/skills/`** | The product | You want to create a deck or do consulting work |
-| **`skill-foundry-intake/`** | Inspection room | Something new arrives from outside (ZIP, repo) |
-| **`skill-foundry-central/`** | Trusted records | You need policies, decisions, or promotion rules |
-
-**Rule:** Never copy raw external repositories straight into
-`skill-foundry-central`. Everything external enters through
-`skill-foundry-intake/inbox` first.
+**Capabilities** are not the same as technical packages or folder counts. One
+capability might use several parts of the system; some parts exist only for
+maintainers. See **`docs/CAPABILITIES.md`** for what you can ask for today.
 
 ---
 
-## What you can do today (two skills)
+## Your first five minutes
 
-### 1. Brand Presentation (`brand-presentation`)
+### 1. Open the workspace
 
-Generate an **editable, Autodesk-branded PowerPoint** (`.pptx`).
+In Cursor, open:
 
-**Example prompts (in Cursor, Claude Code, or Copilot):**
+**`AI_NATIVE_LC.code-workspace`**
 
-```text
-Create a PowerPoint on digital transformation for executives — 8 slides,
-focus on outcomes and roadmap.
-```
+(in the SkillFoundry folder — use **File → Open Workspace from File…**).
 
-```text
-Revise the deck to add a comparison slide for the two options we discussed.
-```
+You should see two areas in the sidebar:
 
-**Quick reference:** `.cursor/skills/brand-presentation/QUICKSTART.md`
+| Sidebar name | What it is |
+|--------------|------------|
+| **My Work** | Customer projects, Inbox, Sources, Deliverables |
+| **AI System** | SkillFoundry — the governed environment (usually leave this alone) |
 
-On this Mac, the presentation engine and Python environment are already set up.
-On a new machine, run:
+> **Tip:** Opening only a single folder works, but the workspace file is the
+> simplest way to see **My Work** and **AI System** together.
 
-```bash
-sh .cursor/skills/brand-presentation/setup.sh
-```
-
-### 2. AI-Native Lead Consultant (`ai-native-lead-consultant`)
-
-Customer transformation, discovery, workshops, architecture, value, roadmaps,
-and executive narratives — with **context that builds over time**.
-
-**Example prompts:**
+### 2. Say this
 
 ```text
-Research this customer's industry and draft discovery questions for next
-week's workshop.
+I'm new. Help me get started.
+```
+
+Cursor will check that the environment is ready (templates, setup, and so on).
+If something is missing, it will tell you what to do — you do not need to run
+technical commands yourself unless it asks you to.
+
+### 3. Choose what to do next
+
+Cursor should offer something like:
+
+- **Start a new project**
+- **Open an existing project**
+- **Show me what I can do**
+
+Pick one. There is no wrong answer.
+
+### 4. Starting a new project
+
+Cursor needs only two things:
+
+1. **Customer** — who the client is  
+2. **Initiative** — what you are working on together  
+
+Example:
+
+```text
+Set up a new project for Riverside Health — Patient Experience Programme.
+```
+
+That creates a project folder under **My Work → Projects**.
+
+### 5. Drop material in Inbox
+
+```text
+Drop any project material into Inbox.
+```
+
+You do not need to sort files first. Put exports, PDFs, notes, decks, or
+anything else in **Inbox**. The AI can help organise them later into Sources,
+Working, Context, or Deliverables.
+
+### 6. See what you can do
+
+Ask:
+
+```text
+What can you help me with for this engagement?
+```
+
+Or open **`docs/CAPABILITIES.md`** for a full outcome-oriented list (research,
+workshops, strategy, architecture, value, roadmaps, presentations, and more).
+
+### 7. Work conversationally
+
+From here, just describe what you need. Examples:
+
+```text
+Research this customer's industry and draft discovery questions for next week.
 ```
 
 ```text
-Summarize our open decisions and risks for this engagement.
+Summarise our open decisions and risks for this project.
 ```
 
-**Start a new customer engagement** (creates a folder of Markdown context files):
-
-```bash
-python3 .cursor/skills/ai-native-lead-consultant/scripts/init_engagement_workspace.py \
-  --root ./engagements \
-  --customer "Acme Corp" \
-  --initiative "Digital Transformation"
+```text
+Create an Autodesk-branded PowerPoint on our transformation roadmap — 8 slides.
 ```
 
-**Full guide:** `docs/AI_NATIVE_LEAD_CONSULTANT_ONBOARDING.md`
+```text
+What project am I working on?
+```
 
-**ChatGPT:** install the packaged skill from
-`~/Documents/AI_Native_LC_Output/ai-native-lead-consultant/skill.zip` (manual
-upload in ChatGPT's Skills library).
+```text
+Open the Contoso project.
+```
 
 ---
 
-## New laptop? Run this first
+## Working on a project day to day
 
-On a **new machine** (before sign-in or creating decks), run the workspace
-onboarding check from the repository root:
-
-**Windows**
-
-```powershell
-powershell -File scripts/project-start.ps1 --check
-```
-
-**macOS / Linux**
-
-```bash
-./scripts/project-start.sh --check
-```
-
-This checks Git, Python, and the **Autodesk 2025 corporate PPT template**
-(`2025-PPT-Template.potx`). The template is stored outside Git at:
-
-`~/.ai-native-lc/assets/corporate-ppt/2025-PPT-Template.potx`
-
-If the check says the template is missing:
-
-1. Obtain `2025-PPT-Template.potx` from Autodesk brand resources (or copy from
-   an approved internal folder such as Desktop/PPT).
-2. Install it:
-
-```bash
-python scripts/install_corporate_ppt_template.py --approve-copy
-```
-
-3. Re-run the project-start check until it passes.
-
-Cursor rule: `.cursor/rules/new-laptop-setup.mdc`
-
----
-
-## How to start a work session
-
-### Step 1 — Open the project
-
-Open this folder in **Cursor** (recommended), **Claude Code**, or your usual
-editor with **GitHub Copilot** enabled.
-
-### Step 2 — Sign in (recommended)
-
-Tell the AI tool:
+### Switch or continue a project
 
 ```text
-Sign me in. My objective is: [what you want to accomplish today].
+Open the AECOM project.
 ```
-
-The tool runs `./scripts/sign-in`, reads the latest handoff, and records who
-is working. Only **one tool** should own an active session at a time — check
-`CURRENT_SESSION.md` first.
-
-### Step 3 — Ask for what you need
-
-Use natural language. The tool should discover the right skill from
-`.cursor/skills/` automatically in Cursor, or from `CLAUDE.md` / `AGENTS.md` /
-`.github/copilot-instructions.md` in other tools.
-
-### Step 4 — Sign off when finished
 
 ```text
-Sign me off and prepare the handoff.
+Continue yesterday's project.
 ```
-
-This updates `LATEST_HANDOFF.md` locally. It does **not** commit or push to
-Git — you approve that separately.
-
-**More detail:** `SESSION_PROTOCOL.md`
-
----
-
-## Which AI tool reads what?
-
-| Tool | How it finds skills |
-|------|---------------------|
-| **Cursor** | Automatically reads `.cursor/skills/<name>/SKILL.md` |
-| **Claude Code** | `CLAUDE.md` points to each skill's `SKILL.md` |
-| **GitHub Copilot** | `.github/copilot-instructions.md` (merged instructions) |
-| **ChatGPT** | Upload `skill.zip` for lead-consultant (see onboarding doc) |
-
----
-
-## Files outside this repository (normal)
-
-Some runtime pieces live in your home folder, not in Git:
 
 ```text
-~/.ai-native-lc/
-├── managed-sources/brand-presentation-agent/   ← pinned copy of presentation engine
-├── managed-envs/brand-presentation-agent-.../  ← isolated Python environment
-└── reports/                                    ← setup check reports
+What project am I working on?
 ```
 
-This keeps the Git repository small and the upstream engine unchanged.
+### Where things go in **My Work**
+
+Each project has five areas:
+
+| Area | Use it for |
+|------|------------|
+| **Inbox** | New material — drop anything here first |
+| **Sources** | Material you have reviewed and want treated as evidence |
+| **Context** | Durable engagement memory (charter, stakeholders, decisions, risks, value) |
+| **Working** | Drafts and work in progress |
+| **Deliverables** | Presentations, documents, PDFs, diagrams — finished or review-ready outputs |
+
+When you create a presentation, document, PDF, or diagram with an active project,
+outputs go to the matching folder under **Deliverables** (for example
+**Deliverables/Presentations/** for decks).
+
+More detail: **`docs/WORK_AREA.md`**
 
 ---
 
-## Important rules (short)
+## Example first-session script
 
-1. **Do not push** to reference repositories (`CursorTemplateDevelopment`,
-   `BrandPresentationAgent_01`, etc.). Only push to **your own** repos
-   (`thirumk`, `hrikarthikeyan`).
-2. **Do not** place raw upstream content in `skill-foundry-central`.
-3. **Do not** start a second session while another tool owns one — sign off first.
-4. **VPN:** `git.autodesk.com` needs VPN; some Python installs work better with
-   VPN disconnected (corporate proxy).
+You can copy this into Cursor as a single message:
+
+```text
+I'm new. Help me get started.
+
+I want to start a new project:
+- Customer: [your customer name]
+- Initiative: [your initiative name]
+
+Then show me what capabilities are available for this kind of engagement.
+I'll drop project files into Inbox as we go.
+```
 
 ---
 
-## Where to go next
+## When you change computer
 
-| Question | Read |
-|----------|------|
-| How is the workspace organized? | `WORKSPACE.md` |
-| What is the current project status? | `PROJECT_STATUS.md` |
-| How do sessions hand off? | `SESSION_PROTOCOL.md` |
-| Lead consultant in depth | `docs/AI_NATIVE_LEAD_CONSULTANT_ONBOARDING.md` |
-| PowerPoint quick start | `.cursor/skills/brand-presentation/QUICKSTART.md` |
-| All skills index | `.cursor/skills/README.md` |
+Tell Cursor:
+
+```text
+I'm on a new machine. Check whether I'm ready to work.
+```
+
+It will verify setup (including the corporate PowerPoint template if you need
+decks). Follow any instructions it gives you.
+
+Maintainers: see **New laptop setup** under [For maintainers](#for-maintainers).
+
+---
+
+## Other AI tools
+
+Cursor with **`AI_NATIVE_LC.code-workspace`** is the recommended experience.
+
+Other tools (Claude Code, GitHub Copilot, ChatGPT) can use parts of this
+environment with extra setup. Ask a maintainer if you need that path.
+
+---
+
+## For maintainers
+
+Technical documentation is kept on purpose — it is just not part of the
+consultant onboarding path above.
+
+| Topic | Where |
+|-------|--------|
+| Capability catalogue (canonical) | `skill-foundry-central/catalog/capabilities.yaml` |
+| Consultant capability guide | `docs/CAPABILITIES.md` |
+| Work area and project layout | `docs/WORK_AREA.md` |
+| Active project commands | `scripts/project-context`, `.cursor/rules/active-project.mdc` |
+| Artifact output contract | `skill-foundry-central/contracts/ARTIFACT_OUTPUT.md` |
+| Session sign-in / sign-off | `SESSION_PROTOCOL.md`, `scripts/sign-in`, `scripts/sign-off` |
+| Workspace model (intake vs central) | `WORKSPACE.md` |
+| Engineering restraint | `ENGINEERING_RESTRAINT.md` |
+| Project status | `PROJECT_STATUS.md` |
+| AI tool operating rules | `CLAUDE.md`, `AGENTS.md` |
+| Presentation engine setup | `.cursor/skills/brand-presentation/QUICKSTART.md` |
+| Lead consultant depth | `docs/AI_NATIVE_LEAD_CONSULTANT_ONBOARDING.md` |
+| New-machine checks | `scripts/project-start.sh`, `.cursor/rules/new-laptop-setup.mdc` |
+| Implementation inventory | `.cursor/skills/README.md` |
+
+---
+
+## Quick reference
+
+| I want to… | Say or do… |
+|------------|------------|
+| Get started | Open `AI_NATIVE_LC.code-workspace`, then *"I'm new. Help me get started."* |
+| Start a project | *"Set up a new project for [Customer] — [Initiative]."* |
+| Add files | Drop them in **My Work → Projects → … → Inbox** |
+| Switch project | *"Open the [name] project"* or *"Switch to [name]"* |
+| See what I can do | *"What can you help me with?"* or read `docs/CAPABILITIES.md` |
+| Create a deck | *"Create an Autodesk-branded PowerPoint on …"* |
+| Know my active project | *"What project am I working on?"* |

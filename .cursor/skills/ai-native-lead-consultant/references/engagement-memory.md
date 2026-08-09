@@ -4,30 +4,83 @@
 
 Maintain a durable, customer-specific knowledge base that improves recommendations throughout the engagement. The workspace is not a file dump. It is a curated record of evidence, meaning, decisions, and direction.
 
-## Recommended Workspace
+## Recommended Workspace (Work layout)
+
+Default for new projects created by `init_engagement_workspace.py`:
+
+```text
+Work/Projects/<customer>--<initiative>/
+├── Inbox/                    ← drop anything here first (no classification needed)
+├── Sources/                  ← reviewed reference material (optional subfolders)
+│   ├── Documents/
+│   ├── Presentations/
+│   ├── PDFs/
+│   ├── Transcripts/
+│   ├── Emails/
+│   ├── Data/
+│   └── Other/
+├── Context/                  ← durable engagement memory (files below)
+│   ├── 00-engagement-charter.md
+│   ├── 01-source-index.md
+│   ├── … (02–12 context files)
+├── Working/                  ← drafts, meeting notes, work in progress
+└── Deliverables/             ← review-ready outputs (optional subfolders)
+    ├── Presentations/
+    ├── Documents/
+    ├── PDFs/
+    ├── Diagrams/
+    └── Other/
+```
+
+The numbered files in **Context/** preserve the same engagement memory model as
+before. Consultants do **not** need to classify material correctly up front —
+use **Inbox** for anything new. Subfolders under **Sources** and
+**Deliverables** are optional hints, not required filing rules.
+
+Default location: `Work/Projects/` beside the SkillFoundry repository (outside
+Git). See `docs/WORK_AREA.md`.
+
+## Legacy workspace layout (backward compatible)
+
+Older projects may use a flat layout at the engagement root:
 
 ```text
 engagement-root/
 ├── 00-engagement-charter.md
 ├── 01-source-index.md
-├── 02-customer-context.md
-├── 03-project-context.md
-├── 04-business-context.md
-├── 05-stakeholders.md
-├── 06-evidence-and-insights.md
-├── 07-decisions.md
-├── 08-risks-assumptions-issues.md
-├── 09-actions-and-open-questions.md
-├── 10-value-framework.md
-├── 11-architecture-and-operating-model.md
-├── 12-roadmap.md
+├── … (02–12 context files)
 ├── meetings/
 ├── workshops/
 ├── sources/
 └── deliverables/
 ```
 
-Use `scripts/init_engagement_workspace.py` to create this structure when a filesystem is available.
+Create this layout with:
+
+`init_engagement_workspace.py --layout legacy --root <path> --customer … --initiative …`
+
+Do not migrate legacy projects automatically. Read and write using the layout
+present in the project folder.
+
+## Locating context files
+
+Before substantial work, resolve the context directory:
+
+1. If `<project>/Context/` exists → read numbered Markdown files there (**work** layout).
+2. Else if `<project>/00-engagement-charter.md` exists → read numbered files at the project root (**legacy** layout).
+3. Else → no persistent workspace; use conversation context only.
+
+Legacy folder mapping to work-layout concepts:
+
+| Work layout | Legacy equivalent |
+|-------------|-------------------|
+| Inbox | (no default — ad-hoc files at project root) |
+| Sources | `sources/` |
+| Context | numbered `00–12` files at project root |
+| Working | `meetings/`, `workshops/`, drafts at project root |
+| Deliverables | `deliverables/` |
+
+Use `scripts/init_engagement_workspace.py` to create a workspace when a filesystem is available.
 
 ## Minimum Context Model
 

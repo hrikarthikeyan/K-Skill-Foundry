@@ -60,8 +60,14 @@ Pass -> Asset Pass -> Assembly -> QA Loop.
    Narrative Pass and Design Pass itself, per upstream `CLAUDE.md`, producing
    `story.json` and `deck.json`. This skill does not automate those two
    passes — they require agent judgment, exactly as upstream specifies.
-4. Once `deck.json` exists: `python3 generate_presentation.py generate
-   deck.json -o <output.pptx> --qa`.
+4. Once `deck.json` exists, choose an output path:
+   - **Active project (preferred):** `python3 generate_presentation.py generate
+     deck.json --project-output "Executive Roadmap.pptx" --qa`
+   - **Explicit path:** `python3 generate_presentation.py generate
+     deck.json -o <output.pptx> --qa`
+   If no active project is set and the user did not choose a path, ask them to
+   open/create a project (`./scripts/project-context`) or name an explicit `-o`
+   path. See `skill-foundry-central/contracts/ARTIFACT_OUTPUT.md`.
 5. Report back: the editable `.pptx` path, the QA result, and the pinned
    upstream source commit (`5ed17a3bde60dab4700aa1051f7724cd14abfb87`).
 

@@ -1,0 +1,67 @@
+---
+description: >
+  Open, switch, continue, or show the active consultant customer project when
+  the user says open the X project, work on my engagement, continue yesterday's
+  project, what project am I working on, or switch to Contoso. Uses local
+  project context outside Git — not SkillFoundry session sign-in.
+alwaysApply: false
+---
+
+# Active consultant project
+
+This rule manages **which customer project is open**. It is separate from
+SkillFoundry **session** sign-in (`session_manager.py`).
+
+## When to apply
+
+- "Open the AECOM project"
+- "Work on my ABC Bank engagement"
+- "Continue yesterday's project"
+- "What project am I working on?"
+- "Switch to Contoso"
+
+## What to run
+
+From the SkillFoundry repository root:
+
+| User intent | Command |
+|-------------|---------|
+| Open / switch to a named project | `./scripts/project-context open "<name or phrase>"` |
+| Continue recent / active project | `./scripts/project-context continue` |
+| What project am I on? | `./scripts/project-context status` |
+| List available projects | `./scripts/project-context list` |
+
+On Windows use `powershell -File scripts/project-context.ps1` with the same subcommands.
+
+Do **not** ask the consultant for filesystem paths in normal usage.
+
+## After opening a project
+
+Use the printed area paths:
+
+- **Inbox** — new material to inspect
+- **Sources** — reviewed reference material
+- **Context** — durable engagement memory (`00–12` files)
+- **Working** — drafts and work in progress
+- **Deliverables** — review-ready outputs
+
+Read `Context/` (or legacy numbered files at project root) before substantive work.
+
+## Artifact output
+
+When saving presentations, documents, PDFs, diagrams, or other deliverables,
+use `./scripts/artifact-output` per
+`skill-foundry-central/contracts/ARTIFACT_OUTPUT.md`. Do not guess a customer
+folder without an active project.
+
+## State location
+
+`~/.ai-native-lc/work-context.json` — outside Git. Contains only work root,
+active project id/path, and recent projects. No customer file content.
+
+## Not session management
+
+- Session sign-in/sign-off → `./scripts/sign-in`, `./scripts/sign-off`
+- Active customer project → `./scripts/project-context`
+
+Both may be active at the same time.

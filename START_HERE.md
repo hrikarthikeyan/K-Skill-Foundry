@@ -1,5 +1,16 @@
 # AI_Native_LC - Start Here
 
+## New consultant?
+
+**Start here:** [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md)
+
+That page explains Capabilities, Projects, My Work, and SkillFoundry in plain
+language — no Git or technical setup required for your first session. Open
+`AI_NATIVE_LC.code-workspace` in Cursor, then say: *"I'm new. Help me get
+started."*
+
+---
+
 ## Current state
 
 - Repository foundation: Complete
@@ -33,7 +44,9 @@
 - TRACKED_REPOSITORIES.md - repositories being followed
 - PROJECT_STATUS.md - current overall project state
 - WORKSPACE.md - explanation of the repository model
-- docs/GETTING_STARTED.md - simple folder map and how to start using the project
+- docs/GETTING_STARTED.md - **primary consultant onboarding** (start here if you are new)
+- docs/CAPABILITIES.md - what consultants can accomplish (outcome-oriented)
+- docs/WORK_AREA.md - My Work projects, Inbox, Deliverables
 - .project-start/prerequisites.json - new-machine workspace onboarding manifest
 - .cursor/rules/new-laptop-setup.mdc - mandatory new-laptop project-start rule
 - CLAUDE.md - operating rules for Claude Code

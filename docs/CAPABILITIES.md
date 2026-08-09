@@ -222,6 +222,11 @@ Customer-confidential material must not live in SkillFoundry itself.
   `[Available]`
 - **Maintain engagement context over time** — read and update Context files
   after substantive work. `[Available]` — requires an existing project folder.
+- **Save skill outputs to standard deliverable folders** — presentations,
+  documents, PDFs, diagrams, and other artifacts go under
+  `Deliverables/Presentations`, `Documents`, `PDFs`, `Diagrams`, or `Other`
+  when a project is active. `[Available]` — see
+  `skill-foundry-central/contracts/ARTIFACT_OUTPUT.md`.
 
 To create a new project, ask your AI tool — for example:
 
@@ -231,6 +236,8 @@ Only the customer and initiative names are required. You can drop files in
 **Inbox** without classifying them first.
 
 Maintainers: `python3 .cursor/skills/ai-native-lead-consultant/scripts/init_engagement_workspace.py --customer "…" --initiative "…"`
+
+More detail: `docs/WORK_AREA.md`
 
 ---
 

@@ -1,0 +1,55 @@
+---
+description: >
+  Resolve standard deliverable output paths when creating presentations,
+  documents, PDFs, diagrams, or other artifacts. Uses the active consultant
+  project Deliverables folders — never guesses a customer location without
+  an active project or explicit user-chosen path.
+alwaysApply: false
+---
+
+# Artifact output convention
+
+When saving a **customer artifact** (presentation, document, PDF, diagram,
+or other deliverable), use the shared contract in
+`skill-foundry-central/contracts/ARTIFACT_OUTPUT.md`.
+
+## Standard paths (active project required)
+
+| Artifact | Directory under active project |
+|----------|-------------------------------|
+| Presentation | `Deliverables/Presentations/` |
+| Document | `Deliverables/Documents/` |
+| PDF | `Deliverables/PDFs/` |
+| Diagram | `Deliverables/Diagrams/` |
+| Other | `Deliverables/Other/` |
+
+Resolve paths with:
+
+```bash
+./scripts/artifact-output resolve <presentation|document|pdf|diagram|other> -f "<filename>"
+```
+
+## If no active project
+
+Do **not** guess `~/Documents`, `Work/`, or any customer folder.
+
+Ask the user to either:
+
+1. **Open or create a project** — `./scripts/project-context open "…"` or
+   conversational project setup; or
+2. **Name an explicit output path** — use the skill's explicit output flag.
+
+## Skill-specific overrides
+
+Explicit output paths always win. Example: brand-presentation `-o` still
+works. Use `--project-output <filename>` when the user has an active project
+and did not specify a path.
+
+## Before creating artifacts
+
+If unsure whether a project is active:
+
+```bash
+./scripts/project-context status
+./scripts/artifact-output check presentation
+```

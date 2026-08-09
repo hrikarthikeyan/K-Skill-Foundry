@@ -53,12 +53,22 @@ the AI tool handles that. The commands are here for reference/troubleshooting.
 
 ### Reference: the underlying command
 
+**With an active project** (saves to `Deliverables/Presentations/`):
+
+```bash
+python3 .cursor/skills/brand-presentation/generate_presentation.py \
+    generate <deck.json> --project-output "My Deck.pptx" --qa
+```
+
+**Explicit output path** (when no project is active or the user chose a path):
+
 ```bash
 python3 .cursor/skills/brand-presentation/generate_presentation.py \
     generate <deck.json> -o <output.pptx> --qa
 ```
 
-Save output outside this Git repository, e.g. `~/Documents/AI_Native_LC_Output/`.
+If neither applies, ask the user to open/create a project or choose a path.
+See `skill-foundry-central/contracts/ARTIFACT_OUTPUT.md`.
 
 ## Proven example
 
