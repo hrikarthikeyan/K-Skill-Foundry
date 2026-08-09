@@ -1,6 +1,9 @@
 # Work area — consultant guide
 
-Customer and project work lives **outside** this Git repository.
+Customer and project work lives **outside** the SkillFoundry platform folder,
+in **My Work**. SkillFoundry is **one holistic system** — it reads your
+project material and saves deliverables (including presentations) back to your
+project folders.
 
 ## Where it is
 
@@ -87,4 +90,8 @@ valid.
 3. OneDrive may sync `Work/` across your devices; Git tracks only SkillFoundry.
 
 See also: `docs/CAPABILITIES.md` (Project workspace) and
-`.cursor/skills/ai-native-lead-consultant/references/engagement-memory.md`.
+`docs/AI_WORK_CONTINUITY.md`.
+
+## Questions or help
+
+Contact **Karthikeyan Thirumaran** at **karthikeyan.thirumaran@autodesk.com**.

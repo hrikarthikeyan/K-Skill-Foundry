@@ -40,11 +40,17 @@ code:
 
 ## Session continuity
 
-- Follow `SESSION_PROTOCOL.md` for sign-in, status, and sign-off.
-- Respond to natural-language sign-in requests ("Sign me in. My objective
-  is: ...") and sign-off requests ("Sign me off and prepare the handoff")
-  by running the corresponding script (`./scripts/sign-in`,
-  `./scripts/session-status`, `./scripts/sign-off`).
+- Follow **`docs/AI_WORK_CONTINUITY.md`** for universal consultant phrases:
+  **Continue**, **Do handoff**, and **I'm done** (same behavior as Cursor,
+  ChatGPT, and Microsoft 365 Copilot).
+- **Continue** — `./scripts/work-continuity continue` (may resume project
+  context; read latest portable handoff in `Working/handoffs/`).
+- **Do handoff** — `./scripts/work-continuity handoff ...` — portable handoff
+  only; **must not** sign off.
+- **I'm done** — `./scripts/work-continuity done ...` — final portable handoff
+  plus existing sign-off when a local session is active.
+- Maintainer detail: `SESSION_PROTOCOL.md`, `./scripts/sign-in`,
+  `./scripts/sign-off`, `./scripts/session-status` (backwards compatible).
 - Do not create a second active session while another tool owns one — see
   `CURRENT_SESSION.md`.
 - Do not take over another tool's session without the project owner's
@@ -101,6 +107,9 @@ code:
 - Do not install software, packages, or dependencies unless explicitly asked.
 - Do not connect to GitHub, GitLab, or any remote Git host, and do not create
   remote repositories, unless explicitly asked.
+- **Deliverable content (admin):** never add **`karthikeyan.thirumaran@autodesk.com`**
+  to customer-facing deliverables — see
+  **`skill-foundry-central/policies/DELIVERABLE_CONTENT_POLICY.md`**.
 
 ## Available skills
 
@@ -131,7 +140,7 @@ maintainers), not the consultant-facing capability catalogue:
   narratives, or roadmaps, read and follow
   `.cursor/skills/ai-native-lead-consultant/SKILL.md`.
   See `docs/AI_NATIVE_LEAD_CONSULTANT_ONBOARDING.md` for how this fits with
-  the rest of AI_Native_LC.
+  the rest of SkillFoundry.
 
 ## Working practices
 
@@ -147,3 +156,11 @@ maintainers), not the consultant-facing capability catalogue:
 - Use simple, plain-language explanations. The project owner is not a
   developer, so avoid unexplained jargon and clearly state what changed and
   why.
+
+## Questions or help
+
+For SkillFoundry questions, contact **karthikeyan.thirumaran@autodesk.com** —
+see **`docs/CONTACT.md`**.
+
+**Consultant-facing rule:** SkillFoundry is one holistic system. Do not present
+advisory work and presentations as separate products or skill packages.

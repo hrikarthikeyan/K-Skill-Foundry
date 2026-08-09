@@ -1,16 +1,11 @@
 # Project Skills — Implementation Inventory
 
-This folder holds **skill packages** — governed implementations that Cursor
-discovers automatically. It is **not** the consultant-facing capability
-catalogue.
+**Maintainers only.** These folders hold governed **implementations inside
+SkillFoundry** — not separate products. Consultants should think in terms of
+**SkillFoundry capabilities** (`docs/CAPABILITIES.md`), not skill package names.
 
-**Capabilities** describe what a consultant can accomplish (customer research,
-roadmaps, presentations, and so on). **Skills** are the technical packages
-used underneath. One skill may provide many capabilities; one capability may
-eventually be served by more than one skill or connector.
-
-**Consultants:** see `docs/CAPABILITIES.md` for what you can accomplish,
-availability status, and example requests.
+**Consultants:** see `docs/CAPABILITIES.md` and `START_HERE.md`. Questions:
+**karthikeyan.thirumaran@autodesk.com** (`docs/CONTACT.md`).
 
 **Canonical registry:** `skill-foundry-central/catalog/capabilities.yaml`
 
@@ -52,21 +47,25 @@ Follow Cursor skill conventions:
 
 1. Create a folder under `.cursor/skills/<skill-name>/`.
 2. Add `SKILL.md` with `name` and `description` frontmatter.
-3. Keep `SKILL.md` under ~500 lines; link supporting files for detail.
-4. Write the description in third person with both **what** the skill does
+3. Add `onboarding.yaml` — set `visibility` to `user-facing` or `internal`,
+   and complete consultant-facing metadata for user-facing skills (see
+   `skill-foundry-central/onboarding/README.md`).
+4. Keep `SKILL.md` under ~500 lines; link supporting files for detail.
+5. Write the description in third person with both **what** the skill does
    and **when** to use it.
-5. Register new capabilities served by the skill in
-   `skill-foundry-central/catalog/capabilities.yaml`, then update
+6. Register new capabilities served by the skill in
+   `skill-foundry-central/catalog/capabilities.yaml`, then run
+   `./scripts/onboarding-sync` to align `START_HERE.md` and
    `docs/CAPABILITIES.md`.
-6. Add a short pointer to the skill in `CLAUDE.md` and `AGENTS.md` (for
+7. Add a short pointer to the skill in `CLAUDE.md` and `AGENTS.md` (for
    tools that don't read `.cursor/skills/` natively), and merge a compact,
    self-contained version into `.github/copilot-instructions.md` for GitHub
    Copilot.
-7. If the skill produces customer artifacts, follow
+8. If the skill produces customer artifacts, follow
    `skill-foundry-central/contracts/ARTIFACT_OUTPUT.md` and use
    `./scripts/artifact-output resolve <type> -f "<filename>"` when the user
    has an active project.
-8. Where the skill needs to work from ChatGPT too, keep a `skill.zip`-ready
+9. Where the skill needs to work from ChatGPT too, keep a `skill.zip`-ready
    copy of the same `SKILL.md` and supporting files, packaged outside this
    Git repository (see each skill's own notes).
 

@@ -1,0 +1,106 @@
+{
+  "schema_version": 2,
+  "description": "Canonical SkillFoundry deck chrome, title-slide layout, contrast, layout, and table rules for deck JSON. Pre-render audit: scripts/deck_quality.py.",
+  "slide": {
+    "width_in": 13.333,
+    "height_in": 7.5,
+    "margin_in": 0.6
+  },
+  "chrome": {
+    "footer": {
+      "x": 0.18,
+      "y": 7.13,
+      "w": 9.0,
+      "h": 0.28,
+      "style": "caption",
+      "align": "left",
+      "color_on_light": "$slate_700",
+      "color_on_dark": "$warm_slate"
+    },
+    "page_number": {
+      "x": 12.0,
+      "y": 7.13,
+      "w": 0.8,
+      "h": 0.28,
+      "style": "caption",
+      "align": "right",
+      "color_on_light": "$slate_700",
+      "color_on_dark": "$warm_slate"
+    },
+    "use_custom_elements": true,
+    "use_renderer_center_footer": false,
+    "use_renderer_page_number": false
+  },
+  "title_slide_layout": {
+    "background": {
+      "type": "title_slide",
+      "ground": "dark",
+      "image": "assets/images/brand-image-prototype-1-dark.jpg",
+      "image_placement": "bottom",
+      "title": [],
+      "date": "9 August 2026",
+      "copyright_year": 2026
+    },
+    "main_title": {
+      "x": 0.6,
+      "y": 2.35,
+      "w": 12.133,
+      "h": 0.652,
+      "style": "title",
+      "runs": [
+        {"t": "Skill Foundry - ", "color": "$white"},
+        {"t": "Start Here", "color": "$yellow"}
+      ]
+    },
+    "subtitle_block": {
+      "x": 0.6,
+      "y": 3.075,
+      "w": 12.13,
+      "h": 2.101,
+      "subtitle_text": "One holistic AI-native consulting workspace",
+      "author_text": "Karthikeyan Thirumaran",
+      "subtitle_style": "subhead",
+      "subtitle_color": "$white",
+      "author_style": "subhead",
+      "author_color": "$white",
+      "author_space_before_pt": 18
+    }
+  },
+  "contrast": {
+    "rule": "Never use light colors on light backgrounds or dark colors on dark backgrounds.",
+    "light_backgrounds": ["$bone", "$white", "$warm_slate_100"],
+    "dark_backgrounds": ["$black"],
+    "body_text_on_bone": "$slate_700",
+    "heading_on_bone": "$black",
+    "body_text_on_dark": "$white",
+    "muted_text_on_dark": "$warm_slate",
+    "emphasis_on_dark": "$yellow",
+    "forbidden_row_fills_on_bone": [
+      "$twilight_100",
+      "$morning_100",
+      "$warm_slate_100",
+      "$yellow_100"
+    ],
+    "forbidden_text_on_bone": ["$white", "$warm_slate", "$slate", "$yellow_100"],
+    "forbidden_text_on_dark": ["$slate", "$slate_700", "$black"],
+    "table_row_fill": "$white",
+    "callout_bar": {
+      "fill": "$black",
+      "text": "$yellow"
+    },
+    "content_card_fill_on_bone": "$white",
+    "dark_panel_fills": ["$black"],
+    "dark_panel_body_text": "$white",
+    "dark_panel_heading_text": "$yellow"
+  },
+  "layout_rules": {
+    "no_text_overlap_rule": "No text may overlap other text. Background shapes behind text are allowed.",
+    "footer_clearance_in": 0.15,
+    "content_bottom_max_in": 6.98,
+    "min_text_separation_in": 0.02
+  },
+  "table_layout": {
+    "rule": "Tabular cell text must be vertically centered within each cell height.",
+    "cell_text_anchor": "middle"
+  }
+}

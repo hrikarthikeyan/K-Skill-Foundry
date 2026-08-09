@@ -1,16 +1,10 @@
 {
   "schema_version": 1,
-  "active": true,
-  "session_id": "20260809-131017-cursor",
-  "tool": "cursor",
-  "objective": "Continue AI_Native_LC work on this Mac after Git cleanup; corporate PPT template installed; test wastewater pitch removed.",
-  "started_at": "2026-08-09T13:10:17+02:00",
-  "branch": "main",
-  "start_commit": "9f91e232bd0b6a277262f7287aab977ad970ecbe",
-  "starting_git_status": " D deliverables/autodesk-wastewater-management-pitch.pptx\n D deliverables/build_wastewater_pitch.py",
-  "takeover": {
-    "occurred": false,
-    "previous_tool": null,
-    "reason": null
-  }
+  "active": false,
+  "session_id": null,
+  "tool": null,
+  "objective": null,
+  "started_at": null,
+  "branch": null,
+  "start_commit": null
 }

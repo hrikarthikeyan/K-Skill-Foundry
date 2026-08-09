@@ -1,4 +1,8 @@
-# GitHub Copilot Instructions — AI_Native_LC
+# GitHub Copilot Instructions — SkillFoundry
+
+**SkillFoundry** is one holistic consulting workspace — research through
+presentations in a single system. Do not present advisory work and
+presentations as separate products.
 
 Before doing any work in this repository, read, in order:
 
@@ -33,18 +37,24 @@ protections.
 - Never claim a test passed unless it actually ran.
 - Never place raw upstream repository content directly in
   `skill-foundry-central` — see `AGENTS.md` for the full intake rules.
+- **Deliverable content (admin):** never add **`karthikeyan.thirumaran@autodesk.com`**
+  to customer-facing deliverables — see
+  **`skill-foundry-central/policies/DELIVERABLE_CONTENT_POLICY.md`**.
 
 ## Available skills
 
-Skills live under `.cursor/skills/<name>/SKILL.md` (Cursor's native
-project-skill convention; see `.cursor/skills/README.md` for the full index).
-Copilot does not read that location automatically, so the operating
-instructions for each skill are included directly below.
+Skill packages under `.cursor/skills/` are **implementations inside
+SkillFoundry**, not separate consultant products. Consultants should use
+**`docs/CAPABILITIES.md`** and **`START_HERE.md`**.
 
-- Brand Presentation (`brand-presentation`) — PowerPoint generation. See
-  `.cursor/skills/brand-presentation/SKILL.md`.
+Copilot does not read `.cursor/skills/` automatically, so key operating
+instructions are included below for maintainers.
+
 - AI-Native Lead Consultant (`ai-native-lead-consultant`) — see below and
   `.cursor/skills/ai-native-lead-consultant/SKILL.md`.
+- Brand Presentation (`brand-presentation`) — presentation generation
+  implementation; consultants ask SkillFoundry for the outcome, not this
+  package name. See `.cursor/skills/brand-presentation/SKILL.md`.
 
 ## AI-Native Lead Consultant Instructions
 
@@ -69,3 +79,7 @@ Use this traceability chain when helpful:
 Business Goals -> Initiatives -> Capabilities -> Use Cases -> Expected Business Value
 
 Treat AI as a consulting partner that develops context over time and moves from research through insight, hypotheses, executive story, workshops, roadmaps, and customer value.
+
+## Questions or help
+
+Contact **karthikeyan.thirumaran@autodesk.com** — see **`docs/CONTACT.md`**.

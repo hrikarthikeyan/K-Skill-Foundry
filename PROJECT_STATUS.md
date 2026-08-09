@@ -163,3 +163,8 @@ source-code policy compliance, and approve a Python 3.13 acquisition
 method, before authorizing environment creation. No launcher or
 PowerPoint execution is approved yet. REG-003 and REG-007 remain
 unimplemented.
+
+## Questions or help
+
+For SkillFoundry questions, contact **Karthikeyan Thirumaran** at
+**karthikeyan.thirumaran@autodesk.com** — see **`docs/CONTACT.md`**.

@@ -1378,3 +1378,159 @@ capabilities:
         governance_status: operational
         recommended: true
         default: false
+
+  # ---------------------------------------------------------------------------
+  # Platform & Onboarding
+  # ---------------------------------------------------------------------------
+
+  - id: capability-discovery
+    display_name: Capability discovery
+    category: Platform & Onboarding
+    description: >
+      Answer what SkillFoundry can help with using the outcome-oriented
+      capability catalogue — not skill package names or implementation details.
+    example_requests:
+      - "What can you help me with?"
+      - "What can you do?"
+      - "What can I use here?"
+    availability: available
+    default_implementation: sf-capability-discovery-rule
+    project_context: optional
+    input_types:
+      - consultant question
+    output_types:
+      - capability-oriented summary
+      - example requests by outcome area
+    implementations:
+      - id: sf-capability-discovery-rule
+        type: workflow
+        name: Capability discovery responses
+        source: .cursor/rules/capability-discovery.mdc
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+
+  - id: onboarding-impact-review
+    display_name: Onboarding impact review
+    category: Platform & Onboarding
+    description: >
+      When skills or capabilities change, evaluate whether consultant onboarding
+      and the capability catalogue need updating — then synchronize Start Here
+      and capability documentation when the end-user experience is affected.
+    example_requests:
+      - "Review whether onboarding needs updating."
+      - "I added a new skill — check onboarding impact."
+      - "I updated this skill — does onboarding need to change?"
+    availability: available
+    default_implementation: sf-onboarding-sync
+    project_context: optional
+    input_types:
+      - skill changes
+      - promotion or removal events
+      - onboarding metadata
+    output_types:
+      - onboarding impact assessment
+      - synchronized Start Here examples
+      - updated capability alignment note
+    implementations:
+      - id: sf-onboarding-sync
+        type: workflow
+        name: Onboarding synchronization
+        source: scripts/onboarding_sync.py
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+      - id: sf-onboarding-maintenance-rule
+        type: workflow
+        name: Onboarding maintenance review
+        source: .cursor/rules/onboarding-maintenance.mdc
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: false
+
+  - id: work-continuity-continue
+    display_name: Continue work
+    category: Platform & Onboarding
+    description: >
+      Resume the current project from the latest reliable state using the same
+      phrase in every AI system.
+    example_requests:
+      - "Continue"
+      - "Continue my work"
+      - "Pick up where I left off"
+    availability: available
+    default_implementation: sf-work-continuity
+    project_context: recommended
+    input_types:
+      - active project
+      - portable handoff
+    output_types:
+      - reconciled project context
+      - next actions
+    implementations:
+      - id: sf-work-continuity
+        type: workflow
+        name: Universal work continuity
+        source: scripts/work_continuity.py
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+
+  - id: work-continuity-handoff
+    display_name: Portable handoff
+    category: Platform & Onboarding
+    description: >
+      Create a system-independent Markdown handoff so work can continue in any
+      other AI tool without ending the current session.
+    example_requests:
+      - "Do handoff"
+      - "Prepare a handoff"
+    availability: available
+    default_implementation: sf-work-continuity
+    project_context: recommended
+    input_types:
+      - current objective and state
+      - decisions and sources
+    output_types:
+      - portable handoff file
+    implementations:
+      - id: sf-work-continuity
+        type: workflow
+        name: Universal work continuity
+        source: scripts/work_continuity.py
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true
+
+  - id: work-continuity-done
+    display_name: Finish working period
+    category: Platform & Onboarding
+    description: >
+      Safely finish the current working period with a final portable handoff and
+      local session sign-off when applicable.
+    example_requests:
+      - "I'm done"
+      - "Finish for today"
+    availability: available
+    default_implementation: sf-work-continuity
+    project_context: recommended
+    input_types:
+      - session summary
+      - project state
+    output_types:
+      - final portable handoff
+      - local session sign-off
+    implementations:
+      - id: sf-work-continuity
+        type: workflow
+        name: Universal work continuity
+        source: scripts/work_continuity.py
+        owner: AI_Native_LC
+        governance_status: operational
+        recommended: true
+        default: true

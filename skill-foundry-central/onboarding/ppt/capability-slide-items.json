@@ -1,0 +1,133 @@
+{
+  "schema_version": 1,
+  "deck_version": "1.7",
+  "generated_at": "2026-08-09T15:43:12+00:00",
+  "items": [
+    {
+      "slide_key": "discovery-preparation",
+      "capability_id": "discovery-preparation",
+      "display_name": "Discovery preparation",
+      "availability": "available",
+      "group": "Consulting & analysis",
+      "outcome": "Understand a customer/problem",
+      "example": "Help me structure this customer problem."
+    },
+    {
+      "slide_key": "document-creation",
+      "capability_id": "document-creation",
+      "display_name": "Document creation",
+      "availability": "available",
+      "group": "Consulting & analysis",
+      "outcome": "Analyze source material",
+      "example": "Review these files and identify the important insights."
+    },
+    {
+      "slide_key": "evidence-synthesis",
+      "capability_id": "evidence-synthesis",
+      "display_name": "Evidence synthesis",
+      "availability": "available",
+      "group": "Consulting & analysis",
+      "outcome": "Synthesize research",
+      "example": "Turn this research into the key findings and implications."
+    },
+    {
+      "slide_key": "architecture-reasoning",
+      "capability_id": "architecture-reasoning",
+      "display_name": "Architecture reasoning",
+      "availability": "available",
+      "group": "Consulting & analysis",
+      "outcome": "Develop a capability view",
+      "example": "Help me map the capabilities needed for this outcome."
+    },
+    {
+      "slide_key": "operating-model-design",
+      "capability_id": "operating-model-design",
+      "display_name": "Operating model design",
+      "availability": "available",
+      "group": "Consulting & analysis",
+      "outcome": "Develop an operating model",
+      "example": "Help me structure an operating model for this initiative."
+    },
+    {
+      "slide_key": "executive-narrative-development",
+      "capability_id": "executive-narrative-development",
+      "display_name": "Executive narrative development",
+      "availability": "available",
+      "group": "Consulting & analysis",
+      "outcome": "Build a consulting storyline",
+      "example": "Turn this into a clear executive narrative."
+    },
+    {
+      "slide_key": "decision-support",
+      "capability_id": "decision-support",
+      "display_name": "Decision support",
+      "availability": "available",
+      "group": "Consulting & analysis",
+      "outcome": "Develop recommendations",
+      "example": "Based on what we know, what should we recommend?"
+    },
+    {
+      "slide_key": "branded-deliverable-generation",
+      "capability_id": "branded-deliverable-generation",
+      "display_name": "Branded deliverable generation",
+      "availability": "limited",
+      "group": "Deliverables",
+      "outcome": "Create an Autodesk-branded presentation",
+      "example": "Turn this into an Autodesk-branded presentation."
+    },
+    {
+      "slide_key": "engagement-context-management",
+      "capability_id": "engagement-context-management",
+      "display_name": "Engagement context management",
+      "availability": "available",
+      "group": "Project memory",
+      "outcome": "Recall project decisions/context",
+      "example": "What have we decided so far?"
+    },
+    {
+      "slide_key": "capability-discovery",
+      "capability_id": "capability-discovery",
+      "display_name": "Capability discovery",
+      "availability": "available",
+      "group": "Project memory",
+      "outcome": "Discover available help",
+      "example": "What can you help me with?"
+    },
+    {
+      "slide_key": "work-continuity-continue",
+      "capability_id": "work-continuity-continue",
+      "display_name": "Continue work",
+      "availability": "available",
+      "group": "Work continuity",
+      "outcome": "Start or resume work",
+      "example": "Continue my project."
+    },
+    {
+      "slide_key": "work-continuity-handoff",
+      "capability_id": "work-continuity-handoff",
+      "display_name": "Portable handoff",
+      "availability": "available",
+      "group": "Work continuity",
+      "outcome": "Move work between AI systems",
+      "example": "Do handoff."
+    },
+    {
+      "slide_key": "continue-from-handoff",
+      "capability_id": "work-continuity-continue",
+      "display_name": "Continue work",
+      "availability": "available",
+      "group": "Work continuity",
+      "outcome": "Continue work from another AI",
+      "example": "Continue from this handoff."
+    },
+    {
+      "slide_key": "work-continuity-done",
+      "capability_id": "work-continuity-done",
+      "display_name": "Finish working period",
+      "availability": "available",
+      "group": "Work continuity",
+      "outcome": "Finish safely",
+      "example": "I'm done."
+    }
+  ]
+}

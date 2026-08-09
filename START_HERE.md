@@ -1,73 +1,149 @@
-# AI_Native_LC - Start Here
+# Start Here — SkillFoundry
 
-## New consultant?
+**SkillFoundry** is your complete AI-native consulting workspace in Cursor —
+one holistic system for research, meetings, strategy, architecture, value,
+documents, **presentations**, and engagement continuity. You do not use separate
+tools for “advisory work” and “PowerPoint”; you ask SkillFoundry for the
+outcome you need.
 
-**Start here:** [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md)
-
-That page explains Capabilities, Projects, My Work, and SkillFoundry in plain
-language — no Git or technical setup required for your first session. Open
-`AI_NATIVE_LC.code-workspace` in Cursor, then say: *"I'm new. Help me get
-started."*
+**Time to read:** about two to three minutes.
 
 ---
 
-## Current state
+## How to begin
 
-- Repository foundation: Complete
-- Autodesk Git connection: Complete
-- Upstream repositories registered: Four (ta-marketplace, skills, CursorTemplateDevelopment, BrandPresentationAgent_01 — see TRACKED_REPOSITORIES.md)
-- Upstream content imported: No
-- Approved central components: None
-- Automated ChatGPT monitoring: Not active
-- Cross-tool session workflow: Complete after Phase 4
-- Active session: See CURRENT_SESSION.md for live status
-- Latest handoff: See LATEST_HANDOFF.md for the most recent completed session
-- Current phase: Connection-first whole-engine integration approved for
-  BrandPresentationAgent_01; implementation not started. Previous
-  decomposition direction superseded before execution.
-- Current governance status: System-wide YAGNI and Ponytail engineering
-  governance accepted and active (ADR-0006), including a permanent
-  connection-first-versus-restructuring decision gate for every future new
-  skill or integration.
-- Current implementation state: REG-002 approved and merged into main.
-  No mass refactoring performed.
+1. Open **`AI_NATIVE_LC.code-workspace`** in Cursor (File → Open Workspace from File…).
+2. Talk naturally in the chat. For example:
 
-## Important files
+   ```text
+   I'm new. Help me get started.
+   ```
 
-- ENGINEERING_RESTRAINT.md - mandatory YAGNI and Ponytail engineering-restraint policy for all code changes
-- governance/SYSTEM_WIDE_ENGINEERING_AUDIT.md - full-system audit against that policy
-- governance/ENGINEERING_RESTRAINT_REGISTER.md - tracked findings from the audit
-- CURRENT_SESSION.md - who is currently working and on what
-- LATEST_HANDOFF.md - what the previous tool completed
-- SESSION_PROTOCOL.md - how to sign in and sign off
-- sessions/SESSION_LOG.md - historical session index
-- TRACKED_REPOSITORIES.md - repositories being followed
-- PROJECT_STATUS.md - current overall project state
-- WORKSPACE.md - explanation of the repository model
-- docs/GETTING_STARTED.md - **primary consultant onboarding** (start here if you are new)
-- docs/CAPABILITIES.md - what consultants can accomplish (outcome-oriented)
-- docs/WORK_AREA.md - My Work projects, Inbox, Deliverables
-- .project-start/prerequisites.json - new-machine workspace onboarding manifest
-- .cursor/rules/new-laptop-setup.mdc - mandatory new-laptop project-start rule
-- CLAUDE.md - operating rules for Claude Code
-- AGENTS.md - shared instructions for Cursor and other AI coding tools
-- skill-foundry-central/PROJECT_STATE.md - state of approved central components
-- tracked-repos/repositories.yaml - machine-readable source registry
-- tracked-repos/current-state.yaml - latest observed upstream state
-- Latest session handoff - see LATEST_HANDOFF.md
+3. Follow the conversation. Cursor will help you choose a customer project, add
+   material, and produce what you need.
 
-## Critical rule
+You do not need to know skill names, scripts, or how the system is built
+underneath.
 
-Never place raw upstream repository content directly into skill-foundry-central.
+---
 
-All code changes must follow ENGINEERING_RESTRAINT.md — build the smallest
-justified solution, avoid unrelated refactoring, and never weaken security,
-rights, or provenance protections.
+## What SkillFoundry can help with
 
-## Next planned activity
+Capabilities describe **what you can accomplish** within SkillFoundry —
+research, workshops, strategy, roadmaps, documents, presentations, and more.
+They are outcomes inside **one system**, not separate products or skill packages.
 
-Create a dedicated implementation branch for the minimum first connection
-slice: source lock, managed-checkout rules, and environment preflight —
-as its own separately governed task. No launcher or PowerPoint execution
-is approved for that first task, and restructuring remains not approved.
-REG-003 and REG-007 remain unimplemented.
+SkillFoundry automatically discovers the right capability for what you ask.
+You describe the outcome; the system routes your request.
+
+<!-- skillfoundry-onboarding-sync:start:examples -->
+SkillFoundry supports **many capabilities** organised by outcome — not by technical packages. Examples by area:
+
+- **Research & Discovery** — Customer and market research, discovery preparation
+  - *"Research this customer's industry and business model before our first meeting."*
+- **Meetings & Workshops** — Meeting briefs, workshops, transcripts, minutes
+  - *"Prepare me for tomorrow's steering committee with the CIO."*
+- **Analysis & Synthesis** — Evidence synthesis, stakeholders, requirements
+  - *"Synthesise what we know from the RFP, workshop notes, and customer interviews."*
+- **Strategy & Value** — Transformation shaping, value, opportunities, narratives
+  - *"Help shape the transformation North Star for this wastewater modernisation programme."*
+- **Architecture & Roadmaps** — Solution strategy, architecture, roadmaps
+  - *"Propose a conceptual architecture for integrating design and operations data."*
+- **Deliverable Creation** — Documents, proposals, presentations, diagrams
+  - *"Draft a customer context brief from the sources in the project folder."*
+
+See **`docs/CAPABILITIES.md`** for the full catalogue (36+ capabilities).
+<!-- skillfoundry-onboarding-sync:end:examples -->
+
+---
+
+## ChatGPT and Microsoft 365 Copilot
+
+SkillFoundry uses the **same three phrases** in every AI tool. One-time setup
+per tool:
+
+### ChatGPT
+
+1. In SkillFoundry, open **`docs/external/CHATGPT_PROJECT_INSTRUCTIONS.md`**.
+2. Copy everything **below the `---` line**.
+3. Paste into your ChatGPT **project instructions** (or custom instructions).
+4. Connect your project folder via **SharePoint/OneDrive** if you have it.
+5. Say **Continue**, **Do handoff**, or **I'm done** — same as in Cursor.
+6. When ChatGPT gives you a handoff file, save it to your project's
+   **`Working/handoffs/`** folder.
+
+### Microsoft 365 Copilot
+
+1. In SkillFoundry, open **`docs/external/COPILOT_M365_INSTRUCTIONS.md`**.
+2. Copy everything **below the `---` line**.
+3. Paste into **Copilot instructions** for the engagement.
+4. Open your project from **SharePoint/OneDrive** so Copilot can read Sources
+   and existing handoffs.
+5. Say **Continue**, **Do handoff**, or **I'm done**.
+6. Save any handoff Copilot provides to **`Working/handoffs/`**.
+
+---
+
+## Where your work lives
+
+| Area | What it is |
+|------|------------|
+| **My Work** | Your customer projects — Inbox for new material, Sources for reference files, Deliverables for finished outputs |
+| **Projects** | One folder per customer initiative (for example, *Riverside Health — Patient Experience*) |
+
+Drop files into **Inbox** and ask Cursor to work with them. Finished customer
+artifacts are saved under **Deliverables** when you have an active project.
+
+More detail: **`docs/WORK_AREA.md`**.
+
+---
+
+## Useful things to say
+
+| You say | What happens |
+|---------|----------------|
+| **Continue** | Picks up your current project from the latest reliable state |
+| **Do handoff** | Creates a portable handoff so you can continue in another AI |
+| **I'm done** | Finishes safely for now (handoff + local session close when applicable) |
+| **What can you help me with?** | A capability-oriented answer — what you can accomplish |
+| **Set up a new project for [Customer] — [Initiative]** | Creates a project under My Work |
+
+---
+
+## Going deeper (optional)
+
+- **`docs/GETTING_STARTED.md`** — extended first-session walkthrough (includes ChatGPT and Copilot setup)
+- **`docs/CAPABILITIES.md`** — complete catalogue of what you can accomplish today
+- **`docs/WORK_AREA.md`** — projects, Inbox, Sources, and Deliverables
+- **`docs/AI_WORK_CONTINUITY.md`** — Continue, Do handoff, I'm done (all AI systems)
+- **`docs/SKILLFOUNDRY_ARCHITECTURE.md`** — architecture diagrams and how the platform fits together (onboarding / maintainer)
+
+---
+
+## Questions or help
+
+Contact **Karthikeyan Thirumaran** at **karthikeyan.thirumaran@autodesk.com**
+for SkillFoundry platform questions.
+
+See also **`docs/CONTACT.md`**. That email must **not** appear in
+customer-facing deliverables unless you explicitly ask for it — see
+**`skill-foundry-central/policies/DELIVERABLE_CONTENT_POLICY.md`**.
+
+---
+
+## For maintainers
+
+This page is the **canonical consultant onboarding entry point**. Maintainer
+and platform detail lives elsewhere:
+
+- `PROJECT_STATUS.md` — current overall project state
+- `CURRENT_SESSION.md` / `LATEST_HANDOFF.md` — active and last session
+- `SESSION_PROTOCOL.md` — sign-in and sign-off
+- `ENGINEERING_RESTRAINT.md` — mandatory engineering policy
+- `skill-foundry-central/onboarding/README.md` — onboarding synchronization
+
+Onboarding examples in the marked region above are maintained by
+`./scripts/onboarding-sync` when skills change.
+
+**Onboarding deck:** `SkillFoundry-Onboarding-v1.6.pptx` in this folder (created
+9 August 2026). See `ONBOARDING_PPT.md` for version history.

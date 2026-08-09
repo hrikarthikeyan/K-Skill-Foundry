@@ -1,0 +1,149 @@
+---
+description: >
+  Run onboarding-impact review when skills are created, updated, promoted,
+  removed, or materially changed; and when the user says they added or updated
+  a skill, promoted a skill, or asks whether onboarding needs updating.
+alwaysApply: false
+---
+
+# Onboarding maintenance
+
+Apply this rule when:
+
+- A skill under `.cursor/skills/` is **created**, **updated**, **promoted**,
+  **removed**, or **materially changed**
+- The user says things like:
+  - "I added a new skill."
+  - "I updated this skill."
+  - "Promote this skill."
+  - "Review whether onboarding needs updating."
+
+This is the **onboarding impact review** capability (`onboarding-impact-review`
+in `skill-foundry-central/catalog/capabilities.yaml`). Do **not** consider
+skill work complete until this review runs.
+
+## Step 1 — Ensure skill metadata exists
+
+Every skill folder must include `onboarding.yaml` with at least:
+
+| Field | Required when |
+|-------|----------------|
+| `visibility` | Always — `user-facing` or `internal` |
+| `friendly_name` | `user-facing` |
+| `outcome` | `user-facing` |
+| `example_requests` | `user-facing` (at least one) |
+| `include_in_onboarding` | `user-facing` |
+| `include_in_capability_discovery` | `user-facing` |
+| `catalogue_implementation_ids` | When `include_in_capability_discovery` is true |
+
+Follow `skill-foundry-central/onboarding/README.md` for the schema.
+
+## Step 2 — Onboarding impact review
+
+Read the skill's `onboarding.yaml` and `SKILL.md` changes.
+
+### Internal skill (`visibility: internal`)
+
+Record explicitly in your completion summary:
+
+**Onboarding impact: none**
+
+Do not rewrite `START_HERE.md` or `docs/CAPABILITIES.md` for internal-only changes.
+
+### User-facing skill (`visibility: user-facing`)
+
+Determine whether the change affects consultant-facing experience:
+
+- New or changed **friendly name**, **outcome**, or **example requests**
+- Added or removed user-facing skill
+- Catalogue linkage changes (`catalogue_implementation_ids`)
+- Promotion that makes a capability newly advertisable
+
+If yes, synchronize onboarding before finishing:
+
+```bash
+./scripts/onboarding-sync
+```
+
+On Windows:
+
+```powershell
+powershell -File scripts/onboarding-sync.ps1
+```
+
+Use `--dry-run` first when unsure what will change.
+
+## Step 3 — Catalogue alignment
+
+User-facing skills with `include_in_capability_discovery: true` must map to
+approved implementation ids in `skill-foundry-central/catalog/capabilities.yaml`.
+
+When adding a new user-facing skill:
+
+1. Register capabilities in the catalogue (if not already present).
+2. Add `onboarding.yaml` metadata.
+3. Run `./scripts/onboarding-sync`.
+4. Run `python3 scripts/test_onboarding_sync.py`.
+
+## Step 4 — Capability slide maintenance
+
+Whenever onboarding impact is **user-facing**, review the onboarding PowerPoint
+slide **"What can I ask SkillFoundry to do today?"**
+
+For every current user-facing capability represented on that slide, ensure:
+
+- the capability is included when useful to a consultant,
+- it is described as an **outcome** (not a technical skill name),
+- it has one short **natural-language example**,
+- capabilities no longer available are **removed**,
+- planned or unapproved capabilities are **not advertised**,
+- the slide stays concise and readable (group related items if needed).
+
+Canonical ordered list:
+`skill-foundry-central/onboarding/ppt/capability-slide-manifest.yaml`
+
+Sync validates each entry against `skill-foundry-central/catalog/capabilities.yaml`
+(availability `available` or `limited` only) and regenerates the slide in
+`deck-onboarding.json` when the resolved set materially changes.
+
+`./scripts/onboarding-sync` reports:
+
+- `Capability slide: current`, or
+- `Capability slide: update required` (with added/changed/removed items)
+
+Update `docs/CAPABILITIES.md`, `ONBOARDING_PPT.md`, and regenerate
+`SkillFoundry-Onboarding-v<version>.pptx` **only when** the user-facing
+capability set materially changes — not for internal implementation-only edits.
+
+## Step 5 — Report
+
+Always state in your summary:
+
+- **Onboarding impact:** none | updated | review needed
+- **Capability slide:** current | update required | updated
+- What `./scripts/onboarding-sync` reported (if run)
+- Whether `START_HERE.md`, `docs/CAPABILITIES.md`, or the onboarding deck changed and why
+
+## Canonical entry points
+
+| Document | Role |
+|----------|------|
+| `START_HERE.md` | Short first-time onboarding (2–3 minutes) — **do not** turn into a full catalogue |
+| `docs/CAPABILITIES.md` | Broader outcome-oriented catalogue (auto-aligned footer via sync) |
+| `docs/GETTING_STARTED.md` | Optional extended walkthrough — points to `START_HERE.md` |
+| `ONBOARDING_PPT.md` | Versioned onboarding PowerPoint record (repository root) |
+| `skill-foundry-central/onboarding/ppt/capability-slide-manifest.yaml` | Ordered capability examples for the onboarding deck slide |
+
+When onboarding content materially changes, also update
+`SkillFoundry-Onboarding-v<version>.pptx` in the **repository root** (see
+`ONBOARDING_PPT.md`).
+
+Normal consultant onboarding must **not** expose Git, Python, `.cursor`,
+session scripts, central/intake architecture, or promotion mechanics.
+
+## Do not
+
+- Delete existing detailed documentation
+- Broadly restructure the repository for onboarding
+- Advertise capabilities without governed catalogue entries
+- Skip sync when a user-facing skill materially changes

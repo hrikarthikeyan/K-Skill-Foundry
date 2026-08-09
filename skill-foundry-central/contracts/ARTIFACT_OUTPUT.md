@@ -80,5 +80,13 @@ path = resolve_artifact_path("presentation", "Executive Roadmap.pptx")
 
 - Customer artifact bytes stay outside the SkillFoundry Git repository.
 - Do not store customer file content in `work-context.json`.
+- **Deliverable content (admin):** never include
+  **`karthikeyan.thirumaran@autodesk.com`** in customer-facing artifacts —
+  see `skill-foundry-central/policies/DELIVERABLE_CONTENT_POLICY.md`.
 - New artifact-producing skills should reference this contract in their
   `SKILL.md` and use the shared resolver.
+- **Internal SkillFoundry decks** (onboarding PPT under
+  `skill-foundry-central/onboarding/ppt/`) must pass
+  `./scripts/deck-quality --require` before render. Rules:
+  `skill-foundry-central/onboarding/ppt/deck-chrome-spec.json`. See
+  `ONBOARDING_PPT.md`.

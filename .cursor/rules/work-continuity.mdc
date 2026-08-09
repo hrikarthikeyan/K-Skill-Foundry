@@ -1,0 +1,63 @@
+---
+description: >
+  Universal Work Continuity v1 — Continue, Do handoff, and I'm done. Follow
+  docs/AI_WORK_CONTINUITY.md for the same behavior as Claude Code, ChatGPT,
+  and Microsoft 365 Copilot. Recognizes natural-language variants such as
+  Continue my work, Pick up where I left off, Prepare a handoff, Finish for
+  today. Do handoff must NOT sign off. I'm done uses existing sign-off locally.
+alwaysApply: false
+---
+
+# Work continuity (Universal v1)
+
+Canonical protocol: **`docs/AI_WORK_CONTINUITY.md`**
+
+Apply when the user says **Continue**, **Do handoff**, **I'm done**, or close
+natural-language variants.
+
+## Three phrases
+
+| Phrase | Action |
+|--------|--------|
+| **Continue** | `./scripts/work-continuity continue` — resume project + latest handoff |
+| **Do handoff** | `./scripts/work-continuity handoff ...` — portable handoff only; **no sign-off** |
+| **I'm done** | `./scripts/work-continuity done ...` — final handoff + existing sign-off when session active |
+
+Windows: `powershell -File scripts/work-continuity.ps1 ...`
+
+## Consultant language
+
+Use: **Project**, **Sources**, **Working**, **Deliverables**, **Handoff**,
+**Continue**.
+
+Do **not** expose Git, scripts, session-manager internals, or repository
+structure during normal use.
+
+## Handoff rules
+
+- One Markdown schema for all systems (see protocol doc).
+- Save to `Working/handoffs/` as `HANDOFF_<project>_<YYYY-MM-DD_HHMM>.md`.
+- Label **USER DECISION**, **SOURCE-BACKED FINDING**, **AI RECOMMENDATION**.
+- Do not let AI recommendations become source evidence silently.
+
+## Session relationship
+
+- **Do handoff** must **not** run sign-off or end the session.
+- **I'm done** must use `./scripts/sign-off` / `core_sign_off` when a local
+  session is active, in addition to the portable handoff.
+- **Continue** may use `./scripts/project-context continue` and read the latest
+  portable handoff — do not create competing session state.
+
+Explicit sign-in/sign-off commands remain for backwards compatibility.
+
+## External parity
+
+ChatGPT and Copilot instructions live in `docs/external/`. Consumed handoffs
+use the same schema — read portable handoffs from `Working/handoffs/` when
+present.
+
+Changes to continuity behavior require **onboarding-impact review**.
+
+## Questions or help
+
+Contact **karthikeyan.thirumaran@autodesk.com** — see **`docs/CONTACT.md`**.

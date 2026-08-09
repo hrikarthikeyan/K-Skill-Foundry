@@ -38,6 +38,7 @@ CATEGORY_ORDER = [
     "Deliverable Creation",
     "Communication",
     "Project Workspace / Material Analysis",
+    "Platform & Onboarding",
 ]
 
 
@@ -186,7 +187,7 @@ def validate_catalogue(caps: list[dict]) -> list[str]:
 
 def answer_capability_overview(caps: list[dict], by_category: dict[str, list[dict]]) -> str:
     lines = [
-        "This workspace supports a range of consulting and delivery capabilities. You can ask me to:",
+        "SkillFoundry is your holistic consulting workspace. You can ask me to:",
         "",
     ]
     for cat in CATEGORY_ORDER:

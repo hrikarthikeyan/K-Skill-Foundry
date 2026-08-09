@@ -81,10 +81,28 @@ def cmd_check():
     return 2
 
 
-def cmd_generate(deck_json, out_pptx, project_output, brand_json, run_qa):
+def cmd_generate(deck_json, out_pptx, project_output, brand_json, run_qa, deck_quality_audit):
     if not runtime_ready():
         print_setup_required()
         return 2
+
+    deck_path = Path(deck_json).expanduser().resolve()
+    if deck_quality_audit:
+        scripts_dir = REPO_ROOT / "scripts"
+        if str(scripts_dir) not in sys.path:
+            sys.path.insert(0, str(scripts_dir))
+        try:
+            from deck_quality import deck_requires_skillfoundry_audit, require_deck_quality
+
+            import json
+
+            deck = json.loads(deck_path.read_text(encoding="utf-8"))
+            if deck_requires_skillfoundry_audit(deck, deck_path):
+                require_deck_quality(deck_path)
+                print("[PASS] SkillFoundry deck quality audit")
+        except Exception as exc:
+            print("[FAIL] Deck quality audit: %s" % exc, file=sys.stderr)
+            return 1
 
     if project_output:
         scripts_dir = REPO_ROOT / "scripts"
@@ -159,6 +177,19 @@ def main(argv=None):
         help="write to active project's Deliverables/Presentations/ (see skill-foundry-central/contracts/ARTIFACT_OUTPUT.md)",
     )
     gen.add_argument("--brand", help="path to brand.json (defaults to upstream's own)")
+    gen.add_argument(
+        "--deck-quality-audit",
+        action="store_true",
+        default=True,
+        help="run SkillFoundry deck quality audit before render (default: on; "
+        "applies to onboarding decks and decks with quality_profile=skillfoundry)",
+    )
+    gen.add_argument(
+        "--no-deck-quality-audit",
+        action="store_false",
+        dest="deck_quality_audit",
+        help="skip the pre-render deck quality audit",
+    )
     gen.add_argument("--qa", action="store_true", help="also run the upstream portable QA render path")
 
     qa = sub.add_parser("qa", help="Run the upstream portable QA render path on an existing .pptx.")
@@ -170,7 +201,14 @@ def main(argv=None):
         return cmd_check()
     if args.command == "qa":
         return cmd_qa(args.pptx)
-    return cmd_generate(args.deck_json, args.out, args.project_output, args.brand, args.qa)
+    return cmd_generate(
+        args.deck_json,
+        args.out,
+        args.project_output,
+        args.brand,
+        args.qa,
+        args.deck_quality_audit,
+    )
 
 
 if __name__ == "__main__":

@@ -1,0 +1,68 @@
+{
+  "meta": {
+    "title": "SkillFoundry — Consultant Onboarding",
+    "deck_type": "onboarding",
+    "audience": "Autodesk consultants new to SkillFoundry",
+    "goal_action": "Start working in Cursor within minutes using plain language",
+    "time_limit_min": 5,
+    "language": "en",
+    "version": "1.0",
+    "created": "2026-08-09"
+  },
+  "arc": "situation-resolution-close",
+  "north_star": "SkillFoundry is one holistic consulting workspace — research through presentations in a single system.",
+  "slides": [
+    {
+      "id": "s01",
+      "role": "hook",
+      "message": "SkillFoundry is your AI-native consulting workspace in Cursor.",
+      "support": ["Research, strategy, deliverables, and engagement continuity — without learning technical commands"]
+    },
+    {
+      "id": "s02",
+      "role": "resolution",
+      "message": "Begin in three simple steps.",
+      "support": [
+        "Open AI_NATIVE_LC.code-workspace in Cursor",
+        "Say: I'm new. Help me get started.",
+        "Choose a customer project and drop material in Inbox"
+      ]
+    },
+    {
+      "id": "s03",
+      "role": "resolution",
+      "message": "Describe outcomes — the system routes your request across many capability areas.",
+      "support": [
+        "Research & Discovery, Meetings & Workshops, Analysis & Synthesis",
+        "Strategy & Value, Architecture & Roadmaps, Deliverable Creation",
+        "35+ capabilities — not two skill packages"
+      ]
+    },
+    {
+      "id": "s04",
+      "role": "resolution",
+      "message": "Your customer work lives in My Work.",
+      "support": [
+        "Projects — one folder per customer initiative",
+        "Inbox — drop new material without sorting first",
+        "Deliverables — finished outputs when a project is active"
+      ]
+    },
+    {
+      "id": "s05",
+      "role": "close",
+      "message": "Useful phrases to get started today.",
+      "support": [
+        "What can you help me with?",
+        "Continue where I left off",
+        "Set up a new project for [Customer] — [Initiative]"
+      ]
+    },
+    {
+      "id": "s06",
+      "role": "close",
+      "message": "Read START_HERE.md for the full two-minute guide.",
+      "support": ["docs/CAPABILITIES.md for the complete catalogue", "docs/GETTING_STARTED.md for an extended walkthrough"]
+    }
+  ]
+}

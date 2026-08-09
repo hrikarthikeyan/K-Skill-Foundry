@@ -24,10 +24,11 @@ rules in every session.
 
 ## Session continuity
 
-- Respond to natural-language sign-in requests ("Sign me in. My objective
-  is: ...") by running `./scripts/sign-in`, and sign-off requests ("Sign me
-  off and prepare the handoff") by running `./scripts/sign-off`, as
-  described in `SESSION_PROTOCOL.md`.
+- Follow **`docs/AI_WORK_CONTINUITY.md`** for **Continue**, **Do handoff**, and
+  **I'm done** (universal across Cursor, Claude Code, ChatGPT, and Copilot).
+- Use `./scripts/work-continuity` for those phrases; use `./scripts/sign-in`,
+  `./scripts/session-status`, and `./scripts/sign-off` for explicit maintainer
+  session control (backwards compatible).
 - Do not start a second active session while another tool owns one — see
   `CURRENT_SESSION.md`.
 - Do not take over another tool's session without the project owner's
@@ -59,6 +60,9 @@ rules in every session.
   paths into any file.
 - Never claim that a test passed unless it was actually run and you
   observed the result.
+- **Deliverable content (admin):** never add **`karthikeyan.thirumaran@autodesk.com`**
+  to customer-facing deliverables — see
+  **`skill-foundry-central/policies/DELIVERABLE_CONTENT_POLICY.md`**.
 
 ## Available skills
 
@@ -89,7 +93,7 @@ maintainers), not the consultant-facing capability catalogue:
   narratives, or roadmaps, read and follow
   `.cursor/skills/ai-native-lead-consultant/SKILL.md`.
   See `docs/AI_NATIVE_LEAD_CONSULTANT_ONBOARDING.md` for how this fits with
-  the rest of AI_Native_LC.
+  the rest of SkillFoundry.
 
 ## Working practices
 
@@ -97,3 +101,11 @@ maintainers), not the consultant-facing capability catalogue:
   `skill-foundry-central/decisions/`).
 - Explain changes in simple language for the project owner — they are not
   a developer.
+
+## Questions or help
+
+For SkillFoundry questions, contact **karthikeyan.thirumaran@autodesk.com** —
+see **`docs/CONTACT.md`**.
+
+**Consultant-facing rule:** SkillFoundry is one holistic system. Do not present
+advisory work and presentations as separate products or skill packages.

@@ -1,0 +1,16 @@
+schema_version: 1
+visibility: user-facing
+friendly_name: Lead Consultant advisory work
+outcome: >
+  Research customers, prepare for meetings and workshops, develop strategy and
+  architecture, shape opportunities, define value, and produce evidence-grounded
+  consulting deliverables with engagement continuity.
+example_requests:
+  - Research this customer before tomorrow's discovery meeting.
+  - Prepare me for next week's steering committee with the CIO.
+  - Summarize our open decisions and risks for this project.
+  - Create an executive narrative from the current project context.
+include_in_onboarding: true
+include_in_capability_discovery: true
+catalogue_implementation_ids:
+  - alc-skill

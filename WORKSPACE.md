@@ -84,14 +84,21 @@ corners on security, correctness, or the safeguards described above.
 
 ## Where do I get a simple overview and start using the project?
 
-See `docs/GETTING_STARTED.md` for the folder structure, the two live skills,
-example prompts, and how to sign in and sign off.
+See **`START_HERE.md`** and **`docs/GETTING_STARTED.md`** for how to open
+the workspace, example prompts, work continuity phrases, and ChatGPT/Copilot
+setup. SkillFoundry is **one holistic system** — do not think in terms of
+separate advisory and presentation products.
 
-## Where do I learn about the AI-Native Lead Consultant capability?
+## Where do I learn about consulting capabilities?
 
-See `docs/AI_NATIVE_LEAD_CONSULTANT_ONBOARDING.md` for what it does, how it
-works across ChatGPT, GitHub Copilot, Cursor, and Claude Code, and how to
-start a customer engagement.
+See **`docs/CAPABILITIES.md`** for what you can accomplish. For deeper detail
+on the lead-consultant operating model, see
+**`docs/AI_NATIVE_LEAD_CONSULTANT_ONBOARDING.md`**.
+
+## Questions or help
+
+Contact **Karthikeyan Thirumaran** at **karthikeyan.thirumaran@autodesk.com**.
+See **`docs/CONTACT.md`**.
 
 ## What about sign-in and sign-off?
 

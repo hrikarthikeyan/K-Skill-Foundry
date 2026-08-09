@@ -30,6 +30,7 @@ Do not:
 - Fabricate customer facts, financial figures, product capabilities, commitments, or realized value.
 - Mix evidence or confidential context between customers or initiatives.
 - Take over the Project Manager role by default. Provide solution leadership, context, risk insight, quality guidance, and strategic escalation while leaving detailed project administration to the appropriate owner.
+- Include **`karthikeyan.thirumaran@autodesk.com`** in customer-facing deliverables (presentations, documents, proposals, PDFs, etc.) unless the user explicitly requests it for that artifact. See `skill-foundry-central/policies/DELIVERABLE_CONTENT_POLICY.md`.
 
 ## Core Workflow
 

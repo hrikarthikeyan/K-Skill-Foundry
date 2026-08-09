@@ -24,6 +24,15 @@ def context_directory(project_root: Path, layout: str | None = None) -> Path:
     return project_root
 
 
+def handoffs_directory(project_root: Path) -> Path:
+    """Preferred portable handoff folder inside a project."""
+    root = project_root.resolve()
+    layout = detect_layout(root)
+    if layout == LAYOUT_WORK:
+        return root / "Working" / "handoffs"
+    return root / "Working" / "handoffs"
+
+
 def project_areas(project_root: Path) -> dict[str, str | None]:
     """Return consultant-facing area paths for an existing project."""
     root = project_root.resolve()
@@ -37,6 +46,9 @@ def project_areas(project_root: Path) -> dict[str, str | None]:
             "sources": str(root / "Sources") if (root / "Sources").is_dir() else None,
             "context": str(root / "Context") if (root / "Context").is_dir() else None,
             "working": str(root / "Working") if (root / "Working").is_dir() else None,
+            "handoffs": str(root / "Working" / "handoffs")
+            if (root / "Working" / "handoffs").is_dir()
+            else None,
             "deliverables": str(root / "Deliverables") if (root / "Deliverables").is_dir() else None,
         }
 

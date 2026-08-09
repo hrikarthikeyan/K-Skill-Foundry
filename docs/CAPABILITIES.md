@@ -1,12 +1,12 @@
 # What You Can Accomplish
 
-Capabilities describe **what you can accomplish**. Skills are the governed
-implementations used underneath.
+**SkillFoundry** is one holistic consulting workspace. Capabilities describe
+**what you can accomplish** inside it — research, strategy, documents,
+presentations, engagement continuity, and more. They are outcomes in a single
+system, not separate products.
 
-This guide is for consultants. It is organised by outcomes — not by skill
-folders or technical components. The canonical catalogue lives at
-`skill-foundry-central/catalog/capabilities.yaml`; this page is the
-consultant-facing view of that catalogue.
+This guide is organised by outcomes. The canonical catalogue lives at
+`skill-foundry-central/catalog/capabilities.yaml`.
 
 **How to use this environment:** open your AI tool (Cursor is recommended),
 describe what you need in plain language, and provide relevant customer
@@ -17,7 +17,7 @@ usually get an answer about **what you can accomplish** (capabilities) first.
 That is not the same as listing technical skill packages — ask explicitly for
 the **technical implementation inventory** if you need maintainer detail.
 
-See `docs/GETTING_STARTED.md` for your first session in Cursor.
+See `START_HERE.md` for your first session in Cursor.
 
 ---
 
@@ -32,7 +32,7 @@ See `docs/GETTING_STARTED.md` for your first session in Cursor.
 
 | Status | Count |
 |--------|------:|
-| Available | 26 |
+| Available | 30 |
 | Limited | 5 |
 | Planned | 1 |
 
@@ -190,11 +190,10 @@ the COO.”
 - **Develop proposals** — scope, assumptions, exclusions, dependencies,
   value logic. `[Available]`
 - **Create presentations** — editable, Autodesk-branded PowerPoint.
-  `[Limited]` — requires a configured machine (Python 3.13, corporate PPT
-  template, and presentation engine setup). See
-  `.cursor/skills/brand-presentation/QUICKSTART.md` when you need a deck.
-- **Create branded customer deliverables** — on-brand PowerPoint today.
-  `[Limited]` — other branded formats not yet connected.
+  `[Limited]` — may need a one-time machine setup (corporate template). Ask
+  SkillFoundry: *"Create an Autodesk-branded PowerPoint on …"*
+- **Create branded customer deliverables** — on-brand PowerPoint through
+  SkillFoundry. `[Limited]` — other branded formats not yet connected.
 - **Run deliverable QA** — governed QA for generated presentations.
   `[Limited]` — presentations only.
 - **Create diagrams** — diagram descriptions or Mermaid/text in documents.
@@ -241,6 +240,42 @@ More detail: `docs/WORK_AREA.md`
 
 ---
 
+## Platform & onboarding
+
+SkillFoundry can **keep consultant onboarding current** as capabilities evolve.
+This is a governed platform capability — not customer delivery work, but part
+of how the environment maintains itself.
+
+- **Onboarding impact review** — when skills are added, updated, promoted, or
+  removed, evaluate whether `START_HERE.md` or `docs/CAPABILITIES.md` need
+  updating, then synchronize them when the end-user experience changes.
+  `[Available]`
+
+## Work continuity (all AI systems)
+
+Use the **same three phrases** in Cursor, Claude Code, ChatGPT, and Microsoft
+365 Copilot. Canonical protocol: `docs/AI_WORK_CONTINUITY.md`.
+
+- **Continue** — resume the current project from the latest reliable state.
+  `[Available]`
+- **Do handoff** — create a portable handoff for another AI; does **not** end
+  your session. `[Available]`
+- **I'm done** — finish safely; creates a final handoff and closes the local
+  session when applicable. `[Available]`
+
+*Example:* “Continue.”
+
+*Example:* “Do handoff — I need to pick this up in ChatGPT.”
+
+*Example:* “I'm done for today.”
+
+External setup: `docs/external/CHATGPT_PROJECT_INSTRUCTIONS.md`,
+`docs/external/COPILOT_M365_INSTRUCTIONS.md`
+
+Maintainers: `./scripts/work-continuity` and `.cursor/rules/work-continuity.mdc`
+
+---
+
 ## Limited and planned capabilities
 
 These are listed so you know what is **not** fully operational today.
@@ -249,8 +284,8 @@ These are listed so you know what is **not** fully operational today.
 
 | Capability | Constraint |
 |------------|------------|
-| Presentation creation | Machine setup required; not turnkey on every laptop |
-| Branded deliverable generation | PowerPoint only |
+| Presentation creation | One-time SkillFoundry machine setup may be required |
+| Branded deliverable generation | SkillFoundry presentation capability — machine setup may be required |
 | Deliverable QA | Presentations only |
 | Architecture diagram creation | Text/Mermaid drafts — no diagram connector |
 | Spreadsheet / model creation | Markdown tables — not native Excel |
@@ -267,6 +302,14 @@ None are registered as experimental at this time.
 
 ---
 
+## Questions or help
+
+Contact **Karthikeyan Thirumaran** at **karthikeyan.thirumaran@autodesk.com**.
+
+See **`docs/CONTACT.md`**.
+
+---
+
 ## Canonical catalogue
 
 For the full machine-readable registry (IDs, input/output types, implementation
@@ -278,3 +321,7 @@ Implementation governance and promotion rules:
 `skill-foundry-central/policies/CAPABILITY_REGISTRATION_POLICY.md`
 
 For technical skill packages (implementations), see `.cursor/skills/README.md`.
+
+<!-- skillfoundry-onboarding-sync:start:footer -->
+_Onboarding alignment note (maintained by `./scripts/onboarding-sync`): 36 capabilities across 10 outcome areas. Capabilities describe what you can accomplish — not skill folder counts._
+<!-- skillfoundry-onboarding-sync:end:footer -->

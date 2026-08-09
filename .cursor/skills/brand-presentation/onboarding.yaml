@@ -1,0 +1,13 @@
+schema_version: 1
+visibility: user-facing
+friendly_name: Autodesk-branded presentations
+outcome: >
+  Create editable, Autodesk-branded PowerPoint decks for customer review and
+  delivery.
+example_requests:
+  - Create an Autodesk-branded PowerPoint on our transformation roadmap.
+  - Revise the presentation to add a comparison slide for the two options.
+include_in_onboarding: true
+include_in_capability_discovery: true
+catalogue_implementation_ids:
+  - bp-skill

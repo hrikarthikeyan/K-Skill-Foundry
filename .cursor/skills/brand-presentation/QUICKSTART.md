@@ -70,6 +70,19 @@ python3 .cursor/skills/brand-presentation/generate_presentation.py \
 If neither applies, ask the user to open/create a project or choose a path.
 See `skill-foundry-central/contracts/ARTIFACT_OUTPUT.md`.
 
+### SkillFoundry internal decks (onboarding, training)
+
+Before rendering decks under `skill-foundry-central/onboarding/ppt/`, the
+quality audit runs automatically. It enforces contrast, no text overlap,
+footer clearance, vertically centered table cells, and governed chrome.
+See `ONBOARDING_PPT.md` and `deck-chrome-spec.json`.
+
+Manual check:
+
+```bash
+./scripts/deck-quality --require skill-foundry-central/onboarding/ppt/deck-onboarding.json
+```
+
 ## Proven example
 
 `~/Documents/AI_Native_LC_Output/AI_Native_LC_Pilot.pptx` — a real 5-slide

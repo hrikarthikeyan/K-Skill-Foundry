@@ -33,6 +33,47 @@ branding, or QA. See the upstream agent contract at
 `AGENTS.md`, byte-identical) for the real workflow: Narrative Pass -> Design
 Pass -> Asset Pass -> Assembly -> QA Loop.
 
+## Deliverable content (admin)
+
+When building `story.json`, `deck.json`, or any customer presentation content,
+**never** include **`karthikeyan.thirumaran@autodesk.com`** unless the user
+explicitly requests it for that deck. See
+`skill-foundry-central/policies/DELIVERABLE_CONTENT_POLICY.md`.
+
+## SkillFoundry deck chrome, contrast, and layout (internal decks)
+
+For **SkillFoundry onboarding** and other **internal** decks (not customer
+deliverables), use the governed chrome, contrast, and layout rules in
+`skill-foundry-central/onboarding/ppt/deck-chrome-spec.json`:
+
+- **Contrast rule (mandatory):** never use light colors on light backgrounds or
+  dark colors on dark backgrounds — including text inside dark panels (`$black`
+  cards need `$white` or `$yellow` text).
+- **No text overlap (mandatory):** no text may collide with or overlap other
+  text. Background shapes behind text (table row fills, cards) are allowed.
+  Keep all content above the footer clearance zone (`content_bottom_max_in` in
+  the spec).
+- **Table cell vertical centering (mandatory for tabular layouts):** set
+  `anchor: "middle"` on the **text element** (not only on paragraphs) so cell
+  copy is vertically centered within the row height. Governed by
+  `table_layout.cell_text_anchor` in `deck-chrome-spec.json`.
+- **Pre-render audit (mandatory):** run the deck quality audit before finalizing
+  any render — see `scripts/onboarding_sync.py` (`require_deck_contrast_audit`).
+  It blocks render on contrast failures **and** text-on-text overlap or content
+  intruding into the footer zone.
+- **Footer** — left-aligned (`x` 0.18, `y` 7.13); do not use the upstream
+  renderer's centered `chrome.footer`.
+- **Page numbers** — right-aligned (`x` 12.0, `y` 7.13); set
+  `chrome.page_number` to `false` and add explicit page-number text elements
+  at those coordinates (see `scripts/onboarding_sync.py`).
+- **Contrast on `$bone` backgrounds** — avoid `$twilight_100`, `$morning_100`,
+  `$warm_slate_100`, and `$yellow_100` fills; use `$white` cards, `$black`
+  callout bars with `$yellow` text, and `$slate_700` body copy.
+
+Customer-facing decks follow upstream narrative/design passes; when no customer
+template overrides apply, prefer these positions and contrast rules for
+SkillFoundry-branded material.
+
 ## Files in this skill
 
 - `SKILL.md` — this file.
@@ -60,7 +101,19 @@ Pass -> Asset Pass -> Assembly -> QA Loop.
    Narrative Pass and Design Pass itself, per upstream `CLAUDE.md`, producing
    `story.json` and `deck.json`. This skill does not automate those two
    passes — they require agent judgment, exactly as upstream specifies.
-4. Once `deck.json` exists, choose an output path:
+4. Once `deck.json` exists, run the **deck quality audit** when the deck uses
+   SkillFoundry chrome (onboarding decks under `skill-foundry-central/onboarding/ppt/`,
+   or any deck with `"quality_profile": "skillfoundry"`):
+
+   ```bash
+   ./scripts/deck-quality --require path/to/deck.json
+   ```
+
+   `generate_presentation.py` runs this automatically before render (use
+   `--no-deck-quality-audit` only when explicitly skipping). Checks: contrast,
+   text overlap, footer clearance, table cell vertical centering, and chrome.
+   See `deck-chrome-spec.json` and `ONBOARDING_PPT.md`.
+5. Choose an output path:
    - **Active project (preferred):** `python3 generate_presentation.py generate
      deck.json --project-output "Executive Roadmap.pptx" --qa`
    - **Explicit path:** `python3 generate_presentation.py generate
@@ -68,7 +121,7 @@ Pass -> Asset Pass -> Assembly -> QA Loop.
    If no active project is set and the user did not choose a path, ask them to
    open/create a project (`./scripts/project-context`) or name an explicit `-o`
    path. See `skill-foundry-central/contracts/ARTIFACT_OUTPUT.md`.
-5. Report back: the editable `.pptx` path, the QA result, and the pinned
+6. Report back: the editable `.pptx` path, the QA result, and the pinned
    upstream source commit (`5ed17a3bde60dab4700aa1051f7724cd14abfb87`).
 
 Future runs only need step 1 (quick readiness check) — the managed

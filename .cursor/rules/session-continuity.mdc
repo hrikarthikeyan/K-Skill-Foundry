@@ -1,5 +1,5 @@
 ---
-description: Cross-tool sign-in, sign-off, and handoff rules for AI_Native_LC
+description: Cross-tool sign-in, sign-off, and handoff rules for SkillFoundry
 globs:
 alwaysApply: true
 ---
@@ -10,7 +10,10 @@ alwaysApply: true
 - Read `PROJECT_STATUS.md`.
 - Read `CURRENT_SESSION.md`.
 - Read `LATEST_HANDOFF.md`.
-- Follow `SESSION_PROTOCOL.md`.
+- Follow `SESSION_PROTOCOL.md` and **`docs/AI_WORK_CONTINUITY.md`**.
+- When the user says **Continue**, **Do handoff**, or **I'm done** (or close
+  variants), follow `.cursor/rules/work-continuity.mdc` and run
+  `./scripts/work-continuity`.
 - When the user says "sign me in", run the sign-in workflow
   (`./scripts/sign-in --tool cursor --objective "..."` on macOS/Linux, or
   `powershell -File scripts/sign-in.ps1 --tool cursor --objective "..."` on Windows).

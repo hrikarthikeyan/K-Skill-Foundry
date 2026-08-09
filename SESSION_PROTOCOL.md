@@ -132,3 +132,8 @@ must be **published** — saved permanently into Git:
 **In short:** sign-off prepares the handoff on this machine; publishing is
 the separate, approval-gated step that saves it permanently to Git so
 someone else — or you, on a different machine — can pick it up.
+
+## Questions or help
+
+Contact **Karthikeyan Thirumaran** at **karthikeyan.thirumaran@autodesk.com**.
+See **`docs/CONTACT.md`**.

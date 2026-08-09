@@ -170,6 +170,8 @@ def create_work_layout(project_root: Path, force: bool) -> None:
         _ensure_dir(area_dir)
         _write_readme_if_missing(area_dir, AREA_READMES[area], force)
 
+    _ensure_dir(project_root / "Working" / "handoffs")
+
     for category in SOURCES_CATEGORIES:
         _ensure_dir(project_root / "Sources" / category)
 

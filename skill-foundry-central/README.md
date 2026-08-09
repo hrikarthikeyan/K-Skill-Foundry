@@ -43,9 +43,14 @@ repository, that is a mistake and should be treated as a policy violation.
   `registry/sources.lock.yaml`
 - What components exist: `catalog/components.yaml` and `catalog/capabilities.yaml`
 - Capability implementation governance: `policies/CAPABILITY_REGISTRATION_POLICY.md`
+- Customer deliverable content (admin): `policies/DELIVERABLE_CONTENT_POLICY.md`
 - Rules for entry: `policies/PROMOTION_POLICY.md`,
   `policies/SECURITY_POLICY.md`, `policies/PROVENANCE_POLICY.md`
 - Mandatory engineering-restraint policy for any component code:
   `../ENGINEERING_RESTRAINT.md`
 - Past decisions: `decisions/`
 - Session handoffs: `sessions/`
+
+## Questions or help
+
+Contact **karthikeyan.thirumaran@autodesk.com** — see **`../docs/CONTACT.md`**.

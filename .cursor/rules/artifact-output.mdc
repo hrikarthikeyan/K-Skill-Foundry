@@ -13,6 +13,9 @@ When saving a **customer artifact** (presentation, document, PDF, diagram,
 or other deliverable), use the shared contract in
 `skill-foundry-central/contracts/ARTIFACT_OUTPUT.md`.
 
+**Admin:** never put **`karthikeyan.thirumaran@autodesk.com`** in customer
+deliverables — see `skill-foundry-central/policies/DELIVERABLE_CONTENT_POLICY.md`.
+
 ## Standard paths (active project required)
 
 | Artifact | Directory under active project |
@@ -53,3 +56,9 @@ If unsure whether a project is active:
 ./scripts/project-context status
 ./scripts/artifact-output check presentation
 ```
+
+## SkillFoundry internal presentations
+
+Onboarding and other internal decks under `skill-foundry-central/onboarding/ppt/`
+must pass `./scripts/deck-quality --require` before render (contrast, text
+overlap, footer clearance, table cell vertical centering). See `ONBOARDING_PPT.md`.

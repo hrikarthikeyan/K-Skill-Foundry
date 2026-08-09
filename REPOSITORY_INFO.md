@@ -12,7 +12,12 @@ Local working folder:
 
 Purpose:
 
-AI_Native_LC is a governed AI capability repository for collecting, evaluating, decomposing, validating, integrating, and maintaining reusable skills, tools, knowledge, prompts, agents, workflows, and brand assets.
+**SkillFoundry** is the consultant-facing name for this holistic AI-native
+consulting workspace. The Git repository `AI_Native_LC` is the governed
+platform that collects, evaluates, decomposes, validates, integrates, and
+maintains reusable capabilities (research through presentations in one system).
+
+**Questions or help:** karthikeyan.thirumaran@autodesk.com — see `docs/CONTACT.md`.
 
 Repository model:
 

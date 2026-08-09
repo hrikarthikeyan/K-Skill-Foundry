@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "last_sync_at": "2026-08-09T16:20:31+00:00",
+  "skills": {
+    "ai-native-lead-consultant": {
+      "fingerprint": "08ec2b204c4e37230f31e8dd6823716769d3993c90c283b19d4202b140b1b7e2",
+      "visibility": "user-facing",
+      "include_in_onboarding": true
+    },
+    "brand-presentation": {
+      "fingerprint": "9fef706518cf511a8ba61147d9ae775aa73b43d4054d475a70694013189b49da",
+      "visibility": "user-facing",
+      "include_in_onboarding": true
+    }
+  },
+  "capability_slide": {
+    "items_hash": "7e7a66fb6e04a73f23f3eb16ee84defdc4d02b6cced37d0521a58dc8cbdfe1aa",
+    "slide_keys": [
+      "discovery-preparation",
+      "document-creation",
+      "evidence-synthesis",
+      "architecture-reasoning",
+      "operating-model-design",
+      "executive-narrative-development",
+      "decision-support",
+      "branded-deliverable-generation",
+      "engagement-context-management",
+      "capability-discovery",
+      "work-continuity-continue",
+      "work-continuity-handoff",
+      "continue-from-handoff",
+      "work-continuity-done"
+    ],
+    "sources_fingerprint": "b7b5aba3f3cc5a94feec7dfdd05b9483ded981f3599779d3606b3eb3a64a2a1a",
+    "deck_version": "1.7",
+    "item_count": 14
+  }
+}

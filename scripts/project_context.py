@@ -332,7 +332,7 @@ def print_project_summary(record: dict) -> None:
         print("Initiative: %s" % (record.get("initiative") or "(unknown)"))
     print("Layout: %s" % record.get("layout"))
     print("Project root: %s" % record["areas"]["project_root"])
-    for key in ("inbox", "sources", "context", "working", "deliverables"):
+    for key in ("inbox", "sources", "context", "working", "handoffs", "deliverables"):
         value = record["areas"].get(key)
         if value:
             print("%s: %s" % (key.capitalize(), value))

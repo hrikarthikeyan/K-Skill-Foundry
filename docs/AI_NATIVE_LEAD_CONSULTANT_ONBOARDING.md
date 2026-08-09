@@ -1,12 +1,15 @@
 # AI-Native Lead Consultant — Onboarding
 
-Plain-language guide to the `ai-native-lead-consultant` capability: what it
-is, how it works across tools, and how to start using it on a real customer
-engagement.
+Plain-language guide to consulting capabilities within **SkillFoundry** —
+one holistic system for research through presentations. This document
+explains the lead-consultant operating model; it does not replace
+**`docs/CAPABILITIES.md`** or **`START_HERE.md`**.
 
 Canonical skill: `.cursor/skills/ai-native-lead-consultant/SKILL.md`
 (read this for the full operating model — this document only explains how to
 use it, it does not repeat or replace it).
+
+**Questions or help:** karthikeyan.thirumaran@autodesk.com — `docs/CONTACT.md`
 
 ## 1. Purpose
 
@@ -36,8 +39,8 @@ repository or engagement workspace: reading and updating the durable
 engagement context files (customer context, decisions, risks, value
 framework, architecture, roadmap, etc.), analyzing project artifacts already
 in the repo, and producing outputs that need to be version-controlled
-alongside other AI_Native_LC work (for example, source material for a Brand
-Presentation deck).
+alongside other SkillFoundry work (for example, a presentation brief or
+generated deck saved to your project folder).
 
 In short: ChatGPT is where a consultant *thinks and researches*; Copilot,
 Cursor, and Claude Code are where the *engagement record lives and is acted
@@ -118,17 +121,20 @@ initialized engagement workspace):
 > draft an executive brief on the top three transformation risks, using only
 > evidence already recorded in the context files."
 
-## 8. How outputs flow into Brand Presentation and other AI_Native_LC skills
+## 8. How outputs flow into presentations and other deliverables
 
-The Lead Consultant capability produces analysis and narrative content
-(executive briefs, workshop outputs, roadmaps, value cases) — it does not
-render slides itself. When a deliverable needs to become a real, editable
-PowerPoint, hand the resulting narrative content to the
-`brand-presentation` skill (see
-`.cursor/skills/brand-presentation/SKILL.md`)
-as its outline or brief input. The engagement workspace's `deliverables/`
-directory is a reasonable place to keep a record of what was produced and
-when, alongside the generated `.pptx` (or other artifact) itself.
+SkillFoundry produces analysis and narrative content (executive briefs,
+workshop outputs, roadmaps, value cases) as part of **one holistic system**.
+When a deliverable needs to become a real, editable PowerPoint, ask
+SkillFoundry directly — for example:
+
+> "Turn this executive brief into a branded customer presentation."
+
+You do not switch to a separate product; presentation creation is a
+**capability within SkillFoundry** (see `docs/CAPABILITIES.md`, Deliverable
+Creation). The engagement workspace's `deliverables/` directory is a
+reasonable place to keep a record of what was produced and when, alongside
+the generated `.pptx` (or other artifact) itself.
 
 ## 9. Evidence and reasoning labels
 
@@ -163,3 +169,11 @@ silently converts one into another:
   reusable assets (templates, frameworks, thought-leadership content).
 - Never fabricate customer facts, financial figures, product capabilities,
   commitments, or realized value.
+- Never include **`karthikeyan.thirumaran@autodesk.com`** in customer-facing
+  deliverables unless explicitly requested for that artifact — see
+  `skill-foundry-central/policies/DELIVERABLE_CONTENT_POLICY.md`.
+
+## Questions or help
+
+Contact **Karthikeyan Thirumaran** at **karthikeyan.thirumaran@autodesk.com**.
+See **`docs/CONTACT.md`**.

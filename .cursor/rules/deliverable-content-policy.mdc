@@ -1,0 +1,26 @@
+---
+description: >
+  Mandatory admin policy — never put karthikeyan.thirumaran@autodesk.com in
+  customer-facing deliverables (presentations, documents, PDFs, proposals,
+  etc.). Platform docs only. See skill-foundry-central/policies/DELIVERABLE_CONTENT_POLICY.md.
+alwaysApply: true
+---
+
+# Deliverable content policy — mandatory (admin)
+
+Canonical policy: **`skill-foundry-central/policies/DELIVERABLE_CONTENT_POLICY.md`**
+
+## Rule
+
+**Never** add **`karthikeyan.thirumaran@autodesk.com`** to any **customer-facing
+deliverable** — presentations, documents, PDFs, proposals, executive briefs,
+workshop materials, diagrams, or other artifacts saved for customer use (including
+under project **`Deliverables/`** or engagement **`deliverables/`**).
+
+That email is for **SkillFoundry platform support** in repository documentation
+only (`docs/CONTACT.md`, `START_HERE.md`, etc.). Do not copy it into slide
+content, footers, speaker notes, or narrative briefs unless the user **explicitly
+requests** it for **that specific** artifact.
+
+Before rendering or saving a customer deliverable, confirm the prohibited email
+is not present.
