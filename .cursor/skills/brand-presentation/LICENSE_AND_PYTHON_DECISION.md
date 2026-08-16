@@ -12,9 +12,15 @@ Dependency installation not authorized.
 Installation blocked pending required dispositions.
 
 No legal disposition granted.
-No Python installed.
-No environment created.
-No dependency installed.
+
+**Correction (2026-08-16):** this document previously stated "No Python
+installed. No environment created. No dependency installed." That was
+factually wrong — an environment at the approved path convention already
+existed (created 2026-08-05) with all 7 pinned packages installed,
+including `pymupdf` and `svglib`, despite their disposition below being
+open. It has been quarantined (renamed, not deleted), not restored to use.
+See `skill-foundry-central/decisions/ADR-0008-quarantine-brand-presentation-environment-license-gap.md`.
+This correction grants no legal disposition and authorizes nothing new.
 
 See `governance/reviews/PHASE-5B-3-PACKAGE-LICENSE-AND-PYTHON-DECISION.md`
 for the full engineering-change review this document summarizes.
@@ -209,6 +215,15 @@ Mac but its presence does not by itself mean it is Autodesk-approved.
 approved Autodesk software-acquisition path.** Acquisition therefore
 **remains blocked pending internal policy confirmation** — no command
 was run.
+
+**Project-owner preference recorded (2026-08-16):** the project owner
+has stated a preference for the official python.org installer as the
+acquisition method, to be acted on once internal policy confirmation is
+obtained. This is **not** the internal Autodesk software-acquisition
+policy confirmation itself — that confirmation is a separate item this
+document does not treat as something the project owner can grant on
+their own (see "Approval required next" below). Acquisition remains
+blocked and no command has been run.
 
 ## Proposed isolated environment
 

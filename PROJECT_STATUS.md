@@ -53,8 +53,11 @@ and `governance/reviews/PHASE-5B-3-PACKAGE-LICENSE-AND-PYTHON-DECISION.md`.
 Python technical selection: **Python 3.13 approved** (not 3.12 — already
 in source-only security-fix mode; both equally compatible with all 7
 packages). Python acquisition: **Not authorized** — python.org installer
-remains proposed only; no acquisition method is Autodesk-approved by
-anything in this repository. Proposed isolated-environment path:
+is the project owner's stated preferred candidate (recorded 2026-08-16 in
+`.cursor/skills/brand-presentation/LICENSE_AND_PYTHON_DECISION.md`), but
+no acquisition method is Autodesk-approved by anything in this
+repository; internal policy confirmation remains a separate, outstanding
+item. Proposed isolated-environment path:
 **Approved as a convention only**
 (`~/.ai-native-lc/managed-envs/brand-presentation-agent-5ed17a3b`) — not
 created. Direct package evidence: Factually documented (`python-pptx`,
@@ -62,9 +65,21 @@ matplotlib, numpy [BSD-3-Clause], Pillow [MIT-CMU], and reportlab have no
 factual blocker; `pymupdf` [dual AGPL-3.0/commercial] and `svglib`
 [LGPL-3.0-or-later] remain **open**, requiring Autodesk disposition).
 Internal-policy confirmation: Open. Transitive dependencies: Not
-resolved. Installation: Blocked. Environment: Not created. Dependencies:
-Not installed. Upstream execution: Not performed. Launcher: Not created.
-PowerPoint generation: Not performed.
+resolved.
+
+**Correction (2026-08-16, see ADR-0008):** this record previously stated
+"Installation: Blocked. Environment: Not created. Dependencies: Not
+installed. PowerPoint generation: Not performed." That was **factually
+wrong**. An environment matching the approved path convention already
+existed (created 2026-08-05) with all 7 pinned packages installed,
+including `pymupdf` and `svglib` — the two packages this same record lists
+as having an open legal disposition. It had also been used to render real
+onboarding-deck output. That environment has been **quarantined** (renamed,
+not deleted) pending the license disposition below — see
+`skill-foundry-central/decisions/ADR-0008-quarantine-brand-presentation-environment-license-gap.md`.
+No new legal or installation approval has been granted by this correction.
+Upstream execution beyond the onboarding-deck pipeline: Not performed.
+Launcher: Not created.
 Approved upstream source: BrandPresentationAgent_01 at
 `5ed17a3bde60dab4700aa1051f7724cd14abfb87`.
 Previous decomposition direction: Superseded before execution — see
@@ -75,8 +90,9 @@ integration: None.
 Next governed action: Obtain and record the required Autodesk
 package-license dispositions (`pymupdf`, `svglib`) and internal-policy
 confirmation, and approve a Python 3.13 acquisition method, before
-authorizing environment creation or dependency installation. Restructuring
-remains not approved. REG-003 and REG-007 remain unimplemented.
+restoring the quarantined environment or authorizing any new environment
+or dependency installation. Restructuring remains not approved. REG-003
+and REG-007 remain unimplemented.
 
 ## Completed
 
@@ -92,6 +108,12 @@ remains not approved. REG-003 and REG-007 remain unimplemented.
   identified
 - System-wide engineering-restraint (YAGNI and Ponytail) policy accepted
   (ADR-0006) and made mandatory and active across AI_Native_LC
+- CursorTemplateDevelopment Wave 2 (2026-08-16): architecture diagram review
+  added to the `architecture-diagramming` skill (`review/` subfolder),
+  adapted from upstream `review/review-architecture-diagram/` (upstream
+  HEAD unchanged since Wave 1, commit `1ee6bf3105e76c420d015108652a3a77ddb26ac4`).
+  Brand compliance review and BPMN process-map review remain deferred — see
+  `.cursor/skills/architecture-diagramming/references/source-provenance.md`.
 
 ## Tracked upstream repositories
 

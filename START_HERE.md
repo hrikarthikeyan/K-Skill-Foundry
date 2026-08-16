@@ -46,7 +46,7 @@ SkillFoundry supports **many capabilities** organised by outcome — not by tech
 - **Architecture & Roadmaps** — Solution strategy, architecture, roadmaps
 - **Deliverable Creation** — Documents, proposals, presentations, diagrams
 
-See **`docs/CAPABILITIES.md`** for the full catalogue (41+ capabilities).
+See **`docs/CAPABILITIES.md`** for the full catalogue (42+ capabilities).
 <!-- skillfoundry-onboarding-sync:end:examples -->
 
 ---

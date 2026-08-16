@@ -59,7 +59,8 @@ instructions are included below for maintainers.
   context, progressive research, discovery validation, current-state assessment,
   and opportunity reframing. See `.cursor/skills/customer-context-intelligence/SKILL.md`.
 - Architecture Diagramming (`architecture-diagramming`) — governed editable Draw.io
-  architecture diagrams. See `.cursor/skills/architecture-diagramming/SKILL.md`.
+  architecture diagrams, plus review of existing diagrams against standards. See
+  `.cursor/skills/architecture-diagramming/SKILL.md`.
 - Process Mapping (`process-mapping`) — governed editable BPMN 2.0 Draw.io process
   maps. See `.cursor/skills/process-mapping/SKILL.md`.
 

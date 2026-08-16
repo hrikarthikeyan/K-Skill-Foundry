@@ -114,8 +114,9 @@ maintainers), not the consultant-facing capability catalogue:
   contradictions, or opportunity hypothesis validation matter more than solution
   design, read and follow `.cursor/skills/customer-context-intelligence/SKILL.md`.
 - Architecture Diagramming (`architecture-diagramming`) — governed editable Draw.io
-  business/data architecture, ArchiMate, UML, and approved pattern diagrams. Use it
-  when the user asks for a diagram artifact; architecture reasoning without an artifact
+  business/data architecture, ArchiMate, UML, and approved pattern diagrams, plus
+  review of existing diagrams against standards. Use it when the user asks for a
+  diagram artifact or a diagram review; architecture reasoning without an artifact
   remains with AI-Native Lead Consultant.
 - Process Mapping (`process-mapping`) — governed editable BPMN 2.0 process maps for
   workflows, handoffs, decisions, pools/lanes, and Level 1/Level 2 process views.

@@ -9,6 +9,7 @@ example_requests:
   - Create a data flow diagram for the target integration landscape.
   - Create a UML sequence diagram for this interaction.
   - What diagram best explains these architecture relationships?
+  - Review this stakeholder map against our standards.
 include_in_onboarding: true
 include_in_capability_discovery: true
 catalogue_implementation_ids:

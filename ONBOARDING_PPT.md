@@ -1,5 +1,15 @@
 # SkillFoundry onboarding presentation
 
+## Render pipeline paused (2026-08-16)
+
+Regeneration is **paused**: the managed Python environment this pipeline
+depends on was quarantined after being found to have `pymupdf` and `svglib`
+installed despite their open Autodesk license disposition — see
+`skill-foundry-central/decisions/ADR-0008-quarantine-brand-presentation-environment-license-gap.md`.
+The `.pptx` below is unaffected (last good render, untouched) but no new
+version can be rendered until the environment is restored or rebuilt under
+a separate approval.
+
 ## Current deliverable
 
 | Field | Value |

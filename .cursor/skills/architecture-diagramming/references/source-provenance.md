@@ -14,3 +14,18 @@
 - Did not copy upstream global Cursor rules; governance is embedded in this skill and SkillFoundry's existing rules remain authoritative.
 - Did not import TOGAF/ArchiMate/BPMN standards PDFs, the 42 MB TOGAF archive, PNG renderings, `tmp/`, or other repository scaffolding.
 - Did not promote empty/incomplete Forma or AI Context pattern areas.
+
+## Wave 2 addition (2026-08-16)
+
+- Added the diagram **review** workflow (`review/`), adapted from upstream
+  `.cursor/skills/review/review-architecture-diagram/` at upstream commit
+  `1ee6bf3105e76c420d015108652a3a77ddb26ac4` (verified as the current HEAD,
+  unchanged since the 2026-08-11 Wave 1 snapshot).
+- Re-pointed domain review procedures at this skill's own `references/*.md`
+  files instead of upstream's separate `create-procedure.md` Step 5
+  checklists, since SkillFoundry does not split create/review into
+  separate checklist files.
+- Replaced upstream's `output/` folder convention with SkillFoundry's
+  `artifact-output` document-resolution contract.
+- Deferred: brand-compliance review (needs Autodesk Brand Guidelines
+  content decomposition — separate decision).

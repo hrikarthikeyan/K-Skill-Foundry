@@ -1,6 +1,6 @@
 ---
 name: architecture-diagramming
-description: Creates and updates governed Draw.io architecture diagrams from customer evidence and consulting context. Use for stakeholder maps, business motivation/value streams/capability maps/organization/service/use-case/object views; logical data models, data flows/lifecycle/storage/glossaries; ArchiMate application/technology/cross-layer/migration views; UML class/sequence/use case/activity/component/state diagrams; and approved BIM or Datum reference patterns. Trigger when the user asks to create, draw, update, choose, or turn findings into an architecture visual. Do not use for BPMN process maps, architecture reasoning without a requested artifact, presentation slides, or general customer discovery.
+description: Creates and updates governed Draw.io architecture diagrams from customer evidence and consulting context, and reviews existing architecture diagrams against standards. Use for stakeholder maps, business motivation/value streams/capability maps/organization/service/use-case/object views; logical data models, data flows/lifecycle/storage/glossaries; ArchiMate application/technology/cross-layer/migration views; UML class/sequence/use case/activity/component/state diagrams; and approved BIM or Datum reference patterns. Trigger when the user asks to create, draw, update, choose, review, critique, or QA an architecture visual. Do not use for BPMN process maps, architecture reasoning without a requested artifact, presentation slides, or general customer discovery.
 ---
 
 # Architecture Diagramming
@@ -114,6 +114,10 @@ Tell the user, in plain language:
 - the saved path;
 - any assumptions or evidence gaps represented;
 - one useful next step, if needed.
+
+## Review an existing diagram
+
+When the user asks to review, critique, assess, QA, or QC an existing `.drawio` architecture diagram (rather than create one), follow `review/review-architecture-diagram.md`. It routes to the matching domain procedure under `review/reviews/`, which cross-checks the diagram against the same `references/*.md` file used when that diagram type is created, then produces a structured findings report.
 
 ## Reference assets
 

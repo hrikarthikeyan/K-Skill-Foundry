@@ -1458,6 +1458,34 @@ capabilities:
         default: false
         notes: Not implemented in the current environment.
 
+  - id: architecture-diagram-review
+    display_name: Architecture diagram review
+    category: Deliverable QA
+    description: >
+      Review an existing Draw.io architecture diagram against standards for
+      its domain (business, data, ArchiMate, UML, or reference pattern) and
+      produce a structured findings report.
+    example_requests:
+      - "Review this stakeholder map against our standards."
+      - "QA this ArchiMate diagram before Solution Architect handover."
+      - "Check this logical data model for issues."
+    availability: available
+    default_implementation: architecture-diagramming-skill
+    project_context: recommended
+    input_types:
+      - existing Draw.io diagram
+    output_types:
+      - structured architecture review report
+    implementations:
+      - id: architecture-diagramming-skill
+        type: skill
+        name: Architecture Diagramming
+        source: .cursor/skills/architecture-diagramming/review/
+        owner: AI_Native_LC
+        governance_status: approved
+        recommended: true
+        default: true
+
   - id: process-map-creation
     display_name: BPMN process map creation
     category: Deliverable Creation
