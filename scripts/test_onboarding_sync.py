@@ -276,10 +276,13 @@ def test_deck_chrome_spec_is_present():
     assert spec["chrome"]["footer"]["y"] == 7.13
     assert spec["chrome"]["page_number"]["x"] == 12.0
     assert spec["chrome"]["page_number"]["y"] == 7.13
-    assert spec["title_slide_layout"]["main_title"]["y"] == 2.35
+    assert spec["title_slide_layout"]["main_title"]["y"] == 1.782
     assert spec["title_slide_layout"]["main_title"]["h"] == 0.547
-    assert spec["title_slide_layout"]["subtitle"]["y"] == 3.075
-    assert spec["title_slide_layout"]["author_line"]["y"] == 4.953
+    assert spec["title_slide_layout"]["subtitle"]["y"] == 2.507
+    assert spec["title_slide_layout"]["author_line"]["y"] == 3.522
+    lock = spec["title_slide_lock"]
+    assert lock["pictures"][1]["y"] == 3.353
+    assert lock["pictures"][1]["h"] == 4.147
     assert spec["layout_rules"]["prefer_multiple_slides_over_crowding"] is True
     assert spec["layout_rules"]["max_capability_table_rows_per_slide"] == 5
     assert "Never use light colors" in spec["contrast"]["rule"]
@@ -396,6 +399,77 @@ def test_dark_panel_text_is_readable_on_my_work_slide():
     assert panel["paras"][1]["color"] == "$white"
 
 
+def test_catalogue_capabilities_include_descriptions():
+    mod = load_sync_module()
+    caps = mod.parse_catalogue_capabilities()
+    assert len(caps) >= 40
+    described = [cap for cap in caps if cap.get("description")]
+    assert len(described) == len(caps)
+
+
+def test_backup_capability_slides_cover_full_catalogue():
+    mod = load_sync_module()
+    caps = mod.parse_catalogue_capabilities()
+    slides = mod.build_backup_capability_slide_objects(caps)
+    assert slides[0]["_id"] == mod.BACKUP_INTRO_SLIDE_ID
+    detail_slides = [slide for slide in slides if slide["_id"] != mod.BACKUP_INTRO_SLIDE_ID]
+    listed_ids: set[str] = set()
+    for slide in detail_slides:
+        for element in slide.get("elements", []):
+            if element.get("type") != "text":
+                continue
+            y_pos = element.get("y")
+            if y_pos is None or float(y_pos) < mod.BACKUP_TABLE_TOP - 0.01:
+                continue
+            text = ""
+            for para in element.get("paras", []):
+                for run in para.get("runs", []):
+                    text += run.get("t", "")
+            for cap in caps:
+                label = mod._backup_capability_display_name(cap)
+                if text == label:
+                    listed_ids.add(cap["id"])
+    assert listed_ids == {cap["id"] for cap in caps}
+
+
+def test_backup_slides_are_appended_after_close_slide():
+    mod = load_sync_module()
+    deck = json.loads(mod.read_text(mod.DECK_ONBOARDING))
+    mod.apply_deck_visual_standards(deck)
+    slide_ids = [slide.get("_id") for slide in deck["slides"]]
+    close_index = slide_ids.index(mod.CLOSE_SLIDE_ID)
+    backup_indexes = [
+        index
+        for index, slide_id in enumerate(slide_ids)
+        if mod._is_backup_appendix_slide(str(slide_id))
+    ]
+    assert backup_indexes
+    assert min(backup_indexes) == close_index + 1
+    assert slide_ids[close_index + 1] == mod.BACKUP_SECTION_DIVIDER_SLIDE_ID
+
+
+def test_backup_section_spec_documents_owner_layout():
+    spec = json.loads(
+        (ROOT / "skill-foundry-central/onboarding/ppt/deck-chrome-spec.json").read_text(encoding="utf-8")
+    )
+    backup = spec["backup_section"]
+    assert backup["divider_slide_no"] == 20
+    assert backup["hide_appendix_in_slideshow"] is True
+    assert "20" in spec["author_approved_slides"]
+
+
+def test_title_slide_lock_validates_approved_deck():
+    enhancer = ROOT / "scripts/enhance_onboarding_pptx.py"
+    spec = importlib.util.spec_from_file_location("enhance_onboarding_pptx", enhancer)
+    module = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    spec.loader.exec_module(module)
+    approved = ROOT / "SkillFoundry-Onboarding-v1.21.pptx"
+    assert approved.is_file(), "Approved onboarding deck missing: %s" % approved
+    issues = module.validate_title_slide_lock(approved)
+    assert not issues, "title slide lock issues: %s" % "; ".join(issues)
+
+
 def main() -> int:
     tests = [
         test_every_advertised_capability_maps_to_skill,
@@ -420,6 +494,11 @@ def main() -> int:
         test_capability_slides_avoid_low_contrast_fills,
         test_deck_quality_script_passes_onboarding_deck,
         test_dark_panel_text_is_readable_on_my_work_slide,
+        test_catalogue_capabilities_include_descriptions,
+        test_backup_capability_slides_cover_full_catalogue,
+        test_backup_slides_are_appended_after_close_slide,
+        test_backup_section_spec_documents_owner_layout,
+        test_title_slide_lock_validates_approved_deck,
     ]
     failed = 0
     for test in tests:

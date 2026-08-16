@@ -40,19 +40,13 @@ You describe the outcome; the system routes your request.
 SkillFoundry supports **many capabilities** organised by outcome — not by technical packages. Examples by area:
 
 - **Research & Discovery** — Customer research, progressive research, discovery preparation
-  - *"Research this industry so I can ask better discovery questions."*
 - **Meetings & Workshops** — Meeting briefs, workshops, transcripts, minutes
-  - *"Prepare me for tomorrow's steering committee with the CIO."*
 - **Analysis & Synthesis** — Evidence governance, synthesis, stakeholders, current state
-  - *"Review these files and tell me what is fact, assumption, unknown, or contradictory."*
 - **Strategy & Value** — Transformation shaping, value, opportunity reframing, narratives
-  - *"Are we solving the right problem, based on what we have learned?"*
 - **Architecture & Roadmaps** — Solution strategy, architecture, roadmaps
-  - *"Propose a conceptual architecture for integrating design and operations data."*
 - **Deliverable Creation** — Documents, proposals, presentations, diagrams
-  - *"Draft a customer context brief from the sources in the project folder."*
 
-See **`docs/CAPABILITIES.md`** for the full catalogue (40+ capabilities).
+See **`docs/CAPABILITIES.md`** for the full catalogue (41+ capabilities).
 <!-- skillfoundry-onboarding-sync:end:examples -->
 
 ---
@@ -139,12 +133,24 @@ and platform detail lives elsewhere:
 
 - `PROJECT_STATUS.md` — current overall project state
 - `CURRENT_SESSION.md` / `LATEST_HANDOFF.md` — active and last session
+- **`docs/PLATFORM_CONTEXT.md`** — rolling summary for every new agent (prior work,
+  open issues, Python surface)
 - `SESSION_PROTOCOL.md` — sign-in and sign-off
 - `ENGINEERING_RESTRAINT.md` — mandatory engineering policy
 - `skill-foundry-central/onboarding/README.md` — onboarding synchronization
+- **`scripts/README.md`** — platform Python scripts and tests
+
+**Workspaces**
+
+| File | Use |
+|------|-----|
+| `SkillFoundry.code-workspace` | Consultants + general platform work |
+| `SkillFoundry-Python.code-workspace` | Python scripts, modules, onboarding tooling |
+
+Every new Cursor agent follows `.cursor/rules/new-agent-onboarding.mdc` and reads
+`docs/PLATFORM_CONTEXT.md` before changing platform code.
 
 Onboarding examples in the marked region above are maintained by
 `./scripts/onboarding-sync` when skills change.
 
-**Onboarding deck:** `SkillFoundry-Onboarding-v1.6.pptx` in this folder (created
-9 August 2026). See `ONBOARDING_PPT.md` for version history.
+**Onboarding deck:** see `ONBOARDING_PPT.md` for current version and history.

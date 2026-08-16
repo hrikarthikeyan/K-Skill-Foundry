@@ -10,9 +10,23 @@ rules in every session.
 - Read `PROJECT_STATUS.md` before beginning work.
 - Read `CURRENT_SESSION.md` and `LATEST_HANDOFF.md` to see who is working
   and what was last completed.
+- Read **`docs/PLATFORM_CONTEXT.md`** — rolling maintainer summary so new
+  agents inherit prior platform work (see `.cursor/rules/new-agent-onboarding.mdc`).
 - Read `TRACKED_REPOSITORIES.md` when working with upstream sources.
 - Follow `SESSION_PROTOCOL.md` for how to sign in, check status, and sign
   off.
+
+## New agent onboarding
+
+Every new Cursor agent or chat must follow `.cursor/rules/new-agent-onboarding.mdc`
+before substantive work. On **Do handoff** or **I'm done** after platform work,
+update `docs/PLATFORM_CONTEXT.md` with material changes and open issues.
+
+## Python platform work
+
+- Workspace: **`SkillFoundry-Python.code-workspace`**
+- Guide: **`scripts/README.md`**
+- Rule: `.cursor/rules/python-platform-work.mdc`
 
 ## Engineering restraint
 
@@ -99,6 +113,12 @@ maintainers), not the consultant-facing capability catalogue:
   assessment, opportunity reframing, and scope correction. When evidence quality,
   contradictions, or opportunity hypothesis validation matter more than solution
   design, read and follow `.cursor/skills/customer-context-intelligence/SKILL.md`.
+- Architecture Diagramming (`architecture-diagramming`) — governed editable Draw.io
+  business/data architecture, ArchiMate, UML, and approved pattern diagrams. Use it
+  when the user asks for a diagram artifact; architecture reasoning without an artifact
+  remains with AI-Native Lead Consultant.
+- Process Mapping (`process-mapping`) — governed editable BPMN 2.0 process maps for
+  workflows, handoffs, decisions, pools/lanes, and Level 1/Level 2 process views.
 
 ## Working practices
 

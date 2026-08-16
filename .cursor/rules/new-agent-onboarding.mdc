@@ -1,0 +1,60 @@
+---
+description: >
+  Mandatory bootstrap for every new Cursor agent or chat in SkillFoundry.
+  Loads session continuity plus compressed platform context so prior work
+  is not rediscovered from scratch.
+alwaysApply: true
+---
+
+# New agent onboarding — mandatory
+
+Applies to **every new agent, Composer session, or chat** in this repository
+before substantive work.
+
+## Bootstrap read order
+
+Read these files **in order** before changing code, skills, or deliverables:
+
+1. `START_HERE.md`
+2. `PROJECT_STATUS.md`
+3. `CURRENT_SESSION.md`
+4. `LATEST_HANDOFF.md`
+5. **`docs/PLATFORM_CONTEXT.md`** — rolling maintainer summary of prior platform work
+6. `ENGINEERING_RESTRAINT.md` when writing or changing code
+
+For **customer / engagement work** under My Work, also read the latest portable
+handoff in `Working/handoffs/` when present (`docs/AI_WORK_CONTINUITY.md`).
+
+## Working mode
+
+- If `CURRENT_SESSION.md` shows **platform maintainer** mode, treat this repo as
+  the permanent home for skills, onboarding, and Python tooling — not a demo
+  customer project.
+- If the user is in **`SkillFoundry-Python.code-workspace`**, follow
+  `.cursor/rules/python-platform-work.mdc` for Python and module work.
+
+## Session rules (unchanged)
+
+- Follow `.cursor/rules/session-continuity.mdc` and `docs/AI_WORK_CONTINUITY.md`.
+- Do not start a second session while another tool owns an active session.
+- Do not take over without explicit approval.
+- Do not commit or push unless the owner explicitly asks.
+- Never claim a test passed unless you ran it in this session.
+
+## Handoff obligation
+
+When the user says **Do handoff** or **I'm done** after **platform** work:
+
+1. Run `./scripts/work-continuity` as required by `work-continuity.mdc`.
+2. Update **`docs/PLATFORM_CONTEXT.md`** with material changes, open issues,
+   test results, and the next recommended action (keep it concise).
+3. Update **`LATEST_HANDOFF.md`** when signing off a maintainer session.
+
+Do not let portable handoffs and `PLATFORM_CONTEXT.md` contradict each other —
+reconcile before finishing.
+
+## Where this is documented
+
+- Maintainer rolling context: `docs/PLATFORM_CONTEXT.md`
+- Python platform workspace: `SkillFoundry-Python.code-workspace`, `scripts/README.md`
+- Shared agent entry: `AGENTS.md`, `README.md`, `START_HERE.md` (maintainer section)

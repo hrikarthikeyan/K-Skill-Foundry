@@ -60,6 +60,11 @@ items:
     outcome: Create an Autodesk-branded presentation
     example: Turn this into an Autodesk-branded presentation.
 
+  - capability_id: architecture-diagram-creation
+    group: Deliverables
+    outcome: Create architecture diagrams
+    example: Create a stakeholder map or data flow diagram from these findings.
+
   - capability_id: engagement-context-management
     group: Project memory
     outcome: Recall project decisions/context

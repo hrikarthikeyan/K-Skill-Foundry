@@ -1,0 +1,64 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.1.2 Chrome/138.0.7204.243 Electron/37.4.0 Safari/537.36" version="28.1.2">
+  <diagram name="Data Platform - Data Lifecycle" id="data-platform-lifecycle">
+    <mxGraphModel dx="1177" dy="689" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Data Platform Implementation — Data Lifecycle (Example)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="20" y="10" width="520" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="meta" value="Version: 1.0 | Date: 2025-02 | Owner: Solution / Architecture | Stages: left → right" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=9;fontColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="20" y="34" width="520" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" value="Create&#xa;Record" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#fff2cc;shape=mxgraph.archimate3.application;appType=proc;archiType=rounded;" parent="1" vertex="1">
+          <mxGeometry x="80" y="140" width="100" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="Active&#xa;Use" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#fff2cc;shape=mxgraph.archimate3.application;appType=proc;archiType=rounded;" parent="1" vertex="1">
+          <mxGeometry x="280" y="140" width="100" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="Archive" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#fff2cc;shape=mxgraph.archimate3.application;appType=proc;archiType=rounded;" parent="1" vertex="1">
+          <mxGeometry x="480" y="140" width="100" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="Dispose&#xa;/ Delete" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#fff2cc;shape=mxgraph.archimate3.application;appType=proc;archiType=rounded;" parent="1" vertex="1">
+          <mxGeometry x="680" y="140" width="100" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="dob" value="Platform&#xa;Dataset" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=passive;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="400" y="260" width="120" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" value="" style="endArrow=block;html=1;endFill=1;dashed=1;dashPattern=6 4;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="s1" target="s2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" value="" style="endArrow=block;html=1;endFill=1;dashed=1;dashPattern=6 4;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="s2" target="s3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" value="" style="endArrow=block;html=1;endFill=1;dashed=1;dashPattern=6 4;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" parent="1" source="s3" target="s4" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" value="" style="endArrow=open;html=1;endFill=0;dashed=1;dashPattern=1 4;exitX=0.5;exitY=1;entryX=0.5;entryY=0;edgeStyle=orthogonalEdgeStyle;" parent="1" source="s2" target="dob" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="" style="endArrow=open;html=1;endFill=0;dashed=1;dashPattern=1 4;exitX=0.5;exitY=1;entryX=0.5;entryY=0;edgeStyle=orthogonalEdgeStyle;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="s3" target="dob" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" value="" style="endArrow=open;html=1;endFill=0;dashed=1;dashPattern=1 4;exitX=0.5;exitY=1;edgeStyle=orthogonalEdgeStyle;" parent="1" source="s4" target="dob" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ret" value="Retention: per policy&#xa;(see Data Glossary)" style="text;html=1;strokeColor=none;fillColor=#f5f5f5;align=left;verticalAlign=middle;fontSize=9;rounded=1;" parent="1" vertex="1">
+          <mxGeometry x="220" y="270" width="160" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="20" y="360" width="560" height="128" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-title" value="Legend" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="30" y="368" width="540" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-elem" value="Elements (ArchiMate Application Layer):&#xa;• Rounded (yellow) = Application Process = lifecycle stage (create, active use, archive, dispose)&#xa;• Square (cyan) = Data Object = data entity through its lifecycle (e.g. Platform Dataset)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=9;spacingTop=2;" parent="1" vertex="1">
+          <mxGeometry x="30" y="390" width="540" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-rel" value="Relationships:&#xa;• Dashed block arrow = Flow (process flows to process: sequence of lifecycle stages).&#xa;• Dashed open arrow = Access (process accesses data object: create, read, update, delete at each stage). Retention/policy: document in annotation or Data Glossary." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=9;spacingTop=2;" parent="1" vertex="1">
+          <mxGeometry x="30" y="430" width="540" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

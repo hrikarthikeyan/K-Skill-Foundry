@@ -1,0 +1,61 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.1.2 Chrome/138.0.7204.243 Electron/37.4.0 Safari/537.36" version="28.1.2">
+  <diagram name="Data Platform - Data Glossary (Entity View)" id="data-platform-glossary">
+    <mxGraphModel dx="672" dy="394" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="800" pageHeight="480" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Data Platform Implementation — Data Glossary / Entity View (Example)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="20" y="10" width="560" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="meta" value="Version: 1.0 | Date: 2025-02 | Owner: Solution / Architecture | Canonical names; full definitions in glossary table" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=9;fontColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="20" y="34" width="560" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="bo1" value="Enterprise&#xa;Data Asset" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#ffff99;shape=mxgraph.archimate3.application;appType=passive;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="60" y="100" width="120" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="bo2" value="Governed&#xa;Dataset" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#ffff99;shape=mxgraph.archimate3.application;appType=passive;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="60" y="200" width="120" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="do1" value="Data Source" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=passive;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="280" y="80" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="do2" value="Raw Dataset" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=passive;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="280" y="160" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="do3" value="Curated Dataset" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=passive;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="280" y="240" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="do4" value="Data Product" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=passive;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="280" y="320" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" value="realizes" style="endArrow=block;html=1;endFill=1;dashed=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;" parent="1" source="bo1" target="do1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" value="realizes" style="endArrow=block;html=1;endFill=1;dashed=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;elbow=vertical;" parent="1" source="bo2" target="do3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" value="" style="endArrow=open;html=1;endFill=0;dashed=1;dashPattern=1 4;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="1" source="do1" target="do2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" value="" style="endArrow=open;html=1;endFill=0;dashed=1;dashPattern=1 4;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="1" source="do2" target="do3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" value="" style="endArrow=open;html=1;endFill=0;dashed=1;dashPattern=1 4;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" parent="1" source="do3" target="do4" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="460" y="80" width="320" height="148" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-title" value="Legend" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="470" y="88" width="300" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-elem" value="Elements:&#xa;• Square (yellow) = Business Object = business-level concept (glossary term at business layer)&#xa;• Square (cyan) = Data Object = logical data entity; canonical name from glossary (Name, Definition, Owner, etc. in table)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=9;spacingTop=2;" parent="1" vertex="1">
+          <mxGeometry x="470" y="110" width="300" height="36" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-rel" value="Relationships:&#xa;• Dashed block arrow = Realization (Data Object realizes Business Object when same concept at both levels)&#xa;• Dashed open = Association / taxonomy link between data objects. Detailed definitions: Data Glossary catalog/table." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=9;spacingTop=2;" parent="1" vertex="1">
+          <mxGeometry x="470" y="150" width="300" height="70" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,11 @@
+{
+  ".cursor/skills/README.md": "c06fd4bb1921d93f7a2c253774e8f30837c49d09bf11f9d72c7c394d8c47d00f",
+  ".cursor/skills/ai-native-lead-consultant/SKILL.md": "7dae801f086fb950acf565e55198e0d007f9d77f90e774c6ee90f586d52f7651",
+  ".github/copilot-instructions.md": "e2372101a1898bf6bcefa570c57c5ad892e1c284e441d58d626743a40d48bda7",
+  "AGENTS.md": "9608fd6be9b4947e887e889b09aa22fe80d3c6dc1508c2a4465565ad82244035",
+  "CLAUDE.md": "00d94872d4e556ca65448ab58aa5ac3bc873896c703997df1ea77e8cf60acc5a",
+  "scripts/test_capability_discovery_rule.py": "eaadc3443bd3786782b97410bf61bc0a5a0db449bddef11abbef0ca71b605956",
+  "skill-foundry-central/catalog/capabilities.yaml": "502c8048b87d59b57207e85c003a97aef32cdcf3a3f3f309873ab5596cb06caa",
+  "skill-foundry-central/onboarding/ppt/capability-slide-manifest.yaml": "d1a9882bb8c454e802e228e03f2630a839409fe4da8b990f2800a70fd4366213",
+  "tracked-repos/repositories.yaml": "db0d25da48fc52fcd8b1b37386657093ecf971d2e5b0032b1bf728b8eca40449"
+}

@@ -58,6 +58,10 @@ instructions are included below for maintainers.
 - Customer Context Intelligence (`customer-context-intelligence`) — evidence-led
   context, progressive research, discovery validation, current-state assessment,
   and opportunity reframing. See `.cursor/skills/customer-context-intelligence/SKILL.md`.
+- Architecture Diagramming (`architecture-diagramming`) — governed editable Draw.io
+  architecture diagrams. See `.cursor/skills/architecture-diagramming/SKILL.md`.
+- Process Mapping (`process-mapping`) — governed editable BPMN 2.0 Draw.io process
+  maps. See `.cursor/skills/process-mapping/SKILL.md`.
 
 ## AI-Native Lead Consultant Instructions
 

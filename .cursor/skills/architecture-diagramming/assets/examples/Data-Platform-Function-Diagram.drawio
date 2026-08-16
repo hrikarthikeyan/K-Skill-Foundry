@@ -1,0 +1,67 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.1.2 Chrome/138.0.7204.243 Electron/37.4.0 Safari/537.36" version="28.1.2">
+  <diagram name="Data Platform - Business Function Diagram" id="data-platform-function">
+    <mxGraphModel dx="807" dy="473" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="750" pageHeight="400" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Data Platform Implementation — Business Function Diagram (Example)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="20" y="10" width="520" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="meta" value="Version: 1.0 | Date: 2025-02 | Owner: Solution / Architecture | Function composition" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=9;fontColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="20" y="34" width="420" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="f0" value="Data Platform&#xa;Management" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#ffff99;shape=mxgraph.archimate3.application;appType=func;archiType=rounded;" parent="1" vertex="1">
+          <mxGeometry x="280" y="60" width="190" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" value="Data&#xa;Ingestion" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#ffff99;shape=mxgraph.archimate3.application;appType=func;archiType=rounded;" parent="1" vertex="1">
+          <mxGeometry x="80" y="150" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" value="Data&#xa;Curation" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#ffff99;shape=mxgraph.archimate3.application;appType=func;archiType=rounded;" parent="1" vertex="1">
+          <mxGeometry x="230" y="150" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" value="Data&#xa;Governance" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#ffff99;shape=mxgraph.archimate3.application;appType=func;archiType=rounded;" parent="1" vertex="1">
+          <mxGeometry x="380" y="150" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" value="Data&#xa;Delivery" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#ffff99;shape=mxgraph.archimate3.application;appType=func;archiType=rounded;" parent="1" vertex="1">
+          <mxGeometry x="530" y="150" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="f1a" value="Acquire" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#ffff99;shape=mxgraph.archimate3.application;appType=func;archiType=rounded;spacingLeft=-4;" parent="1" vertex="1">
+          <mxGeometry x="60" y="237" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="f1b" value="Stage" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#ffff99;shape=mxgraph.archimate3.application;appType=func;archiType=rounded;" parent="1" vertex="1">
+          <mxGeometry x="150" y="237" width="80" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="c0" value="" style="html=1;startArrow=diamondThin;startFill=1;edgeStyle=elbowEdgeStyle;elbow=vertical;startSize=10;endArrow=none;endFill=0;rounded=0;exitX=0.25;exitY=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="f0" target="f1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1" value="" style="html=1;startArrow=diamondThin;startFill=1;edgeStyle=elbowEdgeStyle;elbow=vertical;startSize=10;endArrow=none;endFill=0;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="f0" target="f2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c2" value="" style="html=1;startArrow=diamondThin;startFill=1;edgeStyle=elbowEdgeStyle;elbow=vertical;startSize=10;endArrow=none;endFill=0;rounded=0;exitX=0.75;exitY=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="f0" target="f3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="" style="html=1;startArrow=diamondThin;startFill=1;edgeStyle=elbowEdgeStyle;elbow=vertical;startSize=10;endArrow=none;endFill=0;rounded=0;exitX=1;exitY=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="f0" target="f4" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1a" value="" style="html=1;startArrow=diamondThin;startFill=1;edgeStyle=elbowEdgeStyle;elbow=vertical;startSize=8;endArrow=none;endFill=0;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="f1" target="f1a" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c1b" value="" style="html=1;startArrow=diamondThin;startFill=1;edgeStyle=elbowEdgeStyle;elbow=vertical;startSize=8;endArrow=none;endFill=0;rounded=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" parent="1" source="f1" target="f1b" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="20" y="295" width="480" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-title" value="Legend" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="30" y="303" width="460" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-elem" value="Elements (ArchiMate Business layer):&#xa;• Rounded (yellow) = Business Function = collection of behaviour managed as a whole (capability). No process flow." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=9;spacingTop=2;" parent="1" vertex="1">
+          <mxGeometry x="30" y="325" width="460" height="28" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-rel" value="Relationships:&#xa;• Filled diamond (◆—) = composition (function composed of sub-functions)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=9;spacingTop=2;" parent="1" vertex="1">
+          <mxGeometry x="30" y="359" width="460" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

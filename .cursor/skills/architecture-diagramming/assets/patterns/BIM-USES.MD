@@ -1,0 +1,705 @@
+> **Adapted source:** `CursorTemplateDevelopment/Development Rules&References/Architecture Patterns/BIM/BIM USES.MD`. SkillFoundry paths and interaction rules were normalized; methodology content was otherwise preserved where practical.
+
+# Building Information Modeling Uses
+
+Reference captured from the Penn State [BIM Uses](https://bim.psu.edu/uses/) page (BIM Planning, Computer Integrated Construction Research Group).
+
+## Overview
+
+There are many different uses for Building Information Modeling. The **BIM Project Execution Planning Guide** identifies 25 core uses, though in practice there are many more. The **Uses of BIM** document provides a structured approach for identifying and clearly defining additional Building Information Modeling uses.
+
+The [BIM Uses](https://bim.psu.edu/uses/) page is a starting point for exploring these uses. It highlights key uses and links to the full [Uses of BIM](https://bim.psu.edu/uses-of-bim/) document, where detailed definitions and guidance are published. Each use listed on the page links to a corresponding appendix entry in the [BIM Project Execution Planning Guide, Version 3.0](https://psu.pb.unizin.org/bimprojectexecutionplanning/).
+
+> **Note:** The page introduction references 25 core uses. The interactive list on the page currently presents **23** named uses across four project phases (Plan, Design, Construct, Operate). Descriptions below are taken from the linked guide appendix pages.
+
+## Table of Contents
+
+- [BIM Project Execution Planning Guide](#bim-project-execution-planning-guide)
+  - [Plan](#plan)
+    - [Capture Existing Conditions](#capture-existing-conditions)
+    - [Author Cost Estimate](#author-cost-estimate)
+    - [Author 4D Model](#author-4d-model)
+    - [Analyze Program Requirements](#analyze-program-requirements)
+    - [Analyze Site Selection Criteria](#analyze-site-selection-criteria)
+    - [Author Design](#author-design)
+    - [Review Design Model(s)](#review-design-models)
+  - [Design](#design)
+    - [Analyze Structural Performance](#analyze-structural-performance)
+    - [Analyze Lighting Performance](#analyze-lighting-performance)
+    - [Analyze Energy Performance](#analyze-energy-performance)
+    - [Analyze Engineering Performance](#analyze-engineering-performance)
+    - [Analyze Sustainability Performance](#analyze-sustainability-performance)
+    - [Coordinate Design Models](#coordinate-design-models)
+  - [Construct](#construct)
+    - [Author Construction Site Logistics Model](#author-construction-site-logistics-model)
+    - [Author Temporary Construction Systems Model](#author-temporary-construction-systems-model)
+    - [Fabricate Products](#fabricate-products)
+    - [Layout Construction Work](#layout-construction-work)
+  - [Operate](#operate)
+    - [Compile Record Model](#compile-record-model)
+    - [Monitor Maintenance](#monitor-maintenance)
+    - [Monitor System Performance](#monitor-system-performance)
+    - [Monitor Assets](#monitor-assets)
+    - [Monitor Space Utilization](#monitor-space-utilization)
+    - [Analyze Emergency Management](#analyze-emergency-management)
+- [Summary by phase](#summary-by-phase)
+- [Related resources](#related-resources)
+- [Attribution](#attribution)
+
+## BIM Project Execution Planning Guide
+
+This section mirrors the phase groupings on the source page. Each use name is an action-oriented label (for example, *Capture Existing Conditions* rather than *Existing Conditions Modeling*).
+
+### Plan
+
+#### Capture Existing Conditions
+
+**Description:** Using 3D information capture approaches and BIM authoring software to develop a 3D model of the existing conditions for a site, facilities on a site, or a specific area within a facility. This model can be developed using various methods, including laser scanning, photogrammetry, or traditional surveying approaches. The model may have varying levels of information depending upon the intended use for the model including 3D geometry and other asset information.
+
+**Potential Value:**
+
+- Enhances the efficiency and accuracy of existing conditions documentation
+- Provides documentation of environment for future uses
+- Aids in future modeling and 3D design coordination
+- Provides an accurate representation of work that has been put into place
+- Real-time quantity verification for accounting purposes
+- Provides detailed layout information
+- Pre-Disaster planning
+- Post-Disaster record
+- Use for visualization purposes
+
+**Resources Required:**
+
+- Building Information Model modeling software
+- Laser scanning point cloud manipulation software
+- 3D Laser scanning
+- Conventional surveying equipment
+
+**Team Competencies Required:**
+
+- Ability to manipulate, navigate, and review a 3D model
+- Knowledge of Building Information Model authoring tools
+- Knowledge of 3D laser scanning tools
+- Knowledge of conventional surveying tools and equipment
+- Ability to sift through mass quantities of data that is generated by a 3D laser scan
+- Ability to determine what level of detail will be required to add “value” to the project
+- Ability to generate Building Information Model from 3D laser scan and/or conventional survey data
+
+**Detail page:** [Capture Existing Conditions](https://psu.pb.unizin.org/bimprojectexecutionplanning/back-matter/use-capture-existing-conditions/)
+
+#### Author Cost Estimate
+
+**Description:** A process in which BIM can be used to assist in the generation of accurate quantity take-offs and cost estimates throughout the lifecycle of a project. This process allows the project team to see the cost effects of their changes, during all phases of the project, which can help curb excessive budget overruns due to project modifications. Specifically, BIM can provide cost effects of additions and modifications, with the potential to save time and money and is most beneficial in the early design stages of a project.
+
+**Potential Value:**
+
+- Precisely quantify modeled materials
+- Quickly generate quantities to assist in the decision-making process
+- Generate more cost estimates at a faster rate
+- Better visual representation of project and construction elements that must be estimated
+- Provide cost information to the owner during the early decision-making phase of design and throughout the lifecycle, including changes during construction
+- Saves estimator's time by reducing quantity take-off time
+- Allows estimator's to focus on more value adding activities in estimating such as: identifying construction assemblies, generating pricing and factoring risks, which are essential for high-quality estimates
+- Added to a construction schedule (such as a 4D Model), a BIM developed cost estimate can help track budgets throughout the construction
+- Easier exploration of different design options and concepts within the owner's budget
+- Quickly determine costs of specific objects
+- Easier to train new estimators through this highly visual process
+
+**Resources Required:**
+
+- Model-based estimating software
+- Design authoring software
+- An accurately built design model
+- Cost data (Including MasterFormat and Uniformat data)
+
+**Team Competencies Required:**
+
+- Ability to define specific design modeling procedures which yield accurate quantity take-off information
+- Ability to identify quantities for the appropriate estimating level (e.g. ROM, SF, etc.) upfront
+- Ability to manipulate models to acquire quantities usable for estimation
+
+**Detail page:** [Author Cost Estimate](https://psu.pb.unizin.org/bimprojectexecutionplanning/back-matter/use-cost-estimation/)
+
+#### Author 4D Model
+
+**Description:** A process in which a 4D model (3D models with the added dimension of time) is utilized to effectively plan the phased occupancy in a renovation, retrofit, addition, or to show the construction sequence and space requirements on a building site. 4D modeling is a powerful visualization and communication tool that can give a project team, including the owner, a better understanding of project milestones and construction plans.
+
+**Potential Value:**
+
+- Better understanding of the phasing schedule by the owner and project participants and showing the critical path of the project
+- Dynamic phasing plans of occupancy offering multiple options and solutions to space conflicts
+- Integrate planning of human, equipment and material resources with the BIM model to better schedule and cost estimate the project
+- Space and workspace conflicts identified and resolved ahead of the construction process
+- Marketing purposes and publicity
+- Identification of schedule, sequencing or phasing issues
+- More readily constructible, operable and maintainable project
+- Monitor procurement status of project materials
+- Increased productivity and decreased waste on job sites
+- Conveying the spatial complexities of the project, planning information, and support conducting additional analyses
+
+**Resources Required:**
+
+- Design Authoring Software
+- Scheduling Software
+- 4D Modeling Software
+
+**Team Competencies Required:**
+
+- Knowledge of construction scheduling and general construction process. A 4D model is connected to a schedule, and is therefore only as good as the schedule to which it is linked.
+- Ability to manipulate, navigate, and review a 3D model.
+- Knowledge of 4D software: import geometry, manage links to schedules, produce and control animations, etc.
+
+**Detail page:** [Author 4D Model](https://psu.pb.unizin.org/bimprojectexecutionplanning/back-matter/use-4d-modling/)
+
+#### Analyze Program Requirements
+
+**Description:** A process in which a spatial program is used to efficiently and accurately assess design performance in regard to spatial requirements. The developed BIM model allows the project team to analyze space and understand the complexity of space standards and regulations. Critical decisions are made in this phase of design and bring the most value to the project when needs and options are discussed with the client and the best approach is analyzed.
+
+**Potential Value:**
+
+- Efficient and accurate assessment of design performance in regard to spatial requirements by the owner.
+
+**Resources Required:**
+
+- Design Authoring Software
+
+**Team Competencies Required:**
+
+- Ability to manipulate, navigate, and review a 3D model
+
+**Detail page:** [Analyze Program Requirements](https://psu.pb.unizin.org/bimprojectexecutionplanning/back-matter/use-programming/)
+
+#### Analyze Site Selection Criteria
+
+**Description:** A process in which BIM/GIS tools are used to evaluate properties in a given area to determine the most optimal site location for a future project. The site data collected is used to first select the site and then position the building based on other criteria.
+
+**Potential Value:**
+
+- Use calculated decision making to determine if potential sites meet the required criteria according to project requirements, technical factors, and financial factors
+- Decrease costs of utility demand and demolition
+- Increase energy efficiency
+- Minimize the risk of hazardous material
+- Maximize return on investment
+
+**Resources Required:**
+
+- GIS software
+- Design Authoring Software
+
+**Team Competencies Required:**
+
+- Ability to manipulate, navigate, and review a 3D model
+- Knowledge and understanding of local authority's system (GIS, database information)
+
+**Detail page:** [Analyze Site Selection Criteria](https://psu.pb.unizin.org/bimprojectexecutionplanning/back-matter/appendix-b-20-bim-use-site-analysis/)
+
+#### Author Design
+
+**Description:** Using BIM authoring software to develop a model with 3D and additional attribute information for a facility design leveraging a library of parametric design elements.
+
+**Potential Value:**
+
+- Transparency of design for all stakeholders
+- Improve control and quality control of design, cost and schedule
+- Enable powerful design visualization
+- Enable true collaboration between project stakeholders and BIM users
+- Improve quality control and assurance
+
+**Resources Required:**
+
+- Design authoring software
+
+**Team Competencies Required:**
+
+- Ability to create, manipulate, navigate, and review a 3D model
+- Knowledge of construction means and methods
+
+**Detail page:** [Author Design](https://psu.pb.unizin.org/bimprojectexecutionplanning/back-matter/use-deisgn-authoring/)
+
+#### Review Design Model(s)
+
+**Description:** Reviewing a building information model with project stakeholders to gain their feedback and to validate the design, construction, and/or operational aspects of a project. Reviews may include the evaluation of programmatic requirements, previewing space aesthetics and layout in a virtual environment, and setting criteria such as layout, sightlines, lighting, security, ergonomics, acoustics, textures, and colors, etc. This BIM use can be done by using computer software only or with special virtual mock-up facilities, such as CAVE (Computer Assisted Virtual Environment) and immersive lab. Virtual mock-ups can be performed at various levels of detail depending on project needs. An example of this is to create a highly detailed model of a small portion of the building, such as a facade to quickly analyze design alternatives and solve design and constructability issues.
+
+**Potential Value:**
+
+- Eliminate costly and timely traditional construction mock-ups
+- Different design options and alternatives may be easily modeled and changed in real-time during design review base on end-users and/or owner feedbacks
+- Create a shorter and more efficient design and design review process
+- Evaluate the effectiveness of design in meeting building program criteria and owner's needs
+- Enhance the health, safety and welfare performance of their projects (For instance, BIM can be used to analyze and compare fire-rated egress enclosures, automatic sprinkler system designs, and alternate stair layouts)
+- Easily communicate the design to the owner, construction team and end-users
+- Get instant feedback on meeting program requirements, owner's needs and building or space aesthetics
+- Greatly increase coordination and communication between different parties. More likely to generate better decisions for design
+
+**Resources Required:**
+
+- Design Review Software
+- Interactive review space
+- Hardware which is capable of processing potential large model files
+
+**Team Competencies Required:**
+
+- Ability to manipulate, navigate, and review a 3D model
+- Ability to model photo-realistically including textures, colors, and finishes and easily navigable by using different software or plug-ins
+- Strong sense of coordination. Understanding the roles and responsibilities of team members
+- Strong understanding of how building/facility systems integrate with one another
+
+**Detail page:** [Review Design Model(s)](https://psu.pb.unizin.org/bimprojectexecutionplanning/back-matter/use-deisgn-review/)
+
+### Design
+
+#### Analyze Structural Performance
+
+**Description:** A process in which analytical modeling software utilizes the BIM design authoring model so to determine the behavior of a given structural system. With the modeling minimum required standards for structural design and analysis are used for optimization. Based on this analysis further development and refinement of the structural design takes place to create effective, efficient, and constructible structural systems. The development of this information is the basis for what will be passed onto the digital fabrication and construction system design phases. This BIM Use does not need to be implemented from the beginning of the design to be beneficial. Often structural analysis is implemented at the connection design level to make fabrication quicker, more efficient and for better coordination during construction. Another application is that this relates and ties into is construction system design, examples include but not limited to: erection design, construction means and methods, and rigging. The application of this analysis tool allows for performance simulations that can significantly improve the design, performance, and safety of the facility over its lifecycle.
+
+**Potential Value:**
+
+- Save time and cost on creating extra models
+- Easier transition BIM authoring tools allowing new firms implementing this use model
+- Improve specialized expertise and services offered by the design firm
+- Achieve optimum efficient design solutions by applying various rigorous analyses
+- Faster return on investment by applying audit and analysis tools for engineering analyses
+- Improve the quality of the design analyses
+- Reduce the cycle time of the design analyses
+
+**Resources Required:**
+
+- Design Authoring Tools
+- Structural Engineering analysis tools and software
+- Design standards and codes
+- Adequate hardware for running software
+
+**Team Competencies Required:**
+
+- Ability to create, manipulate, navigate, and review a 3D Structural Model
+- Knowledge of constructability methods
+- Structural design and analysis experience
+- Experience in structural sequencing methods
+
+**Detail page:** [Analyze Structural Performance](https://psu.pb.unizin.org/bimprojectexecutionplanning/back-matter/use-structural-analysis/)
+
+#### Analyze Lighting Performance
+
+**Description:** Leveraging the model to perform a quantitative and aesthetic review of the lighting conditions within a space or on a surface or series of surfaces. This can include daylighting analysis or artificial lighting analysis.
+
+**Potential Value:**
+
+- Visually review lighting conditions
+- Provide quantitative results for energy use calculations
+- Show daylight impact on a space
+- Allow for review of space for placement of daylight sensors
+
+**Resources Required:**
+
+- A model with 3D information of all objects that influence lighting conditions. This may include some finish properties and furnishings within the model depending upon the detail desired within the lighting analysis.
+- A lighting analysis software to perform renderings and lighting calculations
+
+**Team Competencies Required:**
+
+- Modeler with skills to place lights within a 3D model
+- Designer with skills to interpret analysis results
+
+**Detail page:** [Analyze Lighting Performance](https://psu.pb.unizin.org/bimprojectexecutionplanning/back-matter/use-lighting-analysis/)
+
+#### Analyze Energy Performance
+
+**Description:** The BIM Use of Facility Energy Analysis is a process in the facility design phase which one or more building energy simulation programs use a properly adjusted BIM model to conduct energy assessments for the current building design. The core goal of this BIM use is to inspect building energy standard compatibility and seek opportunities to optimize the proposed design to reduce structure's life-cycle costs.
+
+**Potential Value:**
+
+- Save time and costs by obtaining building and system information automatically from the building information model instead of inputting data manually
+- Improve building energy prediction accuracy by auto-determining building information such as geometries, volumes precisely from BIM model
+- Help with building energy code verification
+- Optimize building design for better building performance efficiency and reduce building life-cycle cost
+
+**Resources Required:**
+
+- Building Energy Simulation and Analysis Software(s)
+- Well-adjusted Building 3D-BIM Model
+- Detailed Local Weather Data
+- National/Local Building Energy Standards (e.g., ASHRAE Standard 90.1)
+
+**Team Competencies Required:**
+
+- Knowledge of basic building energy systems
+- Knowledge of compatible building energy standard
+- Knowledge and experience of building system design
+- Ability to manipulate, navigate, and review a 3D Model
+- Ability to assess a model through engineering analysis tools
+
+**Detail page:** [Analyze Energy Performance](https://psu.pb.unizin.org/bimprojectexecutionplanning/back-matter/use-energy-analysis/)
+
+#### Analyze Engineering Performance
+
+**Description:** A process in which intelligent modeling software uses the BIM model to determine the most effective engineering method based on design specifications. Development of this information is the basis for what will be passed on to the owner and/or operator for use in the building's systems (i.e. energy analysis, structural analysis, emergency evacuation planning, etc.). These analysis tools and performance simulations can significantly improve the design of the facility and its energy consumption during its lifecycle in the future.
+
+**Potential Value:**
+
+- Automating analysis and saving time and cost
+- Analysis tools are less costly than BIM authoring tools, easier to learn and implement and less disruptive to established workflow
+- Improve specialized expertise and services offered by the design firm
+- Achieve optimum, energy-efficient design solution by applying various rigorous analyses
+- Faster return on investment by applying audit and analysis tools for engineering analyses
+- Improve the quality and reduce the cycle time of the design analyses
+
+**Resources Required:**
+
+- Design Authoring Tools
+- Engineering analysis tools and software
+
+**Team Competencies Required:**
+
+- Ability to manipulate, navigate, and review a 3D Model
+- Ability to assess a model through engineering analysis tools
+- Knowledge of construction means and methods
+- Design and construction experience
+
+**Detail page:** [Analyze Engineering Performance](https://psu.pb.unizin.org/bimprojectexecutionplanning/back-matter/appendix-b-13-bim-use-engineering-analysis/)
+
+#### Analyze Sustainability Performance
+
+**Description:** A process in which a BIM project is evaluated based on LEED or other sustainable criteria. This process should occur during all stages of a facilities life including planning, design, construction, and operation. Applying sustainable features to a project in the planning and early design phases is more effective (ability to impact design) and efficient (cost and schedule of decisions). This comprehensive process requires more disciplines to interact earlier by providing valuable insights. This integration may require contractual integration in the planning phase. In addition to achieving sustainable goals, having LEED approval process adds certain calculations, documentation, and verifications. Energy simulations, calculations, and documentation can be performed within an integrative environment when responsibilities are well defined and clearly shared.
+
+**Potential Value:**
+
+- Facilitates interaction, collaboration, and coordination of team members early in the project process are considered to be favorable to sustainable projects.
+- Enables early and reliable evaluation of design alternatives.
+- Availability of critical information early helps problem resolution efficiently in terms of cost premium and schedule conflicts.
+- Shortens the actual design process by the help of early facilitated design decisions. A shorter design process is cost effective and provides more time for other projects.
+- Leads to delivery better project quality.
+- Reduces documentation load after design and accelerates certification because concurrently prepared calculations can be used for verification.
+- Reduces operational costs of the facility due to the energy performance of the project. It optimized building performance via improved energy management.
+- Increases the emphasis on environmentally friendly and sustainable design.
+- Assist project team with potential future revisions throughout the life cycle.
+
+**Resources Required:**
+
+- Design authoring software
+- Sustainability evaluation criteria tracking software
+
+**Team Competencies Required:**
+
+- Ability to create and review 3D Model
+- Knowledge of up-to-date sustainability evaluation criteria
+- Ability to organize and manage the database
+
+**Detail page:** [Analyze Sustainability Performance](https://psu.pb.unizin.org/bimprojectexecutionplanning/back-matter/use-sustainability-analysis/)
+
+#### Coordinate Design Models
+
+**Description:** Using 3D coordination software to compile a federated model of design models for performing automated 3D collision detection to identify potential coordination issues along with performing a visual analysis to identify potential spatial design issues. The federated model may include permanent design elements, temporary construction elements, and potential operational elements including clearances or other furnishings.
+
+**Potential Value:**
+
+- Reduces or eliminates field conflicts
+- Reduces project cost
+- Reduces project schedule
+- Increases project quality
+- Increases workforce productivity
+- Reduces construction waste
+- Reduces field generated requests for information
+- Increases spatial reliability
+- Enables increased levels of prefabrication and modularization
+- Enables installation of hangers for MEP or structural elements prior to concrete placement
+- Improves the quality of as-built information
+
+**Resources Required:**
+
+- Design models
+- 3D coordination software for federating and spatially analyzing models
+
+**Team Competencies Required:**
+
+- Ability to manage 3D coordination activities
+- Ability to manipulate, navigate, and review a 3D model
+
+**Detail page:** [Coordinate Design Models](https://psu.pb.unizin.org/bimprojectexecutionplanning/back-matter/use-3d-coordination/)
+
+### Construct
+
+#### Author Construction Site Logistics Model
+
+**Description:** Authoring a model of both permanent and temporary facilities on a site during multiple phases of the construction process to communicate the physical site conditions and plan the overall logistics. It may also be linked with the construction activity schedule to convey space and sequencing requirements. Additional information incorporated into the model can include labor resources, materials with associated deliveries, and equipment location. Because the 3D model components can be directly linked to the schedule, site management functions such as visualized planning, short-term re-planning, and resource analysis can be analyzed over different spatial and temporal data.
+
+**Potential Value:**
+
+- Efficiently generate site usage layout for temporary facilities, assembly areas, and material deliveries for all phases of construction
+- Quickly identify potential and critical space and time conflicts
+- Accurately evaluate site layout for safety concerns
+- Select a feasible construction scheme
+- Effectively communicate construction sequence and layout to all interested parties
+- Easily update site organization and space usage as construction progresses
+- Minimize the amount of time spent performing site utilization planning
+
+**Resources Required:**
+
+- Design authoring software
+- Scheduling software
+- 4D model integration software
+- Detailed existing conditions site plan
+
+**Team Competencies Required:**
+
+- Ability to create, manipulate, navigate, and review a 3D Model
+- Ability to manipulate and assess the construction schedule with a 3D model
+- Ability to understand typical construction methods
+- Ability to translate field knowledge to a technological process
+
+**Detail page:** [Author Construction Site Logistics Model](https://psu.pb.unizin.org/bimprojectexecutionplanning/back-matter/use-site-planning/)
+
+#### Author Temporary Construction Systems Model
+
+**Description:** Using BIM to author the design of the temporary systems required for the construction of the permanent building systems. These temporary systems can include concrete formwork, scaffolding, support of excavation systems, temporary shoring, temporary heating, temporary lighting, or other engineered temporary construction systems.
+
+**Potential Value:**
+
+- Increase construction safety and productivity
+- Improved safety through visualization and analytics
+- Increase safety awareness of a complex building system
+- Enables automation of work package development including takeoffs and details
+
+**Resources Required:**
+
+- Design authoring software that supports construction system design
+
+**Team Competencies Required:**
+
+- Ability to manipulate, navigate, and review 3D model
+- Ability to make appropriate construction decisions using a 3D System Design Software
+- Knowledge of typical and appropriate construction practices for each component
+
+**Detail page:** [Author Temporary Construction Systems Model](https://psu.pb.unizin.org/bimprojectexecutionplanning/back-matter/use-construction-system-design/)
+
+#### Fabricate Products
+
+**Description:** Using information from a model to fabricate of construction materials, assemblies or modules. Examples include sheet metal / pipe fabrication, structural steel fabrication, wall panel fabrication, and wall assembly fabrication.
+
+**Potential Value:**
+
+- Improved product quality through machine fabrication
+- Increased fabrication productivity and safety
+- Reduce lead time
+- Reduce the impact of late changes in design
+- Increased labor productivity and safety
+
+**Resources Required:**
+
+- Design Authoring Software
+- Machine-readable data for fabrication
+- Fabrication methods
+
+**Team Competencies Required:**
+
+- Ability to understand and create fabrication models
+- Ability to manipulate, navigate, and review a 3D model
+- Ability to extract digital information for fabrication from 3D models
+- Ability to manufacture building components using digital information
+- Ability to understand typical fabrication methods
+
+**Detail page:** [Fabricate Products](https://psu.pb.unizin.org/bimprojectexecutionplanning/back-matter/use-digital-fabrication/)
+
+#### Layout Construction Work
+
+**Description:** Using model information to layout facility assemblies or automate control of automated equipment on a construction project.
+
+**Potential Value:**
+
+- Decrease layout errors
+- Increase efficiency and productivity by decreasing time spent surveying in the field
+- Reduce rework since control points are received directly from the model
+
+**Resources Required:**
+
+- Machinery with GPS capabilities
+- Digital Layout Equipment
+- Model transition software or capabilities (what software takes the model and converts it to usable information)
+
+**Team Competencies Required:**
+
+- Ability to create, manipulate, navigate and review 3D model
+- Ability to interpret if model data is appropriate for layout and equipment control
+
+**Detail page:** [Layout Construction Work](https://psu.pb.unizin.org/bimprojectexecutionplanning/back-matter/use-3d-control/)
+
+### Operate
+
+#### Compile Record Model
+
+**Description:** A process to obtain information regarding the facility elements, surrounding conditions, and assets of a facility. The record model should, at a minimum, contain information relating to the architectural, structural, and MEP systems.
+
+**Potential Value:**
+
+- Enables easier modeling of future renovations
+- Improve documentation of environment for future uses, e.g., renovation or historical documentation
+- Provide the owner with an accurate model of the building, equipment, and spaces within a building to create possible synergies with other BIM Uses
+- Minimize physical documentation required for building turnover information
+- Enables integration of information with owner facility management systems
+
+**Resources Required:**
+
+- 3D model viewing software
+- Model authoring software for any editable record model content
+- Data analysis software for any information provided in data spreadsheet or database
+
+**Team Competencies Required:**
+
+- Ability to manipulate, navigate, and review 3D model
+- Ability to use BIM modeling application for building updates
+- Ability to thoroughly understand facility operations processes to ensure correct input of information
+- Ability to effectively communicate between the design, construction, and facilities management teams
+
+**Detail page:** [Compile Record Model](https://psu.pb.unizin.org/bimprojectexecutionplanning/back-matter/use-record-modeling/)
+
+#### Monitor Maintenance
+
+**Description:** Using facility information models to monitor facility status and schedule maintenance activities for a facility.
+
+**Potential Value:**
+
+- Allows for proactive maintenance planning
+- Gain data on maintenance history for future prediction and planning
+- Increase productivity of maintenance staff by providing information needed for work orders
+- Allow facility managers to justify the need and cost of establishing a reliability-centered maintenance program
+
+**Resources Required:**
+
+- Design review software to view Record Model and components
+- Building Automation System (BAS) linked to Record Model
+- Computerized Maintenance Management System (CMMS) linked to Record Model
+- User-Friendly Dashboard Interface linked to Record Model to provide building performance information and/or other information to educate building users
+
+**Team Competencies Required:**
+
+- Ability to understand and manipulate CMMS and building control systems with Record Model
+- Ability to understand typical equipment operation and maintenance practices
+- Ability to manipulate, navigate, and review a 3D Model
+
+**Detail page:** [Monitor Maintenance](https://psu.pb.unizin.org/bimprojectexecutionplanning/back-matter/use-maintenance-scheduling/)
+
+#### Monitor System Performance
+
+**Description:** Using analytical models and sensor data of a facility to evaluate and model the overall functional performance of facility systems, e.g., structural, mechanical, electrical, plumbing, security, and fire protection.
+
+**Potential Value:**
+
+- Reduced operational cost and environmental impact by ensuring that the facility is operating to specified design and sustainable standards
+- Improved system performance through analytics of operational performance
+- Investigate "what if" scenarios to evaluate alternatives for a facility
+
+**Resources Required:**
+
+- Building Systems Analysis Software (Energy, Lighting, Mechanical, Other)
+- Model of the architecture and related systems in a format for input into analysis packages
+
+**Team Competencies Required:**
+
+- Ability to understand and manipulate CMMS and building control systems with Record Model
+- Ability to understand typical equipment operation and maintenance practices
+- Ability to manipulate, navigate, and review a 3D Model
+
+**Detail page:** [Monitor System Performance](https://psu.pb.unizin.org/bimprojectexecutionplanning/back-matter/monitor-system-performance/)
+
+#### Monitor Assets
+
+**Description:** A process in which an organized management system is bi-directionally linked to a record model to efficiently aid in the maintenance and operation of a facility and its assets. These assets, consisting of the physical building, systems, surrounding environment, and equipment, must be maintained, upgraded, and operated at an efficiency which will satisfy both the owner and users in the most cost-effective manner. It assists in financial decision-making, short-term and long-term planning, and generating scheduled work orders. Asset Management utilizes the data contained in a record model to populate an asset management system which is then used to determine cost implications of changing or upgrading building assets, segregate costs of assets for financial tax purposes, and maintain a current comprehensive database that can produce the value of a company's assets. The bi-directional link also allows users to visualize the asset in the model before servicing it potentially reducing service time.
+
+**Potential Value:**
+
+- Store and retrieve operations, user manuals, and equipment specifications for faster access
+- Perform and analyze facility and equipment condition assessments
+- Maintain up-to-date facility and equipment data including but not limited to maintenance schedules, warranties, cost data, upgrades, replacements, damages/deterioration, maintenance records, manufacturer's data, and equipment functionality
+- Provide one source for tracking the use, performance, and maintenance of a building's assets for the owner, maintenance team, and financial department
+- Produce accurate quantity takeoffs of current company assets which aid in financial reporting, bidding, and estimating the future cost implications of upgrades or replacements of a particular asset
+- Allow for future updates of record model to show current building asset information after upgrades, replacements, or maintenance by tracking changes and importing new information into model
+
+**Resources Required:**
+
+- Asset Management system
+- Ability to Bi-directional link facilities record model and Asset Management System
+
+**Team Competencies Required:**
+
+- Ability to manipulate, navigate, and review a 3D Model (preferred but not required)
+- Ability to manipulate an asset management system
+- Knowledge of tax requirements and related financial software
+- Knowledge of construction and the operation of a building (replacements, upgrades, etc.)
+- Pre-design knowledge of which assets are worth tracking, whether the building is dynamic vs. static, and the end needs of the building to satisfy the owner
+
+**Detail page:** [Monitor Assets](https://psu.pb.unizin.org/bimprojectexecutionplanning/back-matter/use-asset-management/)
+
+#### Monitor Space Utilization
+
+**Description:** A process in which BIM is utilized to effectively distribute, manage, and track appropriate spaces and related resources within a facility. A facility building information model allows the facility management team to analyze the existing use of the space and effectively apply transition planning management towards any applicable changes. Such applications are particularly useful during a project's renovation where building segments are to remain occupied. Space Management and Tracking ensures the appropriate allocation of spatial resources throughout the life of the facility. This use benefits from the utilization of the record model. This application often requires integration with spatial tracking software.
+
+**Potential Value:**
+
+- More easily identify and allocate space for appropriate building use
+- Increase the efficiency of transition planning and management
+- Proficiently track the use of current space and resources
+- Assist in planning future space needs for the facility
+
+**Resources Required:**
+
+- Bi-directional 3D Model Manipulation; software and record model integration
+- Space mapping and management input application (Mapguide, Maximo, etc.)
+
+**Team Competencies Required:**
+
+- Ability to manipulate, navigate, and review the record model
+- Ability to assess current space and assets and manage appropriately for future needs
+- Knowledge of facility management applications
+- Ability to effectively integrate the record model with the Facility Management's Application and appropriate software associated with the client's needs
+
+**Detail page:** [Monitor Space Utilization](https://psu.pb.unizin.org/bimprojectexecutionplanning/back-matter/use-space-management/)
+
+#### Analyze Emergency Management
+
+**Description:** A process in which emergency responders would have access to critical building information in the form of a model and information system. The BIM would provide critical building information to the responders that would improve the efficiency of the response and minimize the safety risks. The dynamic building information would be provided by a building automation system (BAS), while the static building information, such as floor plans and equipment schematics, would reside in a BIM model. These two systems would be integrated via a wireless connection and emergency responders would be linked to an overall system. The BIM coupled with the BAS would be able to clearly display where the emergency was located within the building, possible routes to the area, and any other harmful locations within the building.
+
+**Potential Value:**
+
+- Provide police, fire, public safety officials, and first responders access to critical building information in real-time
+- Improve the effectiveness of emergency response
+- Minimize risks to first responders
+
+**Resources Required:**
+
+- Design review software to view Record Model and components
+- Building Automation System (BAS) linked to Record Model
+- Computerized Maintenance Management System (CMMS) linked to a Record Model
+
+**Team Competencies Required:**
+
+- Ability to manipulate, navigate, and review building information model for facility updates
+- Ability to understand dynamic building information through BAS
+- Ability to make appropriate decisions during an emergency
+
+**Detail page:** [Analyze Emergency Management](https://psu.pb.unizin.org/bimprojectexecutionplanning/back-matter/appendix_b-5/)
+
+## Summary by phase
+
+
+| Phase     | Uses on page |
+| --------- | ------------ |
+| Plan      | 7            |
+| Design    | 6            |
+| Construct | 4            |
+| Operate   | 6            |
+| **Total** | **23**       |
+
+
+## Related resources
+
+
+| Resource                                  | URL                                                                                                              | Purpose                                                                      |
+| ----------------------------------------- | ---------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| BIM Uses (source page)                    | [https://bim.psu.edu/uses/](https://bim.psu.edu/uses/)                                                           | Index of core uses by project phase                                          |
+| The Uses of BIM                           | [https://bim.psu.edu/uses-of-bim/](https://bim.psu.edu/uses-of-bim/)                                             | Classification system and downloadable document for defining additional uses |
+| Planning Guides                           | [https://bim.psu.edu/planning-guides/](https://bim.psu.edu/planning-guides/)                                     | Suite of BIM planning resources for projects and facility owners             |
+| BIM Project Execution Planning Guide v3.0 | [https://psu.pb.unizin.org/bimprojectexecutionplanning/](https://psu.pb.unizin.org/bimprojectexecutionplanning/) | Full guide with appendix definitions for each use                            |
+| BIM Planning home                         | [https://bim.psu.edu/](https://bim.psu.edu/)                                                                     | Computer Integrated Construction Research Group resources                    |
+
+
+## Attribution
+
+Content is derived from the Penn State Computer Integrated Construction Program BIM Planning site and the *BIM Project Execution Planning Guide, Version 3.0* (Copyright © 2021, [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)).

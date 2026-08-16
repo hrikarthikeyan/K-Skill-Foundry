@@ -10,6 +10,8 @@ alwaysApply: true
 - Read `PROJECT_STATUS.md`.
 - Read `CURRENT_SESSION.md`.
 - Read `LATEST_HANDOFF.md`.
+- Read `docs/PLATFORM_CONTEXT.md` (maintainer rolling context — see
+  `.cursor/rules/new-agent-onboarding.mdc`).
 - Follow `SESSION_PROTOCOL.md` and **`docs/AI_WORK_CONTINUITY.md`**.
 - When the user says **Continue**, **Do handoff**, or **I'm done** (or close
   variants), follow `.cursor/rules/work-continuity.mdc` and run

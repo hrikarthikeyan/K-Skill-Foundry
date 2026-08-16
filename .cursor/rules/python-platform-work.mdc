@@ -1,0 +1,50 @@
+---
+description: >
+  Python and platform-module work in SkillFoundry — scripts, skill helpers,
+  onboarding tooling, and governance tests. Use with SkillFoundry-Python.code-workspace.
+globs:
+  - scripts/**
+  - .cursor/skills/**/scripts/**
+  - skill-foundry-central/**/*.py
+alwaysApply: false
+---
+
+# Python platform work
+
+Apply when editing Python under `scripts/`, skill `scripts/` folders, or
+when the user opened **`SkillFoundry-Python.code-workspace`**.
+
+## Before changing Python
+
+1. Read `docs/PLATFORM_CONTEXT.md` (recent platform state and known failures).
+2. Read `scripts/README.md` for script roles and test commands.
+3. Follow `ENGINEERING_RESTRAINT.md` — smallest change that satisfies a verified need.
+4. Follow secure Python development rules (no user input in paths, no `eval` on
+   dynamic input, validate external input).
+
+## Conventions
+
+- **stdlib first** — no new dependencies unless `ENGINEERING_RESTRAINT.md` allows it.
+- **Tests:** `python3 scripts/test_<name>.py` — report actual pass/fail only.
+- **Onboarding changes:** run `./scripts/onboarding-sync` only when owner approves;
+  preserve owner-locked slides (see `deck-chrome-spec.json` `title_slide_lock`).
+- **Intake:** external packs enter only via `skill-foundry-intake/inbox/`; never
+  copy raw upstream into `skill-foundry-central`.
+
+## Common validation
+
+```bash
+python3 scripts/check_engineering_restraint.py
+python3 scripts/test_work_continuity.py
+python3 scripts/test_onboarding_sync.py
+python3 scripts/test_capability_discovery_rule.py
+python3 scripts/deck_quality.py --require
+```
+
+Run only what is relevant to your change; never claim success without output.
+
+## Workspace
+
+Open **`SkillFoundry-Python.code-workspace`** (File → Open Workspace from File…)
+to focus the sidebar on scripts, skill helpers, central, and intake without
+customer **My Work** noise.

@@ -1,0 +1,385 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.1.2 Chrome/138.0.7204.243 Electron/37.4.0 Safari/537.36" version="28.1.2">
+  <diagram id="is17-data-layer" name="Data Layer">
+    <mxGraphModel dx="2359" dy="1181" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Data Layer Diagram" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;shadow=0;fontSize=24;fontStyle=0" parent="1" vertex="1">
+          <mxGeometry x="20" y="50" width="270" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-boundary-external-sources" value="Security Boundary: External Sources" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#cc0000;dashed=1;dashPattern=6 4;align=left;verticalAlign=top;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="20" y="110" width="210" height="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-boundary-internal-tenant" value="Security Boundary: Forma (incl Datum) Tenant (Internal)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#cc0000;dashed=1;dashPattern=6 4;align=left;verticalAlign=top;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="230" y="110" width="1130" height="1040" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-boundary-acc" value="Security Boundary: External SaaS (Forma)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#cc0000;dashed=1;dashPattern=6 4;align=left;verticalAlign=top;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="555" y="894" width="230" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-source-container" value="Source Data" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=left;verticalAlign=top;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="30" y="140" width="180" height="530" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-source-revit" value="Revit" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=comp;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="50" y="175" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-source-civil" value="Civil 3D" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=comp;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="50" y="245" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-source-plant" value="Plant 3D" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=comp;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="50" y="315" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-source-excel" value="Excel Spreadsheet" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=comp;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="50" y="383" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-source-collector" value="Datum Data Collector" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=comp;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="50" y="467" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-ingestion-container" value="Ingestion and Processing" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=left;verticalAlign=top;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="251" y="140" width="269" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-mdx" value="MDX" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=comp;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="295" y="199" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-ingest" value="Ingestion and Collection" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=proc;archiType=rounded;" parent="1" vertex="1">
+          <mxGeometry x="274" y="416" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-validate" value="Validation and Quality Checks" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=proc;archiType=rounded;" parent="1" vertex="1">
+          <mxGeometry x="274" y="834" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-approve" value="Approval and Publish" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=proc;archiType=rounded;" parent="1" vertex="1">
+          <mxGeometry x="274" y="935" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-stores-container" value="Core Data Stores" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=left;verticalAlign=top;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="540" y="140" width="545" height="1000" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-outputs-container" value="Outputs and Consumption" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=left;verticalAlign=top;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="1115" y="140" width="230" height="991" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-audit" value="Audit History and Versioning" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=passive;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="827" y="331" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-entities-class-library" value="&lt;div style=&quot;text-align: center;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Class Library Entities&lt;/span&gt;&lt;/div&gt;&lt;ul style=&quot;line-height: 110%;&quot;&gt;&lt;li style=&quot;&quot;&gt;Asset Classes (Functional/Physical&amp;nbsp;)&lt;/li&gt;&lt;li style=&quot;&quot;&gt;Attributes (info/measure) &amp;amp; Groups&lt;/li&gt;&lt;li style=&quot;&quot;&gt;Data types and lookup values&lt;/li&gt;&lt;li style=&quot;&quot;&gt;Document classes&lt;/li&gt;&lt;li style=&quot;&quot;&gt;ETL Sources and mappings&lt;/li&gt;&lt;li style=&quot;&quot;&gt;- Registers&lt;/li&gt;&lt;li style=&quot;&quot;&gt;- Tag number formats&lt;/li&gt;&lt;/ul&gt;" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=passive;archiType=square;verticalAlign=top;spacingTop=1;align=left;spacingLeft=-9;" parent="1" vertex="1">
+          <mxGeometry x="827" y="168" width="240" height="129" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-entities-eic" value="EIC Entities (Work in Progress)&lt;br&gt;&lt;ul&gt;&lt;li style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;EIC attributes (number/status)&lt;/span&gt;&lt;/li&gt;&lt;li style=&quot;text-align: left;&quot;&gt;Deliverables (document number)&lt;/li&gt;&lt;li style=&quot;text-align: left;&quot;&gt;Tagged items / objects&lt;/li&gt;&lt;li style=&quot;text-align: left;&quot;&gt;Facility&lt;/li&gt;&lt;li style=&quot;text-align: left;&quot;&gt;Associations (tag-doc, tag-tag)&lt;/li&gt;&lt;/ul&gt;" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=passive;archiType=square;verticalAlign=top;spacingTop=0;spacingLeft=-18;" parent="1" vertex="1">
+          <mxGeometry x="827" y="434" width="200" height="110" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-entities-live" value="Live Data Entities (Published)&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Published tags/objects&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Attribute values&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Register entries&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Published associations&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=passive;archiType=square;verticalAlign=top;spacingTop=6;align=left;" parent="1" vertex="1">
+          <mxGeometry x="824" y="689" width="220" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-registers" value="Registers and Reports" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=serv;archiType=rounded;" parent="1" vertex="1">
+          <mxGeometry x="1135" y="541" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-dashboards" value="Dashboards and Data Exports" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=serv;archiType=rounded;" parent="1" vertex="1">
+          <mxGeometry x="1135" y="631" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-flow-entities-class-library" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;rounded=0;dashed=1;dashPattern=6 4;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" source="dl-entities-class-library" target="dl-class-library" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="950" y="239.5" as="sourcePoint" />
+            <Array as="points">
+              <mxPoint x="795" y="233" />
+              <mxPoint x="795" y="229" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dl-flow-entities-eic" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;rounded=0;dashed=1;dashPattern=6 4;entryX=0.75;entryY=0;entryDx=0;entryDy=35;entryPerimeter=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;curved=1;" parent="1" source="dl-entities-eic" target="2Ycyu2xd70X4dkPvq2C0-3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-flow-entities-live" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;rounded=0;dashed=1;dashPattern=6 4;entryX=1;entryY=0.75;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" source="dl-entities-live" target="dl-live-data" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-flow-revit-mdx" value="" style="edgeStyle=elbowEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;entryX=0;entryY=0.25;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" source="dl-source-revit" target="dl-mdx" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="210" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dl-flow-plant-mdx" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" source="dl-source-plant" target="dl-mdx" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="330" />
+              <mxPoint x="220" y="244" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dl-flow-excel-ingest" value="Flow" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="dl-source-excel" target="dl-ingest" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-flow-mdx-ingest" value="Flow" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.5;exitY=1;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" source="dl-aps" target="dl-ingest" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-flow-ingest-validate" value="Flow" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;exitX=1;exitY=0.75;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.75;entryY=0;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="dl-ingest" target="dl-validate" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="500" y="461" />
+              <mxPoint x="500" y="663" />
+              <mxPoint x="424" y="663" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dl-flow-validate-approve" value="Flow" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" parent="1" source="dl-validate" target="dl-approve" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dl-flow-approve-stores" value="Flow" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;exitX=0.5;exitY=0;exitDx=0;exitDy=35;exitPerimeter=0;" parent="1" source="2Ycyu2xd70X4dkPvq2C0-3" target="dl-live-data" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="710" y="571" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dl-flow-approve-eic" value="Flow" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;dashed=1;dashPattern=6 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" source="dl-ingest" target="dl-eic" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="530" y="446" />
+              <mxPoint x="530" y="355" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dl-flow-live-registers" value="Flow" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="dl-live-data" target="dl-registers" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-flow-live-dashboards" value="Flow" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" source="dl-live-data" target="dl-dashboards" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-flow-doc-records" value="Flow" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;entryX=0.5;entryY=0;entryDx=0;entryDy=35;entryPerimeter=0;" parent="1" source="dl-doc-records" target="uq_pvbGoGK3dl5AU7AP--3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-flow-doc-records-acc" value="Flow" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;rounded=0;dashed=1;dashPattern=6 4;startArrow=open;startFill=0;exitX=0.5;exitY=0;exitDx=0;exitDy=35;exitPerimeter=0;" parent="1" source="uq_pvbGoGK3dl5AU7AP--5" target="dl-acc-models" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="820" y="704" as="sourcePoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dl-flow-audit" value="Flow" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;dashed=1;dashPattern=6 4;exitX=1;exitY=0.25;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="dl-live-data" target="dl-audit" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="795" y="607" />
+              <mxPoint x="795" y="391" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="IBi_Lk8HQvge5cuuHV6A-1" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;endFill=0;rounded=0;dashed=1;dashPattern=6 4;entryX=1;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="dl-class-library" target="dl-mdx" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="840" y="562" as="sourcePoint" />
+            <mxPoint x="575" y="677" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="dl-flow-civil-mdx" value="Flow" style="edgeStyle=elbowEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="dl-source-civil" target="dl-mdx" edge="1">
+          <mxGeometry x="-0.3939" y="-15" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="210" />
+            </Array>
+            <mxPoint x="-15" y="15" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="I1IacWDl7HgZGFkRXIbd-2" value="Flow" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;dashed=1;dashPattern=6 4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0;entryY=0.75;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="dl-eic" target="dl-audit" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="820" y="574" as="sourcePoint" />
+            <mxPoint x="880" y="434" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="795" y="355" />
+              <mxPoint x="795" y="391" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="I1IacWDl7HgZGFkRXIbd-3" value="Flow" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;exitX=0;exitY=0.25;exitDx=0;exitDy=0;exitPerimeter=0;entryX=0.244;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;" parent="1" source="dl-doc-records" target="2Ycyu2xd70X4dkPvq2C0-3" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="740" y="594" as="sourcePoint" />
+            <mxPoint x="740" y="554" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="550" y="770" />
+              <mxPoint x="550" y="434" />
+              <mxPoint x="616" y="434" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="FgKTeP7MZrkzx7bt94nO-1" value="Flow" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;dashed=1;dashPattern=6 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" source="dl-approve" target="dl-live-data" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="580" y="739" as="sourcePoint" />
+            <mxPoint x="709" y="640" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="530" y="965" />
+              <mxPoint x="530" y="622" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="uq_pvbGoGK3dl5AU7AP--1" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="567" y="199" width="200" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-class-library" value="Class Library (Reference Data)" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=passive;archiType=square;spacingBottom=0;spacingLeft=0;" parent="uq_pvbGoGK3dl5AU7AP--1" vertex="1">
+          <mxGeometry width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="2Ycyu2xd70X4dkPvq2C0-2" value="Owner: Classification Admin / Data Governance" style="shape=mxgraph.bpmn.task2;part=1;taskMarker=abstract;rectStyle=square;fillColor=#C0C0C0;whiteSpace=wrap;html=1;" parent="uq_pvbGoGK3dl5AU7AP--1" vertex="1">
+          <mxGeometry y="60" width="200" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="uq_pvbGoGK3dl5AU7AP--2" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="567" y="325" width="200" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-eic" value="Engineering Information Context (Work in Progress)" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=passive;archiType=square;spacingBottom=0;spacingRight=8;spacingLeft=0;" parent="uq_pvbGoGK3dl5AU7AP--2" vertex="1">
+          <mxGeometry width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="2Ycyu2xd70X4dkPvq2C0-3" value="Owner: Information Manager" style="shape=mxgraph.bpmn.task2;part=1;taskMarker=abstract;rectStyle=square;fillColor=#C0C0C0;whiteSpace=wrap;html=1;points=[[0.25,0,0,0,35],[0.5,0,0,0,35],[0.75,0,0,0,35]];" parent="uq_pvbGoGK3dl5AU7AP--2" vertex="1">
+          <mxGeometry y="60" width="200" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="uq_pvbGoGK3dl5AU7AP--4" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="567" y="592" width="200" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-live-data" value="Live Data (Published)" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=passive;archiType=square;" parent="uq_pvbGoGK3dl5AU7AP--4" vertex="1">
+          <mxGeometry width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="uq_pvbGoGK3dl5AU7AP--3" value="Owner: Information Manager" style="shape=mxgraph.bpmn.task2;part=1;taskMarker=abstract;rectStyle=square;fillColor=#C0C0C0;whiteSpace=wrap;html=1;points=[[0.25,0,0,0,35],[0.5,0,0,0,35],[0.75,0,0,0,35]];" parent="uq_pvbGoGK3dl5AU7AP--4" vertex="1">
+          <mxGeometry y="60" width="200" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="uq_pvbGoGK3dl5AU7AP--6" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="567" y="750" width="200" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-doc-records" value="Document Records" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=passive;archiType=square;" parent="uq_pvbGoGK3dl5AU7AP--6" vertex="1">
+          <mxGeometry width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="uq_pvbGoGK3dl5AU7AP--5" value="Owner: Document Control Lead" style="shape=mxgraph.bpmn.task2;part=1;taskMarker=abstract;rectStyle=square;fillColor=#C0C0C0;whiteSpace=wrap;html=1;points=[[0.25,0,0,0,35],[0.5,0,0,0,35],[0.75,0,0,0,35]];" parent="uq_pvbGoGK3dl5AU7AP--6" vertex="1">
+          <mxGeometry y="80" width="200" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="uq_pvbGoGK3dl5AU7AP--8" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="567" y="907" width="200" height="115" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-acc-models" value="Forma Document Management (Models)" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=passive;archiType=square;" parent="uq_pvbGoGK3dl5AU7AP--8" vertex="1">
+          <mxGeometry width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="uq_pvbGoGK3dl5AU7AP--7" value="Owner: BIM/VDC Lead" style="shape=mxgraph.bpmn.task2;part=1;taskMarker=abstract;rectStyle=square;fillColor=#C0C0C0;whiteSpace=wrap;html=1;points=[[0.25,0,0,0,35],[0.5,0,0,0,35],[0.75,0,0,0,35]];" parent="uq_pvbGoGK3dl5AU7AP--8" vertex="1">
+          <mxGeometry y="80" width="200" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="Nfurb8_p4TC_Ql3Xhr_L-1" value="Consumers&lt;br&gt;- Engineering teams&lt;br&gt;- Project controls&lt;br&gt;- Asset operations&lt;br&gt;- Document control&lt;br&gt;- BIM/VDC" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#ffff99;shape=mxgraph.archimate3.application;appType=role;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="1160" y="844" width="150" height="99" as="geometry" />
+        </mxCell>
+        <mxCell id="Nfurb8_p4TC_Ql3Xhr_L-2" value="Access Methods&lt;br&gt;- PIM360 UI (LiveView, Registers)&lt;br&gt;- Datum API&lt;br&gt;- Data exports (CSV/XLS)&lt;br&gt;- BI/Integration feeds" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=interface;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="1160" y="734" width="150" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="legend" value="Legend" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;verticalAlign=top;spacingBottom=5;" parent="1" vertex="1">
+          <mxGeometry x="1367" y="240" width="280" height="450" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-app-comp" value="Application Component" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=comp;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="1382" y="278" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-app-proc" value="Application Process" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=proc;archiType=rounded;" parent="1" vertex="1">
+          <mxGeometry x="1382" y="338" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-app-serv" value="Application Service" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=serv;archiType=rounded;" parent="1" vertex="1">
+          <mxGeometry x="1382" y="398" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-data-store" value="Data Store" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=passive;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="1382" y="458" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-app-interface" value="Application Interface" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=interface;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="1382" y="518" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-flow-primary" value="" style="edgeStyle=elbowEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;" parent="1" edge="1">
+          <mxGeometry width="120" relative="1" as="geometry">
+            <mxPoint x="1392" y="598" as="sourcePoint" />
+            <mxPoint x="1512" y="598" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-flow-primary-label" value="Primary data flow" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;shadow=0;" parent="1" vertex="1">
+          <mxGeometry x="1522" y="586" width="120" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-flow-secondary" value="" style="edgeStyle=elbowEdgeStyle;html=1;endArrow=open;endFill=0;rounded=0;dashed=1;dashPattern=6 4;" parent="1" edge="1">
+          <mxGeometry width="120" relative="1" as="geometry">
+            <mxPoint x="1392" y="623" as="sourcePoint" />
+            <mxPoint x="1512" y="623" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="legend-flow-secondary-label" value="Reference or optional flow" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;shadow=0;" parent="1" vertex="1">
+          <mxGeometry x="1522" y="611" width="120" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-boundary-box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;strokeColor=#cc0000;dashed=1;dashPattern=6 4;" parent="1" vertex="1">
+          <mxGeometry x="1392" y="645" width="120" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="legend-boundary-label" value="Security boundary / zone" style="text;html=1;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;shadow=0;" parent="1" vertex="1">
+          <mxGeometry x="1522" y="645" width="120" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="_9oB4PamtCQnUdECaj8E-1" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="264" y="289" width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-aps" value="Autodesk Platform Services" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=interface;archiType=square;verticalAlign=top;" parent="_9oB4PamtCQnUdECaj8E-1" vertex="1">
+          <mxGeometry width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-api" value="Datum Application Programming Interface" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=interface;archiType=square;" parent="_9oB4PamtCQnUdECaj8E-1" vertex="1">
+          <mxGeometry x="10" y="28" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="_9oB4PamtCQnUdECaj8E-2" value="" style="group" parent="1" vertex="1" connectable="0">
+          <mxGeometry x="270" y="535" width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="_9oB4PamtCQnUdECaj8E-3" value="Autodesk Platform Services" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=interface;archiType=square;verticalAlign=top;" parent="_9oB4PamtCQnUdECaj8E-2" vertex="1">
+          <mxGeometry width="220" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="_9oB4PamtCQnUdECaj8E-4" value="Datum Application Programming Interface" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=interface;archiType=square;" parent="_9oB4PamtCQnUdECaj8E-2" vertex="1">
+          <mxGeometry x="10" y="28" width="200" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="dl-flow-collector-api" value="Flow" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;dashed=1;dashPattern=6 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.75;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" source="dl-source-collector" target="_9oB4PamtCQnUdECaj8E-4" edge="1">
+          <mxGeometry x="-0.7906" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="220" y="512" />
+              <mxPoint x="220" y="593" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="_9oB4PamtCQnUdECaj8E-6" value="Flow" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;entryX=0.25;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;exitX=0.25;exitY=0;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" source="_9oB4PamtCQnUdECaj8E-3" target="dl-ingest" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="400" y="470" as="sourcePoint" />
+            <mxPoint x="400" y="505" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KdgJAXV0xJvVMfp-n-Fa-1" value="Source Data" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;align=left;verticalAlign=top;spacing=6;" parent="1" vertex="1">
+          <mxGeometry x="30" y="680" width="180" height="460" as="geometry" />
+        </mxCell>
+        <mxCell id="KdgJAXV0xJvVMfp-n-Fa-2" value="External Systems" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=comp;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="50" y="721" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="KdgJAXV0xJvVMfp-n-Fa-3" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;elbow=vertical;endFill=1;dashPattern=6 4;rounded=0;startArrow=block;startFill=1;entryX=0.25;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" source="KdgJAXV0xJvVMfp-n-Fa-2" target="_9oB4PamtCQnUdECaj8E-3" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="40" y="807" as="sourcePoint" />
+            <mxPoint x="200" y="807" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KdgJAXV0xJvVMfp-n-Fa-4" value="Flow" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="KdgJAXV0xJvVMfp-n-Fa-3" vertex="1" connectable="0">
+          <mxGeometry x="0.2054" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KdgJAXV0xJvVMfp-n-Fa-5" value="Flow" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;exitX=0.476;exitY=1.017;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" source="dl-mdx" target="dl-aps" edge="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="440" y="380" as="sourcePoint" />
+            <mxPoint x="440" y="418" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KdgJAXV0xJvVMfp-n-Fa-6" value="Other Design Software" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=comp;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="50" y="600" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="KdgJAXV0xJvVMfp-n-Fa-7" value="Flow" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;endFill=1;rounded=0;dashed=1;dashPattern=6 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" source="KdgJAXV0xJvVMfp-n-Fa-6" target="_9oB4PamtCQnUdECaj8E-4" edge="1">
+          <mxGeometry x="-0.7279" relative="1" as="geometry">
+            <mxPoint as="offset" />
+            <mxPoint x="260" y="580" as="sourcePoint" />
+            <mxPoint x="370" y="661" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KdgJAXV0xJvVMfp-n-Fa-9" value="Client Requirements Systems" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=comp;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="50" y="805" width="120" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="KdgJAXV0xJvVMfp-n-Fa-10" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=block;dashed=1;elbow=vertical;endFill=1;dashPattern=6 4;rounded=0;startArrow=block;startFill=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;entryPerimeter=0;exitX=1;exitY=0.25;exitDx=0;exitDy=0;exitPerimeter=0;" parent="1" source="KdgJAXV0xJvVMfp-n-Fa-9" target="_9oB4PamtCQnUdECaj8E-3" edge="1">
+          <mxGeometry width="160" relative="1" as="geometry">
+            <mxPoint x="400" y="936" as="sourcePoint" />
+            <mxPoint x="555" y="820" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KdgJAXV0xJvVMfp-n-Fa-11" value="Flow" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];" parent="KdgJAXV0xJvVMfp-n-Fa-10" vertex="1" connectable="0">
+          <mxGeometry x="0.2054" y="1" relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="KdgJAXV0xJvVMfp-n-Fa-12" value="Document Records&lt;div&gt;&lt;ul&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Document Associations&lt;/span&gt;&lt;/li&gt;&lt;li&gt;&lt;span style=&quot;background-color: transparent; color: light-dark(rgb(0, 0, 0), rgb(255, 255, 255));&quot;&gt;Document Metadata&lt;/span&gt;&lt;/li&gt;&lt;/ul&gt;&lt;/div&gt;" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=passive;archiType=square;verticalAlign=top;spacingTop=6;align=left;" parent="1" vertex="1">
+          <mxGeometry x="824" y="830" width="220" height="105" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

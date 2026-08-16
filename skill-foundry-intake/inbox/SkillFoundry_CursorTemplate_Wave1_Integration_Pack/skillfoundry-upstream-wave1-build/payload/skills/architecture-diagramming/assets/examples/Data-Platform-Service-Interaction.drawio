@@ -1,0 +1,67 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.1.2 Chrome/138.0.7204.243 Electron/37.4.0 Safari/537.36" version="28.1.2">
+  <diagram name="Data Platform - Business Service / Interaction" id="data-platform-service">
+    <mxGraphModel dx="974" dy="570" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="480" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Data Platform Implementation — Business Service / Interaction (Example)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="20" y="10" width="520" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="meta" value="Version: 1.0 | Date: 2025-02 | Owner: Solution / Architecture | Serving = provides/consumes" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=9;fontColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="20" y="34" width="420" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="prov" value="Data Platform&#xa;(provider)" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#ffff99;shape=mxgraph.archimate3.application;appType=actor;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="80" y="140" width="130" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="if1" value="Data Catalog&#xa;API / Portal" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#ffff99;shape=mxgraph.archimate3.application;appType=interface;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="280" y="80" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="if2" value="Ingestion&#xa;Interface" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#ffff99;shape=mxgraph.archimate3.application;appType=interface;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="280" y="200" width="120" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="sv1" value="Provide&#xa;datasets" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#ffff99;shape=mxgraph.archimate3.application;appType=serv;archiType=rounded;" parent="1" vertex="1">
+          <mxGeometry x="480" y="60" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="sv2" value="Provide&#xa;catalog / search" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#ffff99;shape=mxgraph.archimate3.application;appType=serv;archiType=rounded;" parent="1" vertex="1">
+          <mxGeometry x="480" y="132.5" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="sv3" value="Govern&#xa;data" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#ffff99;shape=mxgraph.archimate3.application;appType=serv;archiType=rounded;" parent="1" vertex="1">
+          <mxGeometry x="480" y="200" width="110" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cons" value="Data&#xa;Consumers" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#ffff99;shape=mxgraph.archimate3.application;appType=role;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="700" y="130" width="110" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ax1" value="" style="endArrow=block;html=1;endFill=1;startArrow=oval;startFill=1;edgeStyle=orthogonalEdgeStyle;elbow=vertical;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="prov" target="if1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ax2" value="" style="endArrow=block;html=1;endFill=1;startArrow=oval;startFill=1;edgeStyle=orthogonalEdgeStyle;elbow=vertical;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="prov" target="if2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="srv1" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;elbow=vertical;endFill=0;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="if1" target="sv2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="srv2" value="" style="edgeStyle=elbowEdgeStyle;html=1;endArrow=open;elbow=vertical;endFill=0;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="if2" target="sv3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="srv3" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;elbow=vertical;endFill=0;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="sv1" target="cons" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="srv4" value="" style="edgeStyle=orthogonalEdgeStyle;html=1;endArrow=open;elbow=vertical;endFill=0;rounded=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" parent="1" source="sv2" target="cons" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="20" y="348" width="480" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-title" value="Legend" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="30" y="356" width="460" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-elem" value="Elements (ArchiMate Business layer):&#xa;• Square (yellow) = Business Actor, Business Role = provider or consumer&#xa;• Square (yellow) = Business Interface = point of access&#xa;• Rounded (yellow) = Business Service = behaviour exposed to environment" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=9;spacingTop=2;" parent="1" vertex="1">
+          <mxGeometry x="30" y="378" width="460" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-rel" value="Relationships:&#xa;• Oval to block = assignment (interface assigned to provider)  • Open arrow = serving (service serves consumer)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=9;spacingTop=2;" parent="1" vertex="1">
+          <mxGeometry x="30" y="426" width="460" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,12 @@
+interface:
+  display_name: Process Mapping
+  short_description: Creates governed editable BPMN 2.0 Draw.io process maps from project evidence.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

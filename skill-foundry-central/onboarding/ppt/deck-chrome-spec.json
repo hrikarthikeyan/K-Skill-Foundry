@@ -35,15 +35,21 @@
     "background": {
       "type": "title_slide",
       "ground": "dark",
-      "image": "assets/images/brand-image-prototype-1-dark.jpg",
+      "image": "assets/images/brand-image-bloom-1-dark.jpg",
       "image_placement": "bottom",
       "title": [],
       "date": "9 August 2026",
-      "copyright_year": 2026
+      "copyright_year": null
+    },
+    "internal_only_assets": {
+      "usage": "Autodesk-internal onboarding deck only — never use in customer-facing deliverables.",
+      "logo": "assets/images/internal-only/ai-skill-foundry-logo.png",
+      "hero": "assets/images/internal-only/ai-skill-foundry-hero.png",
+      "applied_by": "Locked on slide 1 from SkillFoundry-Onboarding-v1.21.pptx — do not re-apply via enhance script."
     },
     "main_title": {
       "x": 0.6,
-      "y": 2.35,
+      "y": 1.782,
       "w": 12.133,
       "h": 0.547,
       "style": "title",
@@ -54,7 +60,7 @@
     },
     "subtitle": {
       "x": 0.6,
-      "y": 3.075,
+      "y": 2.507,
       "w": 12.13,
       "h": 0.278,
       "text": "One holistic AI-native consulting workspace",
@@ -63,7 +69,7 @@
     },
     "author_line": {
       "x": 0.6,
-      "y": 4.953,
+      "y": 3.522,
       "w": 12.13,
       "h": 0.35,
       "text": "Karthikeyan Thirumaran",
@@ -71,6 +77,41 @@
       "color": "$white",
       "size_pt": 20
     }
+  },
+  "title_slide_lock": {
+    "approved_from": "SkillFoundry-Onboarding-v1.21.pptx",
+    "approved_date": "2026-08-10",
+    "slide_no": 1,
+    "tolerance_in": 0.02,
+    "regenerate_policy": "preserve_slide_from_reference on slide 1 only — never call apply_title_slide_internal_branding after lock",
+    "removed_elements": [
+      "copyright_line: © 2026 Autodesk. All rights reserved."
+    ],
+    "pictures": [
+      {
+        "role": "co_brand_logo",
+        "x": 0.6,
+        "y": 0.5,
+        "w": 3.6,
+        "h": 0.5,
+        "asset": "assets/images/internal-only/ai-skill-foundry-logo.png"
+      },
+      {
+        "role": "hero_art",
+        "x": 0.0,
+        "y": 3.353,
+        "w": 13.333,
+        "h": 4.147,
+        "asset": "assets/images/internal-only/ai-skill-foundry-hero.png",
+        "note": "Large lower hero panel (was bottom strip y=5.95 h=1.55 in v1.20)."
+      }
+    ],
+    "text_boxes": [
+      {"role": "date", "x": 10.733, "y": 0.52, "w": 2.0, "h": 0.35},
+      {"role": "main_title", "x": 0.6, "y": 1.782, "w": 12.133, "h": 0.547, "text": "Skill Foundry - Start Here"},
+      {"role": "subtitle", "x": 0.6, "y": 2.507, "w": 12.13, "h": 0.278, "text": "One holistic AI-native consulting workspace"},
+      {"role": "author", "x": 0.6, "y": 3.522, "w": 12.13, "h": 0.35, "text": "Karthikeyan Thirumaran"}
+    ]
   },
   "contrast": {
     "rule": "Never use light colors on light backgrounds or dark colors on dark backgrounds.",
@@ -107,8 +148,27 @@
     "content_bottom_max_in": 6.98,
     "min_text_separation_in": 0.02
   },
+  "backup_capability_table": {
+    "max_rows_per_slide": 3,
+    "description_max_chars": 125,
+    "usage": "Appendix slides after the backup section divider — full catalogue reference for internal onboarding only."
+  },
+  "backup_section": {
+    "divider_slide_no": 20,
+    "divider_title": "Backup",
+    "section_name": "Backup",
+    "hide_appendix_in_slideshow": true,
+    "starts_after_slide_id": "s07 close",
+    "divider_slide_id": "s99 backup section divider",
+    "owner_note": "Owner added slide 20 (Backup divider), a PowerPoint section for the appendix, and hid slides 20–end from slideshow (2026-08-10). Locked from SkillFoundry-Onboarding-v1.21.pptx on regenerate via scripts/enhance_onboarding_pptx.py."
+  },
   "table_layout": {
     "rule": "Tabular cell text must be vertically centered within each cell height.",
     "cell_text_anchor": "middle"
+  },
+  "author_approved_slides": {
+    "1": "Owner-approved title layout (2026-08-10) — locked from SkillFoundry-Onboarding-v1.21.pptx. Large hero panel (y=3.353, h=4.147), text raised, copyright line removed. See title_slide_lock in this spec.",
+    "2": "Owner-approved full-bleed Autodesk AI Skill Foundry portal screenshot with WIP overlay (*WIP / *Yet to be published). Asset: assets/images/onboarding-slide2-wip.png. Locked from SkillFoundry-Onboarding-v1.21.pptx on regenerate.",
+    "20": "Owner-approved Backup section divider (centred title: Backup). Locked from SkillFoundry-Onboarding-v1.21.pptx on regenerate. Slides 20–end are in the Backup PowerPoint section and hidden from slideshow."
   }
 }

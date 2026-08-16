@@ -115,6 +115,42 @@ Update `docs/CAPABILITIES.md`, `ONBOARDING_PPT.md`, and regenerate
 `SkillFoundry-Onboarding-v<version>.pptx` **only when** the user-facing
 capability set materially changes — not for internal implementation-only edits.
 
+## Backup appendix (PowerPoint section)
+
+The onboarding deck includes a **Backup** appendix after the close slide:
+
+| Item | Detail |
+|------|--------|
+| Slide 20 | Owner divider — centred title **Backup** (locked from approved PPTX) |
+| Slides 21+ | Full capability catalogue (auto-generated from `capabilities.yaml`) |
+| PowerPoint section | **Backup** — slides 20 through end |
+| Slideshow | Appendix slides are **hidden** (`show="0"`) — reference only |
+
+Governance: `skill-foundry-central/onboarding/ppt/deck-chrome-spec.json` →
+`backup_section` and `author_approved_slides["20"]`.
+
+On regenerate, `scripts/enhance_onboarding_pptx.py` must:
+
+1. Lock slide 20 from `SkillFoundry-Onboarding-v1.21.pptx` (or newer approved file)
+2. Re-apply the Backup section grouping and hide appendix slides from slideshow
+3. Keep the close-slide email on slide 19 (not the last slide)
+
+Do **not** remove the owner's divider or section when syncing catalogue backup slides.
+
+## Title slide lock (slide 1)
+
+Owner layout is recorded in `deck-chrome-spec.json` → `title_slide_lock` and locked from
+`SkillFoundry-Onboarding-v1.21.pptx` on every regenerate.
+
+On regenerate, `scripts/enhance_onboarding_pptx.py` must:
+
+1. `preserve_slide_from_reference` for slide 1 (footer/page patched only)
+2. **Not** call `apply_title_slide_internal_branding` (images are already on the locked slide)
+3. Run `validate_title_slide_lock` after enhance — fail if geometry drifts
+
+Owner changes (2026-08-10): large hero panel, text raised, copyright line removed.
+See `title_slide_lock` for exact positions.
+
 ## Step 5 — Report
 
 Always state in your summary:

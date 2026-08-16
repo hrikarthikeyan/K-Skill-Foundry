@@ -1,0 +1,234 @@
+<mxfile host="Electron" version="28.1.2">
+  <diagram id="c3d-drawing-production-bpmn" name="Civil 3D Drawing Production">
+    <mxGraphModel dx="1750" dy="1034" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- Title and legend -->
+        <mxCell id="title" parent="1" style="text;html=1;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontSize=20;fontStyle=1;" value="Civil 3D Drawing Production — BPMN (Level 1)&lt;div&gt;&lt;span style=&quot;color: rgb(102, 102, 102); font-size: 10px; font-weight: 400;&quot;&gt;Version: 1.0 | Date: 2026-06-25 | Owner: Architecture Patterns&lt;/span&gt;&lt;/div&gt;&lt;div&gt;&lt;span style=&quot;color: rgb(102, 102, 102); font-size: 10px; font-weight: 400;&quot;&gt;Context: Plan-phase BIM authoring in Civil 3D through drawing set issue. Aligned with Author Design, Review Design Model(s), and Coordinate Design Models (BIM USES.MD).&lt;/span&gt;&lt;/div&gt;" vertex="1">
+          <mxGeometry height="70" width="1200" x="40" y="10" as="geometry" />
+        </mxCell>
+
+        <!-- Main pool -->
+        <mxCell id="pool-org" parent="1" style="swimlane;html=1;childLayout=stackLayout;resizeParent=resizeMax;resizeParentMax=resizeChildren;startSize=30;horizontal=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;fontStyle=1;" value="Design Organisation — Civil Infrastructure" vertex="1">
+          <mxGeometry height="620" width="1540" x="40" y="100" as="geometry" />
+        </mxCell>
+
+        <!-- Lane: Civil Designer -->
+        <mxCell id="lane-designer" parent="pool-org" style="swimlane;html=1;startSize=30;horizontal=0;whiteSpace=wrap;fillColor=#dae8fc;strokeColor=#6c8ebf;fontStyle=1;" value="Civil Designer" vertex="1">
+          <mxGeometry height="200" width="1540" y="30" as="geometry" />
+        </mxCell>
+
+        <!-- Lane: Drawing Production -->
+        <mxCell id="lane-production" parent="pool-org" style="swimlane;html=1;startSize=30;horizontal=0;whiteSpace=wrap;fillColor=#d5e8d4;strokeColor=#82b366;fontStyle=1;" value="Drawing Production Technician" vertex="1">
+          <mxGeometry height="200" width="1540" y="230" as="geometry" />
+        </mxCell>
+
+        <!-- Lane: Design Coordinator -->
+        <mxCell id="lane-coordinator" parent="pool-org" style="swimlane;html=1;startSize=30;horizontal=0;whiteSpace=wrap;fillColor=#fff2cc;strokeColor=#d6b656;fontStyle=1;" value="Design Coordinator" vertex="1">
+          <mxGeometry height="190" width="1540" y="430" as="geometry" />
+        </mxCell>
+
+        <!-- External pool: Asset Owner (black box) -->
+        <mxCell id="pool-owner" parent="1" style="swimlane;html=1;startSize=30;horizontal=1;whiteSpace=wrap;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" value="Asset Owner / Client" vertex="1">
+          <mxGeometry height="120" width="280" x="1300" y="760" as="geometry" />
+        </mxCell>
+
+        <!-- Events and activities: Civil Designer lane -->
+        <mxCell id="evt-start" parent="lane-designer" style="points=[[0.145,0.145,0],[0.5,0,0],[0.855,0.145,0],[1,0.5,0],[0.855,0.855,0],[0.5,1,0],[0.145,0.855,0],[0,0.5,0]];shape=mxgraph.bpmn.event;html=1;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;verticalAlign=top;align=center;perimeter=ellipsePerimeter;outlineConnect=0;aspect=fixed;outline=standard;symbol=general;whiteSpace=wrap;" value="Drawing package&#xa;requested" vertex="1">
+          <mxGeometry height="50" width="50" x="40" y="75" as="geometry" />
+        </mxCell>
+
+        <mxCell id="task-requirements" parent="lane-designer" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;taskMarker=user;" value="Define drawing production&#xa;requirements &amp; standards" vertex="1">
+          <mxGeometry height="70" width="150" x="140" y="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="task-author-design" parent="lane-designer" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;taskMarker=user;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Author design model&#xa;in Civil 3D" vertex="1">
+          <mxGeometry height="70" width="150" x="500" y="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="data-design-model" parent="lane-designer" style="shape=mxgraph.bpmn.data2;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;size=15;html=1;bpmnTransferType=output;" value="Civil 3D&#xa;design model" vertex="1">
+          <mxGeometry height="60" width="40" x="560" y="145" as="geometry" />
+        </mxCell>
+
+        <!-- Drawing Production lane activities -->
+        <mxCell id="task-configure" parent="lane-production" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;taskMarker=service;" value="Configure Civil 3D&#xa;templates, styles &amp;&#xa;data shortcuts" vertex="1">
+          <mxGeometry height="80" width="150" x="320" y="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="task-viewframes" parent="lane-production" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;taskMarker=user;" value="Create view frames&#xa;&amp; sheet layouts" vertex="1">
+          <mxGeometry height="70" width="150" x="680" y="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="task-generate-views" parent="lane-production" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;taskMarker=service;" value="Generate plan, profile&#xa;&amp; section views" vertex="1">
+          <mxGeometry height="70" width="150" x="780" y="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="task-annotate" parent="lane-production" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;taskMarker=user;" value="Annotate &amp; label&#xa;drawings" vertex="1">
+          <mxGeometry height="70" width="150" x="900" y="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="task-publish" parent="lane-production" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;taskMarker=send;" value="Publish drawing set&#xa;to CDE" vertex="1">
+          <mxGeometry height="70" width="150" x="1360" y="65" as="geometry" />
+        </mxCell>
+
+        <mxCell id="data-drawing-set" parent="lane-production" style="shape=mxgraph.bpmn.data2;labelPosition=center;verticalLabelPosition=bottom;align=center;verticalAlign=top;size=15;html=1;bpmnTransferType=output;" value="Issued&#xa;drawing set" vertex="1">
+          <mxGeometry height="60" width="40" x="1415" y="145" as="geometry" />
+        </mxCell>
+
+        <!-- Design Coordinator lane -->
+        <mxCell id="task-review" parent="lane-coordinator" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;taskMarker=user;fillColor=#fff2cc;strokeColor=#d6b656;" value="Review design&#xa;model(s)" vertex="1">
+          <mxGeometry height="70" width="150" x="900" y="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gw-approved" parent="lane-coordinator" style="points=[[0.25,0.25,0],[0.5,0,0],[0.75,0.25,0],[1,0.5,0],[0.75,0.75,0],[0.5,1,0],[0.25,0.75,0],[0,0.5,0]];shape=mxgraph.bpmn.gateway2;html=1;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;verticalAlign=top;align=center;perimeter=rhombusPerimeter;outlineConnect=0;outline=none;symbol=none;gwType=exclusive;whiteSpace=wrap;" value="Approved?" vertex="1">
+          <mxGeometry height="50" width="50" x="1060" y="70" as="geometry" />
+        </mxCell>
+
+        <mxCell id="task-coordinate" parent="lane-coordinator" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;taskMarker=user;fillColor=#fff2cc;strokeColor=#d6b656;" value="Coordinate design&#xa;models" vertex="1">
+          <mxGeometry height="70" width="150" x="1160" y="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="gw-conflicts" parent="lane-coordinator" style="points=[[0.25,0.25,0],[0.5,0,0],[0.75,0.25,0],[1,0.5,0],[0.75,0.75,0],[0.5,1,0],[0.25,0.75,0],[0,0.5,0]];shape=mxgraph.bpmn.gateway2;html=1;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;verticalAlign=top;align=center;perimeter=rhombusPerimeter;outlineConnect=0;outline=none;symbol=none;gwType=exclusive;whiteSpace=wrap;" value="Conflicts&#xa;resolved?" vertex="1">
+          <mxGeometry height="50" width="50" x="1300" y="70" as="geometry" />
+        </mxCell>
+
+        <!-- Revise task (coordinator triggers revision loop) -->
+        <mxCell id="task-revise" parent="lane-coordinator" style="points=[[0.25,0,0],[0.5,0,0],[0.75,0,0],[1,0.25,0],[1,0.5,0],[1,0.75,0],[0.75,1,0],[0.5,1,0],[0.25,1,0],[0,0.75,0],[0,0.5,0],[0,0.25,0]];shape=mxgraph.bpmn.task2;whiteSpace=wrap;rectStyle=rounded;size=10;html=1;container=1;expand=0;collapsible=0;taskMarker=user;" value="Revise model&#xa;&amp; drawings" vertex="1">
+          <mxGeometry height="70" width="140" x="700" y="60" as="geometry" />
+        </mxCell>
+
+        <mxCell id="evt-end" parent="lane-production" style="points=[[0.145,0.145,0],[0.5,0,0],[0.855,0.145,0],[1,0.5,0],[0.855,0.855,0],[0.5,1,0],[0.145,0.855,0],[0,0.5,0]];shape=mxgraph.bpmn.event;html=1;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;verticalAlign=top;align=center;perimeter=ellipsePerimeter;outlineConnect=0;aspect=fixed;outline=end;symbol=terminate2;whiteSpace=wrap;" value="Drawing set&#xa;issued" vertex="1">
+          <mxGeometry height="50" width="50" x="1520" y="75" as="geometry" />
+        </mxCell>
+
+        <!-- External: receive drawings -->
+        <mxCell id="evt-owner-receive" parent="pool-owner" style="points=[[0.145,0.145,0],[0.5,0,0],[0.855,0.145,0],[1,0.5,0],[0.855,0.855,0],[0.5,1,0],[0.145,0.855,0],[0,0.5,0]];shape=mxgraph.bpmn.event;html=1;verticalLabelPosition=bottom;labelBackgroundColor=#ffffff;verticalAlign=top;align=center;perimeter=ellipsePerimeter;outlineConnect=0;aspect=fixed;outline=catching;symbol=message;whiteSpace=wrap;" value="Drawing set&#xa;received" vertex="1">
+          <mxGeometry height="50" width="50" x="115" y="45" as="geometry" />
+        </mxCell>
+
+        <!-- Annotations -->
+        <mxCell id="ann-bim-uses" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#fff2cc;strokeColor=#d6b656;size=14;align=left;spacingLeft=8;fontSize=10;" value="&lt;b&gt;BIM Uses (Plan / Design)&lt;/b&gt;&lt;br&gt;• Author Design — author design model in Civil 3D&lt;br&gt;• Review Design Model(s) — stakeholder validation&lt;br&gt;• Coordinate Design Models — federated clash / spatial review&lt;br&gt;&lt;br&gt;&lt;b&gt;Civil 3D objects&lt;/b&gt;: alignments, profiles, corridors, surfaces, pipe networks, parcels, sample lines, sections." vertex="1">
+          <mxGeometry height="120" width="300" x="40" y="740" as="geometry" />
+        </mxCell>
+
+        <mxCell id="ann-legend" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;fillColor=#f5f5f5;strokeColor=#666666;size=14;align=left;spacingLeft=8;fontSize=10;" value="&lt;b&gt;Version history&lt;/b&gt;&lt;br&gt;1.0 (2026-06-25) — Initial Level 1 process map.&lt;br&gt;&lt;br&gt;&lt;b&gt;Notation&lt;/b&gt;&lt;br&gt;User task = manual Civil 3D work&lt;br&gt;Service task = automated view generation / template application&lt;br&gt;Send task = publish to CDE&lt;br&gt;Dashed arrows = message flow between pools" vertex="1">
+          <mxGeometry height="120" width="280" x="360" y="740" as="geometry" />
+        </mxCell>
+
+        <!-- Sequence flows -->
+        <mxCell id="sf1" edge="1" parent="1" source="evt-start" target="task-requirements" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sf2" edge="1" parent="1" source="task-requirements" target="task-configure" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sf3" edge="1" parent="1" source="task-configure" target="task-author-design" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sf4" edge="1" parent="1" source="task-author-design" target="task-viewframes" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sf5" edge="1" parent="1" source="task-viewframes" target="task-generate-views" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sf6" edge="1" parent="1" source="task-generate-views" target="task-annotate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sf7" edge="1" parent="1" source="task-annotate" target="task-review" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sf8" edge="1" parent="1" source="task-review" target="gw-approved" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sf9" edge="1" parent="1" source="gw-approved" target="task-coordinate" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sf9-lbl" connectable="0" parent="sf9" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;" value="Yes" vertex="1">
+          <mxGeometry relative="1" x="0.2" y="-1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sf10" edge="1" parent="1" source="gw-approved" target="task-revise" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1065" y="700" />
+              <mxPoint x="770" y="700" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sf10-lbl" connectable="0" parent="sf10" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;" value="No — revisions required" vertex="1">
+          <mxGeometry relative="1" x="-0.1" y="1" as="geometry">
+            <mxPoint x="10" y="10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sf11" edge="1" parent="1" source="task-revise" target="task-author-design" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="750" y="625" />
+              <mxPoint x="615" y="625" />
+              <mxPoint x="615" y="235" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sf12" edge="1" parent="1" source="task-coordinate" target="gw-conflicts" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="sf13" edge="1" parent="1" source="gw-conflicts" target="task-publish" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1345" y="395" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sf13-lbl" connectable="0" parent="sf13" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;" value="Yes" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="20" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sf14" edge="1" parent="1" source="gw-conflicts" target="task-revise" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1345" y="720" />
+              <mxPoint x="770" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sf14-lbl" connectable="0" parent="sf14" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;" value="No — coordination issues" vertex="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint y="10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="sf15" edge="1" parent="1" source="task-publish" target="evt-end" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=blockThin;endFill=1;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <!-- Message flow to Asset Owner -->
+        <mxCell id="mf1" edge="1" parent="1" source="task-publish" target="evt-owner-receive" style="dashed=1;dashPattern=8 4;html=1;endArrow=blockThin;endFill=0;startArrow=oval;startFill=0;endSize=6;startSize=4;rounded=0;edgeStyle=orthogonalEdgeStyle;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1475" y="395" />
+              <mxPoint x="1475" y="850" />
+              <mxPoint x="1455" y="850" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="mf1-lbl" connectable="0" parent="mf1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=10;" value="Issued drawing set" vertex="1">
+          <mxGeometry relative="1" x="0.3" as="geometry">
+            <mxPoint x="15" y="-10" as="offset" />
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Data associations (dotted) -->
+        <mxCell id="da1" edge="1" parent="1" source="task-author-design" target="data-design-model" style="dashed=1;endArrow=open;endFill=0;html=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="da2" edge="1" parent="1" source="task-publish" target="data-drawing-set" style="dashed=1;endArrow=open;endFill=0;html=1;rounded=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

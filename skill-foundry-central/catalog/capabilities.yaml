@@ -1410,32 +1410,44 @@ capabilities:
     display_name: Architecture diagram creation
     category: Deliverable Creation
     description: >
-      Create architecture or process diagrams as part of consulting outputs.
-      Today supported as descriptive text or diagram markup in documents; formal
-      diagram tooling is not yet connected.
+      Create governed editable Draw.io architecture diagrams from project evidence
+      and consulting context, including business architecture, data architecture,
+      ArchiMate, UML, and approved reference-pattern views.
     example_requests:
-      - "Describe a conceptual architecture diagram for the target integration landscape."
-      - "Draft a Mermaid diagram for the future-state workflow."
-    availability: limited
-    default_implementation: alc-core-agent-diagram-draft
+      - "Create a stakeholder map from these discovery findings."
+      - "Create a data flow diagram for the target integration landscape."
+      - "Create a UML sequence diagram for this interaction."
+      - "What diagram best explains these architecture relationships?"
+    availability: available
+    default_implementation: architecture-diagramming-skill
     project_context: recommended
     input_types:
       - architecture notes
-      - workflow descriptions
+      - customer evidence
+      - current-state findings
       - conceptual architecture
+      - existing Draw.io diagram
     output_types:
-      - diagram description
-      - mermaid or text diagram in markdown
+      - governed Draw.io architecture diagram
+      - optional handover note
     implementations:
+      - id: architecture-diagramming-skill
+        type: skill
+        name: Architecture Diagramming
+        source: .cursor/skills/architecture-diagramming/
+        owner: AI_Native_LC
+        governance_status: approved
+        recommended: true
+        default: true
       - id: alc-core-agent-diagram-draft
         type: core-agent
         name: Agent-authored diagram drafts
         source: .cursor/skills/ai-native-lead-consultant/SKILL.md
         owner: AI_Native_LC
         governance_status: operational
-        recommended: true
-        default: true
-        notes: Produces diagram descriptions or markdown/Mermaid only; no governed diagram connector yet.
+        recommended: false
+        default: false
+        notes: Text/Mermaid fallback when a governed Draw.io artifact is not required.
       - id: miro-connector-planned
         type: connector
         name: Miro diagram connector
@@ -1445,6 +1457,38 @@ capabilities:
         recommended: false
         default: false
         notes: Not implemented in the current environment.
+
+  - id: process-map-creation
+    display_name: BPMN process map creation
+    category: Deliverable Creation
+    description: >
+      Create or update governed editable BPMN 2.0 Draw.io process maps from
+      workshop notes, transcripts, current-state evidence, or defined target workflows.
+    example_requests:
+      - "Create a Level 1 BPMN process map from these workshop notes."
+      - "Map the handoffs and decisions in this current-state workflow."
+      - "Update this BPMN to include the approval step."
+    availability: available
+    default_implementation: process-mapping-skill
+    project_context: recommended
+    input_types:
+      - process descriptions
+      - workshop notes
+      - transcript findings
+      - roles and systems
+      - existing Draw.io process map
+    output_types:
+      - governed BPMN Draw.io process map
+      - process summary
+    implementations:
+      - id: process-mapping-skill
+        type: skill
+        name: Process Mapping
+        source: .cursor/skills/process-mapping/
+        owner: AI_Native_LC
+        governance_status: approved
+        recommended: true
+        default: true
 
   - id: spreadsheet-model-creation
     display_name: Spreadsheet and model creation

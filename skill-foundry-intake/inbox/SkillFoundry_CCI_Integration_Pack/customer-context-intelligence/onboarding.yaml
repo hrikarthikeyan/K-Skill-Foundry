@@ -1,0 +1,18 @@
+schema_version: 1
+visibility: user-facing
+friendly_name: Customer context and evidence-led opportunity work
+outcome: >
+  Build a reliable view of what a customer actually needs by combining project
+  evidence, research, discovery, current-state analysis, and explicit scope
+  correction before committing to a solution or engagement.
+example_requests:
+  - Help me understand what this customer really needs before we scope the work.
+  - Review these files and separate facts, customer claims, assumptions, unknowns, and contradictions.
+  - Prepare discovery that tests our current opportunity hypothesis.
+  - Research leading practices relevant to this customer's value stream.
+  - Reframe this opportunity based on the new evidence.
+  - Create an evidence-backed current-state assessment and recommend the next step.
+include_in_onboarding: true
+include_in_capability_discovery: true
+catalogue_implementation_ids:
+  - cci-skill

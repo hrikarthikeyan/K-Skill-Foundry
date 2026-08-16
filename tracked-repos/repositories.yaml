@@ -37,17 +37,17 @@ repositories:
     name: CursorTemplateDevelopment
     owner: isaace
     url: https://git.autodesk.com/isaace/CursorTemplateDevelopment
-    purpose: "Primary candidate source for the Brand Presentation Agent and the preferred PowerPoint creation capability, including presentation planning, branding, rendering, assets, and quality checks."
+    purpose: "Upstream candidate source for presentation, architecture diagramming, BPMN process mapping, review patterns, role/skills references, and other reusable capabilities."
     default_branch: main
-    observed_commit: 809884efc310f74614b352da3201fe2ff8276945
-    observed_at: "2026-08-04T15:56:00+02:00"
+    observed_commit: 281cc2b4870ea9d326c7efacccb2aec7219234df
+    observed_at: "2026-08-11T11:14:02+02:00"
     access_status: reachable-authenticated
     tracking_status: registered
     requested_monitoring: chatgpt
     monitoring_status: not-active-connector-unavailable
     intake_required: true
     automatic_promotion: false
-    notes: "Preferred candidate source for native PowerPoint creation. Not yet approved or promoted. No content has been imported. Static intake found it does NOT contain the authoritative Brand Presentation Agent -- see brand-presentation-agent below."
+    notes: "Wave 1 intake on 2026-08-11 adapted selected architecture diagramming, BPMN process mapping, and Lead Consultant role/method reference content into SkillFoundry. Upstream remains read-only and intake-required; no wholesale repository import. BrandPresentationAgent_01 remains the authoritative presentation-generation source."
 
   - id: brand-presentation-agent
     name: BrandPresentationAgent_01

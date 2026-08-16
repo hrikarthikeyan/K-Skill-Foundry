@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "session_id": "20260809-194137-cursor",
+  "active": false,
+  "tool": "cursor",
+  "objective": "Publish Customer Context Intelligence to SkillFoundry baseline (commit 0a478ac)",
+  "started_at": "2026-08-09T19:41:37+02:00",
+  "ended_at": "2026-08-09T19:41:37+02:00",
+  "branch": "main",
+  "start_commit": "0a478ac27364ad8f3379e41811c1fcfd8faa8ebb",
+  "end_commit": "0a478ac27364ad8f3379e41811c1fcfd8faa8ebb",
+  "starting_git_status": "?? SkillFoundry-Onboarding-v1.15.pptx\n?? SkillFoundry-Onboarding-v1.16.pptx\n?? SkillFoundry-Onboarding-v1.17.pptx\n?? SkillFoundry-Onboarding-v1.18.pptx\n?? SkillFoundry-Onboarding-v1.19.pptx\n?? skill-foundry-intake/inbox/SkillFoundry_CCI_Integration_Pack.zip\n?? skill-foundry-intake/inbox/SkillFoundry_CCI_Integration_Pack/",
+  "ending_git_status": " M CURRENT_SESSION.md\n M sessions/current-session.json\n?? SkillFoundry-Onboarding-v1.15.pptx\n?? SkillFoundry-Onboarding-v1.16.pptx\n?? SkillFoundry-Onboarding-v1.17.pptx\n?? SkillFoundry-Onboarding-v1.18.pptx\n?? SkillFoundry-Onboarding-v1.19.pptx\n?? skill-foundry-intake/inbox/SkillFoundry_CCI_Integration_Pack.zip\n?? skill-foundry-intake/inbox/SkillFoundry_CCI_Integration_Pack/",
+  "changed_files": [
+    "CURRENT_SESSION.md",
+    "sessions/current-session.json",
+    "SkillFoundry-Onboarding-v1.15.pptx",
+    "SkillFoundry-Onboarding-v1.16.pptx",
+    "SkillFoundry-Onboarding-v1.17.pptx",
+    "SkillFoundry-Onboarding-v1.18.pptx",
+    "SkillFoundry-Onboarding-v1.19.pptx",
+    "skill-foundry-intake/inbox/SkillFoundry_CCI_Integration_Pack.zip",
+    "skill-foundry-intake/inbox/SkillFoundry_CCI_Integration_Pack/"
+  ],
+  "completed": [],
+  "decisions": [],
+  "tests": [],
+  "risks": [],
+  "next_actions": [],
+  "takeover": {
+    "occurred": false,
+    "previous_tool": null,
+    "reason": null
+  },
+  "notes": ""
+}

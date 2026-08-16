@@ -4,6 +4,10 @@
 SkillFoundry** — not separate products. Consultants should think in terms of
 **SkillFoundry capabilities** (`docs/CAPABILITIES.md`), not skill package names.
 
+**New agents:** read `docs/PLATFORM_CONTEXT.md` after session files
+(`.cursor/rules/new-agent-onboarding.mdc`). **Python work:** use
+`SkillFoundry-Python.code-workspace` and `scripts/README.md`.
+
 **Consultants:** see `docs/CAPABILITIES.md` and `START_HERE.md`. Questions:
 **karthikeyan.thirumaran@autodesk.com** (`docs/CONTACT.md`).
 
@@ -18,7 +22,9 @@ SkillFoundry** — not separate products. Consultants should think in terms of
 ├── README.md                      ← you are here (implementations)
 ├── brand-presentation/            ← PowerPoint generation connection
 ├── ai-native-lead-consultant/     ← advisory and engagement workflows
-└── customer-context-intelligence/ ← evidence-led context and opportunity validation
+├── customer-context-intelligence/ ← evidence-led context and opportunity validation
+├── architecture-diagramming/      ← governed Draw.io architecture diagrams
+└── process-mapping/                ← governed BPMN 2.0 process maps
 ```
 
 ## Current skill packages
@@ -27,6 +33,8 @@ SkillFoundry** — not separate products. Consultants should think in terms of
 |-------|----------------------|-----------|
 | **ai-native-lead-consultant** | Most advisory capabilities — research, discovery, analysis, strategy, architecture, engagement management, documents | `docs/AI_NATIVE_LEAD_CONSULTANT_ONBOARDING.md` |
 | **customer-context-intelligence** | Evidence governance, progressive research, discovery validation, current-state assessment, opportunity reframing, and linked analysis capabilities when scope learning matters | `.cursor/skills/customer-context-intelligence/SKILL.md` |
+| **architecture-diagramming** | Business/data architecture, ArchiMate, UML, and approved architecture-pattern Draw.io artifacts | `.cursor/skills/architecture-diagramming/SKILL.md` |
+| **process-mapping** | BPMN 2.0 current/target process-map creation and updates | `.cursor/skills/process-mapping/SKILL.md` |
 | **brand-presentation** | Presentation creation, branded deliverables, presentation QA (limited — machine setup required) | `QUICKSTART.md` in skill folder |
 
 ## Example prompts
@@ -41,6 +49,18 @@ Research this customer's industry and business model, and turn that into tailore
 
 ```text
 Review these files and separate facts, customer claims, assumptions, unknowns, and contradictions before we scope the work.
+```
+
+**Architecture diagram**
+
+```text
+Create a stakeholder map from these discovery findings and save it as an editable Draw.io diagram.
+```
+
+**Process map**
+
+```text
+Create a Level 1 BPMN process map from these workshop notes.
 ```
 
 **Presentation (limited — see QUICKSTART.md for setup)**

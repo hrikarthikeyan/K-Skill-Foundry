@@ -1,0 +1,54 @@
+{
+  "folders": [
+    {
+      "name": "Scripts (platform)",
+      "path": "scripts"
+    },
+    {
+      "name": "Skill scripts",
+      "path": ".cursor/skills"
+    },
+    {
+      "name": "SkillFoundry (root)",
+      "path": "."
+    },
+    {
+      "name": "Central (governance)",
+      "path": "skill-foundry-central"
+    },
+    {
+      "name": "Intake",
+      "path": "skill-foundry-intake"
+    }
+  ],
+  "settings": {
+    "files.exclude": {
+      "**/.git": true,
+      "**/__pycache__": true,
+      "**/node_modules": true,
+      "**/.DS_Store": true,
+      "**/upstream-mirrors": true
+    },
+    "search.exclude": {
+      "**/.git": true,
+      "**/__pycache__": true,
+      "**/node_modules": true,
+      "**/upstream-mirrors": true,
+      "skill-foundry-intake/inbox/**/skillfoundry-upstream-wave1-build": true
+    },
+    "git.autoRepositoryDetection": true,
+    "git.ignoreLimitWarning": true,
+    "[python]": {
+      "editor.tabSize": 4,
+      "editor.insertSpaces": true
+    },
+    "files.associations": {
+      "*.mdc": "markdown"
+    }
+  },
+  "extensions": {
+    "recommendations": [
+      "ms-python.python"
+    ]
+  }
+}

@@ -259,6 +259,8 @@ def answer_implementation_inventory() -> str:
             "Technical implementation inventory (.cursor/skills skill packages):",
             "- ai-native-lead-consultant — advisory and engagement workflows",
             "- customer-context-intelligence — evidence-led context and opportunity validation",
+            "- architecture-diagramming — governed Draw.io architecture diagrams",
+            "- process-mapping — governed BPMN 2.0 process maps",
             "- brand-presentation — PowerPoint generation connection",
             "",
             "See .cursor/skills/README.md for the implementation inventory.",
@@ -274,6 +276,8 @@ QUESTIONS = [
     {"q": "What can I use here?", "intent": "capability"},
     {"q": "Can you help with a workshop?", "intent": "capability", "keywords": ["workshop"]},
     {"q": "Can you analyze transcripts?", "intent": "capability", "keywords": ["transcript"]},
+    {"q": "Can you create an architecture diagram?", "intent": "capability", "keywords": ["architecture", "diagram"]},
+    {"q": "Can you create a BPMN process map?", "intent": "capability", "keywords": ["process", "map"]},
     {"q": "Show me the technical skill packages.", "intent": "technical"},
     {"q": "What folders are under .cursor/skills?", "intent": "technical"},
 ]

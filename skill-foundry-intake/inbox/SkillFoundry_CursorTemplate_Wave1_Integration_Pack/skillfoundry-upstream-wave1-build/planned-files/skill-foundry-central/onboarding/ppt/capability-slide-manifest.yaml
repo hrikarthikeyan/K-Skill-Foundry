@@ -1,0 +1,97 @@
+# Capability onboarding slide manifest
+#
+# Ordered list for the deck slide "What can I ask SkillFoundry to do today?"
+# Maintained during onboarding-impact review. `./scripts/onboarding-sync`
+# validates each capability_id against skill-foundry-central/catalog/capabilities.yaml
+# (availability available | limited only) and regenerates the slide when the
+# resolved item set changes.
+#
+# Fields:
+#   capability_id — catalogue capability id (required)
+#   outcome       — consultant-facing outcome label (required)
+#   example       — short natural-language prompt (required)
+#   group         — visual grouping on the slide (optional)
+
+schema_version: 1
+
+items:
+  - capability_id: discovery-preparation
+    group: Consulting & analysis
+    outcome: Understand a customer/problem
+    example: Help me understand what this customer really needs before we scope the work.
+
+  - capability_id: evidence-governance
+    group: Consulting & analysis
+    outcome: Govern evidence and confidence
+    example: Separate facts, assumptions, unknowns, and contradictions in these files.
+
+  - capability_id: progressive-research
+    group: Consulting & analysis
+    outcome: Research in decision-led waves
+    example: Research this industry so I can ask better discovery questions.
+
+  - capability_id: document-creation
+    group: Consulting & analysis
+    outcome: Analyze source material
+    example: Review these files and identify the important insights.
+
+  - capability_id: evidence-synthesis
+    group: Consulting & analysis
+    outcome: Synthesize research
+    example: Turn this research into the key findings and implications.
+
+  - capability_id: architecture-reasoning
+    group: Consulting & analysis
+    outcome: Develop a capability view
+    example: Help me map the capabilities needed for this outcome.
+
+  - capability_id: executive-narrative-development
+    group: Consulting & analysis
+    outcome: Build a consulting storyline
+    example: Turn this into a clear executive narrative.
+
+  - capability_id: decision-support
+    group: Consulting & analysis
+    outcome: Develop recommendations
+    example: Based on what we know, what should we recommend?
+
+  - capability_id: branded-deliverable-generation
+    group: Deliverables
+    outcome: Create an Autodesk-branded presentation
+    example: Turn this into an Autodesk-branded presentation.
+
+  - capability_id: architecture-diagram-creation
+    group: Deliverables
+    outcome: Create architecture diagrams
+    example: Create a stakeholder map or data flow diagram from these findings.
+
+  - capability_id: engagement-context-management
+    group: Project memory
+    outcome: Recall project decisions/context
+    example: What have we decided so far?
+
+  - capability_id: capability-discovery
+    group: Project memory
+    outcome: Discover available help
+    example: What can you help me with?
+
+  - capability_id: work-continuity-continue
+    group: Work continuity
+    outcome: Start or resume work
+    example: Continue my project.
+
+  - capability_id: work-continuity-handoff
+    group: Work continuity
+    outcome: Move work between AI systems
+    example: Do handoff.
+
+  - capability_id: work-continuity-continue
+    slide_key: continue-from-handoff
+    group: Work continuity
+    outcome: Continue work from another AI
+    example: Continue from this handoff.
+
+  - capability_id: work-continuity-done
+    group: Work continuity
+    outcome: Finish safely
+    example: I'm done.

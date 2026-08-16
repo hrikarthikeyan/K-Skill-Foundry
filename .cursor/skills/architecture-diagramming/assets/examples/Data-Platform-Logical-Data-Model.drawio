@@ -1,0 +1,61 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.1.2 Chrome/138.0.7204.243 Electron/37.4.0 Safari/537.36" version="28.1.2">
+  <diagram name="Data Platform - Logical Data Model" id="data-platform-logical-dm">
+    <mxGraphModel dx="974" dy="570" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="520" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Data Platform Implementation — Logical Data Model (Example)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="20" y="10" width="520" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="meta" value="Version: 1.0 | Date: 2025-02 | Owner: Solution / Architecture | ArchiMate Application Layer (Data Object)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=9;fontColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="20" y="34" width="520" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="do1" value="Data Source" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=passive;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="80" y="100" width="120" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="do2" value="Raw Dataset" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=passive;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="320" y="80" width="120" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="do3" value="Curated Dataset" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=passive;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="320" y="200" width="120" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="do4" value="Data Product" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=passive;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="560" y="140" width="120" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="do5" value="Data Contract" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=passive;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="560" y="280" width="120" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="do6" value="Lineage Record" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=passive;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="320" y="320" width="120" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="r1" value="ingests to" style="endArrow=open;html=1;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;dashPattern=1 4;edgeStyle=orthogonalEdgeStyle;" parent="1" source="do1" target="do2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r2" value="transforms to" style="endArrow=open;html=1;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;dashed=1;dashPattern=1 4;" parent="1" source="do2" target="do3" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r3" value="composes" style="endArrow=open;html=1;endFill=0;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;dashPattern=1 4;edgeStyle=orthogonalEdgeStyle;" parent="1" source="do3" target="do4" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r4" value="governed by" style="endArrow=open;html=1;endFill=0;exitX=0.5;exitY=0;entryX=0.5;entryY=1;dashed=1;dashPattern=1 4;" parent="1" source="do4" target="do5" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="r5" value="tracks" style="endArrow=open;html=1;endFill=0;exitX=0.5;exitY=1;entryX=0.5;entryY=0;dashed=1;dashPattern=1 4;" parent="1" source="do3" target="do6" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="20" y="407" width="560" height="103" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-title" value="Legend" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="30" y="415" width="540" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-elem" value="Elements (ArchiMate Application Layer):&#xa;• Square (cyan) = Data Object = logical data entity (independent of storage). Names: noun or noun phrase." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=9;spacingTop=2;" parent="1" vertex="1">
+          <mxGeometry x="30" y="437" width="540" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-rel" value="Relationships:&#xa;• Dashed open arrow = Association (logical link between entities). Labels indicate role (e.g. ingests to, transforms to, composes, governed by, tracks). Cardinality/optionality: document in legend or on relationship if needed." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=9;spacingTop=2;whiteSpace=wrap;" parent="1" vertex="1">
+          <mxGeometry x="30" y="465" width="540" height="24" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

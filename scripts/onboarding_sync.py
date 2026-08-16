@@ -29,12 +29,15 @@ DECK_ONBOARDING = ROOT / "skill-foundry-central/onboarding/ppt/deck-onboarding.j
 ONBOARDING_PPT_MD = ROOT / "ONBOARDING_PPT.md"
 CAPABILITY_SLIDE_ID = "s04c what can i ask today"
 DECK_CHROME_SPEC = ROOT / "skill-foundry-central/onboarding/ppt/deck-chrome-spec.json"
-ONBOARDING_DECK_VERSION = "1.20"
+ONBOARDING_DECK_VERSION = "1.21"
 ONBOARDING_DECK_DATE = "9 August 2026"
 WORKSPACE_FILENAME = "SkillFoundry.code-workspace"
 WORKSPACE_LEGACY_FILENAME = "AI_NATIVE_LC.code-workspace"
 PLATFORM_CONTACT_EMAIL = "karthikeyan.thirumaran@autodesk.com"
-TITLE_SLIDE_REFERENCE_PPTX = ROOT / "SkillFoundry-Onboarding-v1.17.pptx"
+APPROVED_ONBOARDING_PPTX = ROOT / "SkillFoundry-Onboarding-v1.21.pptx"
+TITLE_SLIDE_REFERENCE_PPTX = APPROVED_ONBOARDING_PPTX
+BACKUP_SECTION_DIVIDER_SLIDE_ID = "s99 backup section divider"
+CLOSE_SLIDE_ID = "s07 close"
 USABLE_AVAILABILITY = frozenset({"available", "limited"})
 CAPABILITY_TABLE_X = 0.6
 CAPABILITY_TABLE_W = 12.13
@@ -44,6 +47,27 @@ CAPABILITY_TABLE_COLUMNS = (
     {"x": 0.9, "w": 4.55, "header": "WHAT YOU CAN ASK"},
     {"x": 5.55, "w": 7.05, "header": "EXAMPLE PHRASE"},
 )
+BACKUP_SLIDE_ID = "s99 backup"
+BACKUP_INTRO_SLIDE_ID = "s99 backup catalogue intro"
+BACKUP_TABLE_TOP = 1.68
+BACKUP_TABLE_HEADER_H = 0.5
+BACKUP_TABLE_COLUMNS = (
+    {"x": 0.9, "w": 2.35, "header": "CAPABILITY"},
+    {"x": 3.35, "w": 5.55, "header": "WHAT IT DOES"},
+    {"x": 9.0, "w": 3.55, "header": "EXAMPLE PHRASE"},
+)
+CATALOGUE_CATEGORY_ORDER = [
+    "Research & Discovery",
+    "Meetings & Workshops",
+    "Analysis & Synthesis",
+    "Strategy & Value",
+    "Architecture & Roadmaps",
+    "Customer / Engagement Management",
+    "Communication",
+    "Deliverable Creation",
+    "Project Workspace",
+    "Platform & Onboarding",
+]
 
 MARKER_PREFIX = "skillfoundry-onboarding-sync"
 GOV_USABLE = frozenset({"approved", "approved-connection", "operational"})
@@ -293,9 +317,17 @@ def validate_skills(records: list[SkillRecord], impl_index: dict[str, dict]) -> 
     return errors
 
 
+def _normalize_capability_description(text: str, *, max_chars: int | None = None) -> str:
+    normalized = re.sub(r"\s+", " ", str(text or "")).strip()
+    if max_chars is not None and len(normalized) > max_chars:
+        return normalized[: max_chars - 1].rstrip() + "…"
+    return normalized
+
+
 def parse_catalogue_capabilities() -> list[dict]:
     caps: list[dict] = []
     current: dict | None = None
+    in_description = False
     for line in read_text(CATALOGUE).splitlines():
         if line.startswith("  - id: ") and not line.startswith("      - id:"):
             if current:
@@ -303,18 +335,38 @@ def parse_catalogue_capabilities() -> list[dict]:
             current = {
                 "id": line.split(":", 1)[1].strip(),
                 "example_requests": [],
+                "description": "",
             }
+            in_description = False
             continue
         if current is None:
             continue
         if line.startswith("    display_name: "):
+            in_description = False
             current["display_name"] = line.split(":", 1)[1].strip()
         elif line.startswith("    category: "):
+            in_description = False
             current["category"] = line.split(":", 1)[1].strip()
         elif line.startswith("    availability: "):
+            in_description = False
             current["availability"] = line.split(":", 1)[1].strip()
+        elif line.startswith("    description: >"):
+            in_description = True
+            current["description"] = ""
+        elif line.startswith("    description: "):
+            in_description = False
+            current["description"] = line.split(":", 1)[1].strip()
+        elif in_description and line.startswith("      "):
+            part = line.strip()
+            if current["description"]:
+                current["description"] += " " + part
+            else:
+                current["description"] = part
         elif line.startswith('      - "'):
+            in_description = False
             current["example_requests"].append(line.strip()[2:].strip('"'))
+        elif in_description and line and not line.startswith(" "):
+            in_description = False
     if current:
         caps.append(current)
     return caps
@@ -726,6 +778,373 @@ def build_capability_slide_object(items: list[dict]) -> dict:
     return build_capability_slide_objects(items)[0]
 
 
+def _is_backup_capability_slide(slide_id: str) -> bool:
+    if slide_id == BACKUP_SECTION_DIVIDER_SLIDE_ID:
+        return False
+    return slide_id.startswith(BACKUP_SLIDE_ID)
+
+
+def _is_backup_appendix_slide(slide_id: str) -> bool:
+    return slide_id == BACKUP_SECTION_DIVIDER_SLIDE_ID or _is_backup_capability_slide(slide_id)
+
+
+def _is_detail_table_slide(slide_id: str) -> bool:
+    if _is_capability_slide(slide_id):
+        return True
+    return _is_backup_capability_slide(slide_id) and slide_id != BACKUP_INTRO_SLIDE_ID
+
+
+def _max_backup_rows_per_slide(spec: dict | None = None) -> int:
+    spec = spec or load_deck_chrome_spec()
+    return int(spec.get("backup_capability_table", {}).get("max_rows_per_slide", 3))
+
+
+def _backup_description_max_chars(spec: dict | None = None) -> int:
+    spec = spec or load_deck_chrome_spec()
+    return int(spec.get("backup_capability_table", {}).get("description_max_chars", 125))
+
+
+def _backup_slide_id(category: str, *, page: int = 1) -> str:
+    slug = _group_slug(category)
+    if page > 1:
+        slug = "%s-%d" % (slug, page)
+    return "%s — %s" % (BACKUP_SLIDE_ID, slug)
+
+
+def _backup_capability_display_name(cap: dict) -> str:
+    name = str(cap.get("display_name", cap.get("id", ""))).strip()
+    availability = str(cap.get("availability", "available")).strip()
+    if availability and availability != "available":
+        return "%s (%s)" % (name, availability)
+    return name
+
+
+def _backup_capability_example(cap: dict) -> str:
+    examples = cap.get("example_requests") or []
+    if examples:
+        return str(examples[0]).strip()
+    return "What can you help me with for %s?" % cap.get("display_name", "this")
+
+
+def _group_catalogue_capabilities(caps: list[dict]) -> list[tuple[str, list[dict]]]:
+    grouped: dict[str, list[dict]] = {}
+    for cap in caps:
+        category = str(cap.get("category", "Other")).strip() or "Other"
+        grouped.setdefault(category, []).append(cap)
+    ordered: list[tuple[str, list[dict]]] = []
+    seen: set[str] = set()
+    for category in CATALOGUE_CATEGORY_ORDER:
+        if category in grouped:
+            chunk = sorted(grouped[category], key=lambda item: str(item.get("display_name", "")).lower())
+            ordered.append((category, chunk))
+            seen.add(category)
+    for category, chunk in grouped.items():
+        if category not in seen:
+            ordered.append(
+                (
+                    category,
+                    sorted(chunk, key=lambda item: str(item.get("display_name", "")).lower()),
+                )
+            )
+    return ordered
+
+
+def _backup_table_header_row(y: float) -> list[dict]:
+    spec = load_deck_chrome_spec()
+    elements: list[dict] = [
+        {
+            "type": "roundrect",
+            "x": CAPABILITY_TABLE_X,
+            "y": y,
+            "w": CAPABILITY_TABLE_W,
+            "h": BACKUP_TABLE_HEADER_H,
+            "fill": "$black",
+            "line": "none",
+            "radius": 0.08,
+        }
+    ]
+    for col in BACKUP_TABLE_COLUMNS:
+        elements.append(
+            _table_cell_text_element(
+                col["x"],
+                y,
+                col["w"],
+                BACKUP_TABLE_HEADER_H,
+                [
+                    {
+                        "style": "body_sm",
+                        "color": "$yellow",
+                        "runs": [{"t": col["header"]}],
+                    }
+                ],
+                spec=spec,
+            )
+        )
+    return elements
+
+
+def _backup_row_height(item_count: int, *, spec: dict | None = None) -> float:
+    spec = spec or load_deck_chrome_spec()
+    table_bottom = _capability_table_bottom(spec)
+    available = table_bottom - BACKUP_TABLE_TOP - BACKUP_TABLE_HEADER_H - 0.08
+    if item_count <= 0:
+        return 1.1
+    row_gap = 0.04
+    row_gap_total = max(0, item_count - 1) * row_gap
+    return round(min(1.35, max(0.95, (available - row_gap_total) / item_count)), 2)
+
+
+def _backup_table_data_row(y: float, cap: dict, *, row_h: float) -> list[dict]:
+    spec = load_deck_chrome_spec()
+    fill = spec["contrast"]["table_row_fill"]
+    description = _normalize_capability_description(
+        cap.get("description", ""),
+        max_chars=_backup_description_max_chars(spec),
+    )
+    elements: list[dict] = [
+        {
+            "type": "roundrect",
+            "x": CAPABILITY_TABLE_X,
+            "y": y,
+            "w": CAPABILITY_TABLE_W,
+            "h": row_h,
+            "fill": fill,
+            "line": "none",
+            "radius": 0.06,
+        }
+    ]
+    row_cells = [
+        (BACKUP_TABLE_COLUMNS[0], _backup_capability_display_name(cap), "body_sm", "$black"),
+        (BACKUP_TABLE_COLUMNS[1], description, "body_sm", "$slate_700"),
+        (
+            BACKUP_TABLE_COLUMNS[2],
+            '"%s"' % _backup_capability_example(cap),
+            "body_sm",
+            "$slate_700",
+        ),
+    ]
+    for col, text, style, color in row_cells:
+        elements.append(
+            _table_cell_text_element(
+                col["x"],
+                y,
+                col["w"],
+                row_h,
+                [
+                    {
+                        "style": style,
+                        "color": color,
+                        "runs": [{"t": text}],
+                    }
+                ],
+                spec=spec,
+            )
+        )
+    return elements
+
+
+def build_backup_section_divider_slide() -> dict:
+    return {
+        "_id": BACKUP_SECTION_DIVIDER_SLIDE_ID,
+        "bg": "$bone",
+        "elements": [
+            _slide_text_element(
+                0.6,
+                2.85,
+                12.1,
+                1.0,
+                [
+                    {
+                        "style": "title",
+                        "color": "$black",
+                        "align": "center",
+                        "runs": [{"t": "Backup"}],
+                    }
+                ],
+            )
+        ],
+    }
+
+
+def build_backup_intro_slide(cap_count: int, category_count: int) -> dict:
+    return {
+        "_id": BACKUP_INTRO_SLIDE_ID,
+        "bg": "$bone",
+        "elements": [
+            _slide_text_element(
+                0.6,
+                0.5,
+                12.1,
+                2.2,
+                [
+                    {
+                        "style": "title",
+                        "color": "$black",
+                        "runs": [{"t": "Backup — full capability catalogue"}],
+                    },
+                    {
+                        "style": "subhead",
+                        "color": "$slate_700",
+                        "space_before_pt": 6,
+                        "runs": [
+                            {
+                                "t": (
+                                    "%s capabilities across %s outcome areas · internal reference only"
+                                )
+                                % (cap_count, category_count)
+                            }
+                        ],
+                    },
+                    {
+                        "style": "body_sm",
+                        "color": "$slate_700",
+                        "space_before_pt": 10,
+                        "runs": [
+                            {
+                                "t": (
+                                    "Use the main deck for onboarding. These appendix slides list every "
+                                    "catalogue capability with a short description and example phrase. "
+                                    "See docs/CAPABILITIES.md for the canonical source."
+                                )
+                            }
+                        ],
+                    },
+                ],
+            )
+        ],
+    }
+
+
+def build_backup_capability_slide_objects(caps: list[dict]) -> list[dict]:
+    if not caps:
+        raise OnboardingSyncError("Backup capability slides require at least one capability")
+
+    spec = load_deck_chrome_spec()
+    max_rows = _max_backup_rows_per_slide(spec)
+    grouped = _group_catalogue_capabilities(caps)
+    slides: list[dict] = [build_backup_intro_slide(len(caps), len(grouped))]
+
+    for category, chunk in grouped:
+        pages = [chunk[offset : offset + max_rows] for offset in range(0, len(chunk), max_rows)]
+        total_pages = len(pages)
+        for page_num, subchunk in enumerate(pages, start=1):
+            if total_pages > 1:
+                title = "Backup — %s (%d of %d)" % (category, page_num, total_pages)
+            else:
+                title = "Backup — %s" % category
+            subtitle = "%s capabilities in this outcome area" % len(chunk)
+
+            elements: list[dict] = [
+                _slide_text_element(
+                    0.6,
+                    0.5,
+                    12.1,
+                    1.05,
+                    [
+                        {
+                            "style": "title",
+                            "color": "$black",
+                            "runs": [{"t": title}],
+                        },
+                        {
+                            "style": "subhead",
+                            "color": "$slate_700",
+                            "space_before_pt": 4,
+                            "runs": [{"t": subtitle}],
+                        },
+                    ],
+                )
+            ]
+
+            row_y = BACKUP_TABLE_TOP
+            elements.extend(_backup_table_header_row(row_y))
+            row_y += BACKUP_TABLE_HEADER_H + 0.08
+            row_h = _backup_row_height(len(subchunk))
+            for cap in subchunk:
+                elements.extend(_backup_table_data_row(row_y, cap, row_h=row_h))
+                row_y += row_h + 0.04
+
+            slides.append(
+                {
+                    "_id": _backup_slide_id(category, page=page_num),
+                    "bg": "$bone",
+                    "elements": elements,
+                }
+            )
+    return slides
+
+
+def hash_backup_catalogue_payload(caps: list[dict]) -> str:
+    rows: list[dict] = []
+    for cap in sorted(caps, key=lambda item: (item.get("category", ""), item.get("id", ""))):
+        rows.append(
+            {
+                "id": cap.get("id", ""),
+                "display_name": cap.get("display_name", ""),
+                "category": cap.get("category", ""),
+                "availability": cap.get("availability", ""),
+                "description": _normalize_capability_description(cap.get("description", "")),
+                "example": _backup_capability_example(cap),
+            }
+        )
+    payload = json.dumps(rows, sort_keys=True, separators=(",", ":"))
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()[:16]
+
+
+def upsert_backup_capability_slides(deck: dict, caps: list[dict] | None = None) -> list[dict]:
+    caps = caps if caps is not None else parse_catalogue_capabilities()
+    backup_slides = [build_backup_section_divider_slide()] + build_backup_capability_slide_objects(caps)
+    slides = [
+        slide
+        for slide in deck.get("slides", [])
+        if not _is_backup_appendix_slide(str(slide.get("_id", "")))
+    ]
+    close_index = 0
+    for index, slide in enumerate(slides):
+        if slide.get("_id") == CLOSE_SLIDE_ID:
+            close_index = index + 1
+            break
+    for offset, slide in enumerate(backup_slides):
+        slides.insert(close_index + offset, slide)
+    deck["slides"] = slides
+    return backup_slides
+
+
+def sync_backup_capability_slides(*, apply: bool) -> tuple[list[str], bool, str]:
+    caps = parse_catalogue_capabilities()
+    payload_hash = hash_backup_catalogue_payload(caps)
+    previous = load_sync_state()
+    prev_hash = previous.get("backup_capability_slide", {}).get("payload_hash")
+    messages: list[str] = []
+    if payload_hash == prev_hash:
+        messages.append("Backup capability slides: current")
+        return messages, False, payload_hash
+
+    messages.append("Backup capability slides: update required")
+    messages.append(
+        "Regenerated appendix slides for %s catalogue capabilities" % len(caps)
+    )
+    if not apply:
+        messages.append("Would update backup capability slides in deck-onboarding.json")
+        return messages, True, payload_hash
+
+    deck = json.loads(read_text(DECK_ONBOARDING))
+    apply_deck_visual_standards(deck)
+    update_deck_footers(deck)
+    require_deck_contrast_audit(deck)
+    DECK_ONBOARDING.write_text(json.dumps(deck, indent=2) + "\n", encoding="utf-8")
+    sync_onboarding_ppt_md(len(deck.get("slides", [])), apply=True)
+    try:
+        regenerate_onboarding_ppt()
+        messages.append(
+            "Regenerated SkillFoundry-Onboarding-v%s.pptx (%s slides)"
+            % (ONBOARDING_DECK_VERSION, len(deck.get("slides", [])))
+        )
+    except (subprocess.CalledProcessError, OnboardingSyncError) as exc:
+        messages.append("Deck JSON updated; PPT regeneration skipped or failed: %s" % exc)
+    return messages, True, payload_hash
+
+
 def _capability_slide_sort_key(slide_id: str) -> tuple[int, int]:
     if not _is_capability_slide(slide_id):
         return (9999, 0)
@@ -931,6 +1350,7 @@ def _apply_title_slide_layout(slide: dict, spec: dict) -> None:
         return
     layout = spec["title_slide_layout"]
     background = dict(layout["background"])
+    background.pop("internal_only_assets", None)
     main = layout["main_title"]
     subtitle = layout["subtitle"]
     author = layout["author_line"]
@@ -1059,7 +1479,7 @@ def audit_capability_table_cell_anchors(deck: dict, spec: dict | None = None) ->
 
     for index, slide in enumerate(deck.get("slides", []), start=1):
         slide_id = str(slide.get("_id", ""))
-        if not _is_capability_slide(slide_id):
+        if not _is_detail_table_slide(slide_id):
             continue
         for element_index, element in enumerate(slide.get("elements", [])):
             if element.get("type") != "text":
@@ -1067,7 +1487,8 @@ def audit_capability_table_cell_anchors(deck: dict, spec: dict | None = None) ->
             if _is_chrome_element(element):
                 continue
             y_pos = element.get("y")
-            if y_pos is None or float(y_pos) < CAPABILITY_TABLE_TOP - 0.01:
+            table_top = BACKUP_TABLE_TOP if _is_backup_capability_slide(slide_id) else CAPABILITY_TABLE_TOP
+            if y_pos is None or float(y_pos) < table_top - 0.01:
                 continue
             if element.get("anchor") != required_anchor:
                 label = _element_overlap_label(element, element_index)
@@ -1624,6 +2045,8 @@ def update_onboarding_deck_content(deck: dict) -> None:
 
 def apply_deck_visual_standards(deck: dict) -> None:
     update_onboarding_deck_content(deck)
+    upsert_backup_capability_slides(deck)
+    deck["slides"] = reorder_onboarding_slides(deck.get("slides", []))
     spec = load_deck_chrome_spec()
     contrast = spec["contrast"]
     for slide in deck.get("slides", []):
@@ -1904,6 +2327,7 @@ def save_sync_state(
     synced_at: str,
     *,
     capability_slide: dict | None = None,
+    backup_capability_slide: dict | None = None,
 ) -> None:
     SYNC_STATE.parent.mkdir(parents=True, exist_ok=True)
     state = {
@@ -1924,6 +2348,12 @@ def save_sync_state(
         existing = json.loads(read_text(SYNC_STATE))
         if "capability_slide" in existing:
             state["capability_slide"] = existing["capability_slide"]
+    if backup_capability_slide is not None:
+        state["backup_capability_slide"] = backup_capability_slide
+    elif SYNC_STATE.is_file():
+        existing = json.loads(read_text(SYNC_STATE))
+        if "backup_capability_slide" in existing:
+            state["backup_capability_slide"] = existing["backup_capability_slide"]
     SYNC_STATE.write_text(json.dumps(state, indent=2) + "\n", encoding="utf-8")
 
 
@@ -2005,7 +2435,10 @@ def run_sync(*, apply: bool, check_only: bool) -> int:
         apply=apply and not check_only,
         skill_changes=skill_changes,
     )
-    all_changes = skill_changes + doc_changes + slide_messages
+    backup_messages, backup_changed, backup_hash = sync_backup_capability_slides(
+        apply=apply and not check_only
+    )
+    all_changes = skill_changes + doc_changes + slide_messages + backup_messages
 
     capability_slide_state = None
     if slide_changed and apply and not check_only:
@@ -2017,8 +2450,16 @@ def run_sync(*, apply: bool, check_only: bool) -> int:
             "item_count": len(slide_items),
         }
 
+    backup_capability_slide_state = None
+    if backup_changed and apply and not check_only:
+        backup_capability_slide_state = {
+            "payload_hash": backup_hash,
+            "deck_version": ONBOARDING_DECK_VERSION,
+            "capability_count": len(parse_catalogue_capabilities()),
+        }
+
     if check_only:
-        needs_update = bool(skill_changes or doc_changes or slide_changed)
+        needs_update = bool(skill_changes or doc_changes or slide_changed or backup_changed)
         if needs_update:
             print("CHECK: changes needed")
             for msg in all_changes:
@@ -2030,12 +2471,19 @@ def run_sync(*, apply: bool, check_only: bool) -> int:
         return 0
 
     if apply:
-        if not skill_changes and not doc_changes and not slide_changed:
+        if not skill_changes and not doc_changes and not slide_changed and not backup_changed:
             print("Onboarding sync: no changes needed")
             if slide_messages:
                 print(slide_messages[0])
+            if backup_messages:
+                print(backup_messages[0])
             return 0
-        save_sync_state(records, synced_at, capability_slide=capability_slide_state)
+        save_sync_state(
+            records,
+            synced_at,
+            capability_slide=capability_slide_state,
+            backup_capability_slide=backup_capability_slide_state,
+        )
 
     print("Onboarding sync report")
     if not all_changes:

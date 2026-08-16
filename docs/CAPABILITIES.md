@@ -333,5 +333,5 @@ Implementation governance and promotion rules:
 For technical skill packages (implementations), see `.cursor/skills/README.md`.
 
 <!-- skillfoundry-onboarding-sync:start:footer -->
-_Onboarding alignment note (maintained by `./scripts/onboarding-sync`): 40 capabilities across 10 outcome areas. Capabilities describe what you can accomplish — not skill folder counts._
+_Onboarding alignment note (maintained by `./scripts/onboarding-sync`): 41 capabilities across 10 outcome areas. Capabilities describe what you can accomplish — not skill folder counts._
 <!-- skillfoundry-onboarding-sync:end:footer -->

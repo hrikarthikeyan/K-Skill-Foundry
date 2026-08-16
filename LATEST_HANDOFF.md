@@ -1,167 +1,81 @@
-# Handoff — 20260809-131017-cursor
+# Handoff — SkillFoundry demo ready (2026-08-09)
 
 ## Session identity
 
 - Tool: cursor
-- Session ID: 20260809-131017-cursor
-- Started: 2026-08-09T13:10:17+02:00
-- Ended: 2026-08-09T15:53:26+02:00
+- Session ID: 20260809-194137-cursor (signed off)
+- Published baseline: **commit `0a478ac`** on **`main`** (pushed to origin)
 
-## Objective
+## Objective for tomorrow
 
-Continue AI_Native_LC work on this Mac after Git cleanup; corporate PPT template installed; test wastewater pitch removed.
+**Demo SkillFoundry** to consultants — one holistic workspace with Customer Context Intelligence now in the baseline.
 
-## Completed work
+## Completed work (published)
 
-- Unified SkillFoundry messaging
-- contact email and deliverable-content policy
-- self-maintaining capability slide and onboarding-sync
-- docs/SKILLFOUNDRY_ARCHITECTURE.md
-- SkillFoundry-Onboarding-v1.5.pptx with architecture slide.
+- **Customer Context Intelligence** skill promoted (`.cursor/skills/customer-context-intelligence/`)
+- Catalogue updated (`skill-foundry-central/catalog/capabilities.yaml`) — 41 capabilities
+- Onboarding deck **v1.20** (19 slides) — `SkillFoundry-Onboarding-v1.20.pptx`
+- Workspace renamed for beginners: **`SkillFoundry.code-workspace`**
+- Docs: `docs/CUSTOMER_CONTEXT_INTELLIGENCE_ONBOARDING.md`, updated `START_HERE.md`, `docs/CAPABILITIES.md`, `docs/GETTING_STARTED.md`
+- Tests passed: `test_onboarding_sync`, `test_cci_trigger_boundaries`, `test_capability_discovery_rule`, `test_work_continuity`, `deck_quality --require`
 
-## Files changed
+## Capability model to show (USER DECISION)
 
-- .cursor/rules/artifact-output.mdc
-- .cursor/rules/capability-discovery.mdc
-- .cursor/rules/session-continuity.mdc
-- .cursor/skills/README.md
-- .cursor/skills/ai-native-lead-consultant/SKILL.md
-- .cursor/skills/ai-native-lead-consultant/scripts/init_engagement_workspace.py
-- .cursor/skills/brand-presentation/SKILL.md
-- .github/copilot-instructions.md
-- AGENTS.md
-- AI_NATIVE_LC.code-workspace
-- CLAUDE.md
-- PROJECT_STATUS.md
-- README.md
-- REPOSITORY_INFO.md
-- SESSION_PROTOCOL.md
-- START_HERE.md
-- WORKSPACE.md
-- docs/AI_NATIVE_LEAD_CONSULTANT_ONBOARDING.md
-- docs/CAPABILITIES.md
-- docs/GETTING_STARTED.md
-- docs/WORK_AREA.md
-- scripts/project_context.py
-- scripts/test_capability_discovery_rule.py
-- scripts/work_project_layout.py
-- skill-foundry-central/README.md
-- skill-foundry-central/catalog/capabilities.yaml
-- skill-foundry-central/contracts/ARTIFACT_OUTPUT.md
-- .cursor/rules/deliverable-content-policy.mdc
-- .cursor/rules/onboarding-maintenance.mdc
-- .cursor/rules/work-continuity.mdc
-- .cursor/skills/ai-native-lead-consultant/onboarding.yaml
-- .cursor/skills/brand-presentation/onboarding.yaml
-- ONBOARDING_PPT.md
-- SkillFoundry-Onboarding-v1.0.pptx
-- SkillFoundry-Onboarding-v1.1.pptx
-- SkillFoundry-Onboarding-v1.2.pptx
-- SkillFoundry-Onboarding-v1.3.pptx
-- SkillFoundry-Onboarding-v1.4.pptx
-- SkillFoundry-Onboarding-v1.5.pptx
-- docs/AI_WORK_CONTINUITY.md
-- docs/CONTACT.md
-- docs/SKILLFOUNDRY_ARCHITECTURE.md
-- docs/external/
-- scripts/onboarding-sync
-- scripts/onboarding-sync.ps1
-- scripts/onboarding_sync.py
-- scripts/test_onboarding_sync.py
-- scripts/test_work_continuity.py
-- scripts/work-continuity
-- scripts/work-continuity.ps1
-- scripts/work_continuity.py
-- skill-foundry-central/onboarding/
-- skill-foundry-central/policies/DELIVERABLE_CONTENT_POLICY.md
+| Layer | Role |
+|-------|------|
+| **Customer Context Intelligence** | Understand and validate the customer/opportunity |
+| **AI-Native Lead Consultant** | Advise, design, and shape the response |
+| **Brand Presentation** | Communicate the outcome professionally |
 
-## Decisions
+One SkillFoundry — not three separate products.
 
-- SkillFoundry is one holistic system (not separate advisory/PPT products). Platform contact email must not appear in customer deliverables. Capability onboarding slide maintained via manifest + onboarding-sync.
+## Suggested demo flow (AI RECOMMENDATION)
+
+1. **Open** `SkillFoundry.code-workspace` in Cursor (File → Open Workspace from File…).
+2. **Show deck** `SkillFoundry-Onboarding-v1.20.pptx`:
+   - Slide 1 — title (owner-approved layout)
+   - **Slide 2 — Autodesk AI Skill Foundry portal preview (WIP screenshot; owner-added)**
+   - Slides 6–7 (CCI), 8–9 (what to ask), 18 (tools), 19 (start now + contact)
+3. **In chat, say:** `I'm new. Help me get started.`
+4. **Show capability discovery:** `What can you help me with?`
+5. **CCI example:** `Help me understand what this customer really needs before we scope the work.`
+6. **Optional:** `Separate facts, assumptions, unknowns, and contradictions in these files.`
+7. **Close with continuity:** Continue / Do handoff / I'm done (slide 15).
+
+## Important files for demo
+
+| File | Purpose |
+|------|---------|
+| `SkillFoundry-Onboarding-v1.20.pptx` | Consultant onboarding deck |
+| `SkillFoundry.code-workspace` | Open this to start |
+| `START_HERE.md` | Two-minute entry point |
+| `docs/CAPABILITIES.md` | Full capability catalogue |
+| `docs/CUSTOMER_CONTEXT_INTELLIGENCE_ONBOARDING.md` | CCI depth |
+
+## Local-only (not in Git — intentional)
+
+- `skill-foundry-intake/inbox/SkillFoundry_CCI_Integration_Pack.zip` — intake receipt; provenance in `skill-foundry-intake/candidates/customer-context-intelligence/intake-record/SOURCE_EXTRACTION_MAP.md`
 
 ## Tests run
 
-- python3 scripts/test_onboarding_sync.py
-- python3 scripts/test_capability_discovery_rule.py
-- python3 scripts/test_work_continuity.py — all passed during session.
-
-## Risks and issues
-
-- (none recorded)
-
-## Unfinished work
-
-Not separately recorded for this session — see 'Exact next action' below.
+- `python3 scripts/test_onboarding_sync.py` — PASS
+- `python3 scripts/test_cci_trigger_boundaries.py` — PASS
+- `python3 scripts/test_capability_discovery_rule.py` — PASS
+- `python3 scripts/test_work_continuity.py` — PASS
+- `python3 scripts/deck_quality.py --require` — PASS
 
 ## Exact next action
 
-- Review uncommitted changes
-- publish handoff to Git when ready
-- share SkillFoundry-Onboarding-v1.5.pptx with consultants.
+1. Open `SkillFoundry.code-workspace` and skim `SkillFoundry-Onboarding-v1.20.pptx` once before the demo.
+2. On demo day: say **Continue** in Cursor to resume this context.
 
 ## Git state
 
-- Branch: main
-- Starting commit: 9f91e232bd0b6a277262f7287aab977ad970ecbe
-- Ending commit: 54954d57ad05e6206ab72ef4f9866dc47b4872dd
-- Git status at sign-off:
-
-```
- M .cursor/rules/artifact-output.mdc
- M .cursor/rules/capability-discovery.mdc
- M .cursor/rules/session-continuity.mdc
- M .cursor/skills/README.md
- M .cursor/skills/ai-native-lead-consultant/SKILL.md
- M .cursor/skills/ai-native-lead-consultant/scripts/init_engagement_workspace.py
- M .cursor/skills/brand-presentation/SKILL.md
- M .github/copilot-instructions.md
- M AGENTS.md
- M AI_NATIVE_LC.code-workspace
- M CLAUDE.md
- M PROJECT_STATUS.md
- M README.md
- M REPOSITORY_INFO.md
- M SESSION_PROTOCOL.md
- M START_HERE.md
- M WORKSPACE.md
- M docs/AI_NATIVE_LEAD_CONSULTANT_ONBOARDING.md
- M docs/CAPABILITIES.md
- M docs/GETTING_STARTED.md
- M docs/WORK_AREA.md
- M scripts/project_context.py
- M scripts/test_capability_discovery_rule.py
- M scripts/work_project_layout.py
- M skill-foundry-central/README.md
- M skill-foundry-central/catalog/capabilities.yaml
- M skill-foundry-central/contracts/ARTIFACT_OUTPUT.md
-?? .cursor/rules/deliverable-content-policy.mdc
-?? .cursor/rules/onboarding-maintenance.mdc
-?? .cursor/rules/work-continuity.mdc
-?? .cursor/skills/ai-native-lead-consultant/onboarding.yaml
-?? .cursor/skills/brand-presentation/onboarding.yaml
-?? ONBOARDING_PPT.md
-?? SkillFoundry-Onboarding-v1.0.pptx
-?? SkillFoundry-Onboarding-v1.1.pptx
-?? SkillFoundry-Onboarding-v1.2.pptx
-?? SkillFoundry-Onboarding-v1.3.pptx
-?? SkillFoundry-Onboarding-v1.4.pptx
-?? SkillFoundry-Onboarding-v1.5.pptx
-?? docs/AI_WORK_CONTINUITY.md
-?? docs/CONTACT.md
-?? docs/SKILLFOUNDRY_ARCHITECTURE.md
-?? docs/external/
-?? scripts/onboarding-sync
-?? scripts/onboarding-sync.ps1
-?? scripts/onboarding_sync.py
-?? scripts/test_onboarding_sync.py
-?? scripts/test_work_continuity.py
-?? scripts/work-continuity
-?? scripts/work-continuity.ps1
-?? scripts/work_continuity.py
-?? skill-foundry-central/onboarding/
-?? skill-foundry-central/policies/DELIVERABLE_CONTENT_POLICY.md
-```
+- Branch: `main` (up to date with `origin/main`)
+- Latest commit: `0a478ac` — feat: add customer context intelligence skill
 
 ## Notes for the next tool
 
-Holistic SkillFoundry onboarding, architecture docs, capability slide v1.4, and onboarding deck v1.5.
+CCI is officially part of the SkillFoundry baseline. Onboarding-sync proved the skill-addition path is repeatable.
+
+**Owner edit (2026-08-09):** Slide 2 of `SkillFoundry-Onboarding-v1.20.pptx` was manually replaced with a full-bleed **Autodesk AI Skill Foundry portal** screenshot and WIP labels (`*WIP` / `*Yet to be published`). Do not regenerate over this slide — `scripts/enhance_onboarding_pptx.py` locks slides 1–2 from v1.20. Image asset: `skill-foundry-central/onboarding/ppt/assets/images/onboarding-slide2-wip.png`.

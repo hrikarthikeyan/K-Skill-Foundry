@@ -1,0 +1,58 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.1.2 Chrome/138.0.7204.243 Electron/37.4.0 Safari/537.36" version="28.1.2">
+  <diagram name="Data Platform - Data Storage Physical" id="data-platform-storage-physical">
+    <mxGraphModel dx="1177" dy="689" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="520" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="Data Platform Implementation — Data Storage / Physical View (Example)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=14;" parent="1" vertex="1">
+          <mxGeometry x="20" y="10" width="560" height="24" as="geometry" />
+        </mxCell>
+        <mxCell id="meta" value="Version: 1.0 | Date: 2025-02 | Owner: Solution / Architecture | Application + Technology Layer" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=9;fontColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="20" y="34" width="560" height="16" as="geometry" />
+        </mxCell>
+        <mxCell id="do1" value="Curated&#xa;Dataset" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=passive;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="80" y="100" width="110" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="do2" value="Catalog&#xa;Metadata" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#99ffff;shape=mxgraph.archimate3.application;appType=passive;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="80" y="208" width="110" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="ar1" value="Data Lake&#xa;(DB / Files)" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#AFFFAF;shape=mxgraph.archimate3.application;appType=artifact;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="320" y="100" width="120" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="ar2" value="Data Catalog&#xa;(Metadata Store)" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#AFFFAF;shape=mxgraph.archimate3.application;appType=artifact;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="320" y="208" width="120" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" value="Cloud&#xa;Storage /&#xa;DB Server" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#AFFFAF;shape=mxgraph.archimate3.application;appType=node;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="540" y="93" width="120" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="n2" value="Catalog&#xa;Server" style="html=1;outlineConnect=0;whiteSpace=wrap;fillColor=#AFFFAF;shape=mxgraph.archimate3.application;appType=node;archiType=square;" parent="1" vertex="1">
+          <mxGeometry x="540" y="208" width="120" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="rel1" value="realizes" style="endArrow=block;html=1;endFill=1;dashed=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;" parent="1" source="do1" target="ar1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel2" value="realizes" style="endArrow=block;html=1;endFill=1;dashed=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;" parent="1" source="do2" target="ar2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ass1" value="assigned to" style="endArrow=block;html=1;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;" parent="1" source="ar1" target="n1" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ass2" value="assigned to" style="endArrow=block;html=1;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;" parent="1" source="ar2" target="n2" edge="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-box" value="" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f5f5f5;strokeColor=#666666;" parent="1" vertex="1">
+          <mxGeometry x="20" y="320" width="560" height="188" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-title" value="Legend" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontStyle=1;fontSize=11;" parent="1" vertex="1">
+          <mxGeometry x="30" y="328" width="540" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-elem" value="Elements:&#xa;• Square (cyan) = Data Object (Application Layer) = logical data entity&#xa;• Square (green) = Artifact (Technology Layer) = physical piece of information (e.g. database, file store)&#xa;• Square (green) = Node (Technology Layer) = hosting environment (device, system software)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=9;spacingTop=2;" parent="1" vertex="1">
+          <mxGeometry x="30" y="350" width="540" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="leg-rel" value="Relationships:&#xa;• Dashed block arrow = Realization (Artifact realizes Data Object: physical implementation of logical data)&#xa;• Solid block arrow = Assignment (Artifact assigned to Node: deployment of artifact on a node). Naming: data objects align with Logical Data Model; artifacts and nodes use physical names (e.g. Data Lake, DB Server)." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontSize=9;spacingTop=2;" parent="1" vertex="1">
+          <mxGeometry x="30" y="402" width="540" height="98" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

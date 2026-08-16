@@ -4,15 +4,16 @@
 
 | Field | Value |
 |-------|--------|
-| **File** | `SkillFoundry-Onboarding-v1.20.pptx` (repository root) |
-| **Version** | 1.20 |
+| **File** | `SkillFoundry-Onboarding-v1.21.pptx` (repository root) |
+| **Version** | 1.21 |
 | **Created** | 9 August 2026 |
-| **Slides** | 19 |
+| **Slides** | 37 |
 
 ### Version history
 
 | Version | Date | Notes |
 |---------|------|-------|
+| 1.21 | 9 August 2026 | Larger white email hyperlink on close slide |
 | 1.20 | 9 August 2026 | Larger white email hyperlink on close slide |
 | 1.19 | 9 August 2026 | SkillFoundry workspace rename; multi-tool start; email hyperlink; slide 1 lock |
 | 1.18 | 9 August 2026 | Clearer close-slide steps; separate go-deeper guide slide |
@@ -67,7 +68,7 @@ Run the audit manually:
 ```bash
 python3 .cursor/skills/brand-presentation/generate_presentation.py generate \
   skill-foundry-central/onboarding/ppt/deck-onboarding.json \
-  -o SkillFoundry-Onboarding-v1.20.pptx
+  -o SkillFoundry-Onboarding-v1.21.pptx
 ```
 
 Or run `./scripts/onboarding-sync` when capability slide content changes (updates deck JSON and regenerates the PPT).

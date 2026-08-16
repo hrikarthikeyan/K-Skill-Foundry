@@ -1,0 +1,234 @@
+{
+  "schema_version": 1,
+  "source_zip_sha256": "5626c0f5f3984926f744f9e057dd89b11836741b0b28ec997b6ff790757967b7",
+  "selected_sources": [
+    {
+      "source": "Development Rules&References/Architecture Diagrams/Business Architecture/Business-Context-Stakeholder-Map.md",
+      "sha256": "fc0163854eaa1792546fe4bafc9bc72b40b76bafa930f0b4ad1a6baa8645e28c",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/Business-Context-Stakeholder-Map.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/Architecture Diagrams/Business Architecture/Business-Function-Diagram.md",
+      "sha256": "f088cdb07d506c7a3a2c87088ff00e4aebe420fe04303357a63ba71925828c40",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/Business-Function-Diagram.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/Architecture Diagrams/Business Architecture/Business-Motivation-Diagram.md",
+      "sha256": "138eecda03c1379a92be5a93e35926051f9b4596677d7d8f572342bee6d3fe9b",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/Business-Motivation-Diagram.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/Architecture Diagrams/Business Architecture/Business-Object-Contract-View.md",
+      "sha256": "168f183839e4db602cbdfba97b4726b372889efb27cb0292d9d0e787d3a93add",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/Business-Object-Contract-View.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/Architecture Diagrams/Business Architecture/Business-Process-Capability-Map.md",
+      "sha256": "c5f71b51f0d15b3e8cecba2bab565f87449ba8c781399f9011c1c4f829f92485",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/Business-Process-Capability-Map.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/Architecture Diagrams/Business Architecture/Business-Service-Interaction.md",
+      "sha256": "dd7779a2314be4bbd923eb32637c6b1a4858a5bacbc5936711f81244fdadc438",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/Business-Service-Interaction.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/Architecture Diagrams/Business Architecture/Business-Use-Case.md",
+      "sha256": "9c56655c74f1d0814f48234fd9a41bf27a71b20604e0c690fe35017a95eb6efb",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/Business-Use-Case.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/Architecture Diagrams/Business Architecture/Organization-Map.md",
+      "sha256": "5f58bf94ec193d76cca676d53d3c12075bc29cadca7c7e6caa324aee2bd33198",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/Organization-Map.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/Architecture Diagrams/Business Architecture/Value-Stream-Map.md",
+      "sha256": "6d8b7eddf5774f8c9cfa00facde2610e596944dc808558bdf667e0f9ab8b0844",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/Value-Stream-Map.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/Architecture Diagrams/Data Architecture/Data-Flow-Diagram.md",
+      "sha256": "3a0f2f09ca1aa9d82da4ce6156af957b97d75417d2f2bec6f2df0fdf81097582",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/Data-Flow-Diagram.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/Architecture Diagrams/Data Architecture/Data-Glossary-Dictionary.md",
+      "sha256": "380c84ca7a29af5504bfc2a1da37517a3a69d91bf7bc9b8c93672755e9a986b3",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/Data-Glossary-Dictionary.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/Architecture Diagrams/Data Architecture/Data-Lifecycle.md",
+      "sha256": "428be8add4134bca9629c0aafac5aa42e7956a2ab1d9d3b351f0284b96e405fa",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/Data-Lifecycle.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/Architecture Diagrams/Data Architecture/Data-Storage-Physical.md",
+      "sha256": "ac9b66d754a67ad79f1723e20644bddadd73114ed4b5ce6b4266e14e53d3fe8d",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/Data-Storage-Physical.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/Architecture Diagrams/Data Architecture/Logical-Data-Model.md",
+      "sha256": "704c281478605f917bd6e175f5cd81d0da45144b0bc90454a4445a38a6570608",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/Logical-Data-Model.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/Archimate/Archimate-4.0-Update-Summary.md",
+      "sha256": "031232e7ba364369c9071371ae0803597b5f0a958ac3896b5c35b36238aad944",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/Archimate-4.0-Update-Summary.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/Archimate/Archimate-Application-Layer-Elements.md",
+      "sha256": "4be2893dff70aff14c79ebb2a6171c3ca26ec4f4ec4fdfc3990dc762de226035",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/Archimate-Application-Layer-Elements.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/Archimate/Archimate-Business-Layer-Elements.md",
+      "sha256": "09bf40164d252c7be54bd6790247beffc250bf9144b3dfb5d9553bcbf8f939e5",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/Archimate-Business-Layer-Elements.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/Archimate/Archimate-Common-Domain-Elements.md",
+      "sha256": "00e18065f767e6637de394ec1f0d6ffb2c1f8f91c3a203860314474fe2d41ece",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/Archimate-Common-Domain-Elements.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/Archimate/Archimate-Implementation-and-Migration-Layer-Elements.md",
+      "sha256": "184c6a3fe2024b20ccdb5551e91c500c533f1d86c226beb445b0d47ad98f073b",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/Archimate-Implementation-and-Migration-Layer-Elements.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/Archimate/Archimate-Motivation-Elements.md",
+      "sha256": "c8b741c35e2d43ded052b9f22ae9daff1ffcbe0f362356d87959801a718fa957",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/Archimate-Motivation-Elements.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/Archimate/Archimate-Relationships-and-Connectors.md",
+      "sha256": "6952f290e2b00547d9ef4b6a4db2152756570d705a63c50c825d1d78768afc87",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/Archimate-Relationships-and-Connectors.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/Archimate/Archimate-Strategy-Elements.md",
+      "sha256": "7184235ea02ffc908298e33f6f1a3b57adb232a13107eb0ec6c5566c3eb30e5b",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/Archimate-Strategy-Elements.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/Archimate/Archimate-Technology-Layer-Elements.md",
+      "sha256": "a32b29c6c018555b86449f08bb83a5f03a34961ba529df6fd04a059e9e125a85",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/Archimate-Technology-Layer-Elements.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/UML/README.md",
+      "sha256": "64063c7b7ec4129d6de25d7c9c7c6b02c277ce5c00953344f8fda08756818923",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/README.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/UML/UML-Behavioral-Elements.md",
+      "sha256": "afced8c732737acc2485466d9299df7f5ac2f4c750969b0e2eec63a1400fe870",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/UML-Behavioral-Elements.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/UML/UML-Diagram-Types-and-Viewpoints.md",
+      "sha256": "39443cf121a2fb82b58221488844e0cbc07d1f6d630c741f4529edf532d30b20",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/UML-Diagram-Types-and-Viewpoints.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/UML/UML-Interaction-Diagrams.md",
+      "sha256": "cc172b075374cd68160e3546ea801f8cfe0056bf0e579272531b7384893dbd43",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/UML-Interaction-Diagrams.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/UML/UML-Relationships-and-Connectors.md",
+      "sha256": "e1f5e202191e86254f9d378ef718c3ebc374b6347081c0686026773658d2850a",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/UML-Relationships-and-Connectors.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/UML/UML-Rules-for-Solution-Diagrams.md",
+      "sha256": "534e6b4112663489793636030af73d6d007a692d595d1cdad8b74df63b051178",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/UML-Rules-for-Solution-Diagrams.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/UML/UML-Structural-Elements.md",
+      "sha256": "2c06c0007f0ca7f3090edcd54ca039359edc1b5e85a992cdbd95673a314a21c7",
+      "destination_or_use": ".cursor/skills/architecture-diagramming/references/UML-Structural-Elements.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/BPMN/BPMN-Artifacts.md",
+      "sha256": "a863b52d29ed84d32c79b54f2f82d4f22371d34143c9570f1ae32aa230d6f4f0",
+      "destination_or_use": ".cursor/skills/process-mapping/references/BPMN-Artifacts.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/BPMN/BPMN-Events.md",
+      "sha256": "ed840a1cd854ffe5a48992ead44addb61159140ccb70a7ff157dfd555a7a9999",
+      "destination_or_use": ".cursor/skills/process-mapping/references/BPMN-Events.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/BPMN/BPMN-Gateways-and-Activities.md",
+      "sha256": "4c334cb33a78c872067892d457ee44669e86ff9931735423c94a1bea746c1a33",
+      "destination_or_use": ".cursor/skills/process-mapping/references/BPMN-Gateways-and-Activities.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/BPMN/BPMN-Pools-and-Lanes.md",
+      "sha256": "98d7f3418e00f9a8f383b542380d04213dca126689f5589db9f2ac1a863c245d",
+      "destination_or_use": ".cursor/skills/process-mapping/references/BPMN-Pools-and-Lanes.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Development Rules&References/BPMN/BPMN-Relationships-and-Flows.md",
+      "sha256": "1d9520d80f6a6c8c3b03554f54faa520a4fc3e9659204e3a98cccb4b6c405b5b",
+      "destination_or_use": ".cursor/skills/process-mapping/references/BPMN-Relationships-and-Flows.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Documentation/Skills Development/StrategicBusinessLeadConsultantSkillsMatrix.md",
+      "sha256": "fe6a1feee43eb9fbf42b4316959f5817beb2475c9e933c7b507ce292b11d0132",
+      "destination_or_use": ".cursor/skills/ai-native-lead-consultant/references/lead-consultant-role-method-selection.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Documentation/Skills Development/AccountTeamRoles.md",
+      "sha256": "ec7365a9edcc5f5a66e57dfeb741dbd42d0b5ab22c1ec2c92ec98cd0ba598a5e",
+      "destination_or_use": ".cursor/skills/ai-native-lead-consultant/references/lead-consultant-role-method-selection.md",
+      "decision": "ADAPT"
+    },
+    {
+      "source": "Documentation/Skills Development/AccountTeamSkillsMatrix.md",
+      "sha256": "af81b89fbe77e5e707d84a30ac9fe302db8841c971091d83c9da8ee3ada071ac",
+      "destination_or_use": ".cursor/skills/ai-native-lead-consultant/references/lead-consultant-role-method-selection.md",
+      "decision": "ADAPT"
+    }
+  ]
+}

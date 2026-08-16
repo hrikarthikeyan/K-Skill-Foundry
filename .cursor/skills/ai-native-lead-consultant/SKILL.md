@@ -196,6 +196,7 @@ Read only the references needed for the current task:
 - `references/workflows.md`: phase and task workflows for different customer situations.
 - `references/engagement-memory.md`: persistent context structure, source indexing, and write-back rules.
 - `references/output-patterns.md`: reusable structures for common consulting deliverables.
+- `references/lead-consultant-role-method-selection.md`: method-selection and account-team role guidance adapted from the upstream Lead Consultant skills/roles matrices; not an official HR competency framework.
 - `references/platform-guidance.md`: behavior and installation guidance for ChatGPT, Claude Code, Cursor, and GitHub Copilot.
 
 Use `scripts/init_engagement_workspace.py` only when a persistent filesystem workspace is useful.

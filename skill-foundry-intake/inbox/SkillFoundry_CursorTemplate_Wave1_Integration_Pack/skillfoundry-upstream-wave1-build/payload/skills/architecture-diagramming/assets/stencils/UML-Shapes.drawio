@@ -1,0 +1,37 @@
+<mxfile host="Electron" agent="draw.io" version="28.1.2" etag="uml-shapes-ref" type="device">
+  <diagram id="UML-Shapes-Ref" name="UML shapes reference">
+    <mxGraphModel dx="800" dy="500" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="800" pageHeight="500" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="UML shapes reference – use Draw.io UML library for full stencils&#xa;Insert: Arrange → Insert → Advanced → UML (or open UML shape library)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;whiteSpace=wrap;rounded=0;fontStyle=2;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="20" y="12" width="560" height="32" as="geometry" />
+        </mxCell>
+        <mxCell id="ref-class" value="Class&#xa;─────────────&#xa;+ attr : Type&#xa;─────────────&#xa;+ operation()" style="shape=umlClass;verticalAlign=top;align=left;spacingLeft=4;spacingTop=-2;html=1;fillColor=#fff;strokeColor=#333;container=1;collapsible=0;childLayout=stackLayout;resizeParent=1;resizeParentMax=0;horizontal=1;whiteSpace=wrap;fontStyle=0;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="40" y="60" width="120" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="ref-actor" value="Actor" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#fff;strokeColor=#333;" vertex="1" parent="1">
+          <mxGeometry x="200" y="60" width="40" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="ref-usecase" value="Use case" style="ellipse;whiteSpace=wrap;html=1;fillColor=#fff;strokeColor=#333;" vertex="1" parent="1">
+          <mxGeometry x="280" y="72" width="100" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="ref-state" value="State" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff;strokeColor=#333;" vertex="1" parent="1">
+          <mxGeometry x="420" y="72" width="80" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="ref-action" value="Action" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff;strokeColor=#333;" vertex="1" parent="1">
+          <mxGeometry x="540" y="72" width="80" height="44" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl-structural" value="Structural (Class, Component, etc.)" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontStyle=1;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="40" y="48" width="220" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="lbl-behavioral" value="Behavioral (Use Case, Activity, State)" style="text;html=1;strokeColor=none;fillColor=none;align=left;fontStyle=1;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="280" y="48" width="260" height="14" as="geometry" />
+        </mxCell>
+        <mxCell id="see-docs" value="See UML-*.md in this folder for definitions and notation." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=9;" vertex="1" parent="1">
+          <mxGeometry x="40" y="160" width="400" height="20" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

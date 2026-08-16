@@ -1,0 +1,15 @@
+schema_version: 1
+visibility: user-facing
+friendly_name: Architecture diagramming
+outcome: >
+  Create governed editable Draw.io business, data, ArchiMate, UML, and approved
+  architecture-pattern diagrams from project evidence and consulting context.
+example_requests:
+  - Create a stakeholder map from these discovery findings.
+  - Create a data flow diagram for the target integration landscape.
+  - Create a UML sequence diagram for this interaction.
+  - What diagram best explains these architecture relationships?
+include_in_onboarding: true
+include_in_capability_discovery: true
+catalogue_implementation_ids:
+  - architecture-diagramming-skill
