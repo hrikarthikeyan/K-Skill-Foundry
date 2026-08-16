@@ -3819,7 +3819,7 @@
               "space_before_pt": 6,
               "runs": [
                 {
-                  "t": "43 capabilities across 11 outcome areas \u00b7 internal reference only"
+                  "t": "44 capabilities across 11 outcome areas \u00b7 internal reference only"
                 }
               ]
             },
@@ -7078,7 +7078,7 @@
               "color": "$black",
               "runs": [
                 {
-                  "t": "Backup \u2014 Deliverable Creation (1 of 3)"
+                  "t": "Backup \u2014 Deliverable Creation (1 of 4)"
                 }
               ]
             },
@@ -7088,7 +7088,7 @@
               "space_before_pt": 4,
               "runs": [
                 {
-                  "t": "9 capabilities in this outcome area"
+                  "t": "10 capabilities in this outcome area"
                 }
               ]
             }
@@ -7423,7 +7423,7 @@
               "color": "$black",
               "runs": [
                 {
-                  "t": "Backup \u2014 Deliverable Creation (2 of 3)"
+                  "t": "Backup \u2014 Deliverable Creation (2 of 4)"
                 }
               ]
             },
@@ -7433,7 +7433,7 @@
               "space_before_pt": 4,
               "runs": [
                 {
-                  "t": "9 capabilities in this outcome area"
+                  "t": "10 capabilities in this outcome area"
                 }
               ]
             }
@@ -7768,7 +7768,7 @@
               "color": "$black",
               "runs": [
                 {
-                  "t": "Backup \u2014 Deliverable Creation (3 of 3)"
+                  "t": "Backup \u2014 Deliverable Creation (3 of 4)"
                 }
               ]
             },
@@ -7778,7 +7778,7 @@
               "space_before_pt": 4,
               "runs": [
                 {
-                  "t": "9 capabilities in this outcome area"
+                  "t": "10 capabilities in this outcome area"
                 }
               ]
             }
@@ -8098,6 +8098,217 @@
       }
     },
     {
+      "_id": "s99 backup \u2014 deliverable-creation-4",
+      "bg": "$bone",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.6,
+          "y": 0.5,
+          "w": 12.1,
+          "h": 1.05,
+          "paras": [
+            {
+              "style": "title",
+              "color": "$black",
+              "runs": [
+                {
+                  "t": "Backup \u2014 Deliverable Creation (4 of 4)"
+                }
+              ]
+            },
+            {
+              "style": "subhead",
+              "color": "$slate_700",
+              "space_before_pt": 4,
+              "runs": [
+                {
+                  "t": "10 capabilities in this outcome area"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "roundrect",
+          "x": 0.6,
+          "y": 1.68,
+          "w": 12.13,
+          "h": 0.5,
+          "fill": "$black",
+          "line": "none",
+          "radius": 0.08
+        },
+        {
+          "type": "text",
+          "x": 0.9,
+          "y": 1.68,
+          "w": 2.35,
+          "h": 0.5,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$yellow",
+              "runs": [
+                {
+                  "t": "CAPABILITY"
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 3.35,
+          "y": 1.68,
+          "w": 5.55,
+          "h": 0.5,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$yellow",
+              "runs": [
+                {
+                  "t": "WHAT IT DOES"
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 9.0,
+          "y": 1.68,
+          "w": 3.55,
+          "h": 0.5,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$yellow",
+              "runs": [
+                {
+                  "t": "EXAMPLE PHRASE"
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "roundrect",
+          "x": 0.6,
+          "y": 2.26,
+          "w": 12.13,
+          "h": 1.35,
+          "fill": "$white",
+          "line": "none",
+          "radius": 0.06
+        },
+        {
+          "type": "text",
+          "x": 0.9,
+          "y": 2.26,
+          "w": 2.35,
+          "h": 1.35,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$black",
+              "runs": [
+                {
+                  "t": "Word document creation"
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 3.35,
+          "y": 2.26,
+          "w": 5.55,
+          "h": 1.35,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$slate_700",
+              "runs": [
+                {
+                  "t": "Convert Markdown content into an Autodesk-branded, editable Word (.docx) document using Pandoc and a reference template. Ind\u2026"
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 9.0,
+          "y": 2.26,
+          "w": 3.55,
+          "h": 1.35,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$slate_700",
+              "runs": [
+                {
+                  "t": "\"What can you help me with for Word document creation?\""
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "_deck_footer": true,
+          "type": "text",
+          "x": 0.18,
+          "y": 7.13,
+          "w": 9.0,
+          "h": 0.28,
+          "paras": [
+            {
+              "style": "caption",
+              "color": "$slate_700",
+              "align": "left",
+              "runs": [
+                {
+                  "t": "SkillFoundry Onboarding v1.21 \u00b7 9 August 2026"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_deck_page": true,
+          "type": "text",
+          "x": 12.0,
+          "y": 7.13,
+          "w": 0.8,
+          "h": 0.28,
+          "paras": [
+            {
+              "style": "caption",
+              "color": "$slate_700",
+              "align": "right",
+              "runs": [
+                {
+                  "t": "35"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "chrome": {
+        "page_number": false
+      }
+    },
+    {
       "_id": "s99 backup \u2014 project-workspace",
       "bg": "$bone",
       "elements": [
@@ -8364,7 +8575,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "35"
+                  "t": "36"
                 }
               ]
             }
@@ -8709,7 +8920,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "36"
+                  "t": "37"
                 }
               ]
             }
@@ -8987,7 +9198,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "37"
+                  "t": "38"
                 }
               ]
             }
@@ -9198,7 +9409,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "38"
+                  "t": "39"
                 }
               ]
             }

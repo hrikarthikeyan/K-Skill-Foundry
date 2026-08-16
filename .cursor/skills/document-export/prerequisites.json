@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "project_id": "document-export",
+  "project_name": "Document Export skill (Markdown to Word/DOCX)",
+  "supported_operating_systems": ["macos", "windows"],
+  "minimum_disk_space_gb": 1,
+  "required_tools": [
+    {
+      "name": "pandoc",
+      "required": true,
+      "detect": {"type": "command_exists", "command": ["pandoc"]},
+      "purpose": "convert Markdown to DOCX using the Autodesk Word reference template"
+    }
+  ],
+  "required_runtimes": [],
+  "managed_sources": [],
+  "managed_environments": [],
+  "direct_dependencies": [],
+  "required_environment_variable_names": [],
+  "optional_tools": [],
+  "installation_approval": {
+    "user_may_install_software": true,
+    "project_package_approval_reference": "Project-owner explicit request, 2026-08-16: installed pandoc via Homebrew — see skill-foundry-central/decisions/ADR-0009-install-pandoc-for-docx-export.md."
+  },
+  "installation_methods": {
+    "pandoc": {
+      "macos": ["homebrew"],
+      "windows": ["winget", "choco"]
+    }
+  },
+  "manual_checks": [
+    {
+      "name": "License note",
+      "description": "Pandoc is GPL-licensed. This is a tool-license question, not an output-license question like pymupdf/svglib (see LICENSE_AND_PYTHON_DECISION.md) — using Pandoc as a local CLI converter does not license-encumber the documents it produces, by standard GPL-tool-use understanding. Not a legal conclusion on Autodesk's behalf. See ADR-0009."
+    },
+    {
+      "name": "No LaTeX engine required",
+      "description": "This skill only produces DOCX. A LaTeX engine (for PDF output) is not installed and is a separate, later decision."
+    }
+  ]
+}

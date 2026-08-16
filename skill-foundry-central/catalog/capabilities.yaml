@@ -1518,6 +1518,35 @@ capabilities:
         recommended: true
         default: true
 
+  - id: document-creation
+    display_name: Word document creation
+    category: Deliverable Creation
+    description: >
+      Convert Markdown content into an Autodesk-branded, editable Word (.docx)
+      document using Pandoc and a reference template. Independent of the
+      Brand Presentation PowerPoint pipeline.
+    example_requests:
+      - "Turn this research into a Word document."
+      - "Export these findings as a .docx report."
+      - "Create an Autodesk-branded Word document from this content."
+    availability: available
+    default_implementation: document-export-skill
+    project_context: recommended
+    input_types:
+      - Markdown content
+    output_types:
+      - Autodesk-branded .docx document
+    implementations:
+      - id: document-export-skill
+        type: skill
+        name: Document Export
+        source: .cursor/skills/document-export/
+        owner: AI_Native_LC
+        governance_status: approved
+        recommended: true
+        default: true
+        notes: DOCX only today. PDF (needs a LaTeX engine) and PPTX (basic fidelity via Pandoc) are not yet connected.
+
   - id: spreadsheet-model-creation
     display_name: Spreadsheet and model creation
     category: Deliverable Creation

@@ -24,7 +24,8 @@ SkillFoundry** — not separate products. Consultants should think in terms of
 ├── ai-native-lead-consultant/     ← advisory and engagement workflows
 ├── customer-context-intelligence/ ← evidence-led context and opportunity validation
 ├── architecture-diagramming/      ← governed Draw.io architecture diagrams
-└── process-mapping/                ← governed BPMN 2.0 process maps
+├── process-mapping/                ← governed BPMN 2.0 process maps
+└── document-export/                ← Markdown to Autodesk-branded Word (.docx)
 ```
 
 ## Current skill packages
@@ -36,6 +37,7 @@ SkillFoundry** — not separate products. Consultants should think in terms of
 | **architecture-diagramming** | Business/data architecture, ArchiMate, UML, and approved architecture-pattern Draw.io artifacts | `.cursor/skills/architecture-diagramming/SKILL.md` |
 | **process-mapping** | BPMN 2.0 current/target process-map creation and updates | `.cursor/skills/process-mapping/SKILL.md` |
 | **brand-presentation** | Presentation creation, branded deliverables, presentation QA (limited — machine setup required) | `QUICKSTART.md` in skill folder |
+| **document-export** | Markdown to Autodesk-branded Word (.docx) documents | `.cursor/skills/document-export/SKILL.md` |
 
 ## Example prompts
 

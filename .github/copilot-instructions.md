@@ -63,6 +63,8 @@ instructions are included below for maintainers.
   `.cursor/skills/architecture-diagramming/SKILL.md`.
 - Process Mapping (`process-mapping`) — governed editable BPMN 2.0 Draw.io process
   maps. See `.cursor/skills/process-mapping/SKILL.md`.
+- Document Export (`document-export`) — Markdown to Autodesk-branded Word
+  (.docx) via Pandoc. See `.cursor/skills/document-export/SKILL.md`.
 
 ## AI-Native Lead Consultant Instructions
 

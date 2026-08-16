@@ -120,6 +120,9 @@ maintainers), not the consultant-facing capability catalogue:
   remains with AI-Native Lead Consultant.
 - Process Mapping (`process-mapping`) — governed editable BPMN 2.0 process maps for
   workflows, handoffs, decisions, pools/lanes, and Level 1/Level 2 process views.
+- Document Export (`document-export`) — converts Markdown content into an
+  Autodesk-branded, editable Word (.docx) document via Pandoc. Independent of
+  the Brand Presentation PowerPoint pipeline. DOCX only; no PDF or PPTX yet.
 
 ## Working practices
 

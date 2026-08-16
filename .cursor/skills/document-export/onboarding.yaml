@@ -1,0 +1,14 @@
+schema_version: 1
+visibility: user-facing
+friendly_name: Document export (Word)
+outcome: >
+  Convert Markdown content into an Autodesk-branded, editable Word (.docx)
+  document using Pandoc and a reference template.
+example_requests:
+  - Turn this research into a Word document.
+  - Export these findings as a .docx report.
+  - Create an Autodesk-branded Word document from this content.
+include_in_onboarding: true
+include_in_capability_discovery: true
+catalogue_implementation_ids:
+  - document-export-skill
