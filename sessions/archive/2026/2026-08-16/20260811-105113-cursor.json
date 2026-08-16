@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "session_id": "20260811-105113-cursor",
+  "active": false,
+  "tool": "cursor",
+  "objective": "Demo SkillFoundry to consultants — onboarding deck v1.21 and CCI walkthrough",
+  "started_at": "2026-08-11T10:51:13+02:00",
+  "ended_at": "2026-08-16T11:14:56+02:00",
+  "branch": "main",
+  "start_commit": "0a478ac27364ad8f3379e41811c1fcfd8faa8ebb",
+  "end_commit": "4e2dc54959ec9c1149ba21bc756ee856648845bd",
+  "starting_git_status": " M .cursor/rules/onboarding-maintenance.mdc\n M LATEST_HANDOFF.md\n M ONBOARDING_PPT.md\n M START_HERE.md\n M SkillFoundry-Onboarding-v1.20.pptx\n M scripts/enhance_onboarding_pptx.py\n M scripts/onboarding_sync.py\n M scripts/test_onboarding_sync.py\n M sessions/SESSION_LOG.md\n M skill-foundry-central/onboarding/ppt/deck-chrome-spec.json\n M skill-foundry-central/onboarding/ppt/deck-onboarding.json\n M skill-foundry-central/onboarding/sync-state.json\n?? SkillFoundry-Onboarding-v1.21.pptx\n?? sessions/archive/2026/2026-08-09/20260809-194137-cursor.json\n?? sessions/archive/2026/2026-08-09/20260809-194137-cursor.md\n?? skill-foundry-central/onboarding/ppt/assets/\n?? skill-foundry-intake/inbox/SkillFoundry_CCI_Integration_Pack.zip\n?? skill-foundry-intake/inbox/SkillFoundry_CCI_Integration_Pack/",
+  "ending_git_status": "",
+  "changed_files": [],
+  "completed": [
+    "Verified Python 3.14.7, Node 24.19.0, and git (via GitHub Desktop bundle, session-PATH only) work on this machine. Ran the full non-PPT test and governance suite: check_engineering_restraint.py PASS, session_manager.py self-test PASS, test_work_continuity.py PASS, test_cci_trigger_boundaries.py PASS, test_upstream_wave1_integration.py PASS, test_onboarding_sync.py 25/26 PASS. Attempted the clone-only Brand Presentation Agent managed-checkout bootstrap",
+    "it correctly refused with no side effects because this machine cannot reach git.autodesk.com (no VPN). Confirmed local git identity already set to hrikarthikeyan / hrikarthikeyan@gmail.com."
+  ],
+  "decisions": [
+    "Declined to bypass the pymupdf/svglib Autodesk Legal license disposition even temporarily -- reserved for Autodesk Legal, not project-owner sign-off, and not time-boxable. Declined to repoint source-lock.json or the git.autodesk.com reference to any personal or alternate remote."
+  ],
+  "tests": [
+    "check_engineering_restraint.py PASS. session_manager.py self-test PASS. test_work_continuity.py PASS. test_cci_trigger_boundaries.py PASS. test_upstream_wave1_integration.py PASS. test_onboarding_sync.py 25/26 PASS (one known failure needs the brand-presentation managed environment). test_capability_discovery_rule.py known FAIL on Q7/Q8, pre-existing, left unfixed per owner instruction. project_start.py --self-test: one newly found FAIL -- its Windows self-test builds a fake environment stub by copying only python.exe, which lacks supporting files needed to run",
+    "this is a test-harness bug, not a real functional defect."
+  ],
+  "risks": [
+    "New, previously undocumented: project_start.py self-test has a Windows-specific bug in its own test-fixture construction (copies python.exe alone). Does not affect real Python detection or any real usage. Not fixed here -- outside the scope of what was asked."
+  ],
+  "next_actions": [
+    "1. Get an Autodesk Legal ruling on pymupdf and svglib. 2. Get VPN or other network access to git.autodesk.com if BrandPresentationAgent_01 work should continue on this machine. 3. Optionally tell whoever maintains project_start.py about its Windows self-test stub-copy bug."
+  ],
+  "takeover": {
+    "occurred": false,
+    "previous_tool": null,
+    "reason": null
+  },
+  "notes": "New Windows machine setup verification and platform continuity check. Repo already clean at commit 4e2dc54 (Wave1/architecture-diagramming integration merged and pushed) -- the uncommitted-work warning in earlier PLATFORM_CONTEXT.md notes is stale."
+}

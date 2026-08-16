@@ -1,16 +1,10 @@
 {
   "schema_version": 1,
-  "active": true,
-  "session_id": "20260811-105113-cursor",
-  "tool": "cursor",
-  "objective": "Demo SkillFoundry to consultants — onboarding deck v1.21 and CCI walkthrough",
-  "started_at": "2026-08-11T10:51:13+02:00",
-  "branch": "main",
-  "start_commit": "0a478ac27364ad8f3379e41811c1fcfd8faa8ebb",
-  "starting_git_status": " M .cursor/rules/onboarding-maintenance.mdc\n M LATEST_HANDOFF.md\n M ONBOARDING_PPT.md\n M START_HERE.md\n M SkillFoundry-Onboarding-v1.20.pptx\n M scripts/enhance_onboarding_pptx.py\n M scripts/onboarding_sync.py\n M scripts/test_onboarding_sync.py\n M sessions/SESSION_LOG.md\n M skill-foundry-central/onboarding/ppt/deck-chrome-spec.json\n M skill-foundry-central/onboarding/ppt/deck-onboarding.json\n M skill-foundry-central/onboarding/sync-state.json\n?? SkillFoundry-Onboarding-v1.21.pptx\n?? sessions/archive/2026/2026-08-09/20260809-194137-cursor.json\n?? sessions/archive/2026/2026-08-09/20260809-194137-cursor.md\n?? skill-foundry-central/onboarding/ppt/assets/\n?? skill-foundry-intake/inbox/SkillFoundry_CCI_Integration_Pack.zip\n?? skill-foundry-intake/inbox/SkillFoundry_CCI_Integration_Pack/",
-  "takeover": {
-    "occurred": false,
-    "previous_tool": null,
-    "reason": null
-  }
+  "active": false,
+  "session_id": null,
+  "tool": null,
+  "objective": null,
+  "started_at": null,
+  "branch": null,
+  "start_commit": null
 }
