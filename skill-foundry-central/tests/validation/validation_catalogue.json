@@ -3,7 +3,7 @@
   "known_skills": {
     "ai-native-lead-consultant": {
       "required_skill_terms": ["Context-First Protocol", "Evidence and Reasoning Discipline", "Consulting Modes", "Quality Gates"],
-      "test_dirs": []
+      "test_dirs": [".cursor/skills/ai-native-lead-consultant/tests"]
     },
     "architecture-diagramming": {
       "required_skill_terms": ["Business Context / Stakeholder Map", "Logical Data Model", "Data Flow", "ArchiMate", "UML", "Deterministic baseline QA"],
@@ -19,7 +19,7 @@
     },
     "document-export": {
       "required_skill_terms": ["Markdown to Word", "pandoc", "autodesk-reference.docx", "Known limitations"],
-      "test_dirs": []
+      "test_dirs": [".cursor/skills/document-export/tests"]
     },
     "process-mapping": {
       "required_skill_terms": ["BPMN 2.0", "Deterministic BPMN baseline QA", "BPMN-Shapes.drawio"],
