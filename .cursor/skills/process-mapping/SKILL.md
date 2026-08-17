@@ -101,6 +101,16 @@ Then use `references/bpmn-quality.md` for semantic QA.
 
 Report the process, level, saved file, pools/lanes, assumptions/open questions, and the most useful next step. Keep the summary short.
 
+## Deterministic BPMN baseline QA
+
+After creating or materially editing a BPMN `.drawio`, run:
+
+```bash
+python3 .cursor/skills/process-mapping/scripts/validate_bpmn_semantics.py <process.drawio>
+```
+
+The validator intentionally checks only objective structural defects: BPMN shapes are present, start/end events exist, activities are labelled, and flows point to existing cells. It does **not** claim full BPMN 2.0 conformance; the existing process-mapping references and human/agent semantic review remain authoritative for process meaning.
+
 ## Process levels
 
 - **Level 1**: end-to-end flow, major stages, handoffs, and decisions.

@@ -119,6 +119,16 @@ Tell the user, in plain language:
 
 When the user asks to review, critique, assess, QA, or QC an existing `.drawio` architecture diagram (rather than create one), follow `review/review-architecture-diagram.md`. It routes to the matching domain procedure under `review/reviews/`, which cross-checks the diagram against the same `references/*.md` file used when that diagram type is created, then produces a structured findings report.
 
+## Deterministic baseline QA
+
+After creating or materially editing an architecture `.drawio`, run:
+
+```bash
+python3 .cursor/skills/architecture-diagramming/scripts/validate_drawio.py --require-edges --require-labeled-edges --require-scope-label <diagram.drawio>
+```
+
+This checks only objective Draw.io structure: readable XML, connected relationships, relationship labels, and an obvious scope/title. It does **not** replace the existing domain review procedures in `review/`; Business, Data, ArchiMate, UML, and pattern semantics still require the governed reference-driven review. Treat a validator PASS as a baseline prerequisite, not proof that the architecture is correct.
+
 ## Reference assets
 
 - Business/data examples: `assets/examples/`

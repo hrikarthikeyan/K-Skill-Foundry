@@ -74,6 +74,21 @@ Customer-facing decks follow upstream narrative/design passes; when no customer
 template overrides apply, prefer these positions and contrast rules for
 SkillFoundry-branded material.
 
+## Review-only QA layers
+
+When the user asks to **review, critique, validate, or improve** an existing presentation, keep `brand-presentation` as the owning capability and route internally rather than creating a competing review skill:
+
+- **Narrative/storytelling review:** read `review/narrative/README.md`, select one primary review track, and use the common review dimensions. Storytelling frameworks are diagnostic tools, not mandatory templates.
+- **Autodesk brand compliance review:** read `review/brand/README.md`. The review must identify an approved/current Autodesk brand source; if source authority cannot be established, report the brand result as Limited/Partial rather than asserting compliance.
+- **Technical/render QA:** preserve the existing template-native/rendering and deck-quality checks described elsewhere in this skill.
+
+The three QA layers are independent. Do not convert a narrative issue into a rendering rewrite, and do not use brand QA to alter customer facts. Validate generated review reports with:
+
+```bash
+python3 .cursor/skills/brand-presentation/scripts/validate_review_report.py narrative <report.md>
+python3 .cursor/skills/brand-presentation/scripts/validate_review_report.py brand <report.md>
+```
+
 ## Files in this skill
 
 - `SKILL.md` — this file.
