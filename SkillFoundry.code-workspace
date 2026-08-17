@@ -15,7 +15,20 @@
       "**/.git": true,
       "**/__pycache__": true,
       "**/node_modules": true,
-      "**/.DS_Store": true
+      "**/.DS_Store": true,
+      "/AGENTS.md": true,
+      "/CLAUDE.md": true,
+      "/CURRENT_SESSION.md": true,
+      "/ENGINEERING_RESTRAINT.md": true,
+      "/LATEST_HANDOFF.md": true,
+      "/MIGRATION_REPORT.md": true,
+      "/ONBOARDING_PPT.md": true,
+      "/PROJECT_STATUS.md": true,
+      "/REPOSITORY_INFO.md": true,
+      "/SESSION_PROTOCOL.md": true,
+      "/SETUP_REPORT.md": true,
+      "/TRACKED_REPOSITORIES.md": true,
+      "/WORKSPACE.md": true
     },
     "search.exclude": {
       "**/.cursor": true,

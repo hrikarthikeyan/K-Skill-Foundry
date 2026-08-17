@@ -142,7 +142,7 @@ def normal_intent(question: str) -> bool:
         r"can you help with",
         r"can you analyze",
         r"can you analyse",
-        r"can you create deliverables",
+        r"can you create",
     ]
     return any(re.search(p, q) for p in patterns)
 

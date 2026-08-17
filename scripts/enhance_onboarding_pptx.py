@@ -7,6 +7,7 @@ import json
 import re
 import sys
 import zipfile
+import xml.etree.ElementTree as ET
 from io import BytesIO
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -345,48 +346,72 @@ def load_title_slide_lock_spec() -> dict:
     return lock
 
 
+_OOXML_NS = {
+    "p": "http://schemas.openxmlformats.org/presentationml/2006/main",
+    "a": "http://schemas.openxmlformats.org/drawingml/2006/main",
+}
+_EMU_PER_INCH = 914400
+
+
+def _xfrm_geometry_in(spPr: ET.Element | None) -> dict | None:
+    """Read a:xfrm off/ext from a shape's p:spPr and convert EMU to inches."""
+    if spPr is None:
+        return None
+    xfrm = spPr.find("a:xfrm", _OOXML_NS)
+    if xfrm is None:
+        return None
+    off = xfrm.find("a:off", _OOXML_NS)
+    ext = xfrm.find("a:ext", _OOXML_NS)
+    if off is None or ext is None:
+        return None
+    return {
+        "x": round(int(off.get("x")) / _EMU_PER_INCH, 3),
+        "y": round(int(off.get("y")) / _EMU_PER_INCH, 3),
+        "w": round(int(ext.get("cx")) / _EMU_PER_INCH, 3),
+        "h": round(int(ext.get("cy")) / _EMU_PER_INCH, 3),
+    }
+
+
 def inspect_title_slide_shapes(pptx_path: Path) -> dict:
-    """Return picture and text-box geometry for slide 1 (requires brand python env)."""
-    if not BRAND_PYTHON.is_file():
-        raise RuntimeError("Brand presentation python environment not found: %s" % BRAND_PYTHON)
+    """Return picture and text-box geometry for slide 1.
 
-    script = r'''
-import json, sys
-from pathlib import Path
-from pptx import Presentation
-from pptx.enum.shapes import MSO_SHAPE_TYPE
+    Reads ppt/slides/slide1.xml directly (stdlib zipfile + ElementTree) --
+    no python-pptx and no Brand Presentation managed environment required.
+    Only what the title-slide lock needs: direct slide-level p:pic/p:sp
+    transforms. Not a general OOXML/PPTX parser.
+    """
+    with zipfile.ZipFile(pptx_path, "r") as archive:
+        slide_xml = archive.read("ppt/slides/slide1.xml")
+    root = ET.fromstring(slide_xml)
+    spTree = root.find("p:cSld/p:spTree", _OOXML_NS)
+    if spTree is None:
+        raise RuntimeError("slide1.xml has no shape tree (p:cSld/p:spTree)")
 
-EMU = 914400
-prs = Presentation(sys.argv[1])
-slide = prs.slides[0]
-pictures = []
-text_boxes = []
-for shape in slide.shapes:
-    left = round(shape.left / EMU, 3)
-    top = round(shape.top / EMU, 3)
-    width = round(shape.width / EMU, 3)
-    height = round(shape.height / EMU, 3)
-    if shape.shape_type == MSO_SHAPE_TYPE.PICTURE:
-        pictures.append({"x": left, "y": top, "w": width, "h": height})
-    elif shape.has_text_frame:
-        text = shape.text_frame.text.strip()
-        if not text or text.isdigit() or text.startswith("SkillFoundry Onboarding"):
-            continue
-        text_boxes.append({
-            "x": left, "y": top, "w": width, "h": height,
-            "text": text.replace("\n", " "),
-        })
-print(json.dumps({"pictures": pictures, "text_boxes": text_boxes}))
-'''
-    import subprocess
+    pictures = []
+    text_boxes = []
+    for shape in spTree:
+        tag = shape.tag.rsplit("}", 1)[-1]
+        if tag == "pic":
+            geometry = _xfrm_geometry_in(shape.find("p:spPr", _OOXML_NS))
+            if geometry is None:
+                raise RuntimeError(
+                    "Picture shape %r has no usable transform in slide1.xml"
+                    % shape.findtext("p:nvPicPr/p:cNvPr", default="", namespaces=_OOXML_NS)
+                )
+            pictures.append(geometry)
+        elif tag == "sp":
+            txBody = shape.find("p:txBody", _OOXML_NS)
+            if txBody is None:
+                continue
+            text = "".join(t.text or "" for t in txBody.findall(".//a:t", _OOXML_NS)).strip()
+            if not text or text.isdigit() or text.startswith("SkillFoundry Onboarding"):
+                continue
+            geometry = _xfrm_geometry_in(shape.find("p:spPr", _OOXML_NS))
+            if geometry is None:
+                raise RuntimeError("Text shape %r has no usable transform in slide1.xml" % text)
+            text_boxes.append({**geometry, "text": text.replace("\n", " ")})
 
-    result = subprocess.run(
-        [str(BRAND_PYTHON), "-c", script, str(pptx_path)],
-        check=True,
-        capture_output=True,
-        text=True,
-    )
-    return json.loads(result.stdout)
+    return {"pictures": pictures, "text_boxes": text_boxes}
 
 
 def validate_title_slide_lock(
