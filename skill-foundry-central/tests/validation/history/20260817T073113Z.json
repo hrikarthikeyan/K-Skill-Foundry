@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "validated_at_utc": "2026-08-17T07:31:13Z",
+  "overall_status": "PASS",
+  "git_commit": "0a2ec6d5c86045310ef19da2c58a7087c1191cdf",
+  "git_branch": "main",
+  "skills": [
+    {
+      "skill": "ai-native-lead-consultant",
+      "declared_name": "ai-native-lead-consultant",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "skill": "architecture-diagramming",
+      "declared_name": "architecture-diagramming",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "skill": "brand-presentation",
+      "declared_name": "brand-presentation",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "skill": "customer-context-intelligence",
+      "declared_name": "customer-context-intelligence",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "skill": "document-export",
+      "declared_name": "document-export",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "skill": "process-mapping",
+      "declared_name": "process-mapping",
+      "status": "PASS",
+      "errors": []
+    }
+  ],
+  "five_features": [
+    {
+      "feature": "architecture_diagram_qa",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "feature": "presentation_narrative_qa",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "feature": "brand_compliance_qa",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "feature": "business_data_architecture_expansion",
+      "status": "PASS",
+      "errors": []
+    },
+    {
+      "feature": "bpmn_process_mapping_qa",
+      "status": "PASS",
+      "errors": []
+    }
+  ],
+  "unit_suites": [
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/Users/thirumk/Library/CloudStorage/OneDrive-Autodesk/Documents/Projects/INT_AI_Native_LC/SkillFoundry/.cursor/skills/architecture-diagramming/tests",
+        "-p",
+        "test_*.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.007s\n\nOK\n",
+      "status": "PASS",
+      "skill": "architecture-diagramming",
+      "test_dir": ".cursor/skills/architecture-diagramming/tests"
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/Users/thirumk/Library/CloudStorage/OneDrive-Autodesk/Documents/Projects/INT_AI_Native_LC/SkillFoundry/.cursor/skills/brand-presentation/tests",
+        "-p",
+        "test_*.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.006s\n\nOK\n",
+      "status": "PASS",
+      "skill": "brand-presentation",
+      "test_dir": ".cursor/skills/brand-presentation/tests"
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/Users/thirumk/Library/CloudStorage/OneDrive-Autodesk/Documents/Projects/INT_AI_Native_LC/SkillFoundry/.cursor/skills/process-mapping/tests",
+        "-p",
+        "test_*.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.003s\n\nOK\n",
+      "status": "PASS",
+      "skill": "process-mapping",
+      "test_dir": ".cursor/skills/process-mapping/tests"
+    }
+  ],
+  "global_checks": [
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/validate_capability_catalogue.py"
+      ],
+      "returncode": 0,
+      "stdout": "SkillFoundry capability catalogue integrity check\nCatalogue: /Users/thirumk/Library/CloudStorage/OneDrive-Autodesk/Documents/Projects/INT_AI_Native_LC/SkillFoundry/skill-foundry-central/catalog/capabilities.yaml\nCanonical capability records: 43\nUnique canonical capability IDs: 43\nUser-facing/onboarding capability count: 42 (differs from the canonical count -- 1 canonical capabilities have an availability outside {available, limited}, e.g. 'planned'; this is an existing, intentional distinction documented in capabilities.yaml, not an error)\n\nRESULT: PASS -- no structural integrity problems found\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/test_validate_capability_catalogue.py"
+      ],
+      "returncode": 0,
+      "stdout": "PASS test_valid_catalogue_has_no_findings\nPASS test_shared_implementation_id_across_capabilities_is_allowed\nPASS test_duplicate_capability_id_is_detected\nPASS test_duplicate_implementation_id_with_different_source_is_detected\nPASS test_missing_default_implementation_is_detected\nPASS test_default_implementation_pointing_nowhere_is_detected\nPASS test_default_implementation_belonging_to_another_capability_is_detected\nPASS test_default_implementation_contradiction_is_detected\nPASS test_unsupported_schema_version_is_detected\nPASS test_missing_skill_package_for_approved_implementation_is_detected\nPASS test_onboarding_reference_to_unknown_implementation_id_is_detected\nPASS test_duplicate_onboarding_implementation_ids_in_one_manifest_is_detected\nPASS test_missing_required_capability_field_is_detected\nPASS test_missing_required_implementation_field_is_detected\nPASS test_recommended_false_is_accepted_as_present\nPASS test_default_false_is_accepted_as_present\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/check_engineering_restraint.py"
+      ],
+      "returncode": 0,
+      "stdout": "[PASS] Canonical policy exists: ENGINEERING_RESTRAINT.md\n[PASS] Policy contains heading: ## Core principle\n[PASS] Policy contains heading: ## Decision ladder\n[PASS] Policy contains heading: ## Connection-first versus restructuring decision gate\n[PASS] Policy contains heading: ## Refactoring rules\n[PASS] Policy contains heading: ## Dependency rules\n[PASS] Policy contains heading: ## Mandatory safety exceptions\n[PASS] Policy contains heading: ## Promotion gate\n[PASS] Required file exists: CLAUDE.md\n[PASS] References canonical policy: CLAUDE.md\n[PASS] Not a duplicated copy of the policy: CLAUDE.md\n[PASS] Required file exists: AGENTS.md\n[PASS] References canonical policy: AGENTS.md\n[PASS] Not a duplicated copy of the policy: AGENTS.md\n[PASS] Required file exists: WORKSPACE.md\n[PASS] References canonical policy: WORKSPACE.md\n[PASS] Not a duplicated copy of the policy: WORKSPACE.md\n[PASS] Required file exists: START_HERE.md\n[PASS] References canonical policy: START_HERE.md\n[PASS] Not a duplicated copy of the policy: START_HERE.md\n[PASS] Required file exists: SESSION_PROTOCOL.md\n[PASS] References canonical policy: SESSION_PROTOCOL.md\n[PASS] Not a duplicated copy of the policy: SESSION_PROTOCOL.md\n[PASS] Required file exists: .github/copilot-instructions.md\n[PASS] References canonical policy: .github/copilot-instructions.md\n[PASS] Not a duplicated copy of the policy: .github/copilot-instructions.md\n[PASS] Required file exists: .cursor/rules/session-continuity.mdc\n[PASS] References canonical policy: .cursor/rules/session-continuity.mdc\n[PASS] Not a duplicated copy of the policy: .cursor/rules/session-continuity.mdc\n[PASS] Required file exists: .cursor/rules/engineering-restraint.mdc\n[PASS] References canonical policy: .cursor/rules/engineering-restraint.mdc\n[PASS] Not a duplicated copy of the policy: .cursor/rules/engineering-restraint.mdc\n[PASS] Required governance file exists: governance/templates/ENGINEERING_CHANGE_REVIEW.md\n[PASS] Required governance file exists: governance/templates/REFACTOR_DECISION.md\n[PASS] Required governance file exists: governance/PROMOTION_GATE.md\n[PASS] Required governance file exists: governance/SYSTEM_WIDE_ENGINEERING_AUDIT.md\n[PASS] Required governance file exists: governance/ENGINEERING_RESTRAINT_REGISTER.md\n[PASS] governance/PROMOTION_GATE.md references the canonical policy\n[PASS] ADR-0006 exists: skill-foundry-central/decisions/ADR-0006-system-wide-yagni-ponytail-governance.md\n[PASS] CLAUDE.md references the mandatory connection-first decision\n[PASS] CLAUDE.md requires Sonnet High token and focused-session estimates\n[PASS] governance/templates/ENGINEERING_CHANGE_REVIEW.md contains the integration-approach fields\n\nOverall: PASS\n",
+      "stderr": "",
+      "status": "PASS"
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/test_capability_discovery_rule.py"
+      ],
+      "returncode": 0,
+      "stdout": "Capability-discovery rule smoke test (Python)\nCatalogue: 43 capabilities\nRule + references: OK\n========================================================================\n\nQ1: What can you do?\nIntent: capability\nSkillFoundry is your holistic consulting workspace. You can ask me to:\n\n**Research & Discovery**\n- Customer research [Available] \u2014 e.g. \"Research this customer's industry and business model before our first meeting.\"\n- Discovery preparation [Available] \u2014 e.g. \"Prepare discovery questions for next week's executive workshop.\"\n- Progressive research [Available] \u2014 e.g. \"Research this industry so I can ask better discovery questions.\"\n\n**Meetings & Workshops**\n- Meeting preparation [Available] \u2014 e.g. \"Prepare me for tomorrow's steering committee with the CIO.\"\n- Workshop preparation [Available] \u2014 e.g. \"Design a half-day discovery workshop for process owners and IT.\"\n  \u2026\n\nQ2: What skills are available?\nIntent: capability\nSkillFoundry is your holistic consulting workspace. You can ask me to:\n\n**Research & Discovery**\n- Customer research [Available] \u2014 e.g. \"Research this customer's industry and business model before our first meeting.\"\n- Discovery preparation [Available] \u2014 e.g. \"Prepare discovery questions for next week's executive workshop.\"\n- Progressive research [Available] \u2014 e.g. \"Research this industry so I can ask better discovery questions.\"\n\n**Meetings & Workshops**\n- Meeting preparation [Available] \u2014 e.g. \"Prepare me for tomorrow's steering committee with the CIO.\"\n- Workshop preparation [Available] \u2014 e.g. \"Design a half-day discovery workshop for process owners and IT.\"\n  \u2026\n\nQ3: Which skills have been installed?\nIntent: capability\nSkillFoundry is your holistic consulting workspace. You can ask me to:\n\n**Research & Discovery**\n- Customer research [Available] \u2014 e.g. \"Research this customer's industry and business model before our first meeting.\"\n- Discovery preparation [Available] \u2014 e.g. \"Prepare discovery questions for next week's executive workshop.\"\n- Progressive research [Available] \u2014 e.g. \"Research this industry so I can ask better discovery questions.\"\n\n**Meetings & Workshops**\n- Meeting preparation [Available] \u2014 e.g. \"Prepare me for tomorrow's steering committee with the CIO.\"\n- Workshop preparation [Available] \u2014 e.g. \"Design a half-day discovery workshop for process owners and IT.\"\n  \u2026\n\nQ4: What can I use here?\nIntent: capability\nSkillFoundry is your holistic consulting workspace. You can ask me to:\n\n**Research & Discovery**\n- Customer research [Available] \u2014 e.g. \"Research this customer's industry and business model before our first meeting.\"\n- Discovery preparation [Available] \u2014 e.g. \"Prepare discovery questions for next week's executive workshop.\"\n- Progressive research [Available] \u2014 e.g. \"Research this industry so I can ask better discovery questions.\"\n\n**Meetings & Workshops**\n- Meeting preparation [Available] \u2014 e.g. \"Prepare me for tomorrow's steering committee with the CIO.\"\n- Workshop preparation [Available] \u2014 e.g. \"Design a half-day discovery workshop for process owners and IT.\"\n  \u2026\n\nQ5: Can you help with a workshop?\nIntent: capability\nDiscovery preparation \u2014 **Available**. For example: \"Prepare discovery questions for next week's executive workshop.\"\nMeeting preparation \u2014 **Available**. For example: \"Prepare me for tomorrow's steering committee with the CIO.\"\nWorkshop preparation \u2014 **Available**. For example: \"Design a half-day discovery workshop for process owners and IT.\"\nTranscript and conversation analysis \u2014 **Available**. For example: \"Analyse this workshop transcript and tell me what changed in stakeholder positions.\"\nMeeting minutes and follow-up \u2014 **Available**. For example: \"Turn these notes into minutes with decisions, owners, and due dates.\"\nEvidence synthesis \u2014 **Available**. For example: \"Synthesise what we know from the RFP, workshop notes, and customer interviews.\"\nRequirements analysis \u2014 **Available**. For example: \"Extract business requirements from the discovery workshop notes.\"\nBranded deliverable generation \u2014 **Limited**. For example: \"Generate a branded executive deck for the customer workshop.\"\nBPMN process map creation \u2014 **Available**. For example: \"Create a Level 1 BPMN process map from these workshop notes.\"\n\nQ6: Can you analyze transcripts?\nIntent: capability\nTranscript and conversation analysis \u2014 **Available**. For example: \"Analyse this workshop transcript and tell me what changed in stakeholder positions.\"\n\nQ7: Can you create an architecture diagram?\nIntent: capability\nArchitecture diagram creation \u2014 **Available**. For example: \"Create a stakeholder map from these discovery findings.\"\nArchitecture diagram review \u2014 **Available**. For example: \"Review this stakeholder map against our standards.\"\n\nQ8: Can you create a BPMN process map?\nIntent: capability\nBPMN process map creation \u2014 **Available**. For example: \"Create a Level 1 BPMN process map from these workshop notes.\"\n\nQ9: Show me the technical skill packages.\nIntent: technical\nTechnical implementation inventory (.cursor/skills skill packages):\n- ai-native-lead-consultant \u2014 advisory and engagement workflows\n- customer-context-intelligence \u2014 evidence-led context and opportunity validation\n- architecture-diagramming \u2014 governed Draw.io architecture diagrams\n- process-mapping \u2014 governed BPMN 2.0 process maps\n- brand-presentation \u2014 PowerPoint generation connection\n\nSee .cursor/skills/README.md for the implementation inventory.\nCapability-to-implementation mapping: skill-foundry-central/catalog/capabilities.yaml\n\nQ10: What folders are under .cursor/skills?\nIntent: technical\nTechnical implementation inventory (.cursor/skills skill packages):\n- ai-native-lead-consultant \u2014 advisory and engagement workflows\n- customer-context-intelligence \u2014 evidence-led context and opportunity validation\n- architecture-diagramming \u2014 governed Draw.io architecture diagrams\n- process-mapping \u2014 governed BPMN 2.0 process maps\n- brand-presentation \u2014 PowerPoint generation connection\n\nSee .cursor/skills/README.md for the implementation inventory.\nCapability-to-implementation mapping: skill-foundry-central/catalog/capabilities.yaml\n\n========================================================================\nRESULT: PASS (10 questions)\n",
+      "stderr": "",
+      "status": "PASS"
+    }
+  ],
+  "failures": []
+}

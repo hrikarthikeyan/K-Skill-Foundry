@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "known_skills": {
+    "ai-native-lead-consultant": {
+      "required_skill_terms": ["Context-First Protocol", "Evidence and Reasoning Discipline", "Consulting Modes", "Quality Gates"],
+      "test_dirs": []
+    },
+    "architecture-diagramming": {
+      "required_skill_terms": ["Business Context / Stakeholder Map", "Logical Data Model", "Data Flow", "ArchiMate", "UML", "Deterministic baseline QA"],
+      "test_dirs": [".cursor/skills/architecture-diagramming/tests"]
+    },
+    "brand-presentation": {
+      "required_skill_terms": ["Review-only QA layers", "Narrative/storytelling review", "Autodesk brand compliance review"],
+      "test_dirs": [".cursor/skills/brand-presentation/tests"]
+    },
+    "customer-context-intelligence": {
+      "required_skill_terms": ["Evidence Discipline", "Progressive Research", "Opportunity Reframing", "Quality Gates"],
+      "test_dirs": []
+    },
+    "document-export": {
+      "required_skill_terms": ["Markdown to Word", "pandoc", "autodesk-reference.docx", "Known limitations"],
+      "test_dirs": []
+    },
+    "process-mapping": {
+      "required_skill_terms": ["BPMN 2.0", "Deterministic BPMN baseline QA", "BPMN-Shapes.drawio"],
+      "test_dirs": [".cursor/skills/process-mapping/tests"]
+    }
+  },
+  "five_feature_checks": {
+    "architecture_diagram_qa": {
+      "files": [
+        ".cursor/skills/architecture-diagramming/scripts/validate_drawio.py",
+        ".cursor/skills/architecture-diagramming/tests/test_validate_architecture_qa.py"
+      ]
+    },
+    "presentation_narrative_qa": {
+      "files": [
+        ".cursor/skills/brand-presentation/review/narrative/README.md",
+        ".cursor/skills/brand-presentation/scripts/validate_review_report.py"
+      ],
+      "minimum_tracks": 10,
+      "track_dir": ".cursor/skills/brand-presentation/review/narrative/tracks"
+    },
+    "brand_compliance_qa": {
+      "files": [
+        ".cursor/skills/brand-presentation/review/brand/README.md",
+        ".cursor/skills/brand-presentation/scripts/validate_review_report.py"
+      ],
+      "required_guardrail_terms": ["authoritative", "Limited", "Partial"]
+    },
+    "business_data_architecture_expansion": {
+      "skill": "architecture-diagramming",
+      "required_terms": [
+        "Business Context / Stakeholder Map",
+        "Business Motivation",
+        "Business Process / Capability Map",
+        "Logical Data Model",
+        "Data Flow",
+        "Data Lifecycle",
+        "Data Storage / Physical",
+        "Data Glossary / Dictionary"
+      ]
+    },
+    "bpmn_process_mapping_qa": {
+      "files": [
+        ".cursor/skills/process-mapping/scripts/validate_bpmn_semantics.py",
+        ".cursor/skills/process-mapping/tests/test_validate_bpmn_semantics.py"
+      ]
+    }
+  }
+}
