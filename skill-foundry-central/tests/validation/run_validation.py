@@ -61,6 +61,16 @@ def git_value(root: Path, args: list[str]) -> str | None:
     return p.stdout.strip() if p.returncode == 0 else None
 
 
+def git_working_tree_dirty(root: Path) -> bool | None:
+    """True if git status reports any modified/staged/untracked path, False if
+    clean, None if git status could not be determined (e.g. no git available).
+    """
+    status = git_value(root, ["status", "--porcelain"])
+    if status is None:
+        return None
+    return bool(status)
+
+
 def check_skills(root: Path, cfg: dict) -> tuple[list[dict], list[str]]:
     results: list[dict] = []
     failures: list[str] = []
@@ -153,11 +163,18 @@ def run_global_checks(root: Path) -> list[dict]:
         [sys.executable, "scripts/test_validate_capability_catalogue.py"],
         [sys.executable, "scripts/check_engineering_restraint.py"],
         [sys.executable, "scripts/test_capability_discovery_rule.py"],
+        [sys.executable, "skill-foundry-central/tests/validation/test_run_validation.py"],
     ]
     for cmd in candidates:
         if (root / cmd[1]).is_file():
             checks.append(run_cmd(cmd, root))
     return checks
+
+
+def _repository_state_label(working_tree_dirty: bool | None) -> str:
+    if working_tree_dirty is None:
+        return "UNKNOWN (git status unavailable)"
+    return "DIRTY (uncommitted changes present at validation time)" if working_tree_dirty else "CLEAN"
 
 
 def render_md(record: dict) -> str:
@@ -168,6 +185,7 @@ def render_md(record: dict) -> str:
         f"- **Overall:** {record['overall_status']}",
         f"- **Git commit:** {record.get('git_commit') or 'unavailable'}",
         f"- **Branch:** {record.get('git_branch') or 'unavailable'}",
+        f"- **Repository state:** {_repository_state_label(record.get('working_tree_dirty'))}",
         f"- **Skills discovered:** {len(record['skills'])}",
         "",
         "## Five integrated feature areas",
@@ -226,6 +244,7 @@ def main() -> int:
         "overall_status": "PASS" if not failures else "FAIL",
         "git_commit": git_value(root, ["rev-parse", "HEAD"]),
         "git_branch": git_value(root, ["branch", "--show-current"]),
+        "working_tree_dirty": git_working_tree_dirty(root),
         "skills": skills,
         "five_features": features,
         "unit_suites": unit_suites,
