@@ -7,7 +7,8 @@
 # then only performs the plan project_start.py itself shows first.
 set -eu
 
-SKILL_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+SKILL_DIR=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)
 REPO_ROOT=$(CDPATH= cd -- "$SKILL_DIR/../../.." && pwd)
 
 if command -v python3 >/dev/null 2>&1; then

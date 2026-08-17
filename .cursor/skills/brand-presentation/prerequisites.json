@@ -33,7 +33,7 @@
   "managed_environments": [
     {
       "name": "brand-presentation-agent-env",
-      "path": "~/.ai-native-lc/managed-envs/brand-presentation-agent-5ed17a3b",
+      "path": "~/.ai-native-lc/managed-envs/brand-presentation-agent-clean-5ed17a3b",
       "python_min_version": "3.13"
     }
   ],
@@ -41,10 +41,7 @@
     {"name": "python-pptx", "version": "1.0.2", "import_name": "pptx", "environment": "brand-presentation-agent-env"},
     {"name": "matplotlib", "version": "3.11.0", "import_name": "matplotlib", "environment": "brand-presentation-agent-env"},
     {"name": "numpy", "version": "2.5.0", "import_name": "numpy", "environment": "brand-presentation-agent-env"},
-    {"name": "Pillow", "version": "12.2.0", "import_name": "PIL", "environment": "brand-presentation-agent-env"},
-    {"name": "svglib", "version": "2.0.2", "import_name": "svglib", "environment": "brand-presentation-agent-env"},
-    {"name": "reportlab", "version": "5.0.0", "import_name": "reportlab", "environment": "brand-presentation-agent-env"},
-    {"name": "pymupdf", "version": "1.28.0", "import_name": "fitz", "environment": "brand-presentation-agent-env"}
+    {"name": "Pillow", "version": "12.2.0", "import_name": "PIL", "environment": "brand-presentation-agent-env"}
   ],
   "required_environment_variable_names": [],
   "optional_tools": [
@@ -61,7 +58,7 @@
   ],
   "installation_approval": {
     "user_may_install_software": true,
-    "project_package_approval_reference": "Project-owner written confirmation, 2026-08-05: existing BrandPresentationAgent_01 approval covers controlled Autodesk-internal AI_Native_LC use for 2026."
+    "project_package_approval_reference": null
   },
   "installation_methods": {
     "python": {
@@ -72,11 +69,15 @@
   "manual_checks": [
     {
       "name": "Python 3.14 wheel note",
-      "description": "Python 3.13 or 3.14 may be used for repository tooling. For the full pinned presentation stack on Windows or macOS, pymupdf==1.28.0 still has no cp314 wheel on PyPI as of 2026-08-09 — use Python 3.13 for that stack until a governed package-version review changes the pin."
+      "description": "Python 3.13 or 3.14 may be used for repository tooling. python-pptx, matplotlib, numpy, and Pillow all have cp314 wheels; Python 3.13 remains the approved technical selection for this stack regardless (see LICENSE_AND_PYTHON_DECISION.md)."
     },
     {
-      "name": "License disposition note",
-      "description": "pymupdf (AGPL-3.0/commercial) and svglib (LGPL-3.0-or-later): project-owner written confirmation recorded 2026-08-05 (see installation_approval.project_package_approval_reference) that existing approval covers controlled Autodesk-internal AI_Native_LC use for 2026. See LICENSE_AND_PYTHON_DECISION.md for the underlying evidence record."
+      "name": "Dependency contract note (ADR-0010)",
+      "description": "pymupdf, svglib, and reportlab are intentionally NOT in this manifest's direct_dependencies. Their removal is an architecture decision (see skill-foundry-central/decisions/ADR-0010-brand-presentation-template-native-recovery.md) -- not a legal conclusion about AGPL/LGPL compliance. The replacement template-native/hybrid renderer (Slices 1-5) does not import them; the old license disposition question no longer applies to this contract."
+    },
+    {
+      "name": "Governance confirmation still required for the clean four",
+      "description": "python-pptx, matplotlib, numpy, and Pillow already have no factual license blocker on record (see LICENSE_AND_PYTHON_DECISION.md's evidence table). Ordinary human governance sign-off on installation_approval.project_package_approval_reference is still required before this manifest may authorize an install -- that reference is intentionally null until a project owner records one. Do not treat this note itself as that approval."
     }
   ]
 }

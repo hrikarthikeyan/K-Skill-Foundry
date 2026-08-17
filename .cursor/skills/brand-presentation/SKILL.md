@@ -79,7 +79,7 @@ SkillFoundry-branded material.
 - `SKILL.md` — this file.
 - `prerequisites.json` — Project Start Gate manifest for this skill (Python
   3.13, the managed source checkout, the managed isolated environment, and
-  the 7 pinned direct dependencies).
+  the 4 pinned direct dependencies).
 - `setup.sh` — thin delegation to `scripts/project_start.py` for this
   manifest. Check-only by default; installs nothing without
   `--install --approve-install`.
@@ -129,18 +129,45 @@ environment, once created, is reused.
 
 ## Current runtime status
 
-**Active on this Mac.** Python 3.13, the isolated environment, and all 7
-pinned dependencies are installed and import-verified (see
-`prerequisites.json`'s `installation_approval.project_package_approval_reference`
-for the recorded project-owner approval covering `pymupdf` and `svglib` —
-informal, not a formal Autodesk Legal disposition; see
-`LICENSE_AND_PYTHON_DECISION.md` for the underlying evidence record). A
-real 5-slide pilot deck has been generated end-to-end and verified to open
-in Microsoft PowerPoint, fully editable, with no corruption warning.
+**NOT READY -- superseded architecture, new narrower blocker.** The original
+license-blocked runtime remains quarantined (renamed, not deleted) per
+`skill-foundry-central/decisions/ADR-0008-quarantine-brand-presentation-environment-license-gap.md`
+and is not being reused. `ADR-0010` records a replacement, template-native
+rendering path (this skill's `template_foundation.py` / `deck_bridge.py` /
+`freeform_connector.py` / `hybrid_render.py`, Slices 1-5) that never imports
+`pymupdf`, `svglib`, or `reportlab` -- verified by source inspection and a
+poison-pill test. `prerequisites.json` now declares only the 4 packages this
+path actually needs (`python-pptx`, `matplotlib`, `numpy`, `Pillow`), all
+previously evidenced with **no factual license blocker**
+(`LICENSE_AND_PYTHON_DECISION.md`). The remaining blocker is narrower and
+purely procedural: `installation_approval.project_package_approval_reference`
+is still `null` -- a human has not yet recorded governance sign-off for
+those 4 packages, so no clean managed environment can be created via the
+governed Project Start path, and generation remains blocked. `generate_presentation.py`
+has not been repointed at the new renderer yet -- that happens only once a
+clean environment exists and verifies correctly. Even once approved and
+activated, generation will also require an explicitly supplied/approved
+production template (no automatic fallback to any technical pilot template).
 
 On a machine where setup hasn't run yet, `generate_presentation.py` prints
 `RUNTIME SETUP REQUIRED` with the exact remaining steps instead of
 installing or executing anything on its own.
+
+## Controlled key-user pilot (2026-08-16 to 2026-11-16)
+
+See `skill-foundry-central/decisions/ADR-0011-brand-presentation-controlled-key-user-pilot.md`
+for the full decision. Four things to keep distinct:
+
+- **Technical architecture:** proven/recovered (ADR-0010, Slices 1-5).
+- **Pilot:** approved as a 3-month project testing phase, scoped to a
+  designated Autodesk-internal key-user cohort — not a broad or
+  team-wide rollout, and not customer-facing production use.
+- **Runtime installation:** still blocked until a legitimate
+  `installation_approval.project_package_approval_reference` is recorded
+  in `prerequisites.json` (still `null`; ADR-0011 does not set it).
+- **General production:** not yet approved.
+- **Output quality target:** production-quality slides, for controlled
+  key-user testing — not a claim of enterprise/general-production approval.
 
 ## Windows
 

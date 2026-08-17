@@ -69,5 +69,5 @@ pandoc --from=gfm --to=docx \
 |------|---------|
 | `assets/autodesk-reference.docx` | Autodesk-branded Word reference template (styles Pandoc reuses) |
 | `prerequisites.json` | Project Start Gate manifest — declares the `pandoc` requirement |
-| `setup.sh` | Thin delegation to `scripts/project_start.py` for this skill |
+| `scripts/setup.sh` | Thin delegation to `scripts/project_start.py` for this skill |
 | `references/source-provenance.md` | Upstream origin and adaptation notes |

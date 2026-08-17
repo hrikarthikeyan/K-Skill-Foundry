@@ -234,35 +234,68 @@ def _as_bool(value: object, *, default: bool) -> bool:
     return str(value).strip().lower() in {"true", "yes", "1"}
 
 
-def parse_catalogue_implementation_ids() -> dict[str, dict]:
-    text = read_text(CATALOGUE)
-    impls: dict[str, dict] = {}
-    current_impl: dict | None = None
-    in_implementations = False
-    for line in text.splitlines():
-        if line.strip() == "implementations:":
-            in_implementations = True
-            continue
+def parse_catalogue_implementations() -> list[dict]:
+    """Ordered list of every implementation entry in the catalogue.
+
+    Unlike parse_catalogue_implementation_ids() (a dict keyed by implementation
+    id, which silently collapses duplicate ids to their last occurrence), this
+    preserves every entry — including duplicates — and records which
+    capability each implementation belongs to plus its source line number.
+    Structural validation (duplicate-id detection, default-implementation
+    membership checks) needs that; the deduped dict view below does not carry
+    enough information to support it.
+    """
+    entries: list[dict] = []
+    current: dict | None = None
+    current_capability_id: str | None = None
+    for lineno, line in enumerate(read_text(CATALOGUE).splitlines(), start=1):
         if line.startswith("  - id: ") and not line.startswith("      - id:"):
+            current_capability_id = line.split(":", 1)[1].strip()
             continue
         if line.startswith("      - id: "):
-            if current_impl:
-                impls[current_impl["id"]] = current_impl
-            current_impl = {"id": line.split(":", 1)[1].strip()}
-            in_implementations = True
+            if current is not None:
+                entries.append(current)
+            current = {
+                "id": line.split(":", 1)[1].strip(),
+                "capability_id": current_capability_id,
+                "line": lineno,
+            }
             continue
-        if current_impl is not None and in_implementations:
+        if current is not None:
             stripped = line.strip()
             if stripped.startswith("governance_status:"):
-                current_impl["governance_status"] = stripped.split(":", 1)[1].strip()
+                current["governance_status"] = stripped.split(":", 1)[1].strip()
             elif stripped.startswith("source:"):
-                current_impl["source"] = stripped.split(":", 1)[1].strip()
+                current["source"] = stripped.split(":", 1)[1].strip()
             elif stripped.startswith("type:"):
-                current_impl["type"] = stripped.split(":", 1)[1].strip()
-            elif stripped == "default: true":
-                current_impl["default"] = True
-    if current_impl:
-        impls[current_impl["id"]] = current_impl
+                current["type"] = stripped.split(":", 1)[1].strip()
+            elif stripped.startswith("name:"):
+                current["name"] = stripped.split(":", 1)[1].strip()
+            elif stripped.startswith("owner:"):
+                current["owner"] = stripped.split(":", 1)[1].strip()
+            elif stripped.startswith("recommended:"):
+                # Record explicit presence + value (true or false) so
+                # "recommended: false" is distinguishable from the field
+                # being absent entirely -- required for R9 field-presence
+                # validation, which must accept false as a valid present value.
+                current["recommended"] = stripped.split(":", 1)[1].strip() == "true"
+            elif stripped.startswith("default:"):
+                # Same reasoning as "recommended:" above -- "default: false"
+                # must count as present, not missing.
+                current["default"] = stripped.split(":", 1)[1].strip() == "true"
+    if current is not None:
+        entries.append(current)
+    return entries
+
+
+def parse_catalogue_implementation_ids() -> dict[str, dict]:
+    """Deduped-by-id view of parse_catalogue_implementations() (last write
+    wins) — kept for existing callers. Same fields as before (id, type,
+    source, governance_status, default), plus the new capability_id and line
+    keys, which existing callers do not read and are unaffected by."""
+    impls: dict[str, dict] = {}
+    for entry in parse_catalogue_implementations():
+        impls[entry["id"]] = entry
     return impls
 
 
@@ -325,51 +358,119 @@ def _normalize_capability_description(text: str, *, max_chars: int | None = None
 
 
 def parse_catalogue_capabilities() -> list[dict]:
+    """Parse capability-level fields, including which fields were literally
+    present in the file (current["_seen"]) — needed to validate required-field
+    presence for structural fields (example_requests/input_types/output_types)
+    where an empty list is valid but the key being entirely absent is not.
+    Existing callers only read the previously-existing keys (id, display_name,
+    category, availability, description, example_requests) plus
+    default_implementation added for validation — all unaffected by this."""
     caps: list[dict] = []
     current: dict | None = None
     in_description = False
-    for line in read_text(CATALOGUE).splitlines():
+    current_list_field: str | None = None
+    for lineno, line in enumerate(read_text(CATALOGUE).splitlines(), start=1):
         if line.startswith("  - id: ") and not line.startswith("      - id:"):
             if current:
                 caps.append(current)
             current = {
                 "id": line.split(":", 1)[1].strip(),
                 "example_requests": [],
+                "input_types": [],
+                "output_types": [],
                 "description": "",
+                "line": lineno,
+                "_seen": set(),
             }
             in_description = False
+            current_list_field = None
             continue
         if current is None:
             continue
         if line.startswith("    display_name: "):
             in_description = False
+            current_list_field = None
             current["display_name"] = line.split(":", 1)[1].strip()
+            current["_seen"].add("display_name")
         elif line.startswith("    category: "):
             in_description = False
+            current_list_field = None
             current["category"] = line.split(":", 1)[1].strip()
+            current["_seen"].add("category")
         elif line.startswith("    availability: "):
             in_description = False
+            current_list_field = None
             current["availability"] = line.split(":", 1)[1].strip()
+            current["_seen"].add("availability")
+        elif line.startswith("    default_implementation: "):
+            in_description = False
+            current_list_field = None
+            current["default_implementation"] = line.split(":", 1)[1].strip()
+            current["_seen"].add("default_implementation")
+        elif line.startswith("    project_context: "):
+            in_description = False
+            current_list_field = None
+            current["project_context"] = line.split(":", 1)[1].strip()
+            current["_seen"].add("project_context")
         elif line.startswith("    description: >"):
             in_description = True
+            current_list_field = None
             current["description"] = ""
+            current["_seen"].add("description")
         elif line.startswith("    description: "):
             in_description = False
+            current_list_field = None
             current["description"] = line.split(":", 1)[1].strip()
+            current["_seen"].add("description")
         elif in_description and line.startswith("      "):
             part = line.strip()
             if current["description"]:
                 current["description"] += " " + part
             else:
                 current["description"] = part
-        elif line.startswith('      - "'):
+        elif line.startswith("    example_requests:"):
             in_description = False
+            current_list_field = "example_requests"
+            current["_seen"].add("example_requests")
+        elif line.startswith("    input_types:"):
+            in_description = False
+            current_list_field = "input_types"
+            current["_seen"].add("input_types")
+        elif line.startswith("    output_types:"):
+            in_description = False
+            current_list_field = "output_types"
+            current["_seen"].add("output_types")
+        elif line.startswith("    implementations:"):
+            in_description = False
+            current_list_field = None
+            current["_seen"].add("implementations")
+        elif current_list_field == "example_requests" and line.startswith('      - "'):
             current["example_requests"].append(line.strip()[2:].strip('"'))
+        elif current_list_field in ("input_types", "output_types") and line.startswith("      - "):
+            current[current_list_field].append(line.strip()[2:].strip().strip('"').strip("'"))
+        elif line.startswith("    ") and not line.startswith("      ") and ":" in line.strip():
+            # A new capability-level (4-space) field we don't explicitly
+            # capture — stop collecting into the previous list/description.
+            in_description = False
+            current_list_field = None
         elif in_description and line and not line.startswith(" "):
             in_description = False
     if current:
         caps.append(current)
     return caps
+
+
+def parse_catalogue_schema_version() -> str | None:
+    """Read the top-level schema_version scalar, or None if absent."""
+    for line in read_text(CATALOGUE).splitlines():
+        stripped = line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        if stripped.startswith("schema_version:"):
+            return stripped.split(":", 1)[1].strip()
+        if stripped == "capabilities:":
+            break
+    return None
 
 
 def parse_capability_slide_manifest() -> list[dict]:

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "project_id": "document-export",
-  "project_name": "Document Export skill (Markdown to Word/DOCX)",
+  "project_name": "Document Export skill (Markdown to Word)",
   "supported_operating_systems": ["macos", "windows"],
   "minimum_disk_space_gb": 1,
   "required_tools": [

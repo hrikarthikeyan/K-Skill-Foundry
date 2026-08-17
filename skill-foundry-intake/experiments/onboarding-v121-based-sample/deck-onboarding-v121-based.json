@@ -1,0 +1,469 @@
+{
+  "slides": [
+    {
+      "layout": "Title Slide 1 (Dark)",
+      "placeholder_bindings": {
+        "27": "title",
+        "26": "subtitle",
+        "11": "kicker",
+        "12": "tag",
+        "30": "footer"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "SkillFoundry \u2014 Start Here",
+          "subtitle": "One holistic AI-native consulting workspace",
+          "kicker": "Karthikeyan Thirumaran",
+          "tag": "2026",
+          "footer": "SkillFoundry Onboarding"
+        }
+      ],
+      "images": {
+        "10": "skill-foundry-central/onboarding/ppt/assets/images/ai-skill-foundry-hero.png"
+      }
+    },
+    {
+      "layout": "Title and Content",
+      "placeholder_bindings": {
+        "0": "title",
+        "51": "content",
+        "28": "footer"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "Talk naturally \u2014 SkillFoundry handles the rest.",
+          "content": "One SkillFoundry \u2014 research, strategy, documents, and presentations together.\nNo Git, Python, or folder names required for your first session.",
+          "footer": "SkillFoundry Onboarding"
+        }
+      ],
+      "freeform": [
+        {
+          "type": "kpi_grid",
+          "x": 0.46,
+          "y": 3.1,
+          "w": 12.42,
+          "h": 3.1,
+          "cols": 4,
+          "tiles": [
+            {
+              "value": "40+",
+              "label": "capabilities"
+            },
+            {
+              "value": "1",
+              "label": "unified system"
+            },
+            {
+              "value": "4",
+              "label": "AI tools supported"
+            },
+            {
+              "value": "3",
+              "label": "continuity phrases"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "Title Only",
+      "placeholder_bindings": {
+        "0": "title",
+        "28": "footer"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "Your first three steps.",
+          "content": "1. Open the workspace \u2014 SkillFoundry.code-workspace in Cursor or Claude Code\n2. Say hello \u2014 \"I'm new. Help me get started.\"\n3. Start a project \u2014 drop files in Inbox and work conversationally",
+          "footer": "SkillFoundry Onboarding"
+        }
+      ],
+      "freeform": [
+        {
+          "type": "hub_spoke",
+          "cx": 6.67,
+          "cy": 3.0,
+          "radius": 2.2,
+          "hub_d": 1.3,
+          "spoke_d": 0.85,
+          "hub": {
+            "label": "Get started",
+            "icon": "gear"
+          },
+          "spokes": [
+            {
+              "label": "Open the workspace",
+              "icon": "download",
+              "angle": 50,
+              "fill": "$slate_700",
+              "icon_variant": "white"
+            },
+            {
+              "label": "Say hello",
+              "icon": "keyboard-shortcuts",
+              "angle": 90,
+              "fill": "$slate_700",
+              "icon_variant": "white"
+            },
+            {
+              "label": "Start a project",
+              "icon": "connect",
+              "angle": 130,
+              "fill": "$slate_700",
+              "icon_variant": "white"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "Title, Subtitle, 2-Column Content",
+      "placeholder_bindings": {
+        "0": "title",
+        "38": "subtitle",
+        "51": "left",
+        "52": "right",
+        "28": "footer"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "Run the one-time setup check first.",
+          "subtitle": "Everyone runs this once during initial setup \u2014 new or existing laptop.",
+          "left": "macOS / Linux\n./scripts/project-start.sh --check\nFix anything marked BLOCKED before you start using SkillFoundry.\nUsually the Autodesk corporate PowerPoint template \u2014 install once on your machine.",
+          "right": "Windows\npowershell -File scripts/project-start.ps1 --check\nThe check covers workspace tools and local assets your machine needs.\nAsk your AI: \"Run the project setup check.\"\nThe template installs locally on your computer \u2014 it is not stored in Git.",
+          "footer": "SkillFoundry Onboarding"
+        }
+      ]
+    },
+    {
+      "layout": "Title Only",
+      "placeholder_bindings": {
+        "0": "title",
+        "28": "footer"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "How SkillFoundry helps.",
+          "footer": "SkillFoundry Onboarding"
+        }
+      ],
+      "freeform": [
+        {
+          "type": "hub_spoke",
+          "cx": 6.67,
+          "cy": 2.9,
+          "radius": 2.4,
+          "hub_d": 1.3,
+          "spoke_d": 0.85,
+          "hub": {
+            "label": "SkillFoundry",
+            "icon": "cycle"
+          },
+          "spokes": [
+            {
+              "label": "Understand",
+              "icon": "search",
+              "angle": 45,
+              "fill": "$slate_700",
+              "icon_variant": "white"
+            },
+            {
+              "label": "Engage",
+              "icon": "people-network",
+              "angle": 75,
+              "fill": "$slate_700",
+              "icon_variant": "white"
+            },
+            {
+              "label": "Deliver",
+              "icon": "document",
+              "angle": 105,
+              "fill": "$slate_700",
+              "icon_variant": "white"
+            },
+            {
+              "label": "Decide",
+              "icon": "target",
+              "angle": 135,
+              "fill": "$slate_700",
+              "icon_variant": "white"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "Title, Subtitle, and Content",
+      "placeholder_bindings": {
+        "0": "title",
+        "38": "subtitle",
+        "51": "content",
+        "28": "footer"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "Understand before you design.",
+          "subtitle": "Customer Context Intelligence \u2014 evidence-led discovery inside one SkillFoundry.",
+          "content": "Separate facts, claims, assumptions, unknowns, and contradictions in your source material.\nResearch in decision-led waves \u2014 not generic reports.\nValidate and reframe the opportunity before solution design.",
+          "footer": "SkillFoundry Onboarding"
+        }
+      ]
+    },
+    {
+      "layout": "Title, Subtitle, and Content",
+      "placeholder_bindings": {
+        "0": "title",
+        "38": "subtitle",
+        "51": "content",
+        "28": "footer"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "Say it naturally.",
+          "subtitle": "Customer Context Intelligence activates from plain language \u2014 no special commands.",
+          "content": "\"Help me understand what this customer really needs before we scope the work.\"\n\"Separate facts, assumptions, unknowns, and contradictions in these files.\"\n\"Research this industry so I can ask better discovery questions.\"\n\nMore examples \u2014 docs/CUSTOMER_CONTEXT_INTELLIGENCE_ONBOARDING.md",
+          "footer": "SkillFoundry Onboarding"
+        }
+      ]
+    },
+    {
+      "layout": "Title, Subtitle, and Content",
+      "placeholder_bindings": {
+        "0": "title",
+        "38": "subtitle",
+        "51": "content",
+        "28": "footer"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "Ask \u2014 Consulting & analysis (1 of 2)",
+          "subtitle": "Describe the outcome \u2014 SkillFoundry routes the request.",
+          "content": "Understand a customer/problem \u2014 \"Help me understand what this customer really needs before we scope the work.\"\nGovern evidence and confidence \u2014 \"Separate facts, assumptions, unknowns, and contradictions in these files.\"\nResearch in decision-led waves \u2014 \"Research this industry so I can ask better discovery questions.\"\nAnalyze source material \u2014 \"Review these files and identify the important insights.\"\nSynthesize research \u2014 \"Turn this research into the key findings and implications.\"",
+          "footer": "SkillFoundry Onboarding"
+        }
+      ]
+    },
+    {
+      "layout": "Title, Subtitle, and Content",
+      "placeholder_bindings": {
+        "0": "title",
+        "38": "subtitle",
+        "51": "content",
+        "28": "footer"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "Ask \u2014 Consulting & analysis (2 of 2)",
+          "subtitle": "Describe the outcome \u2014 SkillFoundry routes the request.",
+          "content": "Develop a capability view \u2014 \"Help me map the capabilities needed for this outcome.\"\nBuild a consulting storyline \u2014 \"Turn this into a clear executive narrative.\"\nDevelop recommendations \u2014 \"Based on what we know, what should we recommend?\"",
+          "footer": "SkillFoundry Onboarding"
+        }
+      ]
+    },
+    {
+      "layout": "Title, Subtitle, and Content",
+      "placeholder_bindings": {
+        "0": "title",
+        "38": "subtitle",
+        "51": "content",
+        "28": "footer"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "Ask \u2014 Deliverables",
+          "subtitle": "Describe the outcome \u2014 SkillFoundry routes the request.",
+          "content": "Create an Autodesk-branded presentation \u2014 \"Turn this into an Autodesk-branded presentation.\"\nCreate architecture diagrams \u2014 \"Create a stakeholder map or data flow diagram from these findings.\"",
+          "footer": "SkillFoundry Onboarding"
+        }
+      ]
+    },
+    {
+      "layout": "Title, Subtitle, and Content",
+      "placeholder_bindings": {
+        "0": "title",
+        "38": "subtitle",
+        "51": "content",
+        "28": "footer"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "Ask \u2014 Project memory",
+          "subtitle": "Describe the outcome \u2014 SkillFoundry routes the request.",
+          "content": "Recall project decisions/context \u2014 \"What have we decided so far?\"\nDiscover available help \u2014 \"What can you help me with?\"",
+          "footer": "SkillFoundry Onboarding"
+        }
+      ]
+    },
+    {
+      "layout": "Title, Subtitle, and Content",
+      "placeholder_bindings": {
+        "0": "title",
+        "38": "subtitle",
+        "51": "content",
+        "28": "footer"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "Ask \u2014 Work continuity",
+          "subtitle": "Describe the outcome \u2014 SkillFoundry routes the request.",
+          "content": "Start or resume work \u2014 \"Continue my project.\"\nMove work between AI systems \u2014 \"Do handoff.\"\nContinue work from another AI \u2014 \"Continue from this handoff.\"\nFinish safely \u2014 \"I'm done.\"",
+          "footer": "SkillFoundry Onboarding"
+        }
+      ]
+    },
+    {
+      "layout": "Title, Subtitle, 2-Column Content",
+      "placeholder_bindings": {
+        "0": "title",
+        "51": "left",
+        "52": "right",
+        "28": "footer"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "ChatGPT and Copilot \u2014 one-time setup.",
+          "left": "ChatGPT\nOpen docs/external/CHATGPT_PROJECT_INSTRUCTIONS.md\nCopy text below the line into project instructions\nConnect your project folder (SharePoint/OneDrive)\nUse Continue \u00b7 Do handoff \u00b7 I'm done",
+          "right": "Microsoft 365 Copilot\nOpen docs/external/COPILOT_M365_INSTRUCTIONS.md\nCopy text below the line into Copilot instructions\nOpen project files from SharePoint/OneDrive\nUse Continue \u00b7 Do handoff \u00b7 I'm done\n\nSave handoffs to Working/handoffs/ in your project folder.",
+          "footer": "SkillFoundry Onboarding"
+        }
+      ],
+      "numbered": {
+        "51": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "52": [
+          1,
+          2,
+          3,
+          4
+        ]
+      }
+    },
+    {
+      "layout": "Title and Content",
+      "placeholder_bindings": {
+        "0": "title",
+        "51": "content",
+        "28": "footer"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "Where your work lives.",
+          "content": "My Work \u2014 customer projects in your Cursor sidebar.\nInbox \u2014 drop new material without sorting first.\nDeliverables \u2014 finished outputs when a project is active.\n\nExample project: Riverside Health \u2014 Patient Experience Programme",
+          "footer": "SkillFoundry Onboarding"
+        }
+      ]
+    },
+    {
+      "layout": "Title and Content",
+      "placeholder_bindings": {
+        "0": "title",
+        "51": "content",
+        "28": "footer"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "Three phrases \u2014 same in every AI system.",
+          "content": "Continue \u2014 pick up where you left off.\nDo handoff \u2014 take your work to another AI.\nI'm done \u2014 finish safely for now.",
+          "footer": "SkillFoundry Onboarding"
+        }
+      ]
+    },
+    {
+      "layout": "Title and Content",
+      "placeholder_bindings": {
+        "0": "title",
+        "51": "content",
+        "28": "footer"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "Want the bigger picture?",
+          "content": "Open docs/SKILLFOUNDRY_ARCHITECTURE.md for architecture diagrams and a plain-language map of the platform.\nExplains how SkillFoundry, My Work, capabilities, handoffs, and deliverables fit together.\nUseful for onboarding, new maintainers, and anyone who wants to see how things are handled.\nOptional \u2014 START_HERE.md is enough for your first session.",
+          "footer": "SkillFoundry Onboarding"
+        }
+      ]
+    },
+    {
+      "layout": "Title and Content",
+      "placeholder_bindings": {
+        "0": "title",
+        "51": "content",
+        "28": "footer"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "When you want more detail.",
+          "content": "What SkillFoundry can do \u2014 docs/CAPABILITIES.md\nYour first week, step by step \u2014 docs/GETTING_STARTED.md\nEvidence-led customer research \u2014 docs/CUSTOMER_CONTEXT_INTELLIGENCE_ONBOARDING.md",
+          "footer": "SkillFoundry Onboarding"
+        }
+      ]
+    },
+    {
+      "layout": "Title and Content",
+      "placeholder_bindings": {
+        "0": "title",
+        "51": "content",
+        "28": "footer"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "Start with your AI tool.",
+          "content": "Cursor or Claude Code \u2014 open SkillFoundry.code-workspace (File \u2192 Open Workspace from File\u2026)\nChatGPT \u2014 copy project instructions; connect via SharePoint or OneDrive\nMicrosoft 365 Copilot \u2014 paste Copilot instructions; open your project folder\nGitHub Copilot \u2014 open this repository in VS Code with GitHub Copilot enabled",
+          "footer": "SkillFoundry Onboarding"
+        }
+      ]
+    },
+    {
+      "layout": "Title, Subtitle, and Content",
+      "placeholder_bindings": {
+        "0": "title",
+        "38": "subtitle",
+        "51": "content",
+        "28": "contact"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "Your next steps \u2014 start now.",
+          "subtitle": "About two minutes to your first working session.",
+          "content": "Open SkillFoundry using the tool you chose.\nIn chat, say: \"I'm new. Help me get started.\"\nRead START_HERE.md in the SkillFoundry folder.\nWhen you finish a session, say Continue, Do handoff, or I'm done.",
+          "footer": "SkillFoundry Onboarding",
+          "contact": "Questions? karthikeyan.thirumaran@autodesk.com"
+        }
+      ],
+      "numbered": {
+        "51": true
+      }
+    },
+    {
+      "layout": "End Slide",
+      "elements": [
+        {
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}

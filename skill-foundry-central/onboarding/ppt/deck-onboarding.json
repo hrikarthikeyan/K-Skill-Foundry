@@ -3819,7 +3819,7 @@
               "space_before_pt": 6,
               "runs": [
                 {
-                  "t": "44 capabilities across 11 outcome areas \u00b7 internal reference only"
+                  "t": "43 capabilities across 11 outcome areas \u00b7 internal reference only"
                 }
               ]
             },
@@ -4039,7 +4039,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Customer research?\""
+                  "t": "\"Research this customer's industry and business model before our first meeting.\""
                 }
               ]
             }
@@ -4106,7 +4106,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Discovery preparation?\""
+                  "t": "\"Prepare discovery questions for next week's executive workshop.\""
                 }
               ]
             }
@@ -4173,7 +4173,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Progressive research?\""
+                  "t": "\"Research this industry so I can ask better discovery questions.\""
                 }
               ]
             }
@@ -4384,7 +4384,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Meeting minutes and follow-up?\""
+                  "t": "\"Turn these notes into minutes with decisions, owners, and due dates.\""
                 }
               ]
             }
@@ -4451,7 +4451,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Meeting preparation?\""
+                  "t": "\"Prepare me for tomorrow's steering committee with the CIO.\""
                 }
               ]
             }
@@ -4518,7 +4518,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Transcript and conversation analysis?\""
+                  "t": "\"Analyse this workshop transcript and tell me what changed in stakeholder positions.\""
                 }
               ]
             }
@@ -4729,7 +4729,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Workshop preparation?\""
+                  "t": "\"Design a half-day discovery workshop for process owners and IT.\""
                 }
               ]
             }
@@ -4940,7 +4940,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Evidence governance and confidence?\""
+                  "t": "\"Review these files and tell me what is fact, assumption, unknown, or contradictory.\""
                 }
               ]
             }
@@ -5007,7 +5007,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Evidence synthesis?\""
+                  "t": "\"Synthesise what we know from the RFP, workshop notes, and customer interviews.\""
                 }
               ]
             }
@@ -5074,7 +5074,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Evidence-backed current-state assessment?\""
+                  "t": "\"Create an evidence-backed current-state assessment from what we have learned.\""
                 }
               ]
             }
@@ -5285,7 +5285,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Requirements analysis?\""
+                  "t": "\"Extract business requirements from the discovery workshop notes.\""
                 }
               ]
             }
@@ -5352,7 +5352,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Root-cause analysis?\""
+                  "t": "\"What root causes sit behind these recurring delivery delays?\""
                 }
               ]
             }
@@ -5419,7 +5419,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Stakeholder analysis?\""
+                  "t": "\"Build a stakeholder map for this transformation programme.\""
                 }
               ]
             }
@@ -5630,7 +5630,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Business case development?\""
+                  "t": "\"Draft a business-case outline for the proposed transformation programme.\""
                 }
               ]
             }
@@ -5697,7 +5697,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Opportunity reframing?\""
+                  "t": "\"Are we solving the right problem, based on what we have learned?\""
                 }
               ]
             }
@@ -5764,7 +5764,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Opportunity shaping?\""
+                  "t": "\"Assess whether this opportunity is mature enough for a proposal.\""
                 }
               ]
             }
@@ -5975,7 +5975,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Strategy and transformation shaping?\""
+                  "t": "\"Help shape the transformation North Star for this wastewater modernisation programme.\""
                 }
               ]
             }
@@ -6042,7 +6042,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Value modelling?\""
+                  "t": "\"Build a value framework with KPIs and benefit hypotheses for this initiative.\""
                 }
               ]
             }
@@ -6253,7 +6253,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Architecture reasoning?\""
+                  "t": "\"Propose a conceptual architecture for integrating design and operations data.\""
                 }
               ]
             }
@@ -6320,7 +6320,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Operating model design?\""
+                  "t": "\"Draft the future-state operating model for network planning and delivery.\""
                 }
               ]
             }
@@ -6368,7 +6368,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "Sequence initiatives into phased roadmaps with dependencies, decision gates, ownership, risks, and value milestones. - \"Crea\u2026"
+                  "t": "Sequence initiatives into phased roadmaps with dependencies, decision gates, ownership, risks, and value milestones."
                 }
               ]
             }
@@ -6387,7 +6387,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Roadmap development?\""
+                  "t": "\"Create a phased roadmap for the next 18 months with decision gates.\""
                 }
               ]
             }
@@ -6598,7 +6598,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Decision support?\""
+                  "t": "\"What are the trade-offs between option A and option B for the steering committee?\""
                 }
               ]
             }
@@ -6665,7 +6665,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Delivery leadership?\""
+                  "t": "\"Brief the delivery team on customer context, risks, and solution intent.\""
                 }
               ]
             }
@@ -6732,7 +6732,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Risks, actions, and decisions management?\""
+                  "t": "\"Update the risk register from this week's delivery review.\""
                 }
               ]
             }
@@ -6943,7 +6943,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Executive narrative development?\""
+                  "t": "\"Draft an executive one-pager on the transformation case for the COO.\""
                 }
               ]
             }
@@ -7010,7 +7010,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Trusted advisor engagement?\""
+                  "t": "\"Help me plan a difficult conversation with the operations director about scope.\""
                 }
               ]
             }
@@ -7078,7 +7078,7 @@
               "color": "$black",
               "runs": [
                 {
-                  "t": "Backup \u2014 Deliverable Creation (1 of 4)"
+                  "t": "Backup \u2014 Deliverable Creation (1 of 3)"
                 }
               ]
             },
@@ -7088,7 +7088,7 @@
               "space_before_pt": 4,
               "runs": [
                 {
-                  "t": "10 capabilities in this outcome area"
+                  "t": "9 capabilities in this outcome area"
                 }
               ]
             }
@@ -7221,7 +7221,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Architecture diagram creation?\""
+                  "t": "\"Create a stakeholder map from these discovery findings.\""
                 }
               ]
             }
@@ -7288,7 +7288,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for BPMN process map creation?\""
+                  "t": "\"Create a Level 1 BPMN process map from these workshop notes.\""
                 }
               ]
             }
@@ -7355,7 +7355,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Branded deliverable generation?\""
+                  "t": "\"Generate a branded executive deck for the customer workshop.\""
                 }
               ]
             }
@@ -7423,7 +7423,7 @@
               "color": "$black",
               "runs": [
                 {
-                  "t": "Backup \u2014 Deliverable Creation (2 of 4)"
+                  "t": "Backup \u2014 Deliverable Creation (2 of 3)"
                 }
               ]
             },
@@ -7433,7 +7433,7 @@
               "space_before_pt": 4,
               "runs": [
                 {
-                  "t": "10 capabilities in this outcome area"
+                  "t": "9 capabilities in this outcome area"
                 }
               ]
             }
@@ -7547,7 +7547,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "Validate a generated presentation through the governed render-and-QA path before customer delivery. - \"Run QA on the deck be\u2026"
+                  "t": "Validate a generated presentation through the governed render-and-QA path before customer delivery."
                 }
               ]
             }
@@ -7566,7 +7566,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Deliverable QA?\""
+                  "t": "\"Run QA on the deck before we send it to the customer.\""
                 }
               ]
             }
@@ -7633,7 +7633,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Document creation?\""
+                  "t": "\"Draft a customer context brief from the sources in the project folder.\""
                 }
               ]
             }
@@ -7681,7 +7681,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "Generate customer-ready PDF documents from approved content. No governed PDF specialist implementation is connected yet. - \"\u2026"
+                  "t": "Generate customer-ready PDF documents from approved content. No governed PDF specialist implementation is connected yet."
                 }
               ]
             }
@@ -7700,7 +7700,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for PDF creation?\""
+                  "t": "\"Export this executive brief as a customer-ready PDF.\""
                 }
               ]
             }
@@ -7768,7 +7768,7 @@
               "color": "$black",
               "runs": [
                 {
-                  "t": "Backup \u2014 Deliverable Creation (3 of 4)"
+                  "t": "Backup \u2014 Deliverable Creation (3 of 3)"
                 }
               ]
             },
@@ -7778,7 +7778,7 @@
               "space_before_pt": 4,
               "runs": [
                 {
-                  "t": "10 capabilities in this outcome area"
+                  "t": "9 capabilities in this outcome area"
                 }
               ]
             }
@@ -7911,7 +7911,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Presentation creation?\""
+                  "t": "\"Create an 8-slide executive PowerPoint on our transformation roadmap.\""
                 }
               ]
             }
@@ -7959,7 +7959,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "Draft consulting proposals and advisory scopes with explicit assumptions, exclusions, dependencies, and value logic. - \"Draf\u2026"
+                  "t": "Draft consulting proposals and advisory scopes with explicit assumptions, exclusions, dependencies, and value logic."
                 }
               ]
             }
@@ -7978,7 +7978,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Proposal development?\""
+                  "t": "\"Draft a proposal for a 6-week discovery and value-definition phase.\""
                 }
               ]
             }
@@ -8045,7 +8045,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Spreadsheet and model creation?\""
+                  "t": "\"Create a simple ROI table with assumptions and scenarios in the value framework.\""
                 }
               ]
             }
@@ -8087,217 +8087,6 @@
               "runs": [
                 {
                   "t": "34"
-                }
-              ]
-            }
-          ]
-        }
-      ],
-      "chrome": {
-        "page_number": false
-      }
-    },
-    {
-      "_id": "s99 backup \u2014 deliverable-creation-4",
-      "bg": "$bone",
-      "elements": [
-        {
-          "type": "text",
-          "x": 0.6,
-          "y": 0.5,
-          "w": 12.1,
-          "h": 1.05,
-          "paras": [
-            {
-              "style": "title",
-              "color": "$black",
-              "runs": [
-                {
-                  "t": "Backup \u2014 Deliverable Creation (4 of 4)"
-                }
-              ]
-            },
-            {
-              "style": "subhead",
-              "color": "$slate_700",
-              "space_before_pt": 4,
-              "runs": [
-                {
-                  "t": "10 capabilities in this outcome area"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "roundrect",
-          "x": 0.6,
-          "y": 1.68,
-          "w": 12.13,
-          "h": 0.5,
-          "fill": "$black",
-          "line": "none",
-          "radius": 0.08
-        },
-        {
-          "type": "text",
-          "x": 0.9,
-          "y": 1.68,
-          "w": 2.35,
-          "h": 0.5,
-          "paras": [
-            {
-              "style": "body_sm",
-              "color": "$yellow",
-              "runs": [
-                {
-                  "t": "CAPABILITY"
-                }
-              ]
-            }
-          ],
-          "anchor": "middle"
-        },
-        {
-          "type": "text",
-          "x": 3.35,
-          "y": 1.68,
-          "w": 5.55,
-          "h": 0.5,
-          "paras": [
-            {
-              "style": "body_sm",
-              "color": "$yellow",
-              "runs": [
-                {
-                  "t": "WHAT IT DOES"
-                }
-              ]
-            }
-          ],
-          "anchor": "middle"
-        },
-        {
-          "type": "text",
-          "x": 9.0,
-          "y": 1.68,
-          "w": 3.55,
-          "h": 0.5,
-          "paras": [
-            {
-              "style": "body_sm",
-              "color": "$yellow",
-              "runs": [
-                {
-                  "t": "EXAMPLE PHRASE"
-                }
-              ]
-            }
-          ],
-          "anchor": "middle"
-        },
-        {
-          "type": "roundrect",
-          "x": 0.6,
-          "y": 2.26,
-          "w": 12.13,
-          "h": 1.35,
-          "fill": "$white",
-          "line": "none",
-          "radius": 0.06
-        },
-        {
-          "type": "text",
-          "x": 0.9,
-          "y": 2.26,
-          "w": 2.35,
-          "h": 1.35,
-          "paras": [
-            {
-              "style": "body_sm",
-              "color": "$black",
-              "runs": [
-                {
-                  "t": "Word document creation"
-                }
-              ]
-            }
-          ],
-          "anchor": "middle"
-        },
-        {
-          "type": "text",
-          "x": 3.35,
-          "y": 2.26,
-          "w": 5.55,
-          "h": 1.35,
-          "paras": [
-            {
-              "style": "body_sm",
-              "color": "$slate_700",
-              "runs": [
-                {
-                  "t": "Convert Markdown content into an Autodesk-branded, editable Word (.docx) document using Pandoc and a reference template. Ind\u2026"
-                }
-              ]
-            }
-          ],
-          "anchor": "middle"
-        },
-        {
-          "type": "text",
-          "x": 9.0,
-          "y": 2.26,
-          "w": 3.55,
-          "h": 1.35,
-          "paras": [
-            {
-              "style": "body_sm",
-              "color": "$slate_700",
-              "runs": [
-                {
-                  "t": "\"What can you help me with for Word document creation?\""
-                }
-              ]
-            }
-          ],
-          "anchor": "middle"
-        },
-        {
-          "_deck_footer": true,
-          "type": "text",
-          "x": 0.18,
-          "y": 7.13,
-          "w": 9.0,
-          "h": 0.28,
-          "paras": [
-            {
-              "style": "caption",
-              "color": "$slate_700",
-              "align": "left",
-              "runs": [
-                {
-                  "t": "SkillFoundry Onboarding v1.21 \u00b7 9 August 2026"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "_deck_page": true,
-          "type": "text",
-          "x": 12.0,
-          "y": 7.13,
-          "w": 0.8,
-          "h": 0.28,
-          "paras": [
-            {
-              "style": "caption",
-              "color": "$slate_700",
-              "align": "right",
-              "runs": [
-                {
-                  "t": "35"
                 }
               ]
             }
@@ -8467,7 +8256,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Engagement context management?\""
+                  "t": "\"Read the engagement workspace and summarise open decisions and risks.\""
                 }
               ]
             }
@@ -8534,7 +8323,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Engagement workspace initialization?\""
+                  "t": "\"Set up a new engagement workspace for Acme Corp digital transformation.\""
                 }
               ]
             }
@@ -8575,7 +8364,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "36"
+                  "t": "35"
                 }
               ]
             }
@@ -8745,7 +8534,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Capability discovery?\""
+                  "t": "\"What can you help me with?\""
                 }
               ]
             }
@@ -8793,7 +8582,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "Resume the current project from the latest reliable state using the same phrase in every AI system. - \"Continue\" - \"Continue\u2026"
+                  "t": "Resume the current project from the latest reliable state using the same phrase in every AI system."
                 }
               ]
             }
@@ -8812,7 +8601,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Continue work?\""
+                  "t": "\"Continue\""
                 }
               ]
             }
@@ -8860,7 +8649,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "Safely finish the current working period with a final portable handoff and local session sign-off when applicable. - \"I'm do\u2026"
+                  "t": "Safely finish the current working period with a final portable handoff and local session sign-off when applicable."
                 }
               ]
             }
@@ -8879,7 +8668,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Finish working period?\""
+                  "t": "\"I'm done\""
                 }
               ]
             }
@@ -8920,7 +8709,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "37"
+                  "t": "36"
                 }
               ]
             }
@@ -9090,7 +8879,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Onboarding impact review?\""
+                  "t": "\"Review whether onboarding needs updating.\""
                 }
               ]
             }
@@ -9138,7 +8927,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "Create a system-independent Markdown handoff so work can continue in any other AI tool without ending the current session. -\u2026"
+                  "t": "Create a system-independent Markdown handoff so work can continue in any other AI tool without ending the current session."
                 }
               ]
             }
@@ -9157,7 +8946,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Portable handoff?\""
+                  "t": "\"Do handoff\""
                 }
               ]
             }
@@ -9198,7 +8987,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "38"
+                  "t": "37"
                 }
               ]
             }
@@ -9368,7 +9157,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "\"What can you help me with for Architecture diagram review?\""
+                  "t": "\"Review this stakeholder map against our standards.\""
                 }
               ]
             }
@@ -9409,7 +9198,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "39"
+                  "t": "38"
                 }
               ]
             }

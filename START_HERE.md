@@ -40,13 +40,19 @@ You describe the outcome; the system routes your request.
 SkillFoundry supports **many capabilities** organised by outcome — not by technical packages. Examples by area:
 
 - **Research & Discovery** — Customer research, progressive research, discovery preparation
+  - *"Research this industry so I can ask better discovery questions."*
 - **Meetings & Workshops** — Meeting briefs, workshops, transcripts, minutes
+  - *"Prepare me for tomorrow's steering committee with the CIO."*
 - **Analysis & Synthesis** — Evidence governance, synthesis, stakeholders, current state
+  - *"Review these files and tell me what is fact, assumption, unknown, or contradictory."*
 - **Strategy & Value** — Transformation shaping, value, opportunity reframing, narratives
+  - *"Are we solving the right problem, based on what we have learned?"*
 - **Architecture & Roadmaps** — Solution strategy, architecture, roadmaps
+  - *"Propose a conceptual architecture for integrating design and operations data."*
 - **Deliverable Creation** — Documents, proposals, presentations, diagrams
+  - *"Draft a customer context brief from the sources in the project folder."*
 
-See **`docs/CAPABILITIES.md`** for the full catalogue (43+ capabilities).
+See **`docs/CAPABILITIES.md`** for the full catalogue (42+ capabilities).
 <!-- skillfoundry-onboarding-sync:end:examples -->
 
 ---

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "last_sync_at": "2026-08-16T10:49:04+00:00",
+  "last_sync_at": "2026-08-16T15:33:34+00:00",
   "skills": {
     "ai-native-lead-consultant": {
       "fingerprint": "c80017c4ad3d5f505c87eb7e0555a34c3ca4227a0e6606e74523dea51f9387ff",
@@ -13,7 +13,7 @@
       "include_in_onboarding": true
     },
     "brand-presentation": {
-      "fingerprint": "ced00389cf8f0f3ac141dce0031e5061b516e6f52d6a824db89e2a814d2b9462",
+      "fingerprint": "d8b4b36b8e9ba6215fab6d1ed920d30c2a1fba5aef51b487ee98f622bdd9d8d8",
       "visibility": "user-facing",
       "include_in_onboarding": true
     },
@@ -23,7 +23,7 @@
       "include_in_onboarding": true
     },
     "document-export": {
-      "fingerprint": "1cd356aa9ff8e022645020fa1ef9ebf044cd05afdeb95269f497406a6e28b266",
+      "fingerprint": "ec0b938e19df82b4c3b635c6d9bda20e637622ac21996656b52ff9a0fefdd50b",
       "visibility": "user-facing",
       "include_in_onboarding": true
     },
@@ -34,7 +34,7 @@
     }
   },
   "capability_slide": {
-    "items_hash": "f48569df79f3ad48803c5ed5d2506f96331acccc92061db96b1f73623099d769",
+    "items_hash": "d81417c28d5ec8a8d99c6ef972050ea74427f82ccbfcaf201b03dc6b69891f49",
     "slide_keys": [
       "discovery-preparation",
       "evidence-governance",
@@ -53,13 +53,13 @@
       "continue-from-handoff",
       "work-continuity-done"
     ],
-    "sources_fingerprint": "1445a4decae10ed7a34bad3608dd8064b8f7d84127bd7b3f44e28dfbe3cea679",
+    "sources_fingerprint": "527ba9111d8c3413c7fe286f0d6a8a4b4d932c3b8313cffcebb16dcc74aedcfe",
     "deck_version": "1.21",
     "item_count": 16
   },
   "backup_capability_slide": {
-    "payload_hash": "40eb087d5476cc50",
+    "payload_hash": "6691d1fbb3de6958",
     "deck_version": "1.21",
-    "capability_count": 44
+    "capability_count": 43
   }
 }

@@ -21,6 +21,7 @@ import re
 import shutil
 import subprocess
 import sys
+import tempfile
 import time
 from pathlib import Path
 
@@ -171,12 +172,25 @@ def load_manifest(path):
     results.append(("repository", "Prerequisite manifest has required fields", "PASS", "", ""))
 
     if manifest.get("schema_version") != SCHEMA_VERSION:
+        # Fail closed: a schema_version the checker does not understand must
+        # not reach run_all_checks(), installation planning, or installation
+        # -- an unrecognized schema could mean different field meanings, not
+        # just new optional fields. Note this is an exact-value comparison,
+        # so "1" (string) does not match 1 (int) and is correctly treated as
+        # unsupported, not coerced.
         results.append(
-            ("repository", "Prerequisite manifest schema_version is supported", "WARNING",
-             "manifest declares %r, checker supports %r" % (manifest.get("schema_version"), SCHEMA_VERSION), "")
+            (
+                "repository",
+                "Prerequisite manifest schema_version is supported",
+                "BLOCKED",
+                "%s: manifest declares schema_version %r, checker supports %r"
+                % (path, manifest.get("schema_version"), SCHEMA_VERSION),
+                "Use a manifest with supported schema_version %r, or update the checker "
+                "through a reviewed schema migration before using the newer manifest." % SCHEMA_VERSION,
+            )
         )
-    else:
-        results.append(("repository", "Prerequisite manifest schema_version is supported", "PASS", "", ""))
+        return None, results
+    results.append(("repository", "Prerequisite manifest schema_version is supported", "PASS", "", ""))
 
     return manifest, results
 
@@ -274,16 +288,53 @@ def check_disk_space(path, minimum_gb):
     return ok, "%.1f GB free at %s" % (free_gb, path)
 
 
-def check_path_writable(path):
-    path = Path(path).expanduser()
+def _probe_directory_writable(directory):
+    """Probe an EXISTING directory for writability using a uniquely-created
+    temporary file (tempfile.mkstemp), created and removed immediately.
+    mkstemp opens with O_EXCL, so this can never overwrite a pre-existing
+    file -- unlike a fixed probe name, which could collide with a real file
+    of that name or with a concurrent check. Only the exact file this
+    invocation created is ever removed. Never creates `directory` itself."""
     try:
-        path.mkdir(parents=True, exist_ok=True)
-        probe = path / ".project-start-write-check"
-        probe.write_text("ok", encoding="utf-8")
-        probe.unlink()
-        return True, str(path)
+        fd, probe_name = tempfile.mkstemp(prefix=".project-start-write-check-", dir=str(directory))
     except OSError as exc:
         return False, str(exc)
+    try:
+        os.close(fd)
+    finally:
+        try:
+            os.remove(probe_name)
+        except OSError:
+            pass
+    return True, str(directory)
+
+
+def check_path_writable(path):
+    """Check whether `path` is writable, or -- if it does not exist yet --
+    whether its nearest existing ancestor is writable. Never creates `path`
+    itself or any missing parent directory; a check must never mutate the
+    prerequisite target it is evaluating. If `path` exists but is not a
+    directory (e.g. a regular file), that is reported directly without
+    walking up to an ancestor or touching the existing file."""
+    path = Path(path).expanduser()
+
+    if path.is_dir():
+        return _probe_directory_writable(path)
+
+    if path.exists():
+        return False, "%s exists but is not a directory" % path
+
+    ancestor = path.parent
+    while not ancestor.is_dir():
+        parent = ancestor.parent
+        if parent == ancestor:
+            return False, "no existing ancestor directory found for %s" % path
+        ancestor = parent
+
+    ok, detail = _probe_directory_writable(ancestor)
+    if ok:
+        return True, "%s does not exist yet; nearest existing parent %s is writable" % (path, ancestor)
+    return False, "%s does not exist yet; nearest existing parent %s is not writable (%s)" % (path, ancestor, detail)
 
 
 def check_local_asset(entry):
@@ -612,10 +663,29 @@ def format_report_json(project_name, results, overall):
     )
 
 
+_UNSAFE_FILENAME_CHARS = re.compile(r"[^a-z0-9._-]+")
+_REPEATED_DASHES = re.compile(r"-{2,}")
+
+
+def _safe_report_stem(project_name):
+    """Turn a human-readable project name into a filesystem-safe filename
+    stem for AUTO-GENERATED report filenames only -- never applied to an
+    explicitly supplied --report path (see write_report()). Deterministic
+    allow-list approach: lowercase a-z0-9._- only, everything else becomes
+    "-", repeats collapse, leading/trailing separators are stripped, and an
+    unusable result falls back to "project"."""
+    slug = _UNSAFE_FILENAME_CHARS.sub("-", str(project_name or "").strip().lower())
+    slug = _REPEATED_DASHES.sub("-", slug).strip("-_.")
+    return slug or "project"
+
+
 def write_report(project_name, results, overall, explicit_path=None):
     REPORTS_ROOT.mkdir(parents=True, exist_ok=True)
     stamp = time.strftime("%Y%m%d-%H%M%S")
-    base = Path(explicit_path).expanduser() if explicit_path else (REPORTS_ROOT / ("%s-%s" % (project_name.replace(" ", "-").lower(), stamp)))
+    if explicit_path:
+        base = Path(explicit_path).expanduser()
+    else:
+        base = REPORTS_ROOT / ("%s-%s" % (_safe_report_stem(project_name), stamp))
     md_path = base.with_suffix(".md") if base.suffix else Path(str(base) + ".md")
     json_path = base.with_suffix(".json") if base.suffix else Path(str(base) + ".json")
     md_path.write_text(format_report_text(project_name, results, overall), encoding="utf-8")
@@ -924,7 +994,12 @@ def cmd_verify(manifest_path_arg):
     manifest_path = find_manifest(manifest_path_arg)
     manifest, load_results = load_manifest(manifest_path)
     if manifest is None:
-        print("BLOCKED -- manifest problem")
+        load_blocked = [r for r in load_results if r[2] == "BLOCKED"]
+        if load_blocked:
+            _, name, _, detail, _ = load_blocked[-1]
+            print("BLOCKED -- %s%s" % (name, (": %s" % detail) if detail else ""))
+        else:
+            print("BLOCKED -- manifest problem")
         return EXIT_BLOCKED
     results, overall = run_all_checks(manifest, manifest_path)
     blocked = [n for _, n, s, _, _ in results if s == "BLOCKED"]
@@ -1238,6 +1313,244 @@ def cmd_self_test():
 
         # --- Case 24: help output works ---
         record("Case 24: --help output works", "usage" in _capture_help().lower())
+
+        # --- Case 25 (A1): checking a nonexistent nested target creates nothing ---
+        probe_root = sandbox / "case25"
+        probe_root.mkdir()
+        missing_target = probe_root / "missing" / "managed-dir"
+        check_path_writable(missing_target)
+        record(
+            "Case 25 (A1): checking a nonexistent target creates neither it nor its missing parent",
+            not (probe_root / "missing").exists() and not missing_target.exists(),
+        )
+
+        # --- Case 26 (A2): an existing writable directory still evaluates correctly ---
+        existing_dir = sandbox / "case26-existing"
+        existing_dir.mkdir()
+        ok, detail = check_path_writable(existing_dir)
+        record(
+            "Case 26 (A2): an existing writable directory reports writable with no leftover probe file",
+            ok and not list(existing_dir.glob(".project-start-write-check")),
+        )
+
+        # --- Case 27 (A3): nonexistent target under a writable existing ancestor ---
+        ancestor_dir = sandbox / "case27-ancestor"
+        ancestor_dir.mkdir()
+        nested_target = ancestor_dir / "not-yet-created"
+        ok, detail = check_path_writable(nested_target)
+        record(
+            "Case 27 (A3): nonexistent target under a writable ancestor reports ok without creating the target",
+            ok and not nested_target.exists() and str(ancestor_dir) in detail,
+        )
+
+        # --- Case 28 (A4): target under a non-writable ancestor (POSIX-permissions test) ---
+        if detect_os() != "windows":
+            locked_ancestor = sandbox / "case28-locked"
+            locked_ancestor.mkdir()
+            locked_target = locked_ancestor / "not-yet-created"
+            original_mode = locked_ancestor.stat().st_mode
+            os.chmod(locked_ancestor, 0o555)  # read + traverse, no write
+            try:
+                # chmod 0o555 does not guarantee unwritability -- a
+                # privileged/root process (common in containers/CI) can
+                # bypass it. Empirically probe before asserting on it,
+                # rather than assuming the permission bits are enforced.
+                try:
+                    probe_fd, probe_name = tempfile.mkstemp(dir=str(locked_ancestor))
+                    os.close(probe_fd)
+                    os.remove(probe_name)
+                    enforced = False  # write succeeded despite chmod 0o555
+                except OSError:
+                    enforced = True
+
+                if not enforced:
+                    record(
+                        "Case 28 (A4): non-writable permission condition cannot be enforced in this "
+                        "environment (skipped -- likely running with elevated filesystem privileges)",
+                        True,
+                    )
+                else:
+                    ok, detail = check_path_writable(locked_target)
+                    record(
+                        "Case 28 (A4): target under a non-writable ancestor fails without creating the target",
+                        not ok and not locked_target.exists(),
+                    )
+            finally:
+                os.chmod(locked_ancestor, original_mode)
+        else:
+            record("Case 28 (A4): skipped on windows (POSIX chmod semantics do not apply)", True)
+
+        # --- Cases 29-33 (B1-B5): report generation -- redirect REPORTS_ROOT into
+        # the sandbox so these self-test reports never touch the real
+        # ~/.ai-native-lc/reports directory, then restore it. ---
+        global REPORTS_ROOT
+        original_reports_root = REPORTS_ROOT
+        REPORTS_ROOT = sandbox / "case29-reports"
+        try:
+            results, overall = run_all_checks(manifest, manifest_path)
+
+            # --- Case 29 (B1): automatic report generation succeeds for a name containing "/" ---
+            try:
+                md_path, json_path = write_report("Document Export (Markdown/DOCX)", results, overall)
+                case29_ok = md_path.is_file() and json_path.is_file()
+            except OSError:
+                case29_ok = False
+            record("Case 29 (B1): automatic report generation succeeds for a project name containing '/'", case29_ok)
+
+            # --- Case 30 (B2): the generated filename contains no path separator from the name ---
+            record(
+                "Case 30 (B2): generated report filename contains no '/' or '\\\\' from the project name",
+                case29_ok and "/" not in md_path.name and "\\" not in md_path.name,
+            )
+
+            # --- Case 31 (B3): report content still shows the exact original project name ---
+            record(
+                "Case 31 (B3): report content preserves 'Project: Document Export (Markdown/DOCX)' verbatim",
+                case29_ok and "Project: Document Export (Markdown/DOCX)" in md_path.read_text(encoding="utf-8"),
+            )
+
+            # --- Case 32 (B4): other unsafe filename characters do not crash report generation ---
+            try:
+                md_path32, json_path32 = write_report('Weird:Name*With?Chars"<>|', results, overall)
+                case32_ok = md_path32.is_file() and json_path32.is_file()
+            except OSError:
+                case32_ok = False
+            record("Case 32 (B4): unsafe filename characters in the project name do not crash report generation", case32_ok)
+
+            # --- Case 33 (B5): an explicit --report path is not sanitized ---
+            explicit_target = sandbox / "case33" / "My Custom Report With Slash-Free Name"
+            explicit_target.parent.mkdir(parents=True, exist_ok=True)
+            md_path33, json_path33 = write_report("Any Project", results, overall, explicit_path=str(explicit_target))
+            record(
+                "Case 33 (B5): an explicitly supplied --report path is used as-is, not sanitized",
+                md_path33 == explicit_target.with_suffix(".md") and json_path33 == explicit_target.with_suffix(".json"),
+            )
+        finally:
+            REPORTS_ROOT = original_reports_root
+
+        # --- Case 34 (A-hardening): a pre-existing ".project-start-write-check"
+        # file is never overwritten or removed by the writability probe ---
+        sentinel_dir = sandbox / "case34-sentinel"
+        sentinel_dir.mkdir()
+        sentinel_file = sentinel_dir / ".project-start-write-check"
+        sentinel_file.write_text("do-not-touch-this-content", encoding="utf-8")
+        ok, detail = check_path_writable(sentinel_dir)
+        record(
+            "Case 34 (A-hardening): a pre-existing '.project-start-write-check' file survives the check unchanged",
+            ok
+            and sentinel_file.read_text(encoding="utf-8") == "do-not-touch-this-content"
+            and list(sentinel_dir.iterdir()) == [sentinel_file],
+        )
+
+        # --- Case 35 (C): an existing non-directory target is reported, not walked past ---
+        file_target = sandbox / "case35-file.txt"
+        file_target.write_text("original-content", encoding="utf-8")
+        ok, detail = check_path_writable(file_target)
+        record(
+            "Case 35 (C): an existing non-directory target reports false without modifying it",
+            not ok
+            and "exists but is not a directory" in detail
+            and file_target.read_text(encoding="utf-8") == "original-content",
+        )
+
+        # --- Schema fail-closed cases (36-43) ---
+        import contextlib
+        import io
+
+        def run_captured(func, *args, **kwargs):
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = func(*args, **kwargs)
+            return rc, buf.getvalue()
+
+        # --- Case 36 (E1): supported schema_version 1 loads and records PASS ---
+        m36 = dict(base_manifest)
+        m36["supported_operating_systems"] = [detect_os()]
+        m36["schema_version"] = 1
+        manifest_path36 = write_manifest(m36, "case36")
+        loaded36, load_results36 = load_manifest(manifest_path36)
+        record(
+            "Case 36 (E1): supported schema_version 1 returns the manifest with a PASS schema check",
+            loaded36 is not None
+            and any(
+                n == "Prerequisite manifest schema_version is supported" and s == "PASS"
+                for _, n, s, _, _ in load_results36
+            ),
+        )
+
+        # --- Case 37 (E2): unsupported future schema_version 2 is BLOCKED, not WARNING ---
+        m37 = dict(base_manifest)
+        m37["supported_operating_systems"] = [detect_os()]
+        m37["schema_version"] = 2
+        manifest_path37 = write_manifest(m37, "case37")
+        loaded37, load_results37 = load_manifest(manifest_path37)
+        schema_result37 = next(
+            (r for r in load_results37 if r[1] == "Prerequisite manifest schema_version is supported"), None
+        )
+        record(
+            "Case 37 (E2): unsupported schema_version 2 returns None and is recorded BLOCKED, not WARNING",
+            loaded37 is None and schema_result37 is not None and schema_result37[2] == "BLOCKED",
+        )
+
+        # --- Case 38 (E3): schema_version as a string "1" is rejected, not coerced ---
+        m38 = dict(base_manifest)
+        m38["supported_operating_systems"] = [detect_os()]
+        m38["schema_version"] = "1"
+        manifest_path38 = write_manifest(m38, "case38")
+        loaded38, load_results38 = load_manifest(manifest_path38)
+        record(
+            "Case 38 (E3): schema_version \"1\" (string) is treated as unsupported, not coerced to int 1",
+            loaded38 is None,
+        )
+
+        # --- Case 39 (E4): the BLOCKED detail names both the encountered and supported version ---
+        schema_detail39 = schema_result37[3] if schema_result37 else ""
+        record(
+            "Case 39 (E4): the BLOCKED schema detail names the encountered and supported versions",
+            "2" in schema_detail39 and str(SCHEMA_VERSION) in schema_detail39,
+        )
+
+        # --- Case 40 (E5): --check on an unsupported schema is BLOCKED and writes no report ---
+        original_reports_root = REPORTS_ROOT
+        REPORTS_ROOT = sandbox / "case40-reports"
+        try:
+            reports_before = set(REPORTS_ROOT.glob("*")) if REPORTS_ROOT.exists() else set()
+            rc40, _ = run_captured(cmd_check, str(manifest_path37), None)
+            reports_after = set(REPORTS_ROOT.glob("*")) if REPORTS_ROOT.exists() else set()
+            record(
+                "Case 40 (E5): --check on an unsupported schema returns EXIT_BLOCKED and writes no report",
+                rc40 == EXIT_BLOCKED and reports_after == reports_before,
+            )
+        finally:
+            REPORTS_ROOT = original_reports_root
+
+        # --- Case 41 (E6): --verify on an unsupported schema is BLOCKED with useful detail ---
+        rc41, output41 = run_captured(cmd_verify, str(manifest_path37))
+        record(
+            "Case 41 (E6): --verify on an unsupported schema returns EXIT_BLOCKED with schema mismatch detail",
+            rc41 == EXIT_BLOCKED and "BLOCKED" in output41 and "schema_version" in output41 and "2" in output41,
+        )
+
+        # --- Case 42 (E7): --show-plan on an unsupported schema is BLOCKED with no plan shown ---
+        rc42, output42 = run_captured(cmd_show_plan, str(manifest_path37))
+        record(
+            "Case 42 (E7): --show-plan on an unsupported schema returns EXIT_BLOCKED and shows no plan",
+            rc42 == EXIT_BLOCKED
+            and "Proposed installation plan" not in output42
+            and "Nothing to install" not in output42,
+        )
+
+        # --- Case 43 (E8): --install --approve-install on an unsupported schema is BLOCKED, nothing done ---
+        m43 = dict(base_manifest)
+        m43["supported_operating_systems"] = [detect_os()]
+        m43["schema_version"] = 2
+        m43["managed_environments"] = [{"name": "demo-env", "path": str(sandbox / "case43-env"), "python_min_version": "3.0"}]
+        manifest_path43 = write_manifest(m43, "case43")
+        rc43, output43 = run_captured(main, ["--install", "--approve-install", "--manifest", str(manifest_path43)])
+        record(
+            "Case 43 (E8): --install --approve-install on an unsupported schema returns EXIT_BLOCKED and installs nothing",
+            rc43 == EXIT_BLOCKED and not (sandbox / "case43-env").exists(),
+        )
 
     print("\nOverall: %s" % ("PASS" if all_ok else "FAIL"))
     return EXIT_PASS if all_ok else EXIT_BLOCKED

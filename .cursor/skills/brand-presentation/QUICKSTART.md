@@ -30,8 +30,14 @@ sh .cursor/skills/brand-presentation/setup.sh
   packages), then `sh setup.sh --install --approve-install` to fix it. This
   never touches your system Python and never installs anything globally.
 
-This machine has already completed setup and successfully generated a real
-pilot deck — see "Proven example" below.
+**QUARANTINED / NOT READY on this machine.** The managed environment was
+quarantined pending an unresolved licensing/governance decision — see
+`SKILL.md`'s "Current runtime status" and
+`skill-foundry-central/decisions/ADR-0008-quarantine-brand-presentation-environment-license-gap.md`.
+`setup.sh` will report `BLOCKED` until that decision is resolved and the
+environment is restored or rebuilt under a separate approval. The pilot
+deck below was generated before the quarantine and does not reflect
+current readiness.
 
 ## Ask for a deck
 

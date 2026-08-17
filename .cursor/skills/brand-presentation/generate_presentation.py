@@ -10,6 +10,7 @@ or executes anything on its own.
 """
 
 import argparse
+import json
 import platform
 import shutil
 import subprocess
@@ -21,7 +22,6 @@ REPO_ROOT = SKILL_DIR.parents[2]  # .cursor/skills/brand-presentation -> repo ro
 
 SOURCE_CHECKOUT = Path.home() / ".ai-native-lc" / "managed-sources" / "brand-presentation-agent"
 ENV_DIR = Path.home() / ".ai-native-lc" / "managed-envs" / "brand-presentation-agent-5ed17a3b"
-PINNED_COMMIT = "5ed17a3bde60dab4700aa1051f7724cd14abfb87"
 
 DIRECT_DEPENDENCIES = [
     ("python-pptx", "1.0.2"),
@@ -40,8 +40,58 @@ def env_python():
     return ENV_DIR / subdir / exe
 
 
-def runtime_ready():
-    return env_python().exists()
+def _run_readiness_subprocess(cmd, **kwargs):
+    """Run a read-only checker subprocess. Returns (ok, combined_output)."""
+    try:
+        result = subprocess.run(cmd, capture_output=True, text=True, **kwargs)
+    except OSError as exc:
+        return False, str(exc)
+    return result.returncode == 0, (result.stdout or "") + (result.stderr or "")
+
+
+def check_readiness():
+    """The real readiness gate for generation: the shared Project Start Gate
+    (read-only --verify against this skill's own prerequisites.json) AND the
+    source preflight (read-only, verifies the managed checkout against
+    source-lock.json) must both pass. An existing Python executable at
+    ENV_DIR proves nothing on its own -- the environment can exist and still
+    be quarantined (see ADR-0008) or have a stale/incomplete install.
+
+    Reuses both checkers as subprocesses rather than duplicating their
+    validation logic here. Installs, fetches, or repairs nothing."""
+    project_start_ok, project_start_output = _run_readiness_subprocess(
+        [
+            sys.executable,
+            str(REPO_ROOT / "scripts" / "project_start.py"),
+            "--verify",
+            "--manifest",
+            str(SKILL_DIR / "prerequisites.json"),
+        ]
+    )
+    preflight_ok, preflight_output = _run_readiness_subprocess(
+        [sys.executable, str(SKILL_DIR / "preflight.py")]
+    )
+    return project_start_ok and preflight_ok, project_start_output, preflight_output
+
+
+def _governed_source_commit():
+    """Read the pinned commit from the governed source-lock file -- the same
+    authority preflight.py checks against -- rather than trusting a constant
+    embedded in this wrapper as proof of integrity."""
+    try:
+        lock = json.loads((SKILL_DIR / "source-lock.json").read_text(encoding="utf-8"))
+        return lock.get("source_commit", "unknown")
+    except (OSError, json.JSONDecodeError):
+        return "unknown"
+
+
+def print_readiness_detail(project_start_output, preflight_output):
+    print("Project Start Gate (--verify):")
+    print(project_start_output.strip() or "(no output)")
+    print()
+    print("Source preflight:")
+    print(preflight_output.strip() or "(no output)")
+    print()
 
 
 def print_setup_required():
@@ -74,15 +124,23 @@ def print_setup_required():
 
 
 def cmd_check():
-    if runtime_ready():
+    ready, project_start_output, preflight_output = check_readiness()
+    if ready:
         print("READY: %s" % env_python())
         return 0
+    print("NOT READY")
+    print()
+    print_readiness_detail(project_start_output, preflight_output)
     print_setup_required()
     return 2
 
 
 def cmd_generate(deck_json, out_pptx, project_output, brand_json, run_qa, deck_quality_audit):
-    if not runtime_ready():
+    ready, project_start_output, preflight_output = check_readiness()
+    if not ready:
+        print("NOT READY -- generation blocked")
+        print()
+        print_readiness_detail(project_start_output, preflight_output)
         print_setup_required()
         return 2
 
@@ -131,7 +189,7 @@ def cmd_generate(deck_json, out_pptx, project_output, brand_json, run_qa, deck_q
         return 1
 
     print("[DONE] Generated %s" % out_path)
-    print("Pinned source commit: %s" % PINNED_COMMIT)
+    print("Pinned source commit: %s" % _governed_source_commit())
     if run_qa:
         return cmd_qa(str(out_path))
     return 0
@@ -142,17 +200,21 @@ def cmd_qa(pptx_path):
     soffice = shutil.which("soffice")
     pdftoppm = shutil.which("pdftoppm")
     if not soffice or not pdftoppm:
-        print("[SKIPPED] QA requires soffice (LibreOffice) and pdftoppm (Poppler) on PATH; not found.")
-        return 0
+        print("[BLOCKED] QA requires soffice (LibreOffice) and pdftoppm (Poppler) on PATH; not found.")
+        return 2
 
     out_dir = pptx_path.parent
-    subprocess.run(
-        [soffice, "--headless", "--convert-to", "pdf", "--outdir", str(out_dir), str(pptx_path)],
-        check=True,
-    )
-    pdf_path = out_dir / (pptx_path.stem + ".pdf")
-    prefix = out_dir / (pptx_path.stem + "-qa-slide")
-    subprocess.run([pdftoppm, "-jpeg", "-r", "150", str(pdf_path), str(prefix)], check=True)
+    try:
+        subprocess.run(
+            [soffice, "--headless", "--convert-to", "pdf", "--outdir", str(out_dir), str(pptx_path)],
+            check=True,
+        )
+        pdf_path = out_dir / (pptx_path.stem + ".pdf")
+        prefix = out_dir / (pptx_path.stem + "-qa-slide")
+        subprocess.run([pdftoppm, "-jpeg", "-r", "150", str(pdf_path), str(prefix)], check=True)
+    except subprocess.CalledProcessError as exc:
+        print("[BLOCKED] QA render failed: %s" % exc)
+        return 1
     print("[DONE] QA render written next to %s" % pptx_path)
     return 0
 

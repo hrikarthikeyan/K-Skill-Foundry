@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "session_id": "20260811-105113-cursor",
+  "active": false,
+  "tool": "cursor",
+  "objective": "Demo SkillFoundry to consultants — onboarding deck v1.21 and CCI walkthrough",
+  "started_at": "2026-08-11T10:51:13+02:00",
+  "ended_at": "2026-08-16T12:56:47+02:00",
+  "branch": "main",
+  "start_commit": "0a478ac27364ad8f3379e41811c1fcfd8faa8ebb",
+  "end_commit": "2db47ca25486414b18cae126e6934ccbe293eb55",
+  "starting_git_status": " M .cursor/rules/onboarding-maintenance.mdc\n M LATEST_HANDOFF.md\n M ONBOARDING_PPT.md\n M START_HERE.md\n M SkillFoundry-Onboarding-v1.20.pptx\n M scripts/enhance_onboarding_pptx.py\n M scripts/onboarding_sync.py\n M scripts/test_onboarding_sync.py\n M sessions/SESSION_LOG.md\n M skill-foundry-central/onboarding/ppt/deck-chrome-spec.json\n M skill-foundry-central/onboarding/ppt/deck-onboarding.json\n M skill-foundry-central/onboarding/sync-state.json\n?? SkillFoundry-Onboarding-v1.21.pptx\n?? sessions/archive/2026/2026-08-09/20260809-194137-cursor.json\n?? sessions/archive/2026/2026-08-09/20260809-194137-cursor.md\n?? skill-foundry-central/onboarding/ppt/assets/\n?? skill-foundry-intake/inbox/SkillFoundry_CCI_Integration_Pack.zip\n?? skill-foundry-intake/inbox/SkillFoundry_CCI_Integration_Pack/",
+  "ending_git_status": "",
+  "changed_files": [],
+  "completed": [
+    "Commit 73b832a: added architecture-diagram-review to the architecture-diagramming skill (router + 5 domain checklists). Discovered the Brand Presentation managed Python env (pymupdf/svglib installed) contradicted governance docs claiming 'not installed' -- quarantined it (renamed, not deleted) and corrected PROJECT_STATUS.md / LICENSE_AND_PYTHON_DECISION.md (ADR-0008). Commit 2db47ca: installed pandoc via Homebrew at owner's request (ADR-0009) and built a new document-export skill (Markdown to Autodesk-branded .docx), tested end to end with a real conversion. Registered both additions in the capability catalogue, onboarding.yaml files, and CLAUDE.md/AGENTS.md/copilot-instructions/skills README."
+  ],
+  "decisions": [
+    "Deferred brand-compliance review (needs ~1500 lines of brand guideline content decomposition -- separate task). Declined the Pandoc PDF/PPTX paths for now (PPTX fidelity too basic vs Brand Presentation",
+    "PDF needs a much bigger LaTeX engine install) -- DOCX only. Confirmed pymupdf/svglib are used in exactly one narrow file upstream (scripts/make_graphic.py, custom SVG icon rasterization) -- not the core PPTX engine, so Pandoc does not resolve that license blocker, it's just an independent path."
+  ],
+  "tests": [
+    "Manually converted a sample Markdown file (headings, list, inline code, table) to .docx via the new document-export pandoc command -- verified valid Word 2007+ output and correct text content inside the docx XML. No automated test suite exists for this skill yet."
+  ],
+  "risks": [
+    "Brand Presentation pipeline (PPTX generation, including the onboarding deck) is fully paused -- the managed Python env is quarantined pending pymupdf/svglib legal disposition. Do not restore/recreate that environment without a separate governed decision. The onboarding PPTX (SkillFoundry-Onboarding-v1.21.pptx) is untouched at its last good 37-slide render",
+    "do not trust any 'Slides' count onboarding-sync writes until the pipeline is unblocked, since it updates that doc text even when the actual render fails."
+  ],
+  "next_actions": [
+    "Candidate next item identified but not started: BPMN process review, same shape as architecture-diagram-review (real BPMN reference content already exists in the process-mapping skill from Wave 1",
+    "only the review procedure itself needs authoring, nothing to port). Other lower-priority CursorTemplateDevelopment candidates noted but not scoped: Desktop API references (AutoCAD/Civil3D/Plant3D/Revit), Platform API references (APS/Forge/Datum/Forma/Miro/SharePoint), remaining Skills Development docs, storytelling rules, Neo4j capability-model notebooks (niche)."
+  ],
+  "takeover": {
+    "occurred": false,
+    "previous_tool": null,
+    "reason": null
+  },
+  "notes": "Work continuity final handoff for project MY-Own-Company-GmbH--platform-proposal."
+}

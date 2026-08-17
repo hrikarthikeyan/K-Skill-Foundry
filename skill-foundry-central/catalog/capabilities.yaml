@@ -1269,8 +1269,24 @@ capabilities:
         notes: >
           Current approved default. Produces Markdown and structured text
           documents in chat or the engagement workspace. A request such as
-          "Create a Word document from these notes" should use this path until
-          an approved Word implementation is connected and set as default.
+          "Create a Word document from these notes" can use this path, or the
+          document-export-skill implementation below for Word (.docx) output
+          specifically.
+      - id: document-export-skill
+        type: skill
+        name: Document Export
+        source: .cursor/skills/document-export/
+        owner: AI_Native_LC
+        governance_status: approved
+        recommended: false
+        default: false
+        notes: >
+          Connected specialist implementation for Word (.docx) output, via
+          Pandoc and an Autodesk-branded reference template. Independent of
+          the Brand Presentation PowerPoint pipeline. DOCX only today; PDF
+          (needs a LaTeX engine) and PPTX (basic fidelity via Pandoc) are not
+          yet connected. Not the default for this capability —
+          doc-impl-consulting-markdown remains the default.
       - id: doc-impl-autodesk-official
         type: skill
         name: Official Autodesk Document Creation
@@ -1480,7 +1496,7 @@ capabilities:
       - id: architecture-diagramming-skill
         type: skill
         name: Architecture Diagramming
-        source: .cursor/skills/architecture-diagramming/review/
+        source: .cursor/skills/architecture-diagramming/
         owner: AI_Native_LC
         governance_status: approved
         recommended: true
@@ -1517,35 +1533,6 @@ capabilities:
         governance_status: approved
         recommended: true
         default: true
-
-  - id: document-creation
-    display_name: Word document creation
-    category: Deliverable Creation
-    description: >
-      Convert Markdown content into an Autodesk-branded, editable Word (.docx)
-      document using Pandoc and a reference template. Independent of the
-      Brand Presentation PowerPoint pipeline.
-    example_requests:
-      - "Turn this research into a Word document."
-      - "Export these findings as a .docx report."
-      - "Create an Autodesk-branded Word document from this content."
-    availability: available
-    default_implementation: document-export-skill
-    project_context: recommended
-    input_types:
-      - Markdown content
-    output_types:
-      - Autodesk-branded .docx document
-    implementations:
-      - id: document-export-skill
-        type: skill
-        name: Document Export
-        source: .cursor/skills/document-export/
-        owner: AI_Native_LC
-        governance_status: approved
-        recommended: true
-        default: true
-        notes: DOCX only today. PDF (needs a LaTeX engine) and PPTX (basic fidelity via Pandoc) are not yet connected.
 
   - id: spreadsheet-model-creation
     display_name: Spreadsheet and model creation

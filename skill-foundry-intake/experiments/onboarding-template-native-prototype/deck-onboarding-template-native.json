@@ -1,0 +1,150 @@
+{
+  "slides": [
+    {
+      "layout": "Title Slide 1 (Dark)",
+      "placeholder_bindings": {
+        "27": "title",
+        "26": "subtitle",
+        "11": "kicker",
+        "12": "tag",
+        "30": "footer"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "SkillFoundry",
+          "subtitle": "Consultant Onboarding",
+          "kicker": "AI-Native Consulting Workspace",
+          "tag": "2026",
+          "footer": "Autodesk Consulting"
+        }
+      ]
+    },
+    {
+      "layout": "Divider Slide 1 (Dark)",
+      "placeholder_bindings": {
+        "11": "title",
+        "12": "subtitle",
+        "30": "footer"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "What is SkillFoundry?",
+          "subtitle": "One holistic AI-native consulting workspace \u2014 not separate tools for advisory work and PowerPoint",
+          "footer": "SkillFoundry Onboarding"
+        }
+      ]
+    },
+    {
+      "layout": "Title and Content",
+      "placeholder_bindings": {
+        "0": "title",
+        "51": "content",
+        "28": "footer"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "One system, for the whole engagement",
+          "content": "SkillFoundry is your complete AI-native consulting workspace in Cursor and Claude Code \u2014 one system for research, meetings, strategy, architecture, value, documents, presentations, and engagement continuity.\nYou do not use separate tools for advisory work and PowerPoint \u2014 you ask SkillFoundry for the outcome you need, and it routes your request to the right capability.",
+          "footer": "SkillFoundry Onboarding"
+        }
+      ]
+    },
+    {
+      "layout": "Divider Slide 1 (Dark)",
+      "placeholder_bindings": {
+        "11": "title",
+        "12": "subtitle",
+        "30": "footer"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "What can you ask for?",
+          "subtitle": "Capabilities are organized by outcome \u2014 not by technical package",
+          "footer": "SkillFoundry Onboarding"
+        }
+      ]
+    },
+    {
+      "layout": "Title, Subtitle, and Content",
+      "placeholder_bindings": {
+        "0": "title",
+        "38": "subtitle",
+        "51": "content",
+        "28": "footer"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "Capabilities by outcome",
+          "subtitle": "SkillFoundry discovers the right capability for what you ask \u2014 42+ capabilities across 6 areas",
+          "content": "Research & Discovery \u2014 Customer research, progressive research, discovery preparation\nMeetings & Workshops \u2014 Meeting briefs, workshops, transcripts, minutes\nAnalysis & Synthesis \u2014 Evidence governance, synthesis, stakeholders, current state\nStrategy & Value \u2014 Transformation shaping, value, opportunity reframing, narratives\nArchitecture & Roadmaps \u2014 Solution strategy, architecture, roadmaps\nDeliverable Creation \u2014 Documents, proposals, presentations, diagrams",
+          "footer": "SkillFoundry Onboarding"
+        }
+      ]
+    },
+    {
+      "layout": "Divider Slide 1 (Dark)",
+      "placeholder_bindings": {
+        "11": "title",
+        "12": "subtitle",
+        "30": "footer"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "Work Continuity",
+          "subtitle": "One universal set of phrases \u2014 the same in every AI tool",
+          "footer": "SkillFoundry Onboarding"
+        }
+      ]
+    },
+    {
+      "layout": "Title, Subtitle, and Content",
+      "placeholder_bindings": {
+        "0": "title",
+        "38": "subtitle",
+        "51": "content",
+        "28": "footer"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "Say this, in any AI tool",
+          "subtitle": "Cursor, Claude Code, ChatGPT, and Microsoft 365 Copilot all behave the same way",
+          "content": "Continue \u2014 Picks up your current project from the latest reliable state\nDo handoff \u2014 Creates a portable handoff so you can continue in another AI\nI'm done \u2014 Finishes safely for now (handoff plus local session close when applicable)",
+          "footer": "SkillFoundry Onboarding"
+        }
+      ]
+    },
+    {
+      "layout": "Title, Subtitle, and Content",
+      "placeholder_bindings": {
+        "0": "title",
+        "38": "subtitle",
+        "51": "content",
+        "28": "footer"
+      },
+      "elements": [
+        {
+          "type": "text",
+          "title": "Getting started",
+          "subtitle": "About two to three minutes to read the full guide",
+          "content": "1. Open SkillFoundry.code-workspace in Cursor or Claude Code\n2. Talk naturally \u2014 for example: \"I'm new. Help me get started.\"\n3. Follow the conversation \u2014 it will help you choose a project and produce what you need\nQuestions? karthikeyan.thirumaran@autodesk.com",
+          "footer": "SkillFoundry Onboarding"
+        }
+      ]
+    },
+    {
+      "layout": "End Slide",
+      "elements": [
+        {
+          "type": "text"
+        }
+      ]
+    }
+  ]
+}

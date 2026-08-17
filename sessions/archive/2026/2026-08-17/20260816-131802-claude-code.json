@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "session_id": "20260816-131802-claude-code",
+  "active": false,
+  "tool": "claude-code",
+  "objective": "Apply ChatGPT code-review feedback to SkillFoundry, one instruction at a time",
+  "started_at": "2026-08-16T13:18:02+02:00",
+  "ended_at": "2026-08-17T00:02:39+02:00",
+  "branch": "main",
+  "start_commit": "2db47ca25486414b18cae126e6934ccbe293eb55",
+  "end_commit": "2db47ca25486414b18cae126e6934ccbe293eb55",
+  "starting_git_status": " M CURRENT_SESSION.md\n M LATEST_HANDOFF.md\n M sessions/SESSION_LOG.md\n M sessions/current-session.json\n?? sessions/archive/2026/2026-08-16/",
+  "ending_git_status": " M .cursor/skills/brand-presentation/QUICKSTART.md\n M .cursor/skills/brand-presentation/SKILL.md\n M .cursor/skills/brand-presentation/generate_presentation.py\n M .cursor/skills/brand-presentation/prerequisites.json\n M .cursor/skills/document-export/SKILL.md\n M .cursor/skills/document-export/prerequisites.json\nRM .cursor/skills/document-export/setup.sh -> .cursor/skills/document-export/scripts/setup.sh\n M CURRENT_SESSION.md\n M LATEST_HANDOFF.md\n M ONBOARDING_PPT.md\n M START_HERE.md\n M docs/CAPABILITIES.md\n M scripts/onboarding_sync.py\n M scripts/project_start.py\n M sessions/SESSION_LOG.md\n M sessions/current-session.json\n M skill-foundry-central/catalog/capabilities.yaml\n M skill-foundry-central/onboarding/ppt/capability-slide-items.json\n M skill-foundry-central/onboarding/ppt/deck-onboarding.json\n M skill-foundry-central/onboarding/sync-state.json\n?? .cursor/skills/brand-presentation/deck_bridge.py\n?? .cursor/skills/brand-presentation/freeform_connector.py\n?? .cursor/skills/brand-presentation/hybrid_render.py\n?? .cursor/skills/brand-presentation/template_foundation.py\n?? .cursor/skills/brand-presentation/template_native_render.py\n?? .cursor/skills/brand-presentation/test_deck_bridge.py\n?? .cursor/skills/brand-presentation/test_generate_presentation.py\n?? .cursor/skills/brand-presentation/test_hybrid_render.py\n?? .cursor/skills/brand-presentation/test_template_foundation.py\n?? .cursor/skills/brand-presentation/test_template_native_render.py\n?? scripts/test_validate_capability_catalogue.py\n?? scripts/validate_capability_catalogue.py\n?? sessions/archive/2026/2026-08-16/\n?? skill-foundry-central/decisions/ADR-0010-brand-presentation-template-native-recovery.md\n?? skill-foundry-central/decisions/ADR-0011-brand-presentation-controlled-key-user-pilot.md\n?? skill-foundry-intake/experiments/onboarding-template-native-prototype/\n?? skill-foundry-intake/experiments/onboarding-v121-based-sample/\n?? skill-foundry-intake/inbox/autodesk-ppt-template.potx",
+  "changed_files": [
+    ".cursor/skills/brand-presentation/QUICKSTART.md",
+    ".cursor/skills/brand-presentation/SKILL.md",
+    ".cursor/skills/brand-presentation/generate_presentation.py",
+    ".cursor/skills/brand-presentation/prerequisites.json",
+    ".cursor/skills/document-export/SKILL.md",
+    ".cursor/skills/document-export/prerequisites.json",
+    ".cursor/skills/document-export/setup.sh -> .cursor/skills/document-export/scripts/setup.sh",
+    "CURRENT_SESSION.md",
+    "LATEST_HANDOFF.md",
+    "ONBOARDING_PPT.md",
+    "START_HERE.md",
+    "docs/CAPABILITIES.md",
+    "scripts/onboarding_sync.py",
+    "scripts/project_start.py",
+    "sessions/SESSION_LOG.md",
+    "sessions/current-session.json",
+    "skill-foundry-central/catalog/capabilities.yaml",
+    "skill-foundry-central/onboarding/ppt/capability-slide-items.json",
+    "skill-foundry-central/onboarding/ppt/deck-onboarding.json",
+    "skill-foundry-central/onboarding/sync-state.json",
+    ".cursor/skills/brand-presentation/deck_bridge.py",
+    ".cursor/skills/brand-presentation/freeform_connector.py",
+    ".cursor/skills/brand-presentation/hybrid_render.py",
+    ".cursor/skills/brand-presentation/template_foundation.py",
+    ".cursor/skills/brand-presentation/template_native_render.py",
+    ".cursor/skills/brand-presentation/test_deck_bridge.py",
+    ".cursor/skills/brand-presentation/test_generate_presentation.py",
+    ".cursor/skills/brand-presentation/test_hybrid_render.py",
+    ".cursor/skills/brand-presentation/test_template_foundation.py",
+    ".cursor/skills/brand-presentation/test_template_native_render.py",
+    "scripts/test_validate_capability_catalogue.py",
+    "scripts/validate_capability_catalogue.py",
+    "sessions/archive/2026/2026-08-16/",
+    "skill-foundry-central/decisions/ADR-0010-brand-presentation-template-native-recovery.md",
+    "skill-foundry-central/decisions/ADR-0011-brand-presentation-controlled-key-user-pilot.md",
+    "skill-foundry-intake/experiments/onboarding-template-native-prototype/",
+    "skill-foundry-intake/experiments/onboarding-v121-based-sample/",
+    "skill-foundry-intake/inbox/autodesk-ppt-template.potx"
+  ],
+  "completed": [
+    "(none)"
+  ],
+  "decisions": [
+    "(none)"
+  ],
+  "tests": [],
+  "risks": [],
+  "next_actions": [
+    "(none)"
+  ],
+  "takeover": {
+    "occurred": false,
+    "previous_tool": null,
+    "reason": null
+  },
+  "notes": "Work continuity final handoff for project MY-Own-Company-GmbH--platform-proposal."
+}

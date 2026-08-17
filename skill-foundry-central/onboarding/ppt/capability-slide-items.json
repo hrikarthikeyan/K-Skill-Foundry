@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "deck_version": "1.21",
-  "generated_at": "2026-08-16T10:49:04+00:00",
+  "generated_at": "2026-08-16T15:33:34+00:00",
   "items": [
     {
       "slide_key": "discovery-preparation",
@@ -33,7 +33,7 @@
     {
       "slide_key": "document-creation",
       "capability_id": "document-creation",
-      "display_name": "Word document creation",
+      "display_name": "Document creation",
       "availability": "available",
       "group": "Consulting & analysis",
       "outcome": "Analyze source material",
