@@ -35,9 +35,59 @@ def test_skill_package_present():
     assert "customer-context-intelligence" in text
     assert "evidence" in text.lower()
     assert "init_project.py" not in text
-    skill_root = ROOT / ".cursor/skills/customer-context-intelligence"
-    assert not (skill_root / "scripts").exists()
-    assert (skill_root / "references/skill-boundaries.md").is_file()
+
+    skill_roots = {
+        "cursor": ROOT / ".cursor/skills/customer-context-intelligence",
+        "agents": ROOT / ".agents/skills/customer-context-intelligence",
+    }
+    expected_scripts = {"source_verifier.py", "test_source_verifier.py"}
+    forbidden_script_patterns = (
+        "import requests",
+        "import httpx",
+        "import socket",
+        "urllib.request",
+        "import openai",
+        "from openai",
+        "import anthropic",
+        "from anthropic",
+        "verify=false",
+        "api_key",
+    )
+
+    for surface, skill_root in skill_roots.items():
+        assert skill_root.is_dir(), "%s CCI skill missing: %s" % (surface, skill_root)
+        assert (skill_root / "references/skill-boundaries.md").is_file()
+        assert (skill_root / "references/source-verification-gate.md").is_file()
+
+        scripts = skill_root / "scripts"
+        assert scripts.is_dir(), "%s CCI scripts directory missing" % surface
+        script_files = {path.name for path in scripts.iterdir() if path.is_file()}
+        assert script_files == expected_scripts, (
+            "%s CCI scripts differ from the approved allowlist: %s"
+            % (surface, sorted(script_files))
+        )
+        production_script = scripts / "source_verifier.py"
+        script_text = production_script.read_text(encoding="utf-8").lower()
+        for pattern in forbidden_script_patterns:
+            assert pattern not in script_text, (
+                "%s CCI source_verifier.py contains forbidden pattern %r"
+                % (surface, pattern)
+            )
+
+    cursor_root = skill_roots["cursor"]
+    agents_root = skill_roots["agents"]
+    for relative_path in (
+        "references/source-verification-gate.md",
+        "scripts/source_verifier.py",
+        "scripts/test_source_verifier.py",
+    ):
+        assert (cursor_root / relative_path).read_bytes() == (
+            agents_root / relative_path
+        ).read_bytes(), "CCI surfaces differ: %s" % relative_path
+
+    agents_skill = (agents_root / "SKILL.md").read_text(encoding="utf-8")
+    assert "Codex / SkillFoundry" in agents_skill
+    assert "Cursor / SkillFoundry" not in agents_skill
 
 
 def test_cci_registered_in_catalogue():

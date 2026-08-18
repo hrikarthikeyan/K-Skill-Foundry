@@ -25,6 +25,7 @@ Pass when:
 
 - customer profile covers strategy, offerings, footprint, value chain, regulatory context, current initiatives, and relevant technology;
 - current external facts are verified;
+- material externally cited facts that trigger source verification have grounded support or are explicitly marked unresolved;
 - inferred implications are labeled;
 - material profile gaps are visible.
 
@@ -34,6 +35,7 @@ Pass when:
 
 - research questions map to decisions;
 - authoritative sources dominate material claims;
+- material citations support the exact claims they are attached to; `PARTIAL` or `UNREACHABLE` evidence is not presented as confirmed;
 - benchmarks meet stated selection criteria;
 - customer and industry evidence are separate;
 - gaps and next-wave questions are documented;
@@ -117,6 +119,7 @@ Pass when:
 - unresolved issues are visible;
 - no material contradiction is hidden;
 - claims are traceable;
+- material cited claims that trigger deep verification have passed the source-support gate, or the limitation is explicit in the deliverable;
 - the requested decision is clear;
 - detail is available in appendices or working artifacts.
 

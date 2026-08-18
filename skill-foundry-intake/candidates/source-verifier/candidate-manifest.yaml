@@ -1,0 +1,30 @@
+schema_version: 1
+
+candidate_id: "source-verifier"
+candidate_name: "Source Verifier"
+received_date: "2026-08-18"
+
+source_repository: "https://github.com/YuqiC-Sinolytics/source-verifier (stated in the received kit; exact repository relationship not independently verified)"
+source_owner: "Karthikeyan Thirumaran — owner declaration recorded 2026-08-18"
+source_commit: "unknown — the received source snapshot contained no Git metadata"
+source_version: "received source snapshot SHA-256 8049fd2fb8e6bfdf51f6891a37451e719b9cf8ab58d7b50085de00a45b1122eb"
+license: "Proprietary owner authorization for internal SkillFoundry use, modification, and maintenance; no public license asserted"
+
+candidate_type: "source-code concept and reviewed integration kit"
+
+claimed_capabilities:
+  - "citation source-support verification"
+  - "deterministic evidence grounding"
+  - "safe citation replacement selection"
+
+dependencies: []
+
+contains_executable_code: true
+contains_assets: false
+contains_credentials: false
+
+intake_status: "approved"
+
+assigned_reviewer: "SkillFoundry maintainer"
+
+notes: "Owner-approved on 2026-08-18 for internal SkillFoundry use only, integrated as a Customer Context Intelligence evidence-quality gate. The normalized helper is a clean-room, Python-standard-library implementation; the upstream application, browser extension, provider adapters, network fetch layer, cache, UI, and API-key configuration were excluded. Git publication and any external distribution remain separate approval-controlled actions."

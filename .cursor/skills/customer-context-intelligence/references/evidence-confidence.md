@@ -4,7 +4,7 @@
 
 1. Evidence taxonomy
 2. Source hierarchy
-3. Confidence model
+3. Confidence model and citation support
 4. Evidence ledger format
 5. Facts-assumptions-unknowns format
 6. Contradiction handling
@@ -105,7 +105,9 @@ These are valuable but may contain perception, outdated information, or local va
 
 Use Tier E to find better sources, not as the sole basis for a material conclusion.
 
-## 3. Confidence model
+## 3. Confidence model and citation support
+
+Treat **citation support** as a separate dimension from evidence confidence. When a material cited claim triggers source verification, record one of `SUPPORTED`, `PARTIAL`, `UNSUPPORTED`, `UNREACHABLE`, or `SYSTEM_ERROR` using `source-verification-gate.md`. A supported citation is not automatically authoritative or true; source tier and confidence still apply.
 
 Assess confidence using four dimensions:
 
@@ -151,6 +153,8 @@ Maintain one row or block per material claim.
 | Date | Source or observation date |
 | Scope | Enterprise, site, function, team, product, process |
 | Confidence | High, medium, low |
+| Citation support | When applicable: SUPPORTED, PARTIAL, UNSUPPORTED, UNREACHABLE, or SYSTEM_ERROR |
+| Evidence quote/location | Grounded supporting text/location for a verified material citation, when applicable |
 | Supports | Finding, hypothesis, recommendation, or decision |
 | Contradicts | Related evidence IDs |
 | Owner | Person accountable for validation |
@@ -254,6 +258,7 @@ Before publishing:
 - Are customer facts separated from external facts?
 - Are stakeholder claims labeled as statements until validated?
 - Are all material numbers defined?
+- Where a material cited claim triggered source verification, does the cited source support the exact claim with grounded evidence?
 - Are inferences visibly marked?
 - Are contradictions retained and resolved transparently?
 - Can every major finding be traced to a source?

@@ -66,6 +66,18 @@ Recommend only when there is a meaningful reason to use a repository/folder-orie
 
 Do not require a non-programming consultant to use both Cursor and Claude Code.
 
+## Source-support verification routing
+
+Keep source retrieval in the approved environment; the bundled deterministic helper performs no network calls and stores no provider credentials.
+
+- **Public sources:** retrieve with the current approved web/research capability, then validate the provisional assessment with `scripts/source_verifier.py`.
+- **Internal / Confidential / Highly confidential sources:** retrieve only through an approved controlled connector or from source text already in the governed project workspace. Do not send controlled source text through a public-web route merely to verify a citation.
+- **Long sources:** use the helper's `prepare` command to reduce the evidence window before semantic assessment when that does not omit relevant context.
+- **Failed citations:** search only when the claim is material, prefer authoritative sources, and accept a replacement only after it passes the same support gate.
+- **Tool/model failure:** record `SYSTEM_ERROR`; an infrastructure failure is not evidence against the claim or source.
+
+Read `source-verification-gate.md` for the complete workflow and verdict semantics.
+
 ## Stage guidance
 
 | Method stage | Default | Consider another system when... |

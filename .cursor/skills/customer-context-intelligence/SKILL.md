@@ -25,6 +25,7 @@ Apply these rules in order:
 10. Ask no more than five grouped, high-impact questions after searching available project material.
 11. Do not invent missing customer facts, baselines, maturity scores, benefit estimates, or commitments.
 12. Keep the consultant experience simple. Use SkillFoundry's existing workspace, continuity, artifact, and governance mechanisms rather than creating a competing project system.
+13. For material cited claims, keep citation support separate from source authority and claim truth; apply `references/source-verification-gate.md` when the evidence-support gate is triggered.
 
 ## Primary Routing Boundary
 
@@ -55,11 +56,12 @@ For substantive work:
 2. **Load context.** Read the project charter, source index, relevant Context files, decisions, risks, latest handoff, and primary sources behind material claims.
 3. **Locate the lifecycle stage.** Use the 12-stage method in `references/methodology.md`; do not force every project through every stage.
 4. **Update the evidence model.** Classify material claims using `references/evidence-confidence.md`; record contradictions and confidence rather than smoothing them over.
-5. **Select the next learning action.** Decide whether the next best move is source analysis, research, discovery, workflow observation, current-state synthesis, or scope correction.
-6. **Reframe when warranted.** Compare the original hypothesis with stronger evidence and explicitly state what changed, why, and what that means for scope.
-7. **Create the smallest useful output.** Use `references/output-patterns.md` only for artifacts needed for the next decision.
-8. **Apply the relevant quality gate.** Use `references/quality-gates.md`; conclusions must be proportionate to evidence strength.
-9. **Write back durable context.** Update the existing SkillFoundry project memory with material evidence, assumptions, decisions, risks, scope changes, and next actions.
+5. **Verify material cited evidence when triggered.** Use `references/source-verification-gate.md` to confirm that important citations support the exact claim; do not deep-verify every sentence.
+6. **Select the next learning action.** Decide whether the next best move is source analysis, research, discovery, workflow observation, current-state synthesis, or scope correction.
+7. **Reframe when warranted.** Compare the original hypothesis with stronger evidence and explicitly state what changed, why, and what that means for scope.
+8. **Create the smallest useful output.** Use `references/output-patterns.md` only for artifacts needed for the next decision.
+9. **Apply the relevant quality gate.** Use `references/quality-gates.md`; conclusions must be proportionate to evidence strength.
+10. **Write back durable context.** Update the existing SkillFoundry project memory with material evidence, assumptions, decisions, risks, scope changes, and next actions.
 
 When work can proceed despite uncertainty, state the uncertainty and continue conditionally rather than blocking on low-impact questions.
 
@@ -98,7 +100,7 @@ Use the following labels when the distinction matters:
 
 Never silently upgrade a statement from one category to another. For contradictions, retain both claims until scope, period, authority, or accountable-owner clarification resolves them.
 
-Read `references/evidence-confidence.md` for the evidence hierarchy, confidence model, quantitative-claim rules, and traceability patterns.
+Read `references/evidence-confidence.md` for the evidence hierarchy, confidence model, quantitative-claim rules, and traceability patterns. For material external citations, apply `references/source-verification-gate.md` so a relevant-looking link is not treated as evidence unless it supports the cited claim.
 
 ## Progressive Research
 
@@ -225,6 +227,7 @@ Before finalizing significant work, confirm that:
 - the latest relevant project evidence was inspected;
 - customer evidence and external evidence are separated;
 - material claims have traceability and suitable confidence;
+- material cited claims that trigger deep verification have a grounded source-support status;
 - contradictions and unknowns are visible;
 - root causes are distinguished from symptoms;
 - maturity scores have criteria and evidence;
@@ -242,6 +245,7 @@ Load only what the current task needs:
 
 - `references/methodology.md` — 12-stage lifecycle, evidence loop, scope correction, engagement types, and failure modes.
 - `references/evidence-confidence.md` — evidence taxonomy, hierarchy, confidence, contradictions, quantitative claims, and traceability.
+- `references/source-verification-gate.md` — selective citation-support verification, deterministic quote grounding, repair rules, privacy routing, and cost controls.
 - `references/research-playbook.md` — progressive customer/industry research and source standards.
 - `references/discovery-playbook.md` — discovery design, evidence requests, workflow capture, and meeting analysis.
 - `references/opportunity-classification.md` — classify the real need and select the next engagement type.
