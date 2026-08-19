@@ -497,7 +497,7 @@ def core_sign_off(repo_root, paths, fields):
         "objective": current["objective"],
         "started_at": current["started_at"],
         "ended_at": moment.isoformat(timespec="seconds"),
-        "branch": current.get("branch"),
+        "branch": git_branch_show_current(repo_root) or current.get("branch"),
         "start_commit": current.get("start_commit"),
         "end_commit": git_rev_parse_head(repo_root) or None,
         "starting_git_status": current.get("starting_git_status", ""),
@@ -885,6 +885,17 @@ def _build_fake_git_repo_with_known_changes(base_dir):
     return repo
 
 
+def _run_git_in_repo(repo_path, args):
+    subprocess.run(
+        ["git"] + args,
+        cwd=str(repo_path),
+        capture_output=True,
+        text=True,
+        timeout=10,
+        check=True,
+    )
+
+
 def cmd_self_test(args, repo_root):
     tmp_root = repo_root / "sessions" / ".tmp"
     tmp_root.mkdir(parents=True, exist_ok=True)
@@ -1058,9 +1069,42 @@ def cmd_self_test(args, repo_root):
                 },
             )
             record(
-                "Changed-file parsing records the exact expected filenames",
+                "Changed-file regression: sign-off records exact expected filenames",
                 cf_signoff["record"]["changed_files"] == ["a_tracked_file.txt", "z_new_file.txt"],
                 "got %r" % cf_signoff["record"]["changed_files"],
+            )
+
+            _run_git_in_repo(fake_repo, ["checkout", "main"])
+            cf_signin_on_branch = core_sign_in(
+                fake_repo,
+                paths,
+                tool="manual",
+                objective="Self-test branch-refresh regression",
+                resume=False,
+                takeover=False,
+                reason=None,
+            )
+            record(
+                "Branch refresh regression: sign-in on tracked branch succeeds",
+                cf_signin_on_branch["record"]["active"] is True,
+            )
+            _run_git_in_repo(fake_repo, ["checkout", "-b", "post-signin-branch"])
+            cf_signoff = core_sign_off(
+                fake_repo,
+                paths,
+                {
+                    "summary": "Self-test branch refresh regression",
+                    "completed": "N/A",
+                    "decisions": "N/A",
+                    "tests": "N/A",
+                    "risks": "N/A",
+                    "next": "N/A",
+                },
+            )
+            record(
+                "Branch refresh regression: sign-off records post-sign-in branch",
+                cf_signoff["record"]["branch"] == "post-signin-branch",
+                "got %r" % cf_signoff["record"]["branch"],
             )
         finally:
             if fake_repo is not None and fake_repo.exists():
