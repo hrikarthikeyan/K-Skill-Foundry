@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "verified_on": "2026-08-19",
+  "standards": {
+    "archimate": {
+      "authority": "The Open Group",
+      "approved_version": "3.2",
+      "release_date": "2022-10",
+      "status": "approved",
+      "reverify_by": "2026-11-17",
+      "authoritative_sources": [
+        "https://www.opengroup.org/archimate-licensed-downloads",
+        "https://www.opengroup.org/certifications/archimate",
+        "https://help.opengroup.org/hc/en-us/articles/32115890396562-ArchiMate-Certification-Exam-Q-As"
+      ],
+      "blocked_unverified_claim_patterns": [
+        "ArchiMate\\s*(?:®)?\\s*4\\.0",
+        "\\bC260\\b",
+        "\\bi260\\.pdf\\b"
+      ],
+      "note": "Do not use an upstream, model-generated, draft, or internal claim as a newer standard until an authoritative source is verified and the SkillFoundry owner approves the baseline change."
+    }
+  }
+}
