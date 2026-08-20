@@ -107,7 +107,20 @@ targeted change; deferred under YAGNI; completed.
 - **Priority:** Medium
 - **Dependency on other work:** None — can be done independently of any
   specific future intake.
-- **Status:** approved for targeted change
+- **Status:** completed
+- **Implementation scope:** Nine template files added under
+  `skill-foundry-intake/templates/` (`SOURCE_PROVENANCE.md`,
+  `REPOSITORY_INVENTORY.md`, `DEPENDENCY_REVIEW.md`,
+  `SECURITY_STATIC_REVIEW.md`, `PORTABILITY_REVIEW.md`,
+  `DECOMPOSITION_PLAN.md`, `INTAKE_DECISION.md`, `CAPABILITY_MAP.md`,
+  `git-tree.tsv`), matching `candidate-manifest.yaml`'s existing
+  copy-and-fill-in convention. Each mirrors the section structure actually
+  proven across both completed intakes (CursorTemplateDevelopment,
+  BrandPresentationAgent_01), whose real reports were re-read directly
+  from `skill-foundry-intake/candidates/` to derive the shared shape — not
+  invented speculatively. No existing candidate report was modified.
+- **No dependency added:** Confirmed — plain Markdown/TSV template files
+  only.
 
 ---
 
@@ -242,7 +255,22 @@ targeted change; deferred under YAGNI; completed.
   already-correct `start_commit`/`end_commit` handling.
 - **Priority:** Medium
 - **Dependency on other work:** None
-- **Status:** proposed
+- **Status:** completed
+- **Implemented on:** `main`, commit `5e7e43c2d918074981762eae632dff3c73d0a7bc`
+  ("fix(session-manager): capture current branch on sign-off").
+- **Implementation scope:** Matches the recommendation exactly —
+  `core_sign_off` now sets `"branch"` to a fresh
+  `git_branch_show_current(repo_root)` call, falling back to
+  `current.get("branch")` only if that call returns nothing. No other
+  field or function was touched.
+- **Regression coverage added:** The exact scenario this entry required —
+  sign in on one branch, check out a different branch, sign off, assert
+  the recorded `branch` equals the post-sign-in branch — is now a
+  self-test case ("Branch refresh regression: sign-off records
+  post-sign-in branch").
+- **Tests actually executed:** `python3 scripts/session_manager.py
+  self-test` — 19/19 checks PASS, including the new branch-refresh
+  regression case.
 - **Implementation status:** Not implemented. This entry documents and
   scopes the defect only. Implementation requires separate governance
   authorization, following the same propose-then-approve-then-implement-

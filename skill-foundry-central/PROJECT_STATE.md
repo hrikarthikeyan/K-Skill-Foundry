@@ -81,7 +81,9 @@ Read this before doing any further work here.
 - **Current implementation status:** REG-002 approved and merged into main
   (commit `bd57ece02500e998833fe62154db6dbe7aae038e`); self-test
   strengthened from 13 to 19 checks. No mass refactoring performed.
-  REG-003: Unimplemented. REG-007: Unimplemented.
+  REG-003: Completed — nine intake report templates added under
+  `skill-foundry-intake/templates/`. REG-007: Completed and merged into
+  main (commit `5e7e43c2d918074981762eae632dff3c73d0a7bc`).
 - **Next targeted activity:** Obtain and record the required Autodesk
   license dispositions for `pymupdf` (dual AGPL-3.0/commercial) and
   `svglib` (LGPL-3.0-or-later), confirm internal source-code policy

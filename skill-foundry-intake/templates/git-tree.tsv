@@ -1,0 +1,5 @@
+mode	type	object_id	size	path
+# Generate this file for a real candidate with:
+#   git ls-tree -r -l <commit> > git-tree.tsv
+# Do not hand-edit rows into this file - it must be a direct, unmodified
+# tool output so it stays a trustworthy audit record.

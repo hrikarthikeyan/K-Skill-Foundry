@@ -1,237 +1,214 @@
-# Handoff — 20260816-131802-claude-code
+# Handoff — 20260820-191502-copilot
 
 ## Session identity
 
-- Tool: claude-code
-- Session ID: 20260816-131802-claude-code
-- Started: 2026-08-16T13:18:02+02:00
-- Ended: 2026-08-17T00:02:39+02:00
+- Tool: copilot
+- Session ID: 20260820-191502-copilot
+- Started: 2026-08-20T19:15:02+02:00
+- Ended: 2026-08-20T21:12:14+02:00
 
 ## Objective
 
-Apply ChatGPT code-review feedback to SkillFoundry, one instruction at a time
+Resolve Personalized Consulting Companion v0.1.1 governance blockers one at a time, starting with accountable ownership and open-web source inventory
 
 ## Completed work
 
-1. **Brand Presentation recovery architecture (ADR-0010).** A read-only
-   assessment of the pinned `BrandPresentationAgent_01` source (commit
-   `5ed17a3b`) found `pymupdf`/`svglib`/`reportlab` are used only by one
-   optional tool (`make_graphic.py`, not used by any shipped example deck),
-   and that `render_deck.py` never loads a real template — it draws every
-   slide by hand on the default "Blank" layout. Built and proved (Slices
-   1-5) a template-native/hybrid renderer that uses real Autodesk named
-   layouts and placeholders without those three packages:
-   `template_foundation.py`, `template_native_render.py`, `deck_bridge.py`,
-   `hybrid_render.py`, `freeform_connector.py` — each with its own focused
-   `test_*.py` suite that reports `BLOCKED` (not a false PASS) when
-   python-pptx isn't importable in the interpreter running it.
-2. **ADR-0011.** Recorded a 3-month controlled internal key-user pilot
-   (2026-08-16 to 2026-11-16) for Brand Presentation. Explicitly not a
-   license/production approval and does not unblock installation —
-   `installation_approval.project_package_approval_reference` stays `null`.
-3. **Two prototype onboarding decks** built against a real Autodesk `.potx`
-   template (`skill-foundry-intake/inbox/autodesk-ppt-template.potx`,
-   placed by the project owner) to pressure-test the new renderer, using a
-   disclosed non-governed dev interpreter — nothing installed, governed
-   pipeline untouched:
-   - `skill-foundry-intake/experiments/onboarding-template-native-prototype/`
-     — 9-slide prototype.
-   - `skill-foundry-intake/experiments/onboarding-v121-based-sample/` —
-     20-slide deck, content taken verbatim from the governed v1.21 deck.
-   - Real defects were found and fixed during visual QA (render-to-PNG, not
-     eyeballing JSON): a KPI grid where value numbers overlapped their own
-     labels below a tile-height threshold; hub-spoke diagrams using a
-     light fill on a light background (a real contrast-rule violation) plus
-     spoke labels colliding with connector lines/each other; and lines that
-     mixed a manually-typed "1." prefix with the layout's own bullet
-     character. Auto-numbering (`_apply_auto_numbering()`) was added as a
-     real capability to fix the last one. These became standing quality
-     rules documented in the prototype READMEs (render-and-zoom before
-     claiming "no overlap"; never light-on-light or dark-on-dark fill,
-     including diagram node defaults; never mix bullets and numbering on
-     one line).
-4. **`project_start.py` hardening** (43/43 self-test cases pass, verified
-   in this resume session):
-   - `check_path_writable` no longer creates the target directory as a side
-     effect of checking it — a check must not mutate what it's checking;
-     it now only probes the nearest existing ancestor via `tempfile.mkstemp`.
-   - Auto-generated report filenames are now sanitized (`_safe_report_stem`)
-     so a project name containing `/` or other unsafe characters can't
-     escape the reports directory or crash generation; an explicitly
-     supplied `--report` path is still used as-is, unsanitized.
-   - An unsupported manifest `schema_version` now fails closed (`BLOCKED`,
-     returns `None`) instead of a `WARNING` that let the rest of the checks
-     continue anyway.
-5. **`onboarding_sync.py` catalogue parser rewritten.** New
-   `parse_catalogue_implementations()` preserves every implementation entry
-   (including duplicates) with its owning `capability_id` and source line
-   number — needed for real structural validation.
-   `parse_catalogue_implementation_ids()` is kept as a deduped view for
-   existing callers. `parse_catalogue_capabilities()` now also captures
-   `input_types`/`output_types`/`default_implementation`/`project_context`
-   and which fields were literally present (`_seen`), so
-   `recommended: false` / `default: false` count as present, not missing.
-6. **New `scripts/validate_capability_catalogue.py` +
-   `scripts/test_validate_capability_catalogue.py`.** Structural integrity
-   checker for `capabilities.yaml` (duplicate capability/implementation
-   ids, orphaned or contradictory `default_implementation`, missing skill
-   package for an approved implementation, onboarding references to
-   unknown implementation ids, missing required fields, unsupported schema
-   version). 16/16 own tests pass; running it against the real catalogue
-   passes (43 capabilities, no problems found).
-7. **document-export skill:** `setup.sh` moved to `scripts/setup.sh` (matches
-   brand-presentation's layout convention) with the matching path-resolution
-   fix; `project_name` in `prerequisites.json` simplified.
-8. `capabilities.yaml`, `capability-slide-items.json`, `deck-onboarding.json`,
-   and `sync-state.json` updated to register the brand-presentation
-   `SKILL.md` changes above.
+- work_continuity.py crash fix (committed)
+- Companion P0 (path traversal/symlink fix, sensitive_scan.py, final human review gate with hash-lock, provenance receipt, untrusted-data classification, screening on profile/growth, real config validation, external-sources provenance ledger + fail-closed activation check)
+- Companion P1 (profile export/forget/reset with audit trail, growth practice-band relabeling, recommendation evidence records + idempotency + lifecycle + why-now, knowledge-index snapshot integrity + versions/limits, OneDrive optimistic-concurrency conflict checks)
+- Companion P2 (.github/instructions path-scoped file, first CI workflow scoped to this component)
+- REG-007 status correction (already fixed, docs were stale)
+- REG-003 completed (9 templates under skill-foundry-intake/templates/)
+- onboarding_sync.py real sync applied (PPTX binary untouched, owner lock still validates)
+- TRACKED_REPOSITORIES.md monitoring cadence set to weekly manual
+- corrected architecture-assurance-v1.5.0 blocker (already merged into main, no action needed)
+- copied brand-presentation-agent-5ed17a3b and cursor-template-development-809884ef intake evidence into skill-foundry-intake/candidates/ and inventory-reports/.
 
-## Verified in this resume session (2026-08-17 — not the original session's own record)
+## Files changed
 
-- `python3 scripts/project_start.py --self-test` — **43/43 PASS**.
-- `python3 scripts/test_validate_capability_catalogue.py` — **16/16 PASS**.
-- `python3 scripts/validate_capability_catalogue.py` (real catalogue) — **PASS**.
-- `.cursor/skills/brand-presentation/test_generate_presentation.py`
-  (stdlib-only, no install needed) — **6/6 PASS**.
-- `test_template_foundation.py`, `test_deck_bridge.py`,
-  `test_hybrid_render.py`, `test_template_native_render.py` — all report
-  **BLOCKED** (python-pptx not importable in this interpreter; governance
-  still blocks installing it). This is the designed honest behavior, not a
-  failure — no test claims a false PASS.
-- `python3 scripts/onboarding_sync.py --check` — correctly reports changes
-  needed ("Capability slide: review recommended") because
-  brand-presentation's user-facing `SKILL.md` changed. This is an
-  outstanding action, not a bug.
-- No packages were installed to run any of the above.
+- .cursor/skills/README.md
+- .cursor/skills/brand-presentation/INTEGRATION_NOTES.md
+- .cursor/skills/brand-presentation/LICENSE_AND_PYTHON_DECISION.md
+- .cursor/skills/brand-presentation/QUICKSTART.md
+- .cursor/skills/brand-presentation/RUNTIME_AND_DEPENDENCY_PLAN.md
+- .cursor/skills/brand-presentation/SKILL.md
+- .cursor/skills/brand-presentation/generate_presentation.py
+- .cursor/skills/brand-presentation/prerequisites.json
+- .github/copilot-instructions.md
+- AGENTS.md
+- CLAUDE.md
+- CURRENT_SESSION.md
+- LATEST_HANDOFF.md
+- ONBOARDING_PPT.md
+- PROJECT_STATUS.md
+- TRACKED_REPOSITORIES.md
+- docs/AI_WORK_CONTINUITY.md
+- docs/PLATFORM_CONTEXT.md
+- docs/SKILLFOUNDRY_ARCHITECTURE.md
+- docs/WORK_AREA.md
+- governance/ENGINEERING_RESTRAINT_REGISTER.md
+- scripts/test_capability_discovery_rule.py
+- scripts/test_validate_capability_catalogue.py
+- scripts/validate_capability_catalogue.py
+- sessions/SESSION_LOG.md
+- sessions/current-session.json
+- skill-foundry-central/PROJECT_STATE.md
+- skill-foundry-central/catalog/capabilities.yaml
+- skill-foundry-central/onboarding/ppt/capability-slide-items.json
+- skill-foundry-central/onboarding/ppt/deck-onboarding.json
+- skill-foundry-central/onboarding/sync-state.json
+- skill-foundry-central/tests/validation/LAST_VALIDATION.json
+- skill-foundry-central/tests/validation/LAST_VALIDATION.md
+- skill-foundry-central/tests/validation/validation_catalogue.json
+- .cursor/skills/personalized-consulting-companion/
+- .github/instructions/
+- .github/workflows/
+- docs/PERSONALIZED_COMPANION.md
+- governance/reviews/2026-08-19-personalized-consulting-companion-v0.1.1-review.md
+- scripts/activate-personalized-companion
+- scripts/activate-personalized-companion.ps1
+- scripts/activate_personalized_companion.py
+- scripts/sf-companion
+- scripts/sf-companion.ps1
+- sessions/archive/2026/2026-08-19/
+- skill-foundry-central/components/knowledge/personalized-companion/
+- skill-foundry-central/policies/PERSONALIZATION_KNOWLEDGE_POLICY.md
+- skill-foundry-central/tests/validation/history/20260819T190744Z.json
+- skill-foundry-central/tests/validation/history/20260819T190845Z.json
+- skill-foundry-central/tests/validation/history/20260819T193424Z.json
+- skill-foundry-central/tests/validation/history/20260819T194722Z.json
+- skill-foundry-central/tests/validation/history/20260819T194810Z.json
+- skill-foundry-intake/candidates/brand-presentation-agent-5ed17a3b/
+- skill-foundry-intake/candidates/cursor-template-development-809884ef/
+- skill-foundry-intake/candidates/personalized-consulting-companion-v0.1.1/
+- skill-foundry-intake/inbox/1908-2038_skillfoundry_companion_knowledge_patch_v0_1_1.zip
+- skill-foundry-intake/inbox/SkillFoundry_P0_Platform_Foundation_Patch_v0_1_0.zip
+- skill-foundry-intake/inbox/skillfoundry_companion_knowledge_patch_v0_1_0.zip
+- skill-foundry-intake/inventory-reports/brand-presentation-agent-5ed17a3b-summary.md
+- skill-foundry-intake/inventory-reports/cursor-template-development-809884ef-summary.md
+- skill-foundry-intake/templates/CAPABILITY_MAP.md
+- skill-foundry-intake/templates/DECOMPOSITION_PLAN.md
+- skill-foundry-intake/templates/DEPENDENCY_REVIEW.md
+- skill-foundry-intake/templates/INTAKE_DECISION.md
+- skill-foundry-intake/templates/PORTABILITY_REVIEW.md
+- skill-foundry-intake/templates/REPOSITORY_INVENTORY.md
+- skill-foundry-intake/templates/SECURITY_STATIC_REVIEW.md
+- skill-foundry-intake/templates/SOURCE_PROVENANCE.md
+- skill-foundry-intake/templates/git-tree.tsv
 
 ## Decisions
 
-- **ADR-0010** (Accepted, Slice 1 of a multi-slice recovery — full renderer
-  migration not yet done): remove `pymupdf`/`svglib`/`reportlab` from Brand
-  Presentation's target runtime; adopt template-native rendering.
-- **ADR-0011** (Accepted, project-pilot scope only): 3-month controlled
-  internal key-user pilot, 2026-08-16 to 2026-11-16, exactly 4 packages
-  (`python-pptx`, `matplotlib`, `numpy`, `Pillow`) as target runtime,
-  explicitly not a license/production approval.
+- Personalized Consulting Companion remains PLANNED, no activation/promotion performed
+- do not push any work until owner clears the BLOCK
+- left both stale intake branches untouched (only copied evidence docs, not code/ADRs/living status docs).
 
-## Important sources/files
+## Tests run
 
-- `.cursor/skills/brand-presentation/` — `SKILL.md`, `generate_presentation.py`,
-  `prerequisites.json`, `template_foundation.py`, `template_native_render.py`,
-  `deck_bridge.py`, `hybrid_render.py`, `freeform_connector.py`, and their
-  `test_*.py` files.
-- `skill-foundry-central/decisions/ADR-0010-*.md`, `ADR-0011-*.md`.
-- `scripts/project_start.py`, `scripts/onboarding_sync.py`,
-  `scripts/validate_capability_catalogue.py`.
-- `skill-foundry-intake/experiments/onboarding-template-native-prototype/`,
-  `onboarding-v121-based-sample/` — prototypes, disclosed non-governed, not
-  wired into production.
-- `skill-foundry-intake/inbox/autodesk-ppt-template.potx` — owner-provided
-  template, not yet designated enterprise-canonical.
+- python3 -m unittest discover -s .cursor/skills/personalized-consulting-companion/tests (32/32 pass)
+- ./scripts/sf-companion validate (PASS)
+- scripts/validate_capability_catalogue.py (PASS)
+- scripts/check_engineering_restraint.py (PASS)
+- scripts/test_onboarding_sync.py (27/27 pass)
+- scripts/deck_quality.py (PASS)
+- scripts/session_manager.py self-test (19/19 pass)
+- skill-foundry-central/tests/validation/run_validation.py --no-write (PASS, run unsandboxed).
 
-## Open questions
+## Risks and issues
 
-- **OPEN, explicitly deferred by the project owner:**
-  `.cursor/skills/brand-presentation/prerequisites.json` claims a
-  project-owner written confirmation (2026-08-05) authorizing
-  pymupdf/svglib for internal use — this contradicts
-  `LICENSE_AND_PYTHON_DECISION.md` and `PROJECT_STATUS.md`, which say the
-  same licenses are open/unresolved. Not investigated further; owner said
-  to leave it for now.
-- No pilot template has been designated yet under ADR-0011 — a separate,
-  explicit action.
+- onboarding_sync.py --check exit code depends on repo-wide onboarding drift, not just this component, and could show red again if other skills change
+- Companion candidate remains blocked on owner-provided source inventory, formal intake lifecycle, and independent human reviewer sign-off
+- Brand Presentation Agent still blocked on Autodesk Legal licensing decision and an approved Python 3.13 acquisition method.
 
-## Important constraints
+## Unfinished work
 
-- `installation_approval.project_package_approval_reference` in
-  `.cursor/skills/brand-presentation/prerequisites.json` is still `null` —
-  Project Start remains blocked; no package may be installed for this
-  skill without that approval, even for the 4-package pilot runtime named
-  in ADR-0011.
-- The two prototype decks and the renderer proof behind them were built
-  with a disclosed, non-governed dev interpreter — nothing was installed
-  by it, and it must not be treated as, or confused with, a governed
-  Project Start environment.
+Not separately recorded for this session — see 'Exact next action' below.
 
-## Recommended next actions
+## Exact next action
 
-- **AI RECOMMENDATION:** run `./scripts/onboarding-sync --apply` (after
-  reviewing `--check`'s output) — it currently reports a review is needed
-  because brand-presentation's user-facing `SKILL.md` changed.
-- **AI RECOMMENDATION:** decide whether/how to commit the ~39 changed/
-  untracked paths from this session — nothing has been committed yet; the
-  working tree matches exactly what was there at sign-off.
-- **Not started:** BPMN process review (same shape as
-  architecture-diagram-review; real BPMN reference content already exists
-  from Wave 1 in the process-mapping skill).
-- Designate (or explicitly decline to designate) a pilot template under
-  ADR-0011 before Brand Presentation is used further, even via the
-  disclosed dev-interpreter path.
-
-## Files the next AI should read
-
-- `skill-foundry-central/decisions/ADR-0010-brand-presentation-template-native-recovery.md`
-- `skill-foundry-central/decisions/ADR-0011-brand-presentation-controlled-key-user-pilot.md`
-- `.cursor/skills/brand-presentation/SKILL.md` ("Current runtime status")
-- `skill-foundry-intake/experiments/onboarding-v121-based-sample/README.md`
-  (the quality-bug catalogue: KPI overlap, light-on-light fill, mixed
-  bullets/numbering)
+- Owner decision needed on: Companion candidate provenance path (next real upgrade with source inventory)
+- Companion planned/default catalogue policy conflict
+- whether/when to request Autodesk Legal review for pymupdf/svglib
+- whether to commit any of today's uncommitted work.
 
 ## Git state
 
 - Branch: main
-- Starting commit: 2db47ca25486414b18cae126e6934ccbe293eb55
-- Ending commit: 2db47ca25486414b18cae126e6934ccbe293eb55 (nothing committed
-  this session)
+- Starting commit: bf3725982ab2207f771a755cb0cedb931a45607a
+- Ending commit: bf3725982ab2207f771a755cb0cedb931a45607a
 - Git status at sign-off:
 
 ```
+ M .cursor/skills/README.md
+ M .cursor/skills/brand-presentation/INTEGRATION_NOTES.md
+ M .cursor/skills/brand-presentation/LICENSE_AND_PYTHON_DECISION.md
  M .cursor/skills/brand-presentation/QUICKSTART.md
+ M .cursor/skills/brand-presentation/RUNTIME_AND_DEPENDENCY_PLAN.md
  M .cursor/skills/brand-presentation/SKILL.md
  M .cursor/skills/brand-presentation/generate_presentation.py
  M .cursor/skills/brand-presentation/prerequisites.json
- M .cursor/skills/document-export/SKILL.md
- M .cursor/skills/document-export/prerequisites.json
-RM .cursor/skills/document-export/setup.sh -> .cursor/skills/document-export/scripts/setup.sh
+ M .github/copilot-instructions.md
+ M AGENTS.md
+ M CLAUDE.md
  M CURRENT_SESSION.md
  M LATEST_HANDOFF.md
  M ONBOARDING_PPT.md
- M START_HERE.md
- M docs/CAPABILITIES.md
- M scripts/onboarding_sync.py
- M scripts/project_start.py
+ M PROJECT_STATUS.md
+ M TRACKED_REPOSITORIES.md
+ M docs/AI_WORK_CONTINUITY.md
+ M docs/PLATFORM_CONTEXT.md
+ M docs/SKILLFOUNDRY_ARCHITECTURE.md
+ M docs/WORK_AREA.md
+ M governance/ENGINEERING_RESTRAINT_REGISTER.md
+ M scripts/test_capability_discovery_rule.py
+ M scripts/test_validate_capability_catalogue.py
+ M scripts/validate_capability_catalogue.py
  M sessions/SESSION_LOG.md
  M sessions/current-session.json
+ M skill-foundry-central/PROJECT_STATE.md
  M skill-foundry-central/catalog/capabilities.yaml
  M skill-foundry-central/onboarding/ppt/capability-slide-items.json
  M skill-foundry-central/onboarding/ppt/deck-onboarding.json
  M skill-foundry-central/onboarding/sync-state.json
-?? .cursor/skills/brand-presentation/deck_bridge.py
-?? .cursor/skills/brand-presentation/freeform_connector.py
-?? .cursor/skills/brand-presentation/hybrid_render.py
-?? .cursor/skills/brand-presentation/template_foundation.py
-?? .cursor/skills/brand-presentation/template_native_render.py
-?? .cursor/skills/brand-presentation/test_deck_bridge.py
-?? .cursor/skills/brand-presentation/test_generate_presentation.py
-?? .cursor/skills/brand-presentation/test_hybrid_render.py
-?? .cursor/skills/brand-presentation/test_template_foundation.py
-?? .cursor/skills/brand-presentation/test_template_native_render.py
-?? scripts/test_validate_capability_catalogue.py
-?? scripts/validate_capability_catalogue.py
-?? sessions/archive/2026/2026-08-16/
-?? sessions/archive/2026/2026-08-17/
-?? skill-foundry-central/decisions/ADR-0010-brand-presentation-template-native-recovery.md
-?? skill-foundry-central/decisions/ADR-0011-brand-presentation-controlled-key-user-pilot.md
-?? skill-foundry-intake/experiments/onboarding-template-native-prototype/
-?? skill-foundry-intake/experiments/onboarding-v121-based-sample/
-?? skill-foundry-intake/inbox/autodesk-ppt-template.potx
+ M skill-foundry-central/tests/validation/LAST_VALIDATION.json
+ M skill-foundry-central/tests/validation/LAST_VALIDATION.md
+ M skill-foundry-central/tests/validation/validation_catalogue.json
+?? .cursor/skills/personalized-consulting-companion/
+?? .github/instructions/
+?? .github/workflows/
+?? docs/PERSONALIZED_COMPANION.md
+?? governance/reviews/2026-08-19-personalized-consulting-companion-v0.1.1-review.md
+?? scripts/activate-personalized-companion
+?? scripts/activate-personalized-companion.ps1
+?? scripts/activate_personalized_companion.py
+?? scripts/sf-companion
+?? scripts/sf-companion.ps1
+?? sessions/archive/2026/2026-08-19/
+?? skill-foundry-central/components/knowledge/personalized-companion/
+?? skill-foundry-central/policies/PERSONALIZATION_KNOWLEDGE_POLICY.md
+?? skill-foundry-central/tests/validation/history/20260819T190744Z.json
+?? skill-foundry-central/tests/validation/history/20260819T190845Z.json
+?? skill-foundry-central/tests/validation/history/20260819T193424Z.json
+?? skill-foundry-central/tests/validation/history/20260819T194722Z.json
+?? skill-foundry-central/tests/validation/history/20260819T194810Z.json
+?? skill-foundry-intake/candidates/brand-presentation-agent-5ed17a3b/
+?? skill-foundry-intake/candidates/cursor-template-development-809884ef/
+?? skill-foundry-intake/candidates/personalized-consulting-companion-v0.1.1/
+?? skill-foundry-intake/inbox/1908-2038_skillfoundry_companion_knowledge_patch_v0_1_1.zip
+?? skill-foundry-intake/inbox/SkillFoundry_P0_Platform_Foundation_Patch_v0_1_0.zip
+?? skill-foundry-intake/inbox/skillfoundry_companion_knowledge_patch_v0_1_0.zip
+?? skill-foundry-intake/inventory-reports/brand-presentation-agent-5ed17a3b-summary.md
+?? skill-foundry-intake/inventory-reports/cursor-template-development-809884ef-summary.md
+?? skill-foundry-intake/templates/CAPABILITY_MAP.md
+?? skill-foundry-intake/templates/DECOMPOSITION_PLAN.md
+?? skill-foundry-intake/templates/DEPENDENCY_REVIEW.md
+?? skill-foundry-intake/templates/INTAKE_DECISION.md
+?? skill-foundry-intake/templates/PORTABILITY_REVIEW.md
+?? skill-foundry-intake/templates/REPOSITORY_INVENTORY.md
+?? skill-foundry-intake/templates/SECURITY_STATIC_REVIEW.md
+?? skill-foundry-intake/templates/SOURCE_PROVENANCE.md
+?? skill-foundry-intake/templates/git-tree.tsv
 ```
 
 ## Notes for the next tool
 
-This was a **SkillFoundry platform maintainer session** — not customer
-project work. The repository's `work-continuity` tooling filed this
-handoff under project `MY-Own-Company-GmbH--platform-proposal` (that
-project's own context/handoff is otherwise empty), which is a labeling
-mismatch worth knowing about, not a sign that this content belongs to that
-customer engagement.
+Fixed work_continuity.py schema-crash bug (committed bf37259); hardened Personalized Consulting Companion (P0 security/privacy/provenance, P1 recommendation/personal-memory/OneDrive-conflict, P2 CI+instructions), all uncommitted; corrected stale REG-007 status and completed REG-003 (9 intake templates); fixed onboarding_sync drift; copied evidence from 2 stale intake branches into skill-foundry-intake/candidates/.

@@ -1,0 +1,60 @@
+schema_version: 1
+
+candidate_id: brand-presentation-agent-5ed17a3b
+candidate_name: BrandPresentationAgent_01
+received_date: "2026-08-04"
+
+source_repository: https://git.autodesk.com/consulting/BrandPresentationAgent_01.git
+source_owner: consulting
+source_branch: main
+source_commit: 5ed17a3bde60dab4700aa1051f7724cd14abfb87
+source_version: null
+
+license: unknown
+candidate_type: repository
+
+claimed_capabilities:
+  - Two-pass, contract-first AI presentation generation (story.json -> deck.json -> native .pptx)
+  - Native, editable PowerPoint assembly via python-pptx (text, shapes, connectors editable; raster only for photos/charts/diagrams)
+  - Brand-token design system (brand.json) with a documented soft design-system.md (composition principles, narrative library, native diagram catalog)
+  - On-demand brand asset/logo library (~6,850-entry manifest) with rights/permitted-use metadata per asset
+  - Deterministic QA loop (render -> image inspection checklist -> bounded fix cycle)
+  - Cross-agent portability by construction (plain Python CLIs, JSON in/out, no MCP, machine-readable tools.json) with a self-test script (check_portability.py) covering doc parity, manifest freshness, agent-coupling/personal-path greps, and cold-start render determinism
+
+preferred_capability: native editable PowerPoint presentation creation
+
+dependencies:
+  - python-pptx==1.0.2 (required, assembly)
+  - matplotlib==3.11.0, numpy==2.5.0 (required, charts)
+  - Pillow==12.2.0 (required, image handling)
+  - svglib==2.0.2, reportlab==5.0.0, pymupdf==1.28.0 (required, vector graphics -> PNG chain)
+  - LibreOffice ("soffice") + poppler ("pdftoppm") (required for the documented, portable QA render path)
+  - PowerShell + PowerPoint COM (optional, Windows-only, higher-fidelity alternative QA path via scripts/render_qa.ps1)
+
+contains_executable_code: true
+contains_assets: true
+contains_credentials: unknown
+contains_submodules: false
+contains_git_lfs: false
+
+intake_status: inventoried
+promotion_status: not-approved
+assigned_reviewer: thirumk
+inspection_method: temporary read-only clone and static analysis
+raw_source_stored_in_central_repo: false
+
+notes: >
+  Static inspection only; no script was executed. contains_credentials is
+  recorded as "unknown" rather than a definite value because the
+  repository's own README explicitly states that assets/manifest.json's
+  download_url/preview_url fields carry Widen CDN access tokens for
+  Autodesk's DAM, described by the repository authors as "scoped, read-only
+  asset-delivery tokens (not API keys/passwords)". This is a real, disclosed
+  embedded-access-identifier finding, not a suspected leak -- see
+  SECURITY_STATIC_REVIEW.md for full detail and handling recommendation. No
+  other credential-like values, no .env files, no executable-bit scripts,
+  and no personal absolute paths were found anywhere in this repository.
+  License is unknown because no LICENSE file or license statement was found.
+  This candidate is substantially more mature and more directly relevant to
+  "native editable PowerPoint creation" than CursorTemplateDevelopment --
+  see CURSOR_TEMPLATE_COMPARISON.md.

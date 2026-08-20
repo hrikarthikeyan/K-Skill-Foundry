@@ -1,0 +1,57 @@
+schema_version: 1
+
+candidate_id: cursor-template-development-809884ef
+candidate_name: CursorTemplateDevelopment
+received_date: "2026-08-04"
+
+source_repository: https://git.autodesk.com/isaace/CursorTemplateDevelopment
+source_owner: isaace
+source_branch: main
+source_commit: 809884efc310f74614b352da3201fe2ff8276945
+source_version: null
+
+license: unknown
+candidate_type: repository
+
+claimed_capabilities:
+  - Autodesk-branded HTML slide deck creation and editing (.cursor/skills/deck-builder)
+  - Presentation review against storytelling frameworks and rubrics (.cursor/skills/deck-review)
+  - Native PowerPoint/Word/PDF generation from Markdown via Pandoc (scripts/docs/build-pptx.ps1, build-docx.ps1, build-pdf.ps1)
+  - General Cursor project-template rules (architecture diagramming, BPMN, coding, deployment, documentation)
+  - Reference documentation for Autodesk platform APIs and third-party tools (APS, Airtable, Datum, Forma, Miro, Neo4j, SharePoint)
+
+preferred_capability: native PowerPoint presentation creation
+
+dependencies:
+  - Pandoc (external CLI, required for build-pdf.ps1 / build-docx.ps1 / build-pptx.ps1)
+  - PowerShell / pwsh (required to run all scripts/docs/*.ps1, deploy.ps1, smoke-test.ps1, and the deck-builder update.md image-embedding procedure)
+  - LaTeX engine such as TeX Live or MiKTeX (required only for build-pdf.ps1)
+  - Python 3 (required for scripts/copy_template_folders.py and scripts/export_field_pack_to_docx.py)
+  - python-docx Python package (imported by scripts/export_field_pack_to_docx.py; not declared in any requirements file)
+  - Optional/unrelated: pypdf, pandas, python-dotenv, neo4j (Neo4j notebooks); requests (Miro export script)
+
+contains_executable_code: true
+contains_assets: true
+contains_credentials: unknown
+contains_submodules: false
+contains_git_lfs: false
+
+intake_status: inventoried
+promotion_status: not-approved
+assigned_reviewer: thirumk
+inspection_method: temporary read-only clone and static analysis
+raw_source_stored_in_central_repo: false
+
+notes: >
+  Static inspection only. Static pattern scanning found no .env files, no
+  embedded credential values, no executable-bit scripts, and no
+  credential-bearing URLs, but this does not prove the complete absence of
+  secrets -- see SECURITY_STATIC_REVIEW.md. contains_credentials is recorded
+  as unknown rather than false for this reason. License is unknown because
+  no LICENSE file or license statement was found anywhere in the repository.
+  The repository is a large general-purpose Cursor project template; the
+  PowerPoint/presentation capability is a small subset of its contents. Two
+  independent PowerPoint-related code paths exist: an HTML-only deck
+  generator (deck-builder) and a Pandoc-based native .pptx converter
+  (build-pptx.ps1) -- neither alone is a complete native-PowerPoint AI
+  agent. See POWERPOINT_CAPABILITY_ASSESSMENT.md for details.
