@@ -90,7 +90,10 @@ def load_session_manager_module():
 
 def active_project_record() -> dict | None:
     pc = load_project_context_module()
-    state = pc.load_state()
+    try:
+        state = pc.load_state()
+    except pc.ProjectContextError:
+        return None
     active = state.get("active_project")
     if not active:
         return None
