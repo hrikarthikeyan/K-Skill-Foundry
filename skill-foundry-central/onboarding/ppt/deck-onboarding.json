@@ -990,7 +990,7 @@
               "anchor": "middle",
               "runs": [
                 {
-                  "t": "40+ capabilities across 10 outcome areas \u00b7 docs/CAPABILITIES.md"
+                  "t": "42+ capabilities across 11 outcome areas \u00b7 docs/CAPABILITIES.md"
                 }
               ]
             }
@@ -3467,7 +3467,7 @@
               "space_before_pt": 6,
               "runs": [
                 {
-                  "t": "SkillFoundry works in Cursor, Claude Code, ChatGPT, Copilot, and GitHub Copilot."
+                  "t": "SkillFoundry works in Cursor, Claude Code, ChatGPT, Microsoft 365 Copilot, and GitHub Copilot."
                 }
               ]
             }

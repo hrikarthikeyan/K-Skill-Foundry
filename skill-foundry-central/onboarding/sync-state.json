@@ -1,34 +1,34 @@
 {
   "schema_version": 1,
-  "last_sync_at": "2026-08-16T15:33:34+00:00",
+  "last_sync_at": "2026-08-22T20:52:16+00:00",
   "skills": {
     "ai-native-lead-consultant": {
-      "fingerprint": "c80017c4ad3d5f505c87eb7e0555a34c3ca4227a0e6606e74523dea51f9387ff",
+      "fingerprint": "79efb7669f95c0c3c273b8b368605390169568a5b508e34cf627b3c8f307c0b3",
       "visibility": "user-facing",
       "include_in_onboarding": true
     },
     "architecture-diagramming": {
-      "fingerprint": "a6f9f64146a7d37adc5c467b36c63b313e0eacc973769223103dce61ed591db0",
+      "fingerprint": "826512ef3066e2efc08d899bf287b08cc02a078a8f699589a40ee4245cd4b697",
       "visibility": "user-facing",
       "include_in_onboarding": true
     },
     "brand-presentation": {
-      "fingerprint": "d8b4b36b8e9ba6215fab6d1ed920d30c2a1fba5aef51b487ee98f622bdd9d8d8",
+      "fingerprint": "b945134a0aec231f07e2efcb0919da0de90ec52168c8240a16b8994c4fb2ed2d",
       "visibility": "user-facing",
       "include_in_onboarding": true
     },
     "customer-context-intelligence": {
-      "fingerprint": "e09f08f55f86c67e565c5ddd96bb48955df55035f7a856b19cde8ea3d1daa04f",
+      "fingerprint": "9d3774188a7ddbb5ff98b6f57908c075a29bd684aaabf509f1b873ffa2d7261e",
       "visibility": "user-facing",
       "include_in_onboarding": true
     },
     "document-export": {
-      "fingerprint": "ec0b938e19df82b4c3b635c6d9bda20e637622ac21996656b52ff9a0fefdd50b",
+      "fingerprint": "98b93a86c009b9eeebe607eb3c92f911f235480d748c5b81d3bebccb36d3e749",
       "visibility": "user-facing",
       "include_in_onboarding": true
     },
     "process-mapping": {
-      "fingerprint": "2bc5eb5769ac18d9ca4bfe90d57694fef165d46cc2fb7cd6010bb358f8ac6efc",
+      "fingerprint": "2faa6412dd25a7880a8e2ca7cdcbfe347d91cba68c0b3a875c3ed16f90d63589",
       "visibility": "user-facing",
       "include_in_onboarding": true
     }
@@ -53,7 +53,7 @@
       "continue-from-handoff",
       "work-continuity-done"
     ],
-    "sources_fingerprint": "527ba9111d8c3413c7fe286f0d6a8a4b4d932c3b8313cffcebb16dcc74aedcfe",
+    "sources_fingerprint": "9b490d011f6916434997922d829a13ea3140188c380513b87e2498f6592aa717",
     "deck_version": "1.21",
     "item_count": 16
   },
