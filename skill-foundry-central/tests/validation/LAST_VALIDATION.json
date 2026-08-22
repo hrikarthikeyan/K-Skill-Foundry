@@ -1,9 +1,16 @@
 {
-  "schema_version": 1,
-  "validated_at_utc": "2026-08-17T07:31:13Z",
+  "schema_version": 2,
+  "validated_at_utc": "2026-08-22T21:35:45Z",
+  "validation_run_id": "20260822T213545098182Z-e645e9d67b39",
   "overall_status": "PASS",
-  "git_commit": "0a2ec6d5c86045310ef19da2c58a7087c1191cdf",
+  "fingerprint_schema_version": 1,
+  "repository_fingerprint_sha256": "ca931603c13169d65e5035bbd1600d60005438d647fe9f823579c0b6ef2bc4df",
+  "governed_file_count": 349,
+  "fingerprint_errors": [],
+  "git_commit": "2891d829f8a7f239c89da28829b935e6d00a12a9",
   "git_branch": "main",
+  "working_tree_dirty": true,
+  "command_timeout_seconds": 300,
   "skills": [
     {
       "skill": "ai-native-lead-consultant",
@@ -77,14 +84,38 @@
         "unittest",
         "discover",
         "-s",
+        "/Users/thirumk/Library/CloudStorage/OneDrive-Autodesk/Documents/Projects/INT_AI_Native_LC/SkillFoundry/.cursor/skills/ai-native-lead-consultant/tests",
+        "-p",
+        "test_*.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "..........\n----------------------------------------------------------------------\nRan 10 tests in 0.093s\n\nOK\n",
+      "status": "PASS",
+      "reason": null,
+      "timed_out": false,
+      "timeout_seconds": 300,
+      "skill": "ai-native-lead-consultant",
+      "test_dir": ".cursor/skills/ai-native-lead-consultant/tests"
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
         "/Users/thirumk/Library/CloudStorage/OneDrive-Autodesk/Documents/Projects/INT_AI_Native_LC/SkillFoundry/.cursor/skills/architecture-diagramming/tests",
         "-p",
         "test_*.py"
       ],
       "returncode": 0,
       "stdout": "",
-      "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.007s\n\nOK\n",
+      "stderr": "........................\n----------------------------------------------------------------------\nRan 24 tests in 0.071s\n\nOK\n",
       "status": "PASS",
+      "reason": null,
+      "timed_out": false,
+      "timeout_seconds": 300,
       "skill": "architecture-diagramming",
       "test_dir": ".cursor/skills/architecture-diagramming/tests"
     },
@@ -103,8 +134,32 @@
       "stdout": "",
       "stderr": "...\n----------------------------------------------------------------------\nRan 3 tests in 0.006s\n\nOK\n",
       "status": "PASS",
+      "reason": null,
+      "timed_out": false,
+      "timeout_seconds": 300,
       "skill": "brand-presentation",
       "test_dir": ".cursor/skills/brand-presentation/tests"
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "/Users/thirumk/Library/CloudStorage/OneDrive-Autodesk/Documents/Projects/INT_AI_Native_LC/SkillFoundry/.cursor/skills/document-export/tests",
+        "-p",
+        "test_*.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "........\n----------------------------------------------------------------------\nRan 8 tests in 0.153s\n\nOK\n",
+      "status": "PASS",
+      "reason": null,
+      "timed_out": false,
+      "timeout_seconds": 300,
+      "skill": "document-export",
+      "test_dir": ".cursor/skills/document-export/tests"
     },
     {
       "command": [
@@ -119,8 +174,11 @@
       ],
       "returncode": 0,
       "stdout": "",
-      "stderr": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.003s\n\nOK\n",
+      "stderr": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.004s\n\nOK\n",
       "status": "PASS",
+      "reason": null,
+      "timed_out": false,
+      "timeout_seconds": 300,
       "skill": "process-mapping",
       "test_dir": ".cursor/skills/process-mapping/tests"
     }
@@ -132,9 +190,118 @@
         "scripts/validate_capability_catalogue.py"
       ],
       "returncode": 0,
-      "stdout": "SkillFoundry capability catalogue integrity check\nCatalogue: /Users/thirumk/Library/CloudStorage/OneDrive-Autodesk/Documents/Projects/INT_AI_Native_LC/SkillFoundry/skill-foundry-central/catalog/capabilities.yaml\nCanonical capability records: 43\nUnique canonical capability IDs: 43\nUser-facing/onboarding capability count: 42 (differs from the canonical count -- 1 canonical capabilities have an availability outside {available, limited}, e.g. 'planned'; this is an existing, intentional distinction documented in capabilities.yaml, not an error)\n\nRESULT: PASS -- no structural integrity problems found\n",
+      "stdout": "SkillFoundry capability catalogue integrity check\nCatalogue: /Users/thirumk/Library/CloudStorage/OneDrive-Autodesk/Documents/Projects/INT_AI_Native_LC/SkillFoundry/skill-foundry-central/catalog/capabilities.yaml\nCanonical capability records: 43\nUnique canonical capability IDs: 43\nUser-facing/onboarding capability count: 42 (differs from the canonical count -- 1 canonical capabilities have an availability outside {available, limited}, e.g. 'planned'; this is an existing, intentional distinction documented in capabilities.yaml, not an error)\nGoverned/versioned capabilities: 43/43\nGoverned/versioned skill packages: 6/6\n\nRESULT: PASS -- no structural integrity problems found\n",
       "stderr": "",
-      "status": "PASS"
+      "status": "PASS",
+      "reason": null,
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/sf_version.py",
+        "check"
+      ],
+      "returncode": 0,
+      "stdout": "PASS: SkillFoundry platform 0.7.3 | pilot | baseline-reconciliation-pcc-quarantine-2026-08-22 | 2026-08-22\n",
+      "stderr": "",
+      "status": "PASS",
+      "reason": null,
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/test_sf_version.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_cli_check_and_json (__main__.VersionManifestTests.test_cli_check_and_json) ... ok\ntest_contract_schema_must_be_positive_integer (__main__.VersionManifestTests.test_contract_schema_must_be_positive_integer) ... ok\ntest_duplicate_runtime_surface_fails (__main__.VersionManifestTests.test_duplicate_runtime_surface_fails) ... ok\ntest_invalid_semver_fails (__main__.VersionManifestTests.test_invalid_semver_fails) ... ok\ntest_invalid_status_fails (__main__.VersionManifestTests.test_invalid_status_fails) ... ok\ntest_malformed_json_fails (__main__.VersionManifestTests.test_malformed_json_fails) ... ok\ntest_missing_manifest_fails (__main__.VersionManifestTests.test_missing_manifest_fails) ... ok\ntest_valid_manifest_loads_and_summarises (__main__.VersionManifestTests.test_valid_manifest_loads_and_summarises) ... ok\ntest_wrong_canonical_path_fails (__main__.VersionManifestTests.test_wrong_canonical_path_fails) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.167s\n\nOK\n",
+      "status": "PASS",
+      "reason": null,
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/test_sf_upgrade.py"
+      ],
+      "returncode": 0,
+      "stdout": "ROLLBACK: PASS -- restored 2 target(s) from /private/var/folders/0x/mf2hpvvs5bq2m59827r962_h0000gp/T/tmpe18btaq1/project/.sf-upgrade-backup/demo-20260822T213540651312Z\n",
+      "stderr": "test_dry_run_writes_nothing (__main__.UpgradeTests.test_dry_run_writes_nothing) ... ok\ntest_hash_mismatch_is_rejected (__main__.UpgradeTests.test_hash_mismatch_is_rejected) ... ok\ntest_initial_apply_and_project_owned_preserved_on_upgrade (__main__.UpgradeTests.test_initial_apply_and_project_owned_preserved_on_upgrade) ... ok\ntest_modified_central_file_blocks_upgrade (__main__.UpgradeTests.test_modified_central_file_blocks_upgrade) ... ok\ntest_path_traversal_and_git_target_are_rejected (__main__.UpgradeTests.test_path_traversal_and_git_target_are_rejected) ... ok\ntest_release_cannot_silently_drop_previous_central_path (__main__.UpgradeTests.test_release_cannot_silently_drop_previous_central_path) ... ok\ntest_rollback_restores_previous_files_and_state (__main__.UpgradeTests.test_rollback_restores_previous_files_and_state) ... ok\ntest_symlinked_internal_state_or_backup_path_is_rejected (__main__.UpgradeTests.test_symlinked_internal_state_or_backup_path_is_rejected) ... ok\ntest_unmanaged_existing_central_file_is_conflict (__main__.UpgradeTests.test_unmanaged_existing_central_file_is_conflict) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.118s\n\nOK\n",
+      "status": "PASS",
+      "reason": null,
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/test_sf_doctor.py"
+      ],
+      "returncode": 0,
+      "stdout": "PASS test_project_start_deliverable_blocker_becomes_limited\nPASS test_project_start_required_tool_remains_blocked\nPASS test_project_start_repository_blocker_remains_blocked\nPASS test_secret_path_detection_ignores_examples_and_flags_likely_secrets\nPASS test_catalogue_summary_parser\nPASS test_overall_limited_is_safe_with_limitations\nPASS test_overall_blocked_is_not_safe\nPASS test_platform_manifest_check_accepts_valid_manifest\nPASS test_current_repo_no_environment_is_not_blocked\n9/9 passed\n",
+      "stderr": "",
+      "status": "PASS",
+      "reason": null,
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/test_work_continuity.py"
+      ],
+      "returncode": 0,
+      "stdout": "PASS test_protocol_and_parity_docs_exist\nPASS test_portable_handoff_roundtrip_and_provenance\nPortable handoff created: /private/var/folders/0x/mf2hpvvs5bq2m59827r962_h0000gp/T/tmpuwgavxq8/acme--transformation/Working/handoffs/HANDOFF_acme-transformation_2026-08-22_2335.md\nSession sign-off: not performed (as required for Do handoff)\nPASS test_handoff_does_not_sign_off\nFinal portable handoff created: /private/var/folders/0x/mf2hpvvs5bq2m59827r962_h0000gp/T/tmptyq6zsw7/acme--transformation/Working/handoffs/HANDOFF_acme-transformation_2026-08-22_2335.md\nLocal SkillFoundry session: signed off via existing mechanism.\nPASS test_done_signs_off_and_creates_final_handoff\nPASS test_external_handoff_consumed_by_parser\nPASS test_continue_reads_latest_handoff\nPASS test_project_state_snapshot_excludes_handoffs_and_identity_but_detects_real_change\nPASS test_cross_project_handoff_is_blocked_by_immutable_project_id\nPASS test_handoff_freshness_current_then_stale\nPASS test_external_v2_handoff_without_digest_is_unverified_not_silently_current\nPASS test_legacy_v1_handoff_requires_regeneration_for_safe_continue\nPASS test_invalid_project_identity_is_blocked_without_regeneration\nPASS test_duplicate_project_identity_is_blocked_on_activation\nResumed active project.\nProject: customer-b--initiative\nImmutable project id: sfp-22222222-2222-4222-8222-222222222222\nCustomer: customer-b--initiative\nInitiative: Transformation\nLayout: work\nProject root: /private/var/folders/0x/mf2hpvvs5bq2m59827r962_h0000gp/T/tmptr8vjh5m/customer-b--initiative\nInbox: /private/var/folders/0x/mf2hpvvs5bq2m59827r962_h0000gp/T/tmptr8vjh5m/customer-b--initiative/Inbox\nSources: /private/var/folders/0x/mf2hpvvs5bq2m59827r962_h0000gp/T/tmptr8vjh5m/customer-b--initiative/Sources\nContext: /private/var/folders/0x/mf2hpvvs5bq2m59827r962_h0000gp/T/tmptr8vjh5m/customer-b--initiative/Context\nWorking: /private/var/folders/0x/mf2hpvvs5bq2m59827r962_h0000gp/T/tmptr8vjh5m/customer-b--initiative/Working\nHandoffs: /private/var/folders/0x/mf2hpvvs5bq2m59827r962_h0000gp/T/tmptr8vjh5m/customer-b--initiative/Working/handoffs\nDeliverables: /private/var/folders/0x/mf2hpvvs5bq2m59827r962_h0000gp/T/tmptr8vjh5m/customer-b--initiative/Deliverables\n=== Continue ===\nProtocol: docs/AI_WORK_CONTINUITY.md\nProject: customer-b--initiative\nImmutable project id: sfp-22222222-2222-4222-8222-222222222222\nCustomer: customer-b--initiative\nInitiative: Transformation\n\nLatest handoff: /private/var/folders/0x/mf2hpvvs5bq2m59827r962_h0000gp/T/tmptr8vjh5m/customer-b--initiative/Working/handoffs/HANDOFF_customer-a_2026-08-22_1200.md\nHandoff safety: BLOCKED\n- Cross-project handoff blocked: active project id sfp-22222222-2222-4222-8222-222222222222 does not match handoff project id sfp-11111111-1111-4111-8111-111111111111\nRefusing to apply this handoff to the active project. Read current project Context directly or create a new handoff.\n\nLocal SkillFoundry session: not active (Continue does not require sign-off)\nPASS test_continue_command_blocks_misplaced_cross_project_handoff\nPASS test_handoff_v2_requires_complete_safety_metadata\nPASS test_recent_state_identity_mismatch_is_blocked\nPASS test_active_state_identity_mismatch_is_blocked\n",
+      "stderr": "",
+      "status": "PASS",
+      "reason": null,
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/test_sf_docs_guard.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "test_completed_restraint_cannot_be_called_unimplemented (__main__.DocsGuardTests.test_completed_restraint_cannot_be_called_unimplemented) ... ok\ntest_external_handoff_schema_drift_is_detected (__main__.DocsGuardTests.test_external_handoff_schema_drift_is_detected) ... ok\ntest_github_copilot_parity_gap_is_detected (__main__.DocsGuardTests.test_github_copilot_parity_gap_is_detected) ... ok\ntest_live_repository_snapshot_passes (__main__.DocsGuardTests.test_live_repository_snapshot_passes) ... ok\ntest_manifest_declared_runtime_missing_from_start_here_is_detected (__main__.DocsGuardTests.test_manifest_declared_runtime_missing_from_start_here_is_detected) ... ok\n\n----------------------------------------------------------------------\nRan 5 tests in 0.459s\n\nOK\n",
+      "status": "PASS",
+      "reason": null,
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/test_onboarding_governed_facts.py"
+      ],
+      "returncode": 0,
+      "stdout": "PASS test_runtime_surface_slide_uses_canonical_manifest\nPASS test_capability_footer_uses_live_catalogue_counts\nPASS test_capability_slide_summary_uses_live_catalogue_counts\nPASS test_release_identity_change_does_not_create_onboarding_drift\n",
+      "stderr": "",
+      "status": "PASS",
+      "reason": null,
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/sf_docs_guard.py",
+        "check"
+      ],
+      "returncode": 0,
+      "stdout": "PASS project_status\nPASS runtime_surface_parity\nPASS capability_onboarding_facts\nPASS: SkillFoundry governed documentation/runtime parity (0 failure(s))\n",
+      "stderr": "",
+      "status": "PASS",
+      "reason": null,
+      "timed_out": false,
+      "timeout_seconds": 300
     },
     {
       "command": [
@@ -142,9 +309,12 @@
         "scripts/test_validate_capability_catalogue.py"
       ],
       "returncode": 0,
-      "stdout": "PASS test_valid_catalogue_has_no_findings\nPASS test_shared_implementation_id_across_capabilities_is_allowed\nPASS test_duplicate_capability_id_is_detected\nPASS test_duplicate_implementation_id_with_different_source_is_detected\nPASS test_missing_default_implementation_is_detected\nPASS test_default_implementation_pointing_nowhere_is_detected\nPASS test_default_implementation_belonging_to_another_capability_is_detected\nPASS test_default_implementation_contradiction_is_detected\nPASS test_unsupported_schema_version_is_detected\nPASS test_missing_skill_package_for_approved_implementation_is_detected\nPASS test_onboarding_reference_to_unknown_implementation_id_is_detected\nPASS test_duplicate_onboarding_implementation_ids_in_one_manifest_is_detected\nPASS test_missing_required_capability_field_is_detected\nPASS test_missing_required_implementation_field_is_detected\nPASS test_recommended_false_is_accepted_as_present\nPASS test_default_false_is_accepted_as_present\n",
+      "stdout": "PASS test_valid_catalogue_has_no_findings\nPASS test_shared_implementation_id_across_capabilities_is_allowed\nPASS test_duplicate_capability_id_is_detected\nPASS test_duplicate_implementation_id_with_different_source_is_detected\nPASS test_missing_default_implementation_is_detected\nPASS test_planned_capability_without_default_implementation_is_allowed\nPASS test_default_implementation_pointing_nowhere_is_detected\nPASS test_default_implementation_belonging_to_another_capability_is_detected\nPASS test_default_implementation_contradiction_is_detected\nPASS test_unsupported_schema_version_is_detected\nPASS test_missing_skill_package_for_approved_implementation_is_detected\nPASS test_onboarding_reference_to_unknown_implementation_id_is_detected\nPASS test_duplicate_onboarding_implementation_ids_in_one_manifest_is_detected\nPASS test_missing_required_capability_field_is_detected\nPASS test_missing_required_implementation_field_is_detected\nPASS test_recommended_false_is_accepted_as_present\nPASS test_default_false_is_accepted_as_present\nPASS test_missing_capability_version_is_detected\nPASS test_invalid_capability_version_is_detected\nPASS test_missing_skill_component_version_is_detected\nPASS test_skill_component_status_conflict_is_detected\n",
       "stderr": "",
-      "status": "PASS"
+      "status": "PASS",
+      "reason": null,
+      "timed_out": false,
+      "timeout_seconds": 300
     },
     {
       "command": [
@@ -154,7 +324,10 @@
       "returncode": 0,
       "stdout": "[PASS] Canonical policy exists: ENGINEERING_RESTRAINT.md\n[PASS] Policy contains heading: ## Core principle\n[PASS] Policy contains heading: ## Decision ladder\n[PASS] Policy contains heading: ## Connection-first versus restructuring decision gate\n[PASS] Policy contains heading: ## Refactoring rules\n[PASS] Policy contains heading: ## Dependency rules\n[PASS] Policy contains heading: ## Mandatory safety exceptions\n[PASS] Policy contains heading: ## Promotion gate\n[PASS] Required file exists: CLAUDE.md\n[PASS] References canonical policy: CLAUDE.md\n[PASS] Not a duplicated copy of the policy: CLAUDE.md\n[PASS] Required file exists: AGENTS.md\n[PASS] References canonical policy: AGENTS.md\n[PASS] Not a duplicated copy of the policy: AGENTS.md\n[PASS] Required file exists: WORKSPACE.md\n[PASS] References canonical policy: WORKSPACE.md\n[PASS] Not a duplicated copy of the policy: WORKSPACE.md\n[PASS] Required file exists: START_HERE.md\n[PASS] References canonical policy: START_HERE.md\n[PASS] Not a duplicated copy of the policy: START_HERE.md\n[PASS] Required file exists: SESSION_PROTOCOL.md\n[PASS] References canonical policy: SESSION_PROTOCOL.md\n[PASS] Not a duplicated copy of the policy: SESSION_PROTOCOL.md\n[PASS] Required file exists: .github/copilot-instructions.md\n[PASS] References canonical policy: .github/copilot-instructions.md\n[PASS] Not a duplicated copy of the policy: .github/copilot-instructions.md\n[PASS] Required file exists: .cursor/rules/session-continuity.mdc\n[PASS] References canonical policy: .cursor/rules/session-continuity.mdc\n[PASS] Not a duplicated copy of the policy: .cursor/rules/session-continuity.mdc\n[PASS] Required file exists: .cursor/rules/engineering-restraint.mdc\n[PASS] References canonical policy: .cursor/rules/engineering-restraint.mdc\n[PASS] Not a duplicated copy of the policy: .cursor/rules/engineering-restraint.mdc\n[PASS] Required governance file exists: governance/templates/ENGINEERING_CHANGE_REVIEW.md\n[PASS] Required governance file exists: governance/templates/REFACTOR_DECISION.md\n[PASS] Required governance file exists: governance/PROMOTION_GATE.md\n[PASS] Required governance file exists: governance/SYSTEM_WIDE_ENGINEERING_AUDIT.md\n[PASS] Required governance file exists: governance/ENGINEERING_RESTRAINT_REGISTER.md\n[PASS] governance/PROMOTION_GATE.md references the canonical policy\n[PASS] ADR-0006 exists: skill-foundry-central/decisions/ADR-0006-system-wide-yagni-ponytail-governance.md\n[PASS] CLAUDE.md references the mandatory connection-first decision\n[PASS] CLAUDE.md requires Sonnet High token and focused-session estimates\n[PASS] governance/templates/ENGINEERING_CHANGE_REVIEW.md contains the integration-approach fields\n\nOverall: PASS\n",
       "stderr": "",
-      "status": "PASS"
+      "status": "PASS",
+      "reason": null,
+      "timed_out": false,
+      "timeout_seconds": 300
     },
     {
       "command": [
@@ -164,7 +337,129 @@
       "returncode": 0,
       "stdout": "Capability-discovery rule smoke test (Python)\nCatalogue: 43 capabilities\nRule + references: OK\n========================================================================\n\nQ1: What can you do?\nIntent: capability\nSkillFoundry is your holistic consulting workspace. You can ask me to:\n\n**Research & Discovery**\n- Customer research [Available] \u2014 e.g. \"Research this customer's industry and business model before our first meeting.\"\n- Discovery preparation [Available] \u2014 e.g. \"Prepare discovery questions for next week's executive workshop.\"\n- Progressive research [Available] \u2014 e.g. \"Research this industry so I can ask better discovery questions.\"\n\n**Meetings & Workshops**\n- Meeting preparation [Available] \u2014 e.g. \"Prepare me for tomorrow's steering committee with the CIO.\"\n- Workshop preparation [Available] \u2014 e.g. \"Design a half-day discovery workshop for process owners and IT.\"\n  \u2026\n\nQ2: What skills are available?\nIntent: capability\nSkillFoundry is your holistic consulting workspace. You can ask me to:\n\n**Research & Discovery**\n- Customer research [Available] \u2014 e.g. \"Research this customer's industry and business model before our first meeting.\"\n- Discovery preparation [Available] \u2014 e.g. \"Prepare discovery questions for next week's executive workshop.\"\n- Progressive research [Available] \u2014 e.g. \"Research this industry so I can ask better discovery questions.\"\n\n**Meetings & Workshops**\n- Meeting preparation [Available] \u2014 e.g. \"Prepare me for tomorrow's steering committee with the CIO.\"\n- Workshop preparation [Available] \u2014 e.g. \"Design a half-day discovery workshop for process owners and IT.\"\n  \u2026\n\nQ3: Which skills have been installed?\nIntent: capability\nSkillFoundry is your holistic consulting workspace. You can ask me to:\n\n**Research & Discovery**\n- Customer research [Available] \u2014 e.g. \"Research this customer's industry and business model before our first meeting.\"\n- Discovery preparation [Available] \u2014 e.g. \"Prepare discovery questions for next week's executive workshop.\"\n- Progressive research [Available] \u2014 e.g. \"Research this industry so I can ask better discovery questions.\"\n\n**Meetings & Workshops**\n- Meeting preparation [Available] \u2014 e.g. \"Prepare me for tomorrow's steering committee with the CIO.\"\n- Workshop preparation [Available] \u2014 e.g. \"Design a half-day discovery workshop for process owners and IT.\"\n  \u2026\n\nQ4: What can I use here?\nIntent: capability\nSkillFoundry is your holistic consulting workspace. You can ask me to:\n\n**Research & Discovery**\n- Customer research [Available] \u2014 e.g. \"Research this customer's industry and business model before our first meeting.\"\n- Discovery preparation [Available] \u2014 e.g. \"Prepare discovery questions for next week's executive workshop.\"\n- Progressive research [Available] \u2014 e.g. \"Research this industry so I can ask better discovery questions.\"\n\n**Meetings & Workshops**\n- Meeting preparation [Available] \u2014 e.g. \"Prepare me for tomorrow's steering committee with the CIO.\"\n- Workshop preparation [Available] \u2014 e.g. \"Design a half-day discovery workshop for process owners and IT.\"\n  \u2026\n\nQ5: Can you help with a workshop?\nIntent: capability\nDiscovery preparation \u2014 **Available**. For example: \"Prepare discovery questions for next week's executive workshop.\"\nMeeting preparation \u2014 **Available**. For example: \"Prepare me for tomorrow's steering committee with the CIO.\"\nWorkshop preparation \u2014 **Available**. For example: \"Design a half-day discovery workshop for process owners and IT.\"\nTranscript and conversation analysis \u2014 **Available**. For example: \"Analyse this workshop transcript and tell me what changed in stakeholder positions.\"\nMeeting minutes and follow-up \u2014 **Available**. For example: \"Turn these notes into minutes with decisions, owners, and due dates.\"\nEvidence synthesis \u2014 **Available**. For example: \"Synthesise what we know from the RFP, workshop notes, and customer interviews.\"\nRequirements analysis \u2014 **Available**. For example: \"Extract business requirements from the discovery workshop notes.\"\nBranded deliverable generation \u2014 **Limited**. For example: \"Generate a branded executive deck for the customer workshop.\"\nBPMN process map creation \u2014 **Available**. For example: \"Create a Level 1 BPMN process map from these workshop notes.\"\n\nQ6: Can you analyze transcripts?\nIntent: capability\nTranscript and conversation analysis \u2014 **Available**. For example: \"Analyse this workshop transcript and tell me what changed in stakeholder positions.\"\n\nQ7: Can you create an architecture diagram?\nIntent: capability\nArchitecture diagram creation \u2014 **Available**. For example: \"Create a stakeholder map from these discovery findings.\"\nArchitecture diagram review \u2014 **Available**. For example: \"Review this stakeholder map against our standards.\"\n\nQ8: Can you create a BPMN process map?\nIntent: capability\nBPMN process map creation \u2014 **Available**. For example: \"Create a Level 1 BPMN process map from these workshop notes.\"\n\nQ9: Show me the technical skill packages.\nIntent: technical\nTechnical implementation inventory (.cursor/skills skill packages):\n- ai-native-lead-consultant \u2014 advisory and engagement workflows\n- customer-context-intelligence \u2014 evidence-led context and opportunity validation\n- architecture-diagramming \u2014 governed Draw.io architecture diagrams\n- process-mapping \u2014 governed BPMN 2.0 process maps\n- brand-presentation \u2014 PowerPoint generation connection\n\nSee .cursor/skills/README.md for the implementation inventory.\nCapability-to-implementation mapping: skill-foundry-central/catalog/capabilities.yaml\n\nQ10: What folders are under .cursor/skills?\nIntent: technical\nTechnical implementation inventory (.cursor/skills skill packages):\n- ai-native-lead-consultant \u2014 advisory and engagement workflows\n- customer-context-intelligence \u2014 evidence-led context and opportunity validation\n- architecture-diagramming \u2014 governed Draw.io architecture diagrams\n- process-mapping \u2014 governed BPMN 2.0 process maps\n- brand-presentation \u2014 PowerPoint generation connection\n\nSee .cursor/skills/README.md for the implementation inventory.\nCapability-to-implementation mapping: skill-foundry-central/catalog/capabilities.yaml\n\n========================================================================\nRESULT: PASS (10 questions)\n",
       "stderr": "",
-      "status": "PASS"
+      "status": "PASS",
+      "reason": null,
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/test_cci_trigger_boundaries.py"
+      ],
+      "returncode": 0,
+      "stdout": "PASS test_skill_package_present\nPASS test_cci_registered_in_catalogue\nPASS test_cci_onboarding_metadata\nPASS test_trigger_doc_present\n",
+      "stderr": "",
+      "status": "PASS",
+      "reason": null,
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/test_onboarding_sync.py"
+      ],
+      "returncode": 0,
+      "stdout": "PASS test_every_advertised_capability_maps_to_skill\nPASS test_removed_skills_cannot_remain_advertised\nPASS test_user_facing_skill_triggers_onboarding_review\nPASS test_internal_skill_does_not_rewrite_onboarding\nOnboarding sync report\n- Capability/runtime onboarding sources: current\n- Onboarding sync-state metadata is stale, but rendered source artifacts are current\n- Backup capability slides: current\nOnboarding sync: no changes needed\nCapability/runtime onboarding sources: current\nBackup capability slides: current\nCHECK: onboarding is up to date\nCapability/runtime onboarding sources: current\nPASS test_repeated_sync_is_idempotent\nPASS test_start_here_is_canonical_entry_point\nPASS test_start_here_examples_use_capability_categories\nPASS test_capability_slide_items_map_to_usable_capabilities\nPASS test_every_advertised_slide_capability_is_real\nPASS test_removed_capability_fails_slide_validation\nPASS test_user_facing_capability_change_triggers_slide_review_message\nPASS test_internal_skill_change_does_not_change_capability_slide_hash\nOnboarding sync report\n- Capability/runtime onboarding sources: current\n- Onboarding sync-state metadata is stale, but rendered source artifacts are current\n- Backup capability slides: current\nOnboarding sync: no changes needed\nCapability/runtime onboarding sources: current\nBackup capability slides: current\nCHECK: onboarding is up to date\nCapability/runtime onboarding sources: current\nPASS test_repeated_sync_does_not_regenerate_capability_slide_unnecessarily\nPASS test_capability_slide_status_report\nPASS test_deck_chrome_spec_is_present\nPASS test_deck_overlap_audit_detects_colliding_text\nPASS test_consulting_capability_group_splits_across_slides\nPASS test_capability_table_cells_use_vertical_center_anchor\nPASS test_capability_table_respects_footer_clearance\nPASS test_capability_slides_avoid_low_contrast_fills\nPASS test_deck_quality_script_passes_onboarding_deck\nPASS test_dark_panel_text_is_readable_on_my_work_slide\nPASS test_catalogue_capabilities_include_descriptions\nPASS test_backup_capability_slides_cover_full_catalogue\nPASS test_backup_slides_are_appended_after_close_slide\nPASS test_backup_section_spec_documents_owner_layout\nPASS test_title_slide_lock_validates_approved_deck\n",
+      "stderr": "",
+      "status": "PASS",
+      "reason": null,
+      "timed_out": false,
+      "timeout_seconds": 300,
+      "isolated_repository_mirror": true
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/test_onboarding_release_consistency.py"
+      ],
+      "returncode": 0,
+      "stdout": "CHECK: onboarding is up to date\ncurrent\nCHECK: changes needed\n - update\n - current\n",
+      "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.033s\n\nOK\n",
+      "status": "PASS",
+      "reason": null,
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/test_upstream_wave1_integration.py"
+      ],
+      "returncode": 0,
+      "stdout": "PASS: upstream Wave 1 integration contracts\n",
+      "stderr": "",
+      "status": "PASS",
+      "reason": null,
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/test_canonical_test_coverage.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": "..\n----------------------------------------------------------------------\nRan 2 tests in 0.016s\n\nOK\n",
+      "status": "PASS",
+      "reason": null,
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/test_pcc_baseline_detachment.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ".......\n----------------------------------------------------------------------\nRan 7 tests in 0.049s\n\nOK\n",
+      "status": "PASS",
+      "reason": null,
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/onboarding_sync.py",
+        "--check"
+      ],
+      "returncode": 0,
+      "stdout": "CHECK: onboarding is up to date\nCapability/runtime onboarding sources: current\n",
+      "stderr": "",
+      "status": "PASS",
+      "reason": null,
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "scripts/test_sf_validation_evidence.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ".....\n----------------------------------------------------------------------\nRan 5 tests in 0.202s\n\nOK\n",
+      "status": "PASS",
+      "reason": null,
+      "timed_out": false,
+      "timeout_seconds": 300
+    },
+    {
+      "command": [
+        "/Library/Frameworks/Python.framework/Versions/3.14/bin/python3",
+        "skill-foundry-central/tests/validation/test_run_validation.py"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ".......................\n----------------------------------------------------------------------\nRan 23 tests in 0.794s\n\nOK\n",
+      "status": "PASS",
+      "reason": null,
+      "timed_out": false,
+      "timeout_seconds": 300
     }
   ],
   "failures": []
