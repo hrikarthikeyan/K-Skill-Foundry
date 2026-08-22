@@ -1,5 +1,11 @@
 # Brand Presentation Agent license and Python decision
 
+**Execution note (current):** this decision record captures
+license evidence for the original 7-package upstream contract. SkillFoundry's
+active execution path has moved to the 4-package template-native runtime
+after ADR-0010; this file remains a historical evidence artifact and not a
+current installer authorization.
+
 ## Status
 
 **Approved as an evidence and technical-decision record.**

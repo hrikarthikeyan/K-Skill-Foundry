@@ -28,9 +28,6 @@ DIRECT_DEPENDENCIES = [
     ("matplotlib", "3.11.0"),
     ("numpy", "2.5.0"),
     ("Pillow", "12.2.0"),
-    ("svglib", "2.0.2"),
-    ("reportlab", "5.0.0"),
-    ("pymupdf", "1.28.0"),
 ]
 
 
@@ -103,7 +100,7 @@ def print_setup_required():
     print("  sh %s --install --approve-install" % (SKILL_DIR / "setup.sh"))
     print()
     print("Requirements:")
-    print("  Python: >=3.13,<3.15 (use 3.13 for the full pinned stack on Windows/macOS until pymupdf cp314 wheels exist)")
+    print("  Python: >=3.13,<3.15 (use 3.14 where available; 3.13 remains the approved technical selection)")
     print("  Isolated environment: %s" % ENV_DIR)
     print("  Requirements file (upstream, unmodified): %s" % (SOURCE_CHECKOUT / "requirements.txt"))
     print("  Exact direct dependencies:")
@@ -112,15 +109,11 @@ def print_setup_required():
     print()
     print("Verification commands (once installed):")
     print("  %s -m pip list" % env_python())
-    print("  %s -c \"import pptx, matplotlib, numpy, PIL, svglib, reportlab, fitz\"" % env_python())
+    print("  %s -c \"import pptx, matplotlib, numpy, PIL\"" % env_python())
     print()
-    print("Remaining approval blocker:")
-    print("  pymupdf (AGPL-3.0/commercial) and svglib (LGPL-3.0-or-later) require")
-    print("  a documented Autodesk Legal/licensing disposition before installation.")
-    print("  A verbal internal-use statement exists (an all-hands mention that")
-    print("  teams could use this internally) but is recorded only as informal")
-    print("  context here, not a formal Autodesk Legal disposition. See")
-    print("  .cursor/skills/brand-presentation/LICENSE_AND_PYTHON_DECISION.md")
+    print("Blocking issue:")
+    print("  See the Project Start Gate output above for the exact remaining blocker(s)")
+    print("  before running --install. Address those, then rerun setup.")
 
 
 def cmd_check():

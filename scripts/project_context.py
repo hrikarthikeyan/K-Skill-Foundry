@@ -23,6 +23,11 @@ if str(_SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS_DIR))
 
 from work_project_layout import detect_layout, project_areas
+from project_identity import (
+    ProjectIdentityError,
+    ensure_project_identity,
+    find_duplicate_project_id,
+)
 
 SCHEMA_VERSION = 1
 STATE_PATH = Path.home() / ".ai-native-lc" / "work-context.json"
@@ -206,33 +211,76 @@ def resolve_project(work_root: Path, query: str | None) -> Path:
 
 
 def make_project_record(project_root: Path) -> dict:
-    customer, initiative = read_charter_labels(project_root)
+    root = project_root.expanduser().resolve()
+    customer, initiative = read_charter_labels(root)
+    try:
+        identity = ensure_project_identity(root)
+    except ProjectIdentityError as exc:
+        raise ProjectContextError(str(exc)) from exc
     return {
-        "id": project_root.name,
-        "path": str(project_root.resolve()),
+        # ``id`` remains the human-readable folder slug for backwards compatibility.
+        "id": root.name,
+        "project_id": identity["project_id"],
+        "identity_file": identity["identity_file"],
+        "path": str(root),
         "customer": customer,
         "initiative": initiative,
-        "layout": detect_layout(project_root),
+        "layout": detect_layout(root),
         "activated_at": utc_now_iso(),
-        "areas": project_areas(project_root),
+        "areas": project_areas(root),
     }
+
+
+def assert_state_identity(entry: dict, record: dict) -> None:
+    saved = entry.get("project_id")
+    if saved and saved != record["project_id"]:
+        raise ProjectContextError(
+            "Active-project identity changed for %s: state has %s but folder has %s. "
+            "Refusing to continue across project identities."
+            % (record["path"], saved, record["project_id"])
+        )
+
+
+def active_record_from_state(state: dict) -> dict | None:
+    active = state.get("active_project")
+    if not active:
+        return None
+    path = Path(active.get("path") or "")
+    if not path.is_dir():
+        return None
+    record = make_project_record(path)
+    assert_state_identity(active, record)
+    return record
 
 
 def activate_project(state: dict, project_root: Path) -> dict:
     record = make_project_record(project_root)
+    duplicate = find_duplicate_project_id(Path(record["path"]), record["project_id"])
+    if duplicate is not None:
+        raise ProjectContextError(
+            "Duplicate immutable project identity %s found in both %s and %s. "
+            "Refusing activation until the duplicate project is deliberately re-identified."
+            % (record["project_id"], record["path"], duplicate)
+        )
     state["active_project"] = {
         "id": record["id"],
+        "project_id": record["project_id"],
         "path": record["path"],
         "customer": record["customer"],
         "initiative": record["initiative"],
         "layout": record["layout"],
         "activated_at": record["activated_at"],
     }
-    recent = [r for r in state.get("recent_projects", []) if r.get("id") != record["id"]]
+    recent = [
+        r
+        for r in state.get("recent_projects", [])
+        if r.get("project_id") != record["project_id"] and r.get("id") != record["id"]
+    ]
     recent.insert(
         0,
         {
             "id": record["id"],
+            "project_id": record["project_id"],
             "path": record["path"],
             "activated_at": record["activated_at"],
         },
@@ -255,8 +303,11 @@ def cmd_continue(work_root_override: str | None = None) -> int:
     state = load_state()
     work_root = resolve_work_root(state, work_root_override)
     active = state.get("active_project")
-    if active and Path(active["path"]).is_dir():
-        record = activate_project(state, Path(active["path"]))
+    if active and Path(active.get("path") or "").is_dir():
+        current = active_record_from_state(state)
+        if current is None:
+            raise ProjectContextError("Active project could not be resolved.")
+        record = activate_project(state, Path(current["path"]))
         print("Resumed active project.")
         print_project_summary(record)
         return 0
@@ -268,6 +319,8 @@ def cmd_continue(work_root_override: str | None = None) -> int:
     for entry in recent:
         path = Path(entry["path"])
         if path.is_dir():
+            candidate = make_project_record(path)
+            assert_state_identity(entry, candidate)
             record = activate_project(state, path)
             print("Continued most recent project.")
             print_project_summary(record)
@@ -292,7 +345,10 @@ def cmd_status(work_root_override: str | None = None) -> int:
         print("Active project: %s (folder missing)" % active.get("id"))
         return 1
 
-    record = make_project_record(path)
+    record = active_record_from_state(state)
+    if record is None:
+        print("Active project: %s (could not resolve)" % active.get("id"))
+        return 1
     print("Active project: yes")
     print_project_summary(record)
     return 0
@@ -326,7 +382,8 @@ def cmd_clear() -> int:
 
 
 def print_project_summary(record: dict) -> None:
-    print("Project id: %s" % record["id"])
+    print("Project: %s" % record["id"])
+    print("Immutable project id: %s" % record["project_id"])
     if record.get("customer") or record.get("initiative"):
         print("Customer: %s" % (record.get("customer") or "(unknown)"))
         print("Initiative: %s" % (record.get("initiative") or "(unknown)"))

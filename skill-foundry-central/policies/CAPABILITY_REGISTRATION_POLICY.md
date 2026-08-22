@@ -19,6 +19,50 @@ Consultants speak in outcomes ("Create a Word document from these notes").
 Agents select implementations from the catalogue — not from skill-folder
 inventories.
 
+## Capability governance metadata
+
+Every canonical capability record must carry explicit lifecycle metadata in
+`capabilities.yaml`:
+
+- `version` — independent Semantic Version for the capability contract.
+- `owner` — accountable SkillFoundry owner.
+- `last_modified` — ISO date (`YYYY-MM-DD`) for the governed record.
+- `modified_by` — accountable maintainer/team for the last governed change.
+- `minimum_platform_version` — earliest SkillFoundry platform version known to
+  support this capability contract.
+
+The existing `availability` field remains the capability readiness signal
+(`available`, `limited`, `experimental`, `planned`). Do not add a second
+lifecycle/status field at capability level.
+
+The first governed baseline is `0.1.0`; it records the current contract and
+does not imply production maturity. Future capability version changes follow
+Semantic Versioning:
+
+- **MAJOR** — breaking contract, routing, input/output, or behavioral change.
+- **MINOR** — backward-compatible new behavior, implementation option, or
+  material default/recommendation change.
+- **PATCH** — backward-compatible clarification, metadata correction, or other
+  non-breaking maintenance.
+
+## Packaged skill governance metadata
+
+Each packaged skill under `.cursor/skills/<skill>/` must carry these fields in
+its existing `onboarding.yaml`:
+
+- `component_version`
+- `owner`
+- `component_status`
+- `last_modified`
+- `modified_by`
+- `minimum_platform_version`
+
+`component_status` must agree with the governance status of the skill's
+registered `catalogue_implementation_ids`; `operational` is treated as the
+legacy alias of `approved`. The component version describes the skill package.
+It does **not** create another implementation registry or change routing. The
+canonical implementation registration remains `capabilities.yaml`.
+
 ## Implementation governance states
 
 | Status | Normal requests | Explicit alternative request | May be default |
@@ -56,6 +100,8 @@ change review or intake manifest.
 | 6 | Update capability **availability** if the capability becomes usable | capability root |
 | 7 | Update `docs/CAPABILITIES.md` consultant guide if user-facing scope changed | docs |
 | 8 | **Never silently replace default** — changing `default: true` requires explicit human approval and a documented catalogue change | review record |
+| 9 | Update capability `version`, `last_modified`, `modified_by`, and `minimum_platform_version` when the governed capability contract changes | capability root |
+| 10 | For packaged skills, update `component_version`, `component_status`, owner/modification metadata, and minimum platform version in `onboarding.yaml` | skill package |
 
 ### Default implementation changes
 

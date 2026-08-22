@@ -50,7 +50,7 @@ code:
 
 - Follow **`docs/AI_WORK_CONTINUITY.md`** for universal consultant phrases:
   **Continue**, **Do handoff**, and **I'm done** (same behavior as Cursor,
-  ChatGPT, and Microsoft 365 Copilot).
+  ChatGPT, Microsoft 365 Copilot, and GitHub Copilot).
 - **Continue** — `./scripts/work-continuity continue` (may resume project
   context; read latest portable handoff in `Working/handoffs/`).
 - **Do handoff** — `./scripts/work-continuity handoff ...` — portable handoff

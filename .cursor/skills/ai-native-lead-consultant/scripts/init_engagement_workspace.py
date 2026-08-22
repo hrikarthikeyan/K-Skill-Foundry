@@ -26,6 +26,7 @@ if str(_SCRIPTS_DIR) not in sys.path:
     sys.path.insert(0, str(_SCRIPTS_DIR))
 
 from work_project_layout import LAYOUT_LEGACY, LAYOUT_WORK, context_directory, detect_layout
+from project_identity import ProjectIdentityError, ensure_project_identity
 
 WORK_AREA_SEGMENTS = ("Work", "Projects")
 
@@ -213,11 +214,17 @@ def create_engagement_project(
 
     context_dir = context_directory(project_root, layout)
     created, skipped = write_context_files(context_dir, customer, initiative, force)
+    try:
+        identity = ensure_project_identity(project_root)
+    except ProjectIdentityError as exc:
+        raise ValueError(str(exc)) from exc
 
     return {
         "layout": layout,
         "projects_root": projects_root,
         "project_root": project_root,
+        "project_id": identity["project_id"],
+        "identity_file": Path(identity["identity_file"]),
         "context_dir": context_dir,
         "created": created,
         "skipped": skipped,
@@ -276,6 +283,8 @@ def main() -> int:
     print(f"Layout: {result['layout']}")
     print(f"Projects root: {result['projects_root']}")
     print(f"Project: {result['project_root']}")
+    print(f"Immutable project id: {result['project_id']}")
+    print(f"Project identity: {result['identity_file']}")
     print(f"Context directory: {result['context_dir']}")
     print(f"Created or updated context files: {result['created']}")
     print(f"Skipped existing context files: {result['skipped']}")

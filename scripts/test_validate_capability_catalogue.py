@@ -74,6 +74,11 @@ def _capability_block(
         ("description", "    description: >\n      A sample capability for validator testing."),
         ("example_requests", '    example_requests:\n      - "Do the sample thing."'),
         ("availability", "    availability: %s" % availability),
+        ("version", '    version: "0.1.0"'),
+        ("owner", "    owner: AI_Native_LC"),
+        ("last_modified", '    last_modified: "2026-08-22"'),
+        ("modified_by", "    modified_by: SkillFoundry-maintainers"),
+        ("minimum_platform_version", '    minimum_platform_version: "0.1.0"'),
         ("default_implementation", "    default_implementation: %s" % default_implementation),
         ("project_context", "    project_context: optional"),
         ("input_types", "    input_types:\n      - text"),
@@ -134,6 +139,12 @@ def test_valid_catalogue_has_no_findings():
             "\n".join(
                 [
                     "schema_version: 1",
+                    'component_version: "0.1.0"',
+                    "owner: AI_Native_LC",
+                    "component_status: approved",
+                    'last_modified: "2026-08-22"',
+                    "modified_by: SkillFoundry-maintainers",
+                    'minimum_platform_version: "0.1.0"',
                     "visibility: internal",
                     "friendly_name: Sample skill",
                     "outcome: Do the sample thing.",
@@ -217,6 +228,24 @@ def test_missing_default_implementation_is_detected():
     rules = _rules(findings)
     assert "R9-missing-field" in rules, [str(f) for f in findings]
     assert "R7-default-count" in rules, [str(f) for f in findings]
+
+
+def test_planned_capability_without_default_implementation_is_allowed():
+    catalogue = _catalogue(
+        [
+            _capability_block(
+                availability="planned",
+                omit=frozenset({"default_implementation"}),
+                implementations=[{"id": "sample-impl", "default": False}],
+            )
+        ]
+    )
+    findings, _ = _run(catalogue)
+    rules = _rules(findings)
+    assert "R9-missing-field" not in rules, [str(f) for f in findings]
+    assert "R5-default-not-found" not in rules, [str(f) for f in findings]
+    assert "R8-default-contradiction" not in rules, [str(f) for f in findings]
+    assert "R7-default-count" not in rules, [str(f) for f in findings]
 
 
 # --- E: default implementation points to a nonexistent implementation -------
@@ -309,6 +338,12 @@ def test_onboarding_reference_to_unknown_implementation_id_is_detected():
             "\n".join(
                 [
                     "schema_version: 1",
+                    'component_version: "0.1.0"',
+                    "owner: AI_Native_LC",
+                    "component_status: approved",
+                    'last_modified: "2026-08-22"',
+                    "modified_by: SkillFoundry-maintainers",
+                    'minimum_platform_version: "0.1.0"',
                     "visibility: user-facing",
                     "friendly_name: Sample skill",
                     "outcome: Do the sample thing.",
@@ -340,6 +375,12 @@ def test_duplicate_onboarding_implementation_ids_in_one_manifest_is_detected():
             "\n".join(
                 [
                     "schema_version: 1",
+                    'component_version: "0.1.0"',
+                    "owner: AI_Native_LC",
+                    "component_status: approved",
+                    'last_modified: "2026-08-22"',
+                    "modified_by: SkillFoundry-maintainers",
+                    'minimum_platform_version: "0.1.0"',
                     "visibility: user-facing",
                     "friendly_name: Sample skill",
                     "outcome: Do the sample thing.",
@@ -381,6 +422,11 @@ def test_missing_required_implementation_field_is_detected():
             "      A sample capability for validator testing.\n"
             '    example_requests:\n      - "Do the sample thing."\n'
             "    availability: available\n"
+            '    version: "0.1.0"\n'
+            "    owner: AI_Native_LC\n"
+            '    last_modified: "2026-08-22"\n'
+            "    modified_by: SkillFoundry-maintainers\n"
+            '    minimum_platform_version: "0.1.0"\n'
             "    default_implementation: sample-impl\n"
             "    project_context: optional\n"
             "    input_types:\n      - text\n"
@@ -418,6 +464,68 @@ def test_default_false_is_accepted_as_present():
     assert not matches, [str(f) for f in findings]
 
 
+
+# --- Governance metadata -----------------------------------------------------
+
+def test_missing_capability_version_is_detected():
+    catalogue = _catalogue([_capability_block(omit=frozenset({"version"}))])
+    findings, _ = _run(catalogue)
+    assert "R15-capability-governance" in _rules(findings), [str(f) for f in findings]
+
+
+def test_invalid_capability_version_is_detected():
+    catalogue = _catalogue([_capability_block()]).replace('version: "0.1.0"', 'version: "not-semver"', 1)
+    findings, _ = _run(catalogue)
+    matches = [f for f in findings if f.rule == "R15-capability-governance" and "invalid SemVer version" in f.message]
+    assert matches, [str(f) for f in findings]
+
+
+def _governed_skill_fixture(tmp: Path, *, component_status: str = "approved", component_version: str | None = "0.1.0") -> Path:
+    skills_dir = tmp / "skills"
+    skill_dir = skills_dir / "sample-skill"
+    skill_dir.mkdir(parents=True)
+    lines = ["schema_version: 1"]
+    if component_version is not None:
+        lines.append('component_version: "%s"' % component_version)
+    lines.extend(
+        [
+            "owner: AI_Native_LC",
+            "component_status: %s" % component_status,
+            'last_modified: "2026-08-22"',
+            "modified_by: SkillFoundry-maintainers",
+            'minimum_platform_version: "0.1.0"',
+            "visibility: user-facing",
+            "friendly_name: Sample skill",
+            "outcome: Do the sample thing.",
+            "include_in_onboarding: true",
+            "include_in_capability_discovery: true",
+            "catalogue_implementation_ids:",
+            "  - sample-impl",
+            "",
+        ]
+    )
+    (skill_dir / "onboarding.yaml").write_text("\n".join(lines), encoding="utf-8")
+    (skill_dir / "SKILL.md").write_text("# Sample skill\n", encoding="utf-8")
+    return skills_dir
+
+
+def test_missing_skill_component_version_is_detected():
+    catalogue = _catalogue([_capability_block()])
+    with tempfile.TemporaryDirectory() as tmp_str:
+        tmp = Path(tmp_str)
+        findings, _ = _run(catalogue, skills_dir=_governed_skill_fixture(tmp, component_version=None))
+    matches = [f for f in findings if f.rule == "R16-skill-governance" and "component_version" in f.message]
+    assert matches, [str(f) for f in findings]
+
+
+def test_skill_component_status_conflict_is_detected():
+    catalogue = _catalogue([_capability_block()])
+    with tempfile.TemporaryDirectory() as tmp_str:
+        tmp = Path(tmp_str)
+        findings, _ = _run(catalogue, skills_dir=_governed_skill_fixture(tmp, component_status="planned"))
+    matches = [f for f in findings if f.rule == "R16-skill-governance" and "conflicts" in f.message]
+    assert matches, [str(f) for f in findings]
+
 def main() -> int:
     tests = [
         test_valid_catalogue_has_no_findings,
@@ -425,6 +533,7 @@ def main() -> int:
         test_duplicate_capability_id_is_detected,
         test_duplicate_implementation_id_with_different_source_is_detected,
         test_missing_default_implementation_is_detected,
+        test_planned_capability_without_default_implementation_is_allowed,
         test_default_implementation_pointing_nowhere_is_detected,
         test_default_implementation_belonging_to_another_capability_is_detected,
         test_default_implementation_contradiction_is_detected,
@@ -436,6 +545,10 @@ def main() -> int:
         test_missing_required_implementation_field_is_detected,
         test_recommended_false_is_accepted_as_present,
         test_default_false_is_accepted_as_present,
+        test_missing_capability_version_is_detected,
+        test_invalid_capability_version_is_detected,
+        test_missing_skill_component_version_is_detected,
+        test_skill_component_status_conflict_is_detected,
     ]
     failed = 0
     for test in tests:

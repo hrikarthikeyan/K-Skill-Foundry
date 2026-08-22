@@ -11,6 +11,11 @@
 #     description         — plain-language what this accomplishes
 #     example_requests    — natural-language prompts a consultant might use
 #     availability        — available | limited | experimental | planned
+#     version             — independent SemVer for the capability contract
+#     owner               — accountable capability owner/team
+#     last_modified       — YYYY-MM-DD for the latest governed capability-record change
+#     modified_by         — maintainer/team/process responsible for that change
+#     minimum_platform_version — minimum SkillFoundry platform SemVer supported
 #     default_implementation — id of the governed default (must match one entry)
 #     project_context     — optional | recommended | required
 #     input_types         — kinds of material the capability consumes
@@ -76,6 +81,11 @@ capabilities:
       - "Summarise what we know about Acme Corp's digital initiatives and likely executive priorities."
       - "What public signals suggest this account is ready for a transformation conversation?"
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: alc-workflow-research-and-meeting-preparation
     project_context: recommended
     input_types:
@@ -131,6 +141,11 @@ capabilities:
       - "Create a discovery guide for IT and operations stakeholders."
       - "What do we still need to learn before we can recommend an approach?"
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: alc-workflow-strategic-discovery
     project_context: recommended
     input_types:
@@ -160,7 +175,6 @@ capabilities:
         governance_status: operational
         recommended: true
         default: true
-
   # ---------------------------------------------------------------------------
   # Meetings & Workshops
   # ---------------------------------------------------------------------------
@@ -189,6 +203,11 @@ capabilities:
       - "Now that we understand the workflow, research the relevant leading operating practices."
       - "Research how organizations pilot, govern, measure, and scale this type of change."
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: cci-skill
     project_context: recommended
     input_types:
@@ -223,6 +242,11 @@ capabilities:
       - "Draft a meeting brief with three messages to land and questions by stakeholder."
       - "What should we aim to decide or learn in the next sponsor call?"
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: alc-workflow-research-and-meeting-preparation
     project_context: recommended
     input_types:
@@ -264,6 +288,11 @@ capabilities:
       - "Create an agenda and facilitation plan for a future-state operating model session."
       - "What pre-reads and outputs should we define for the value workshop?"
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: alc-output-workshop-plan
     project_context: recommended
     input_types:
@@ -306,6 +335,11 @@ capabilities:
       - "Extract decisions, actions, and open questions from yesterday's call notes."
       - "What risks or hidden requirements surfaced in this conversation?"
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: alc-workflow-conversation-intelligence
     project_context: recommended
     input_types:
@@ -351,6 +385,11 @@ capabilities:
       - "Summarise the meeting and list what we need to do before the next session."
       - "Update the engagement decision log from this workshop output."
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: alc-workflow-conversation-intelligence
     project_context: recommended
     input_types:
@@ -387,6 +426,11 @@ capabilities:
       - "What is supported by evidence versus still hypothesis in our current view?"
       - "Create an evidence and insights summary linked to source material."
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: alc-engagement-memory-writeback
     project_context: recommended
     input_types:
@@ -441,6 +485,11 @@ capabilities:
       - "How strong is the evidence behind our current conclusion?"
       - "Create an evidence-backed view of what we know and still need to validate."
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: cci-skill
     project_context: recommended
     input_types:
@@ -475,6 +524,11 @@ capabilities:
       - "Who are the key decision makers and what does each care about?"
       - "How should we engage sceptical operations leaders?"
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: alc-workflow-strategic-discovery
     project_context: recommended
     input_types:
@@ -528,6 +582,11 @@ capabilities:
       - "What functional and non-functional needs are implied by these pain points?"
       - "Separate must-haves from nice-to-haves for the next phase."
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: alc-workflow-strategic-discovery
     project_context: recommended
     input_types:
@@ -573,6 +632,11 @@ capabilities:
       - "Separate symptoms from causes in the current-state assessment."
       - "Why has prior improvement work failed to stick?"
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: alc-workflow-strategic-discovery
     project_context: recommended
     input_types:
@@ -622,6 +686,11 @@ capabilities:
       - "What are the root causes behind the current performance?"
       - "Compare the observed state with relevant leading practice and show the important gaps."
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: cci-skill
     project_context: required
     input_types:
@@ -656,6 +725,11 @@ capabilities:
       - "Draft an outcome map linking goals, initiatives, and expected value."
       - "What future-state operating model changes are implied by these objectives?"
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: alc-workflow-transformation-shaping
     project_context: recommended
     input_types:
@@ -698,6 +772,11 @@ capabilities:
       - "What baselines and measures should we use for adoption and efficiency gains?"
       - "Draft an ROI logic model with explicit assumptions."
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: alc-workflow-value-definition
     project_context: recommended
     input_types:
@@ -740,6 +819,11 @@ capabilities:
       - "Shape an advisory scope for a 6-week discovery and value definition phase."
       - "What is the smallest useful next commitment with this customer?"
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: alc-workflow-opportunity-shaping
     project_context: recommended
     input_types:
@@ -794,6 +878,11 @@ capabilities:
       - "The new evidence contradicts the original brief. Reframe the opportunity."
       - "Tell me how our scope should change and why."
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: cci-skill
     project_context: required
     input_types:
@@ -827,6 +916,11 @@ capabilities:
       - "What costs, benefits, and risks should executives see before approving phase 1?"
       - "Summarise the investment case in one executive page."
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: alc-workflow-transformation-shaping
     project_context: recommended
     input_types:
@@ -872,6 +966,11 @@ capabilities:
       - "Map business goals to solution capabilities and major dependencies."
       - "What architecture decisions do we need before detailed design?"
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: alc-workflow-solution-strategy
     project_context: recommended
     input_types:
@@ -913,6 +1012,11 @@ capabilities:
       - "What should be in wave 1 versus wave 2 given these dependencies?"
       - "Update the engagement roadmap after the steering committee decisions."
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: alc-project-roadmap-file
     project_context: recommended
     input_types:
@@ -962,6 +1066,11 @@ capabilities:
       - "Who should own what across design, construction, and operations?"
       - "What governance and change impacts follow from this target model?"
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: alc-workflow-transformation-shaping
     project_context: recommended
     input_types:
@@ -1007,6 +1116,11 @@ capabilities:
       - "Prepare a decision brief on whether to centralise asset data now or in phase 2."
       - "What do we need to decide before procurement can proceed?"
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: alc-workflow-trusted-advisor
     project_context: recommended
     input_types:
@@ -1060,6 +1174,11 @@ capabilities:
       - "What open actions and decisions are still unresolved for this engagement?"
       - "Summarise our top five risks and mitigations for the sponsor."
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: alc-engagement-raid-registers
     project_context: recommended
     input_types:
@@ -1110,6 +1229,11 @@ capabilities:
       - "Review this deliverable for traceability to business outcomes."
       - "What strategic risks should we escalate before the next governance forum?"
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: alc-workflow-delivery-leadership
     project_context: recommended
     input_types:
@@ -1156,6 +1280,11 @@ capabilities:
       - "Create a steering-committee narrative with choices, trade-offs, and recommendation."
       - "Turn our findings into a compelling transformation story for senior leadership."
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: alc-workflow-trusted-advisor
     project_context: recommended
     input_types:
@@ -1197,6 +1326,11 @@ capabilities:
       - "How should we navigate conflicting priorities between IT and the business?"
       - "Prepare talking points for a candid executive update on delivery risk."
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: alc-workflow-trusted-advisor
     project_context: recommended
     input_types:
@@ -1245,6 +1379,11 @@ capabilities:
       - "Create a Word document from these notes."
       - "Write an opportunity brief we can refine in the engagement workspace."
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: doc-impl-consulting-markdown
     project_context: recommended
     input_types:
@@ -1330,6 +1469,11 @@ capabilities:
       - "Turn this executive brief into an Autodesk-branded deck."
       - "Revise the presentation to add a comparison slide for the two options."
     availability: limited
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: bp-skill
     project_context: recommended
     input_types:
@@ -1374,6 +1518,11 @@ capabilities:
       - "Generate a branded executive deck for the customer workshop."
       - "Create an on-brand presentation from our approved storyline."
     availability: limited
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: bp-skill
     project_context: recommended
     input_types:
@@ -1403,6 +1552,11 @@ capabilities:
       - "Run QA on the deck before we send it to the customer."
       - "Check whether the generated PowerPoint passes the brand QA render."
     availability: limited
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: bp-generate-script
     project_context: optional
     input_types:
@@ -1435,6 +1589,11 @@ capabilities:
       - "Create a UML sequence diagram for this interaction."
       - "What diagram best explains these architecture relationships?"
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: architecture-diagramming-skill
     project_context: recommended
     input_types:
@@ -1486,6 +1645,11 @@ capabilities:
       - "QA this ArchiMate diagram before Solution Architect handover."
       - "Check this logical data model for issues."
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: architecture-diagramming-skill
     project_context: recommended
     input_types:
@@ -1513,6 +1677,11 @@ capabilities:
       - "Map the handoffs and decisions in this current-state workflow."
       - "Update this BPMN to include the approval step."
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: process-mapping-skill
     project_context: recommended
     input_types:
@@ -1545,6 +1714,11 @@ capabilities:
       - "Create a simple ROI table with assumptions and scenarios in the value framework."
       - "Build an Excel model for the business case."
     availability: limited
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: alc-workflow-value-definition
     project_context: recommended
     input_types:
@@ -1584,6 +1758,11 @@ capabilities:
       - "Export this executive brief as a customer-ready PDF."
       - "Create a PDF version of the proposal for email distribution."
     availability: planned
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: pdf-skill-planned
     project_context: recommended
     input_types:
@@ -1599,7 +1778,7 @@ capabilities:
         owner: AI_Native_LC
         governance_status: planned
         recommended: true
-        default: true
+        default: false
 
   - id: proposal-development
     display_name: Proposal development
@@ -1611,6 +1790,11 @@ capabilities:
       - "Draft a proposal for a 6-week discovery and value-definition phase."
       - "Turn the opportunity brief into proposal content with scope and exclusions."
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: alc-workflow-opportunity-shaping
     project_context: recommended
     input_types:
@@ -1655,6 +1839,11 @@ capabilities:
       - "Set up a new engagement workspace for Acme Corp digital transformation."
       - "Initialize the project folder structure for this customer initiative."
     availability: available
+    version: "0.2.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.3.0"
     default_implementation: alc-init-workspace-script
     project_context: optional
     input_types:
@@ -1685,6 +1874,11 @@ capabilities:
       - "Update the customer context file with what we learned today."
       - "Write back the new decisions and actions from this session."
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: alc-engagement-memory-protocol
     project_context: required
     input_types:
@@ -1740,6 +1934,11 @@ capabilities:
       - "What can you do?"
       - "What can I use here?"
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: sf-capability-discovery-rule
     project_context: optional
     input_types:
@@ -1769,6 +1968,11 @@ capabilities:
       - "I added a new skill — check onboarding impact."
       - "I updated this skill — does onboarding need to change?"
     availability: available
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.1.0"
     default_implementation: sf-onboarding-sync
     project_context: optional
     input_types:
@@ -1808,6 +2012,11 @@ capabilities:
       - "Continue my work"
       - "Pick up where I left off"
     availability: available
+    version: "0.2.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.3.0"
     default_implementation: sf-work-continuity
     project_context: recommended
     input_types:
@@ -1836,6 +2045,11 @@ capabilities:
       - "Do handoff"
       - "Prepare a handoff"
     availability: available
+    version: "0.2.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.3.0"
     default_implementation: sf-work-continuity
     project_context: recommended
     input_types:
@@ -1863,6 +2077,11 @@ capabilities:
       - "I'm done"
       - "Finish for today"
     availability: available
+    version: "0.2.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-22"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.3.0"
     default_implementation: sf-work-continuity
     project_context: recommended
     input_types:

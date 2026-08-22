@@ -21,6 +21,7 @@ import subprocess
 import tempfile
 import unittest
 import zipfile
+import os
 from pathlib import Path
 
 SKILL_DIR = Path(__file__).resolve().parents[1]
@@ -83,12 +84,18 @@ class SetupWrapperRuntimeTests(unittest.TestCase):
 
         with tempfile.TemporaryDirectory() as td:
             report_base = str(Path(td) / "document-export-setup-test")
+            env = os.environ.copy()
+            # The wrapper validates governed per-user locations.  Keep this
+            # integration test self-contained instead of depending on the
+            # permissions of the account running central validation.
+            env["HOME"] = td
             proc = subprocess.run(
                 ["sh", str(SETUP_SH), "--report", report_base],
                 cwd=REPO_ROOT,
                 capture_output=True,
                 text=True,
                 timeout=60,
+                env=env,
             )
             self.assertEqual(
                 proc.returncode,

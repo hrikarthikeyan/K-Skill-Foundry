@@ -41,6 +41,25 @@ protections.
   to customer-facing deliverables — see
   **`skill-foundry-central/policies/DELIVERABLE_CONTENT_POLICY.md`**.
 
+## Universal work continuity v2
+
+Follow **`docs/AI_WORK_CONTINUITY.md`** for the same **Continue**, **Do handoff**,
+and **I'm done** behavior used by the other governed SkillFoundry runtimes.
+
+- **Continue:** resolve the active project identity from
+  `.skillfoundry/project.json` before using a portable handoff. Require
+  `handoff_schema_version: 2` and a matching `project_id`. Treat **STALE** or
+  **UNVERIFIED** as reconciliation states; never apply a **BLOCKED** handoff.
+- **Do handoff:** preserve the existing `project_id`; never invent one. Use the
+  schema-v2 fields from the canonical protocol. If the local project-state
+  digest cannot be computed, write `project_state_digest: unavailable`. Do not
+  sign off the local session.
+- **I'm done:** create the final schema-v2 handoff and use the existing local
+  sign-off mechanism when a SkillFoundry session is active.
+
+Do not copy project identity or handoff state from one customer project into
+another.
+
 ## Available skills
 
 Skill packages under `.cursor/skills/` are **implementations inside

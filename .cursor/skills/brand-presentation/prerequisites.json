@@ -58,7 +58,7 @@
   ],
   "installation_approval": {
     "user_may_install_software": true,
-    "project_package_approval_reference": null
+    "project_package_approval_reference": "Project-owner explicit authorization (2026-08-19): approved four-package runtime for controlled key-user Brand Presentation pilot: python-pptx 1.0.2, matplotlib 3.11.0, numpy 2.5.0, Pillow 12.2.0."
   },
   "installation_methods": {
     "python": {
@@ -77,7 +77,7 @@
     },
     {
       "name": "Governance confirmation still required for the clean four",
-      "description": "python-pptx, matplotlib, numpy, and Pillow already have no factual license blocker on record (see LICENSE_AND_PYTHON_DECISION.md's evidence table). Ordinary human governance sign-off on installation_approval.project_package_approval_reference is still required before this manifest may authorize an install -- that reference is intentionally null until a project owner records one. Do not treat this note itself as that approval."
+      "description": "python-pptx, matplotlib, numpy, and Pillow already have no factual license blocker on record (see LICENSE_AND_PYTHON_DECISION.md's evidence table). Project-owner sign-off is now recorded in installation_approval.project_package_approval_reference for pilot scope."
     }
   ]
 }

@@ -1,6 +1,6 @@
 # AI_Native_LC Project Status
 
-Last updated: 2026-08-09 12:10 CEST
+Last updated: 2026-08-22 15:25 CEST
 Current phase: Connection Slice 02 (managed-checkout bootstrap) approved
 and active on main
 Repository health: Healthy — single Git repository, connected to Autodesk Git
@@ -25,8 +25,11 @@ restructuring decision gate is now part of `ENGINEERING_RESTRAINT.md` and
 Canonical policy: ENGINEERING_RESTRAINT.md
 Current implementation status: REG-002 approved and merged into main
 (commit `bd57ece02500e998833fe62154db6dbe7aae038e`); self-test strengthened
-from 13 to 19 checks. No mass refactoring performed. REG-003: Unimplemented.
-REG-007: Unimplemented.
+from 13 to 19 checks. No mass refactoring performed. REG-003: Completed —
+nine intake report templates added under `skill-foundry-intake/templates/`.
+REG-007: Completed and merged into main (commit
+`5e7e43c2d918074981762eae632dff3c73d0a7bc`); self-test now has a dedicated
+branch-refresh regression case.
 Current PowerPoint direction: Connection-first whole-engine integration
 approved — see
 `skill-foundry-intake/decomposition/BRAND-PRESENTATION-AGENT-WHOLE-ENGINE-INTEGRATION-PLAN.md`
@@ -92,7 +95,7 @@ package-license dispositions (`pymupdf`, `svglib`) and internal-policy
 confirmation, and approve a Python 3.13 acquisition method, before
 restoring the quarantined environment or authorizing any new environment
 or dependency installation. Restructuring remains not approved. REG-003
-and REG-007 remain unimplemented.
+and REG-007 are completed (see above).
 
 ## Completed
 
@@ -183,8 +186,8 @@ appropriate Autodesk dispositions for `pymupdf` (dual
 AGPL-3.0/commercial) and `svglib` (LGPL-3.0-or-later), confirm internal
 source-code policy compliance, and approve a Python 3.13 acquisition
 method, before authorizing environment creation. No launcher or
-PowerPoint execution is approved yet. REG-003 and REG-007 remain
-unimplemented.
+PowerPoint execution is approved yet. REG-003 and REG-007 are completed; see the engineering restraint
+register.
 
 ## Questions or help
 

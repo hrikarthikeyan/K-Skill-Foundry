@@ -15,9 +15,8 @@ SKILL = ROOT / ".cursor/skills/customer-context-intelligence/SKILL.md"
 CATALOGUE = ROOT / "skill-foundry-central/catalog/capabilities.yaml"
 TRIGGER_DOC = (
     ROOT
-    / "skill-foundry-intake/inbox/SkillFoundry_CCI_Integration_Pack/TRIGGER_TESTS.md"
+    / ".cursor/skills/customer-context-intelligence/references/trigger-boundary-contract.md"
 )
-
 
 def load_sync_module():
     script = ROOT / "scripts/onboarding_sync.py"
@@ -136,7 +135,16 @@ def test_cci_onboarding_metadata():
 
 
 def test_trigger_doc_present():
-    assert TRIGGER_DOC.is_file()
+    assert TRIGGER_DOC.is_file(), "governed CCI trigger contract missing"
+    text = TRIGGER_DOC.read_text(encoding="utf-8")
+    for heading in (
+        "Should route to Customer Context Intelligence",
+        "Should normally remain with AI-Native Lead Consultant",
+        "Should route to Brand Presentation",
+        "Should route to SkillFoundry core continuity",
+        "Ambiguous / composition cases",
+    ):
+        assert heading in text, "trigger contract missing section: %s" % heading
 
 
 def main() -> int:

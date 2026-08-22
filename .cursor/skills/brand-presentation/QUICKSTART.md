@@ -26,18 +26,13 @@ sh .cursor/skills/brand-presentation/setup.sh
   (`WARNING` just means the optional automated visual-QA tools, LibreOffice
   and Poppler, aren't installed — that's fine and doesn't block anything.)
 - If it prints `BLOCKED`, run `sh setup.sh --show-plan` to see exactly what's
-  missing (Python 3.13, the isolated environment, or the 7 pinned Python
-  packages), then `sh setup.sh --install --approve-install` to fix it. This
-  never touches your system Python and never installs anything globally.
+  missing (Python 3.13/3.14, the isolated environment, or the 4 direct
+  Python dependencies), then `sh setup.sh --install --approve-install` to fix it.
+  This never touches your system Python and never installs anything globally.
 
-**QUARANTINED / NOT READY on this machine.** The managed environment was
-quarantined pending an unresolved licensing/governance decision — see
-`SKILL.md`'s "Current runtime status" and
-`skill-foundry-central/decisions/ADR-0008-quarantine-brand-presentation-environment-license-gap.md`.
-`setup.sh` will report `BLOCKED` until that decision is resolved and the
-environment is restored or rebuilt under a separate approval. The pilot
-deck below was generated before the quarantine and does not reflect
-current readiness.
+**Current blocker on this machine:** setup approval text is now in place; if setup still
+shows `BLOCKED`, it is usually because runtime package installation has not completed due
+certificate trust/network access to `files.pythonhosted.org`.
 
 ## Ask for a deck
 
@@ -101,9 +96,10 @@ fully editable text/shapes.
 - **A network command fails with a connection error to `git.autodesk.com`:**
   connect the VPN, then retry.
 - **Package installation (`setup.sh --install --approve-install`) fails
-  reaching `pypi.org` / `files.pythonhosted.org`:** disconnect the VPN, then
-  retry. (These two are opposite requirements — connect for Autodesk Git,
-  disconnect for public package downloads.)
+  reaching `pypi.org` / `files.pythonhosted.org`:** this is typically TLS
+  interception/certificate trust in Autodesk-managed environments, not a code bug.
+  Ask IT/SysAdmin to whitelist a trusted install path (corporate CA trust or
+  internal package mirror) for outbound Python package downloads, then retry.
 - **Automated visual QA is unavailable:** expected unless LibreOffice
   (`soffice`) and Poppler (`pdftoppm`) are installed — optional, not
   required. Open the `.pptx` in PowerPoint directly instead.
@@ -120,6 +116,6 @@ Session sign-in/sign-off on Windows uses the matching `scripts/*.ps1` wrappers
 documented in `SESSION_PROTOCOL.md`.
 
 This Windows path was piloted on a real Windows 11 machine with Python 3.14.
-Repository tooling works on 3.14. The full pinned presentation stack still
-needs Python 3.13 on Windows/macOS today because `pymupdf==1.28.0` has no
-cp314 wheel for those platforms on PyPI.
+Repository tooling works on 3.14. The current direct dependency stack is
+`python-pptx`, `matplotlib`, `numpy`, and `Pillow` (no `pymupdf`/`svglib`/`reportlab`
+in the active branded path).

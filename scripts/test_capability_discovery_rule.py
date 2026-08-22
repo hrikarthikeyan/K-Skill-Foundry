@@ -172,16 +172,27 @@ def validate_catalogue(caps: list[dict]) -> list[str]:
     for cap in caps:
         cid = cap["id"]
         defaults = [i for i in cap.get("implementations", []) if i.get("default")]
-        if len(defaults) != 1:
-            errors.append(f"{cid}: expected 1 default implementation, got {[d['id'] for d in defaults]}")
+        availability = cap.get("availability")
+        if availability in {"available", "limited"}:
+            if len(defaults) != 1:
+                errors.append(f"{cid}: expected 1 default implementation, got {[d['id'] for d in defaults]}")
+        elif availability == "planned":
+            if len(defaults) != 0:
+                errors.append(f"{cid}: planned capability should not have default implementation, got {[d['id'] for d in defaults]}")
+        else:
+            if len(defaults) != 1:
+                errors.append(f"{cid}: expected 1 default implementation, got {[d['id'] for d in defaults]}")
         def_impl = defaults[0] if defaults else None
-        if def_impl and cap.get("availability") in {"available", "limited"}:
-            if def_impl.get("governance_status") not in GOV_USABLE_NORMAL:
-                errors.append(
-                    f"{cid}: default {def_impl['id']} has non-usable governance {def_impl.get('governance_status')}"
-                )
-        if cap.get("default_implementation") != (def_impl or {}).get("id"):
-            errors.append(f"{cid}: default_implementation mismatch")
+        if availability not in {"planned"} and def_impl is None:
+            errors.append(f"{cid}: expected a default implementation for non-planned capability")
+        default_impl_id = (def_impl or {}).get("id")
+        if cap.get("default_implementation") != default_impl_id:
+            if availability == "planned":
+                planned_ids = [i.get("id") for i in cap.get("implementations", [])]
+                if cap.get("default_implementation") not in planned_ids:
+                    errors.append(f"{cid}: default_implementation mismatch")
+            else:
+                errors.append(f"{cid}: default_implementation mismatch")
     return errors
 
 

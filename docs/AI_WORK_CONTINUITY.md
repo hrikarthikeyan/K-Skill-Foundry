@@ -1,8 +1,8 @@
-# AI Work Continuity — Universal Protocol (v1)
+# AI Work Continuity — Universal Protocol (v2)
 
 SkillFoundry uses **one continuity protocol** across Cursor, Claude Code,
-ChatGPT, and Microsoft 365 Copilot. Consultants normally need only three
-phrases.
+ChatGPT, Microsoft 365 Copilot, and GitHub Copilot. Consultants normally need
+only three phrases.
 
 | Phrase | Purpose |
 |--------|---------|
@@ -42,11 +42,18 @@ engineering concepts during normal consultant use.
 **Behavior:**
 
 1. Identify the active **Project** (or the most recent project if none is active).
-2. Read the latest **Handoff** in `Working/handoffs/` when present.
-3. Read the files listed under **Files the next AI should read**.
-4. Reconcile **Current objective**, **Current state**, open questions, and
+2. Resolve the project's immutable `project_id` from `.skillfoundry/project.json`.
+3. Read the latest **Handoff** in `Working/handoffs/` when present.
+4. **Block** the handoff if its `project_id` does not match the active project.
+5. Compare the handoff project-state digest with the current project files.
+   - **CURRENT** — the snapshot still matches; continue normally.
+   - **STALE** — project files changed after the handoff; reconcile before relying on it.
+   - **UNVERIFIED** — an external AI could not provide a digest; reconcile before relying on it.
+6. Read the files listed under **Files the next AI should read** only after the
+   project-identity check succeeds.
+7. Reconcile **Current objective**, **Current state**, open questions, and
    recommended next actions with the user.
-5. Distinguish **USER DECISION**, **SOURCE-BACKED FINDING**, and
+8. Distinguish **USER DECISION**, **SOURCE-BACKED FINDING**, and
    **AI RECOMMENDATION** — do not treat AI suggestions as authoritative
    source evidence.
 
@@ -54,8 +61,8 @@ engineering concepts during normal consultant use.
 context and session resume mechanisms. **Do not** create competing session
 state.
 
-**External systems (ChatGPT, Copilot):** read accessible project files from
-SharePoint/OneDrive when available; use the latest handoff file when present.
+**External systems (ChatGPT, Microsoft 365 Copilot, GitHub Copilot):** read
+accessible project files when available; use the latest handoff file when present.
 
 ---
 
@@ -66,16 +73,20 @@ system.
 
 **Behavior:**
 
-1. Create **one Markdown handoff** using the schema below.
-2. Save to `Working/handoffs/` when the local project folder is writable.
-3. **Do not** end the SkillFoundry session (no sign-off).
-4. Tell the user where the handoff was saved, or provide a downloadable
+1. Create **one Markdown handoff** using schema v2 below.
+2. Preserve the project's immutable `project_id`; never infer or invent a new ID.
+3. Local systems record a content digest of the current project state before
+   writing the handoff. External systems that cannot calculate the same digest
+   write `project_state_digest: unavailable`.
+4. Save to `Working/handoffs/` when the local project folder is writable.
+5. **Do not** end the SkillFoundry session (no sign-off).
+6. Tell the user where the handoff was saved, or provide a downloadable
    Markdown file when the system cannot write to the project folder.
 
-**External systems (ChatGPT, Copilot):** produce a downloadable Markdown
-handoff using the same schema. **Do not** claim it was saved into SkillFoundry
-when write access is unavailable. Tell the user to place the file in
-`Working/handoffs/`.
+**External systems (ChatGPT, Microsoft 365 Copilot, GitHub Copilot):** produce
+a Markdown handoff using the same schema. **Do not** claim it was saved into
+SkillFoundry when write access is unavailable. Tell the user to place the file
+in `Working/handoffs/`.
 
 ---
 
@@ -110,13 +121,36 @@ Preferred location: `Working/handoffs/` inside the project.
 
 ```yaml
 ---
-handoff_schema_version: 1
+handoff_schema_version: 2
 handoff_kind: portable   # portable | final
-project: <project id or name>
+project_id: <immutable sfp-UUID from .skillfoundry/project.json>
+project_slug: <project folder slug>
+project: <human-readable project name>
 created_at: <ISO-8601 timestamp>
 created_by: <tool name, e.g. cursor, claude-code, chatgpt, copilot>
+project_state_digest: <sha256:... or unavailable>
+project_state_files: <integer or unknown>
+project_state_scope: project-files-except-handoffs-skillfoundry-and-vcs-metadata
 ---
 ```
+
+### Project identity and freshness safety
+
+Each project has one immutable metadata file at `.skillfoundry/project.json`.
+Creating a project writes the ID once; repeated initialization and `--force`
+must never replace it. If two sibling project folders carry the same ID,
+SkillFoundry blocks activation rather than guessing which copy is authoritative.
+
+Local handoffs hash project file content before the handoff is written. The
+handoff folder and `.skillfoundry/` metadata are excluded so creating the
+handoff does not make it stale immediately. A later content change produces a
+**STALE** result on Continue. External AI systems may use `unavailable` when
+they cannot compute the local digest; Continue then reports **UNVERIFIED** and
+requires reconciliation.
+
+Schema-v1 handoffs remain readable as files, but are not trusted for automatic
+cross-AI Continue because they have no immutable project identity. Create a new
+v2 handoff to restore verified continuity.
 
 ### Body sections (required, in this order)
 
@@ -169,6 +203,8 @@ are **not** the normal consultant vocabulary.
 | Sign-off | **I'm done** uses this locally; **Do handoff** does **not** |
 | `LATEST_HANDOFF.md` | Repository session handoff (maintainer/repo work) — separate from portable project handoffs |
 | Project context | **Continue** uses this to find the active project |
+| `.skillfoundry/project.json` | Immutable customer-project identity used to block cross-project state/handoff reuse |
+| Project-state digest | Detects files changed since a local handoff; never contains customer content itself |
 
 Explicit sign-in, sign-off, and related commands remain available for
 backwards compatibility.
@@ -191,8 +227,9 @@ Windows: `powershell -File scripts/work-continuity.ps1 ...`
 
 - ChatGPT: `docs/external/CHATGPT_PROJECT_INSTRUCTIONS.md`
 - Microsoft 365 Copilot: `docs/external/COPILOT_M365_INSTRUCTIONS.md`
+- GitHub Copilot: `.github/copilot-instructions.md`
 
-Both use the same three phrases and the same handoff schema.
+All use the same three phrases and the same handoff schema.
 
 ---
 

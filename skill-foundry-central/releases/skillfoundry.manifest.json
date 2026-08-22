@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "product": "SkillFoundry",
+  "version_scheme": "independent-semver",
+  "platform_version": "0.7.3",
+  "release_id": "baseline-reconciliation-pcc-quarantine-2026-08-22",
+  "release_date": "2026-08-22",
+  "status": "pilot",
+  "authority": {
+    "managed_by": "Autodesk AI Native Consulting",
+    "canonical_path": "skill-foundry-central/releases/skillfoundry.manifest.json"
+  },
+  "compatibility_contracts": {
+    "component_release_schema": 1,
+    "component_state_schema": 1
+  },
+  "documented_runtime_surfaces": [
+    "cursor",
+    "claude-code",
+    "chatgpt",
+    "m365-copilot",
+    "github-copilot"
+  ],
+  "notes": [
+    "All runtime surfaces declared in the platform manifest retain Universal Work Continuity v2 project-identity and stale-handoff safety semantics.",
+    "Governed onboarding/runtime facts remain checked against canonical platform and capability sources.",
+    "Canonical central validation retains fail-closed mandatory checks and bounded subprocess execution from SkillFoundry 0.5.0.",
+    "Every central-validation record is now bound to a deterministic SHA-256 fingerprint of governed platform/runtime content; volatile validation history, intake packages, backups, and human review records are excluded from the platform snapshot.",
+    "A read-only sf_validation_evidence.py gate rejects legacy/unbound records, FAIL records, and PASS records that no longer match the current governed repository fingerprint; it does not grant promotion approval.",
+    "Validation history uses unique run identifiers plus exclusive creation so rapid/concurrent runs cannot silently overwrite an existing historical record.",
+    "Canonical central validation now requires onboarding_sync.py --check so generated onboarding source artifacts cannot drift silently from current capability/runtime facts.",
+    "Onboarding drift is evaluated from actual generated source artifacts and onboarding-relevant runtime facts; a SemVer/release-id-only manifest change no longer creates false onboarding drift.",
+    "All governed scripts/test_*.py regression entry points are now required by canonical validation, with a meta-test that fails closed when a new root regression test is added without canonical coverage.",
+    "The state-mutating onboarding synchronization regression runs inside a disposable governed-repository mirror with an isolated HOME; the live checkout is not used as its write target.",
+    "CCI trigger-boundary regression evidence is promoted from transient intake into a governed Cursor CCI reference; the managed Codex/agents mirror remains read-only to the patch and its runtime parity is validated through existing skill/script contracts.",
+    "This 0.7.2 corrective release supersedes the rolled-back 0.7.1 installer attempt, which exposed macOS /var-to-/private temporary-path normalization during isolated validation-mirror construction.",
+    "The Personalized Consulting Companion candidate remains BLOCKED pending provenance/rights resolution; this release does not approve, activate, promote, or release that candidate.",
+    "Companion runtime discovery, capability routing, validation registration, shared runtime instruction blocks, activation wrappers, workflow/instruction surfaces, and central component/policy placement are atomically detached from the approved platform baseline.",
+    "Exact live Companion-specific runtime and integration material is preserved under the existing intake candidate in a hash-manifested v0.7.3 quarantine snapshot before canonical copies are removed.",
+    "A canonical baseline-detachment regression fails closed if the blocked candidate reappears in canonical runtime/catalogue/validation/operational surfaces or if the quarantine snapshot loses integrity.",
+    "Historical reviews, session/archive material, inbox source packages, and historical validation records remain unchanged; the ambiguous v0.2 promoted-record statement is intentionally left for separate human disposition."
+  ]
+}

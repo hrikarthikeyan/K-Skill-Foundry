@@ -154,14 +154,13 @@ rendering path (this skill's `template_foundation.py` / `deck_bridge.py` /
 poison-pill test. `prerequisites.json` now declares only the 4 packages this
 path actually needs (`python-pptx`, `matplotlib`, `numpy`, `Pillow`), all
 previously evidenced with **no factual license blocker**
-(`LICENSE_AND_PYTHON_DECISION.md`). The remaining blocker is narrower and
-purely procedural: `installation_approval.project_package_approval_reference`
-is still `null` -- a human has not yet recorded governance sign-off for
-those 4 packages, so no clean managed environment can be created via the
-governed Project Start path, and generation remains blocked. `generate_presentation.py`
-has not been repointed at the new renderer yet -- that happens only once a
-clean environment exists and verifies correctly. Even once approved and
-activated, generation will also require an explicitly supplied/approved
+(`LICENSE_AND_PYTHON_DECISION.md`). Approval is now recorded in the manifest for
+pilot scope, so the current blocker is environment execution trust/network readiness:
+in this environment, install fails on SSL certificate trust with
+`files.pythonhosted.org`, so a managed environment cannot be populated yet.
+`generate_presentation.py` is still waiting for a verified managed runtime
+environment, which requires successful install + verification. Even once installed
+and approved, generation will still require an explicitly supplied/approved
 production template (no automatic fallback to any technical pilot template).
 
 On a machine where setup hasn't run yet, `generate_presentation.py` prints
@@ -177,9 +176,9 @@ for the full decision. Four things to keep distinct:
 - **Pilot:** approved as a 3-month project testing phase, scoped to a
   designated Autodesk-internal key-user cohort — not a broad or
   team-wide rollout, and not customer-facing production use.
-- **Runtime installation:** still blocked until a legitimate
-  `installation_approval.project_package_approval_reference` is recorded
-  in `prerequisites.json` (still `null`; ADR-0011 does not set it).
+- **Runtime installation:** blocked today by SSL certificate trust during
+  package installation from `files.pythonhosted.org`, after approval is now
+  recorded.
 - **General production:** not yet approved.
 - **Output quality target:** production-quality slides, for controlled
   key-user testing — not a claim of enterprise/general-production approval.

@@ -1,6 +1,6 @@
 ---
 description: >
-  Universal Work Continuity v1 — Continue, Do handoff, and I'm done. Follow
+  Universal Work Continuity v2 — Continue, Do handoff, and I'm done. Follow
   docs/AI_WORK_CONTINUITY.md for the same behavior as Claude Code, ChatGPT,
   and Microsoft 365 Copilot. Recognizes natural-language variants such as
   Continue my work, Pick up where I left off, Prepare a handoff, Finish for
@@ -8,7 +8,7 @@ description: >
 alwaysApply: false
 ---
 
-# Work continuity (Universal v1)
+# Work continuity (Universal v2)
 
 Canonical protocol: **`docs/AI_WORK_CONTINUITY.md`**
 
@@ -35,7 +35,10 @@ structure during normal use.
 
 ## Handoff rules
 
-- One Markdown schema for all systems (see protocol doc).
+- One Markdown schema for all systems (schema v2; see protocol doc).
+- Every handoff carries the immutable `project_id`; block any mismatch with the active project.
+- Local handoffs carry a project-state SHA-256 digest. **STALE** or **UNVERIFIED** requires reconciliation before relying on handoff state.
+- Schema-v1 handoffs are legacy/unverified and must be regenerated before verified cross-AI Continue.
 - Save to `Working/handoffs/` as `HANDOFF_<project>_<YYYY-MM-DD_HHMM>.md`.
 - Label **USER DECISION**, **SOURCE-BACKED FINDING**, **AI RECOMMENDATION**.
 - Do not let AI recommendations become source evidence silently.

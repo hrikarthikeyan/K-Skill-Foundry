@@ -8,6 +8,7 @@ would change.
 from __future__ import annotations
 
 import argparse
+import copy
 import hashlib
 import json
 import re
@@ -22,6 +23,7 @@ SKILLS_DIR = ROOT / ".cursor/skills"
 CATALOGUE = ROOT / "skill-foundry-central/catalog/capabilities.yaml"
 START_HERE = ROOT / "START_HERE.md"
 CAPABILITIES_DOC = ROOT / "docs/CAPABILITIES.md"
+PLATFORM_MANIFEST = ROOT / "skill-foundry-central/releases/skillfoundry.manifest.json"
 SYNC_STATE = ROOT / "skill-foundry-central/onboarding/sync-state.json"
 CAPABILITY_SLIDE_MANIFEST = ROOT / "skill-foundry-central/onboarding/ppt/capability-slide-manifest.yaml"
 CAPABILITY_SLIDE_ITEMS = ROOT / "skill-foundry-central/onboarding/ppt/capability-slide-items.json"
@@ -34,6 +36,13 @@ ONBOARDING_DECK_DATE = "9 August 2026"
 WORKSPACE_FILENAME = "SkillFoundry.code-workspace"
 WORKSPACE_LEGACY_FILENAME = "AI_NATIVE_LC.code-workspace"
 PLATFORM_CONTACT_EMAIL = "karthikeyan.thirumaran@autodesk.com"
+RUNTIME_SURFACE_LABELS = {
+    "cursor": "Cursor",
+    "claude-code": "Claude Code",
+    "chatgpt": "ChatGPT",
+    "m365-copilot": "Microsoft 365 Copilot",
+    "github-copilot": "GitHub Copilot",
+}
 APPROVED_ONBOARDING_PPTX = ROOT / "SkillFoundry-Onboarding-v1.21.pptx"
 TITLE_SLIDE_REFERENCE_PPTX = APPROVED_ONBOARDING_PPTX
 BACKUP_SECTION_DIVIDER_SLIDE_ID = "s99 backup section divider"
@@ -129,6 +138,36 @@ def utc_now_iso() -> str:
 
 def read_text(path: Path) -> str:
     return path.read_text(encoding="utf-8")
+
+
+def load_platform_runtime_surfaces() -> list[str]:
+    """Read supported AI runtimes from the canonical platform manifest."""
+    if not PLATFORM_MANIFEST.is_file():
+        raise OnboardingSyncError("Canonical platform manifest is missing: %s" % PLATFORM_MANIFEST)
+    try:
+        data = json.loads(read_text(PLATFORM_MANIFEST))
+    except json.JSONDecodeError as exc:
+        raise OnboardingSyncError("Canonical platform manifest is invalid JSON: %s" % exc) from exc
+    surfaces = data.get("documented_runtime_surfaces")
+    if not isinstance(surfaces, list) or not surfaces:
+        raise OnboardingSyncError("Canonical platform manifest has no documented_runtime_surfaces")
+    unknown = [str(x) for x in surfaces if x not in RUNTIME_SURFACE_LABELS]
+    if unknown:
+        raise OnboardingSyncError(
+            "Onboarding has no presentation mapping for runtime surface(s): %s"
+            % ", ".join(unknown)
+        )
+    return [str(x) for x in surfaces]
+
+
+def runtime_surface_sentence(surfaces: list[str] | None = None) -> str:
+    selected = surfaces if surfaces is not None else load_platform_runtime_surfaces()
+    labels = [RUNTIME_SURFACE_LABELS[item] for item in selected]
+    if len(labels) == 1:
+        return labels[0]
+    if len(labels) == 2:
+        return "%s and %s" % (labels[0], labels[1])
+    return "%s, and %s" % (", ".join(labels[:-1]), labels[-1])
 
 
 def parse_simple_yaml(path: Path) -> dict:
@@ -402,6 +441,31 @@ def parse_catalogue_capabilities() -> list[dict]:
             current_list_field = None
             current["availability"] = line.split(":", 1)[1].strip()
             current["_seen"].add("availability")
+        elif line.startswith("    version: "):
+            in_description = False
+            current_list_field = None
+            current["version"] = line.split(":", 1)[1].strip().strip('"').strip("'")
+            current["_seen"].add("version")
+        elif line.startswith("    owner: "):
+            in_description = False
+            current_list_field = None
+            current["owner"] = line.split(":", 1)[1].strip().strip('"').strip("'")
+            current["_seen"].add("owner")
+        elif line.startswith("    last_modified: "):
+            in_description = False
+            current_list_field = None
+            current["last_modified"] = line.split(":", 1)[1].strip().strip('"').strip("'")
+            current["_seen"].add("last_modified")
+        elif line.startswith("    modified_by: "):
+            in_description = False
+            current_list_field = None
+            current["modified_by"] = line.split(":", 1)[1].strip().strip('"').strip("'")
+            current["_seen"].add("modified_by")
+        elif line.startswith("    minimum_platform_version: "):
+            in_description = False
+            current_list_field = None
+            current["minimum_platform_version"] = line.split(":", 1)[1].strip().strip('"').strip("'")
+            current["_seen"].add("minimum_platform_version")
         elif line.startswith("    default_implementation: "):
             in_description = False
             current_list_field = None
@@ -502,6 +566,13 @@ def parse_capability_slide_manifest() -> list[dict]:
     return items
 
 
+
+def capability_stats(caps: list[dict] | None = None) -> tuple[int, int]:
+    records = caps if caps is not None else parse_catalogue_capabilities()
+    usable = [c for c in records if c.get("availability") in USABLE_AVAILABILITY]
+    categories = {c.get("category") for c in usable if c.get("category")}
+    return len(usable), len(categories)
+
 def capability_index(caps: list[dict] | None = None) -> dict[str, dict]:
     index = {c["id"]: c for c in (caps if caps is not None else parse_catalogue_capabilities())}
     return index
@@ -557,12 +628,61 @@ def hash_capability_slide_items(items: list[dict]) -> str:
     return hashlib.sha256(json.dumps(payload, sort_keys=True, separators=(",", ":")).encode("utf-8")).hexdigest()
 
 
+def platform_onboarding_facts() -> dict:
+    """Return only platform-manifest facts that are rendered into onboarding.
+
+    A SemVer/release-id change alone is not onboarding content drift. Runtime
+    surfaces are rendered into the deck, so those remain governed inputs.
+    """
+    return {"documented_runtime_surfaces": load_platform_runtime_surfaces()}
+
+
 def fingerprint_capability_sources() -> str:
+    # Bind sync-state metadata only to inputs that can change rendered
+    # onboarding content. This avoids false drift on a platform version-only
+    # release while still detecting capability/runtime-surface changes.
     parts = [
         read_text(CAPABILITY_SLIDE_MANIFEST),
         read_text(CATALOGUE),
+        json.dumps(platform_onboarding_facts(), sort_keys=True, separators=(",", ":")),
     ]
     return hashlib.sha256("\n---\n".join(parts).encode("utf-8")).hexdigest()
+
+
+def onboarding_generated_outputs_current(items: list[dict]) -> tuple[bool, list[str]]:
+    """Verify generated onboarding source artifacts against current canonical facts.
+
+    This deliberately checks the rendered source artifacts rather than trusting
+    the previous sync-state fingerprint. The check remains binary-PPT independent:
+    deck-onboarding.json, capability-slide-items.json, and ONBOARDING_PPT.md are
+    authoritative generated source/metadata; workstation presentation rendering
+    remains an environment-dependent operation.
+    """
+    issues: list[str] = []
+    try:
+        items_doc = json.loads(read_text(CAPABILITY_SLIDE_ITEMS))
+    except (OSError, json.JSONDecodeError) as exc:
+        issues.append("capability-slide-items.json is unreadable: %s" % exc)
+        items_doc = {}
+    if items_doc.get("items") != items:
+        issues.append("capability-slide-items.json does not match current capability sources")
+
+    try:
+        current_deck = json.loads(read_text(DECK_ONBOARDING))
+        expected_deck = copy.deepcopy(current_deck)
+        expected_deck = upsert_capability_slides_in_deck(
+            expected_deck, build_capability_slide_objects(items)
+        )
+        apply_deck_visual_standards(expected_deck)
+        update_deck_footers(expected_deck)
+        if expected_deck != current_deck:
+            issues.append("deck-onboarding.json does not match current capability/runtime facts")
+        if sync_onboarding_ppt_md(len(expected_deck.get("slides", [])), apply=False):
+            issues.append("ONBOARDING_PPT.md metadata does not match generated deck source")
+    except (OSError, json.JSONDecodeError, OnboardingSyncError) as exc:
+        issues.append("onboarding deck source validation failed: %s" % exc)
+
+    return not issues, issues
 
 
 def compare_capability_slide_state(
@@ -1211,15 +1331,30 @@ def upsert_backup_capability_slides(deck: dict, caps: list[dict] | None = None) 
     return backup_slides
 
 
-def sync_backup_capability_slides(*, apply: bool) -> tuple[list[str], bool, str]:
+def sync_backup_capability_slides(*, apply: bool) -> tuple[list[str], bool, str, bool]:
     caps = parse_catalogue_capabilities()
     payload_hash = hash_backup_catalogue_payload(caps)
     previous = load_sync_state()
     prev_hash = previous.get("backup_capability_slide", {}).get("payload_hash")
     messages: list[str] = []
-    if payload_hash == prev_hash:
+
+    # apply_deck_visual_standards deterministically upserts the appendix from the
+    # current catalogue. Compare the resulting deck in memory with the checked-in
+    # deck; do not let an old sync-state hash create a false release failure.
+    deck = json.loads(read_text(DECK_ONBOARDING))
+    expected = copy.deepcopy(deck)
+    apply_deck_visual_standards(expected)
+    update_deck_footers(expected)
+    outputs_current = expected == deck
+    state_refresh_needed = payload_hash != prev_hash
+
+    if outputs_current:
         messages.append("Backup capability slides: current")
-        return messages, False, payload_hash
+        if state_refresh_needed:
+            messages.append(
+                "Backup capability sync-state metadata is stale, but rendered source artifacts are current"
+            )
+        return messages, False, payload_hash, state_refresh_needed
 
     messages.append("Backup capability slides: update required")
     messages.append(
@@ -1227,23 +1362,20 @@ def sync_backup_capability_slides(*, apply: bool) -> tuple[list[str], bool, str]
     )
     if not apply:
         messages.append("Would update backup capability slides in deck-onboarding.json")
-        return messages, True, payload_hash
+        return messages, True, payload_hash, True
 
-    deck = json.loads(read_text(DECK_ONBOARDING))
-    apply_deck_visual_standards(deck)
-    update_deck_footers(deck)
-    require_deck_contrast_audit(deck)
-    DECK_ONBOARDING.write_text(json.dumps(deck, indent=2) + "\n", encoding="utf-8")
-    sync_onboarding_ppt_md(len(deck.get("slides", [])), apply=True)
+    require_deck_contrast_audit(expected)
+    DECK_ONBOARDING.write_text(json.dumps(expected, indent=2) + "\n", encoding="utf-8")
+    sync_onboarding_ppt_md(len(expected.get("slides", [])), apply=True)
     try:
         regenerate_onboarding_ppt()
         messages.append(
             "Regenerated SkillFoundry-Onboarding-v%s.pptx (%s slides)"
-            % (ONBOARDING_DECK_VERSION, len(deck.get("slides", [])))
+            % (ONBOARDING_DECK_VERSION, len(expected.get("slides", [])))
         )
     except (subprocess.CalledProcessError, OnboardingSyncError) as exc:
         messages.append("Deck JSON updated; PPT regeneration skipped or failed: %s" % exc)
-    return messages, True, payload_hash
+    return messages, True, payload_hash, True
 
 
 def _capability_slide_sort_key(slide_id: str) -> tuple[int, int]:
@@ -1911,24 +2043,41 @@ def _build_go_deeper_slide() -> dict:
 
 
 def _build_start_tool_slide() -> dict:
-    tools = [
-        (
-            "Cursor or Claude Code",
-            "Open %s — File → Open Workspace from File…" % WORKSPACE_FILENAME,
-        ),
-        (
-            "ChatGPT",
-            "Follow slide 13 — copy project instructions; connect via SharePoint or OneDrive",
-        ),
-        (
-            "Microsoft 365 Copilot",
-            "Follow slide 13 — paste Copilot instructions; open your project folder",
-        ),
-        (
-            "GitHub Copilot",
-            "Open this repository in VS Code with GitHub Copilot enabled",
-        ),
-    ]
+    surfaces = load_platform_runtime_surfaces()
+    enabled = set(surfaces)
+    tools: list[tuple[str, str]] = []
+    if "cursor" in enabled or "claude-code" in enabled:
+        if {"cursor", "claude-code"}.issubset(enabled):
+            label = "Cursor or Claude Code"
+        elif "cursor" in enabled:
+            label = "Cursor"
+        else:
+            label = "Claude Code"
+        tools.append(
+            (label, "Open %s — File → Open Workspace from File…" % WORKSPACE_FILENAME)
+        )
+    if "chatgpt" in enabled:
+        tools.append(
+            (
+                "ChatGPT",
+                "Follow slide 13 — copy project instructions; connect via SharePoint or OneDrive",
+            )
+        )
+    if "m365-copilot" in enabled:
+        tools.append(
+            (
+                "Microsoft 365 Copilot",
+                "Follow slide 13 — paste Copilot instructions; open your project folder",
+            )
+        )
+    if "github-copilot" in enabled:
+        tools.append(
+            (
+                "GitHub Copilot",
+                "Open this repository in VS Code with GitHub Copilot enabled",
+            )
+        )
+
     tool_paras: list[dict] = []
     for label, detail in tools:
         tool_paras.append(
@@ -1963,7 +2112,8 @@ def _build_start_tool_slide() -> dict:
                         "space_before_pt": 6,
                         "runs": [
                             {
-                                "t": "SkillFoundry works in Cursor, Claude Code, ChatGPT, Copilot, and GitHub Copilot."
+                                "t": "SkillFoundry works in %s."
+                                % runtime_surface_sentence(surfaces)
                             }
                         ],
                     },
@@ -2131,8 +2281,12 @@ def update_onboarding_deck_content(deck: dict) -> None:
                             run["t"] = "Customer research, progressive research, discovery"
                         elif text == "Evidence, stakeholders, requirements":
                             run["t"] = "Evidence governance, synthesis, current state"
-                        elif text.startswith("35+ capabilities"):
-                            run["t"] = "40+ capabilities across 10 outcome areas · docs/CAPABILITIES.md"
+                        elif text.startswith("35+ capabilities") or "capabilities across" in text:
+                            capability_count, category_count = capability_stats()
+                            run["t"] = (
+                                "%s+ capabilities across %s outcome areas · docs/CAPABILITIES.md"
+                                % (capability_count, category_count)
+                            )
         elif slide_id == "s02 what is skillfoundry":
             for element in slide.get("elements", []):
                 for para in element.get("paras", []):
@@ -2284,8 +2438,13 @@ def sync_capability_slide(
     *,
     apply: bool,
     skill_changes: list[str],
-) -> tuple[list[str], bool, str, list[dict]]:
-    """Synchronize capability slide metadata, deck JSON, and optional PPT."""
+) -> tuple[list[str], bool, str, list[dict], bool]:
+    """Synchronize capability/runtime onboarding sources and sync-state metadata.
+
+    The previous sync-state fingerprint is advisory metadata. Release readiness
+    is determined from the actual generated source artifacts so a SemVer-only
+    platform release cannot create false onboarding drift.
+    """
     messages: list[str] = []
     items = resolve_capability_slide_items()
     status, delta_messages = compare_capability_slide_state(items, previous)
@@ -2295,24 +2454,33 @@ def sync_capability_slide(
         "user-facing" in msg.lower() and "onboarding impact: none" not in msg.lower()
         for msg in skill_changes
     )
-    if user_facing_skill_change and status == "current":
-        messages.append("Capability slide: review recommended (user-facing skill changed)")
-    elif status == "current":
-        messages.append("Capability slide: current")
-    else:
-        messages.append("Capability slide: update required")
-        messages.extend(delta_messages)
 
-    if sources_fp != prev_sources_fp and status == "current" and delta_messages:
-        messages.append("Capability slide: update required")
-        messages.append("Capability catalogue or manifest changed")
+    outputs_current, output_issues = onboarding_generated_outputs_current(items)
+    if user_facing_skill_change and outputs_current:
+        messages.append("Capability slide: review recommended (user-facing skill changed)")
+    elif outputs_current:
+        messages.append("Capability/runtime onboarding sources: current")
+    else:
+        messages.append("Capability/runtime onboarding sources: update required")
+        messages.extend(output_issues)
+        if status != "current":
+            messages.extend(delta_messages)
 
     items_hash = hash_capability_slide_items(items)
     stored_hash = previous.get("capability_slide", {}).get("items_hash")
-    needs_write = items_hash != stored_hash or sources_fp != prev_sources_fp
+    state_refresh_needed = (
+        items_hash != stored_hash or sources_fp != prev_sources_fp
+    )
+    if state_refresh_needed and outputs_current:
+        messages.append(
+            "Onboarding sync-state metadata is stale, but rendered source artifacts are current"
+        )
 
+    # Only actual generated output drift requires a write/release block. Sync-state
+    # metadata can be refreshed by a normal apply without regenerating the deck.
+    needs_write = not outputs_current
     if not needs_write:
-        return messages, False, items_hash, items
+        return messages, False, items_hash, items, state_refresh_needed
 
     slide = build_capability_slide_objects(items)
     deck = json.loads(read_text(DECK_ONBOARDING))
@@ -2341,9 +2509,9 @@ def sync_capability_slide(
         except (subprocess.CalledProcessError, OnboardingSyncError) as exc:
             messages.append("Deck JSON updated; PPT regeneration skipped or failed: %s" % exc)
     else:
-        messages.append("Would update capability slide in deck-onboarding.json")
+        messages.append("Would update generated onboarding source artifacts")
 
-    return messages, True, items_hash, items
+    return messages, True, items_hash, items, True
 
 
 def render_examples_block(_records: list[SkillRecord]) -> str:
@@ -2393,13 +2561,12 @@ def render_examples_block(_records: list[SkillRecord]) -> str:
 
 def render_capabilities_footer(_records: list[SkillRecord]) -> str:
     caps = parse_catalogue_capabilities()
-    usable = [c for c in caps if c.get("availability") in {"available", "limited"}]
-    categories = sorted({c.get("category") for c in usable if c.get("category")})
+    capability_count, category_count = capability_stats(caps)
     return (
         "_Onboarding alignment note (maintained by `./scripts/onboarding-sync`): "
         "%s capabilities across %s outcome areas. Capabilities describe what you can "
         "accomplish — not skill folder counts._"
-        % (len(usable), len(categories))
+        % (capability_count, category_count)
     )
 
 
@@ -2530,19 +2697,19 @@ def run_sync(*, apply: bool, check_only: bool) -> int:
     skill_changes = detect_skill_changes(records, previous)
     synced_at = utc_now_iso()
     doc_changes, docs_changed = sync_documents(records, synced_at, apply=apply and not check_only)
-    slide_messages, slide_changed, items_hash, slide_items = sync_capability_slide(
+    slide_messages, slide_changed, items_hash, slide_items, slide_state_refresh = sync_capability_slide(
         records,
         previous,
         apply=apply and not check_only,
         skill_changes=skill_changes,
     )
-    backup_messages, backup_changed, backup_hash = sync_backup_capability_slides(
+    backup_messages, backup_changed, backup_hash, backup_state_refresh = sync_backup_capability_slides(
         apply=apply and not check_only
     )
     all_changes = skill_changes + doc_changes + slide_messages + backup_messages
 
     capability_slide_state = None
-    if slide_changed and apply and not check_only:
+    if (slide_changed or slide_state_refresh) and apply and not check_only:
         capability_slide_state = {
             "items_hash": items_hash,
             "slide_keys": [i["slide_key"] for i in slide_items],
@@ -2552,7 +2719,7 @@ def run_sync(*, apply: bool, check_only: bool) -> int:
         }
 
     backup_capability_slide_state = None
-    if backup_changed and apply and not check_only:
+    if (backup_changed or backup_state_refresh) and apply and not check_only:
         backup_capability_slide_state = {
             "payload_hash": backup_hash,
             "deck_version": ONBOARDING_DECK_VERSION,
@@ -2572,7 +2739,9 @@ def run_sync(*, apply: bool, check_only: bool) -> int:
         return 0
 
     if apply:
-        if not skill_changes and not doc_changes and not slide_changed and not backup_changed:
+        output_changed = bool(skill_changes or doc_changes or slide_changed or backup_changed)
+        metadata_refresh = bool(slide_state_refresh or backup_state_refresh)
+        if not output_changed and not metadata_refresh:
             print("Onboarding sync: no changes needed")
             if slide_messages:
                 print(slide_messages[0])

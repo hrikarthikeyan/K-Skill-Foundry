@@ -47,6 +47,11 @@ Use the printed area paths:
 
 Read `Context/` (or legacy numbered files at project root) before substantive work.
 
+Every project carries an immutable `.skillfoundry/project.json` identity. Never
+copy an active-project state or handoff across a different `project_id`. If two
+sibling project folders carry the same immutable ID, activation must stop rather
+than guessing which copy is authoritative.
+
 ## Artifact output
 
 When saving presentations, documents, PDFs, diagrams, or other deliverables,
@@ -57,7 +62,7 @@ folder without an active project.
 ## State location
 
 `~/.ai-native-lc/work-context.json` — outside Git. Contains only work root,
-active project id/path, and recent projects. No customer file content.
+active project folder/id/path, immutable `project_id`, and recent projects. No customer file content.
 
 ## Not session management
 

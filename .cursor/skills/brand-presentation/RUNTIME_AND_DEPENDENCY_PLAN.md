@@ -1,5 +1,12 @@
 # BrandPresentationAgent_01 — Runtime and Dependency Plan
 
+**Execution note (current):** this is a legacy planning record for the original
+7-package upstream install baseline. The active runtime contract in SkillFoundry
+now uses the 4 direct dependencies declared in
+`.cursor/skills/brand-presentation/prerequisites.json` (ADR-0010 recovery
+path). Use this record for historical context and review traceability, not as
+the current execution playbook.
+
 This is a **plan only**. Nothing in this document has been installed,
 downloaded, or executed. It exists so a human can review and approve the
 exact commands and settings *before* anyone runs them. See
@@ -236,9 +243,10 @@ what upstream's own `requirements.txt` already declares.
 For the later installation task to actually run (not run now):
 
 1. `python -m pip check` — confirms no conflicting dependency versions.
-2. `python -c "import pptx, matplotlib, numpy, PIL, svglib, reportlab, fitz"`
-   — confirms every declared package actually imports inside the new
-   environment.
+2. `python -c "import pptx, matplotlib, numpy, PIL"`
+   — confirms every currently required package imports in the runtime
+   environment for the active 4-package path. (The legacy 7-package plan is
+   retained in this historical section only.)
 3. Re-run `scripts/check_portability.py` (an existing upstream
    self-check) inside the new environment, only after installation is
    approved and completed — not part of this review.

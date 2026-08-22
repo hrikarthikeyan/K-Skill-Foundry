@@ -57,10 +57,12 @@ See **`docs/CAPABILITIES.md`** for the full catalogue (42+ capabilities).
 
 ---
 
-## ChatGPT and Microsoft 365 Copilot
+## ChatGPT, Microsoft 365 Copilot, and GitHub Copilot
 
-SkillFoundry uses the **same three phrases** in every AI tool. One-time setup
-per tool:
+SkillFoundry uses the **same three phrases** in every governed AI runtime. Each
+project also has an immutable identity in **`.skillfoundry/project.json`**; a
+handoff whose `project_id` does not match the active project must not be used.
+One-time setup per external tool:
 
 ### ChatGPT
 
@@ -81,6 +83,16 @@ per tool:
    and existing handoffs.
 5. Say **Continue**, **Do handoff**, or **I'm done**.
 6. Save any handoff Copilot provides to **`Working/handoffs/`**.
+
+### GitHub Copilot
+
+1. Open the SkillFoundry repository in **VS Code** with GitHub Copilot enabled.
+2. GitHub Copilot reads **`.github/copilot-instructions.md`** and follows the
+   same `docs/AI_WORK_CONTINUITY.md` protocol.
+3. Say **Continue**, **Do handoff**, or **I'm done**.
+4. Before using a handoff, verify its `project_id` matches
+   **`.skillfoundry/project.json`**. Treat **STALE** or **UNVERIFIED** handoffs
+   as requiring reconciliation, and never apply a **BLOCKED** handoff.
 
 ---
 

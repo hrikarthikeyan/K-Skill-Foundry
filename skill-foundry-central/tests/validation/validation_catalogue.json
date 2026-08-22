@@ -2,28 +2,68 @@
   "schema_version": 1,
   "known_skills": {
     "ai-native-lead-consultant": {
-      "required_skill_terms": ["Context-First Protocol", "Evidence and Reasoning Discipline", "Consulting Modes", "Quality Gates"],
-      "test_dirs": [".cursor/skills/ai-native-lead-consultant/tests"]
+      "required_skill_terms": [
+        "Context-First Protocol",
+        "Evidence and Reasoning Discipline",
+        "Consulting Modes",
+        "Quality Gates"
+      ],
+      "test_dirs": [
+        ".cursor/skills/ai-native-lead-consultant/tests"
+      ]
     },
     "architecture-diagramming": {
-      "required_skill_terms": ["Business Context / Stakeholder Map", "Logical Data Model", "Data Flow", "ArchiMate", "UML", "Deterministic baseline QA"],
-      "test_dirs": [".cursor/skills/architecture-diagramming/tests"]
+      "required_skill_terms": [
+        "Business Context / Stakeholder Map",
+        "Logical Data Model",
+        "Data Flow",
+        "ArchiMate",
+        "UML",
+        "Deterministic baseline QA"
+      ],
+      "test_dirs": [
+        ".cursor/skills/architecture-diagramming/tests"
+      ]
     },
     "brand-presentation": {
-      "required_skill_terms": ["Review-only QA layers", "Narrative/storytelling review", "Autodesk brand compliance review"],
-      "test_dirs": [".cursor/skills/brand-presentation/tests"]
+      "required_skill_terms": [
+        "Review-only QA layers",
+        "Narrative/storytelling review",
+        "Autodesk brand compliance review"
+      ],
+      "test_dirs": [
+        ".cursor/skills/brand-presentation/tests"
+      ]
     },
     "customer-context-intelligence": {
-      "required_skill_terms": ["Evidence Discipline", "Progressive Research", "Opportunity Reframing", "Quality Gates"],
+      "required_skill_terms": [
+        "Evidence Discipline",
+        "Progressive Research",
+        "Opportunity Reframing",
+        "Quality Gates"
+      ],
       "test_dirs": []
     },
     "document-export": {
-      "required_skill_terms": ["Markdown to Word", "pandoc", "autodesk-reference.docx", "Known limitations"],
-      "test_dirs": [".cursor/skills/document-export/tests"]
+      "required_skill_terms": [
+        "Markdown to Word",
+        "pandoc",
+        "autodesk-reference.docx",
+        "Known limitations"
+      ],
+      "test_dirs": [
+        ".cursor/skills/document-export/tests"
+      ]
     },
     "process-mapping": {
-      "required_skill_terms": ["BPMN 2.0", "Deterministic BPMN baseline QA", "BPMN-Shapes.drawio"],
-      "test_dirs": [".cursor/skills/process-mapping/tests"]
+      "required_skill_terms": [
+        "BPMN 2.0",
+        "Deterministic BPMN baseline QA",
+        "BPMN-Shapes.drawio"
+      ],
+      "test_dirs": [
+        ".cursor/skills/process-mapping/tests"
+      ]
     }
   },
   "five_feature_checks": {
@@ -46,7 +86,11 @@
         ".cursor/skills/brand-presentation/review/brand/README.md",
         ".cursor/skills/brand-presentation/scripts/validate_review_report.py"
       ],
-      "required_guardrail_terms": ["authoritative", "Limited", "Partial"]
+      "required_guardrail_terms": [
+        "authoritative",
+        "Limited",
+        "Partial"
+      ]
     },
     "business_data_architecture_expansion": {
       "skill": "architecture-diagramming",

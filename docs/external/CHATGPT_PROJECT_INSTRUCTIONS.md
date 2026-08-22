@@ -13,8 +13,8 @@ run in Cursor, Claude Code, or Microsoft 365 Copilot.
 
 | Phrase | What to do |
 |--------|------------|
-| **Continue** | Read the active project context and the latest handoff in `Working/handoffs/`. Reconcile objective, state, open questions, and next actions. Preserve USER DECISION, SOURCE-BACKED FINDING, and AI RECOMMENDATION labels. |
-| **Do handoff** | Create a portable Markdown handoff using the schema below. Provide it as a downloadable file. **Do not** claim it was saved into SkillFoundry unless you actually wrote to the project folder. Tell the user to place the file in `Working/handoffs/`. **Do not** end any session. |
+| **Continue** | Read the active project context and latest handoff. Verify the handoff `project_id` matches the active project before using it. If identity cannot be verified, do not merge state across projects. Treat STALE/UNVERIFIED handoffs as requiring reconciliation. Preserve USER DECISION, SOURCE-BACKED FINDING, and AI RECOMMENDATION labels. |
+| **Do handoff** | Create a portable Markdown handoff using schema v2 below. Preserve the known immutable `project_id`; never invent one. If you cannot calculate the local project-state digest, use `project_state_digest: unavailable`. Provide the handoff as a downloadable file. **Do not** claim it was saved into SkillFoundry unless you actually wrote to the project folder. Tell the user to place it in `Working/handoffs/`. **Do not** end any session. |
 | **I'm done** | Create a final portable handoff (`handoff_kind: final`) and confirm the user can save it to `Working/handoffs/`. Summarise what to do next in their local SkillFoundry environment if they use one. |
 
 Natural variants (*Continue my work*, *Pick up where I left off*, *Prepare a
@@ -31,6 +31,7 @@ You may read project files available through SharePoint/OneDrive. Prefer:
 
 - Latest `Working/handoffs/HANDOFF_*.md`
 - `Context/` engagement files listed in the handoff
+- `.skillfoundry/project.json` when accessible, to verify the immutable project ID
 
 ## Portable handoff schema
 
@@ -38,11 +39,16 @@ Filename: `HANDOFF_<project>_<YYYY-MM-DD_HHMM>.md`
 
 ```markdown
 ---
-handoff_schema_version: 1
+handoff_schema_version: 2
 handoff_kind: portable
+project_id: <known immutable sfp-UUID; do not invent>
+project_slug: <project folder slug>
 project: <project name>
 created_at: <ISO-8601>
 created_by: chatgpt
+project_state_digest: unavailable
+project_state_files: unknown
+project_state_scope: project-files-except-handoffs-skillfoundry-and-vcs-metadata
 ---
 
 ## Project
@@ -80,6 +86,10 @@ created_by: chatgpt
 
 Use `(none)` for empty sections. Never merge AI recommendations into
 source-backed findings.
+
+If the project ID is unknown, do **not** create a guessed ID. Ask for an existing
+v2 handoff or for the local SkillFoundry project identity. A schema-v1 handoff
+has no immutable identity and must be treated as unverified legacy state.
 
 ## Questions or help
 

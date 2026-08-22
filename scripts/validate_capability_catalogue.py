@@ -23,6 +23,7 @@ capability/implementation/file and line number involved where available).
 
 from __future__ import annotations
 
+import datetime as dt
 import sys
 from collections import Counter
 from pathlib import Path
@@ -30,6 +31,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import onboarding_sync as osync  # noqa: E402  (path insert must come first)
+import sf_version as sfv  # noqa: E402
 
 SUPPORTED_SCHEMA_VERSIONS = {"2"}
 # Reuse the production availability filter (onboarding_sync.USABLE_AVAILABILITY)
@@ -50,10 +52,29 @@ REQUIRED_CAPABILITY_SCALAR_FIELDS = (
     "category",
     "description",
     "availability",
-    "default_implementation",
     "project_context",
 )
 REQUIRED_CAPABILITY_STRUCTURE_FIELDS = ("example_requests", "input_types", "output_types")
+
+# Additive governance metadata introduced without changing catalogue schema 2,
+# so existing readers remain compatible while the central validator makes the
+# fields mandatory for the governed SkillFoundry catalogue.
+REQUIRED_CAPABILITY_GOVERNANCE_FIELDS = (
+    "version",
+    "owner",
+    "last_modified",
+    "modified_by",
+    "minimum_platform_version",
+)
+REQUIRED_SKILL_GOVERNANCE_FIELDS = (
+    "component_version",
+    "owner",
+    "component_status",
+    "last_modified",
+    "modified_by",
+    "minimum_platform_version",
+)
+KNOWN_SKILL_COMPONENT_STATUS = {"approved", "approved-connection", "experimental", "planned", "retired", "operational"}
 
 # Implementation-level required fields. "recommended" and "default" are
 # booleans where `false` is a valid present value -- checked via key
@@ -83,6 +104,19 @@ def _impl_label(impl: dict) -> str:
     return "%s (capabilities.yaml:%s)" % (iid, line) if line else str(iid)
 
 
+def _valid_iso_date(value: str) -> bool:
+    try:
+        dt.date.fromisoformat(str(value))
+    except (TypeError, ValueError):
+        return False
+    return True
+
+
+def _normalized_impl_status(value: str) -> str:
+    value = str(value or "").strip()
+    return "approved" if value == "operational" else value
+
+
 def validate_catalogue_structure() -> tuple[list[Finding], dict]:
     """Core structural checks: rules 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, and 2.
 
@@ -93,6 +127,8 @@ def validate_catalogue_structure() -> tuple[list[Finding], dict]:
         "canonical_capability_records": 0,
         "unique_canonical_capability_ids": 0,
         "onboarding_capability_count": 0,
+        "governed_capability_count": 0,
+        "governed_skill_count": 0,
     }
 
     if not osync.CATALOGUE.is_file():
@@ -154,14 +190,45 @@ def validate_catalogue_structure() -> tuple[list[Finding], dict]:
     for cap in caps:
         label = _cap_label(cap)
         seen = cap.get("_seen", set())
+        availability = str(cap.get("availability", "")).strip().lower()
+        default_impl_id = cap.get("default_implementation", "")
         for field in REQUIRED_CAPABILITY_SCALAR_FIELDS:
             if not str(cap.get(field, "")).strip():
                 findings.append(Finding("R9-missing-field", "Capability %s missing required field %r" % (label, field)))
+        if availability != "planned" and not str(default_impl_id).strip():
+            findings.append(
+                Finding(
+                    "R9-missing-field",
+                    "Capability %s missing required field %r" % (label, "default_implementation"),
+                )
+            )
         for field in REQUIRED_CAPABILITY_STRUCTURE_FIELDS:
             if field not in seen:
                 findings.append(
                     Finding("R9-missing-field", "Capability %s missing required field %r" % (label, field))
                 )
+        governance_ok = True
+        for field in REQUIRED_CAPABILITY_GOVERNANCE_FIELDS:
+            if not str(cap.get(field, "")).strip():
+                governance_ok = False
+                findings.append(
+                    Finding("R15-capability-governance", "Capability %s missing governed field %r" % (label, field))
+                )
+        version = str(cap.get("version", "")).strip()
+        if version and not sfv.SEMVER.fullmatch(version):
+            governance_ok = False
+            findings.append(Finding("R15-capability-governance", "Capability %s has invalid SemVer version %r" % (label, version)))
+        minimum_platform = str(cap.get("minimum_platform_version", "")).strip()
+        if minimum_platform and not sfv.SEMVER.fullmatch(minimum_platform):
+            governance_ok = False
+            findings.append(Finding("R15-capability-governance", "Capability %s has invalid minimum_platform_version %r" % (label, minimum_platform)))
+        last_modified = str(cap.get("last_modified", "")).strip()
+        if last_modified and not _valid_iso_date(last_modified):
+            governance_ok = False
+            findings.append(Finding("R15-capability-governance", "Capability %s has invalid last_modified date %r" % (label, last_modified)))
+        if governance_ok:
+            stats["governed_capability_count"] += 1
+
         if not impls_by_capability.get(cap.get("id", "")):
             findings.append(
                 Finding("R9-missing-field", "Capability %s missing required field 'implementations'" % label)
@@ -243,25 +310,37 @@ def validate_catalogue_structure() -> tuple[list[Finding], dict]:
         cap_id = cap.get("id", "")
         default_impl_id = cap.get("default_implementation", "")
         cap_impls = impls_by_capability.get(cap_id, [])
+        availability = str(cap.get("availability", "")).strip().lower()
         defaults_marked = [i for i in cap_impls if i.get("default")]
 
         if not cap_impls:
             findings.append(Finding("R7-default-count", "Capability %s has zero implementations" % label))
-        elif len(defaults_marked) == 0:
-            findings.append(
-                Finding("R7-default-count", "Capability %s has no implementation marked default: true" % label)
-            )
-        elif len(defaults_marked) > 1:
+        elif availability != "planned":
+            if len(defaults_marked) == 0:
+                findings.append(
+                    Finding("R7-default-count", "Capability %s has no implementation marked default: true" % label)
+                )
+            elif len(defaults_marked) > 1:
+                ids = [i.get("id") for i in defaults_marked]
+                findings.append(
+                    Finding(
+                        "R7-default-count",
+                        "Capability %s has %d implementations marked default: true: %s" % (label, len(defaults_marked), ids),
+                    )
+                )
+        elif len(defaults_marked) > 0:
             ids = [i.get("id") for i in defaults_marked]
             findings.append(
                 Finding(
                     "R7-default-count",
-                    "Capability %s has %d implementations marked default: true: %s" % (label, len(defaults_marked), ids),
+                    "Planned capability %s has default-marked implementations %s; planned entries must not be defaults" % (label, ids),
                 )
             )
 
-        if not str(default_impl_id).strip():
+        if availability != "planned" and not str(default_impl_id).strip():
             findings.append(Finding("R9-missing-field", "Capability %s has no default_implementation value" % label))
+            continue
+        if availability == "planned" and not str(default_impl_id).strip():
             continue
 
         global_match = by_id.get(default_impl_id)
@@ -302,7 +381,7 @@ def validate_catalogue_structure() -> tuple[list[Finding], dict]:
 
 
 def validate_skill_linkage() -> list[Finding]:
-    """Rules 12, 13, 14: catalogue <-> skill onboarding.yaml linkage.
+    """Rules 12, 13, 14 and 16: catalogue <-> skill onboarding.yaml linkage.
 
     Rules 12 and 13 are exactly what onboarding_sync.validate_skills()
     already checks (an approved/operational skill implementation whose
@@ -339,12 +418,92 @@ def validate_skill_linkage() -> list[Finding]:
                         % (record.skill_id, impl_id, count),
                     )
                 )
+
+    # Rule 16: every packaged skill has explicit package-governance metadata.
+    # The catalogue remains the single implementation registry; this metadata
+    # versions the skill package itself and is cross-checked against its
+    # registered implementation owner/status rather than creating new routing.
+    impl_entries = osync.parse_catalogue_implementations()
+    impl_rows: dict[str, list[dict]] = {}
+    for impl in impl_entries:
+        impl_rows.setdefault(str(impl.get("id", "")), []).append(impl)
+
+    for record in records:
+        onboarding_path = record.path / "onboarding.yaml"
+        try:
+            meta = osync.parse_simple_yaml(onboarding_path)
+        except Exception as exc:  # noqa: BLE001
+            findings.append(Finding("R16-skill-governance", "%s could not parse governance metadata: %s" % (onboarding_path, exc)))
+            continue
+        skill_ok = True
+        for field in REQUIRED_SKILL_GOVERNANCE_FIELDS:
+            if not str(meta.get(field, "")).strip():
+                skill_ok = False
+                findings.append(Finding("R16-skill-governance", "%s missing governed field %r" % (onboarding_path, field)))
+        component_version = str(meta.get("component_version", "")).strip()
+        if component_version and not sfv.SEMVER.fullmatch(component_version):
+            skill_ok = False
+            findings.append(Finding("R16-skill-governance", "%s has invalid component_version %r" % (onboarding_path, component_version)))
+        minimum_platform = str(meta.get("minimum_platform_version", "")).strip()
+        if minimum_platform and not sfv.SEMVER.fullmatch(minimum_platform):
+            skill_ok = False
+            findings.append(Finding("R16-skill-governance", "%s has invalid minimum_platform_version %r" % (onboarding_path, minimum_platform)))
+        last_modified = str(meta.get("last_modified", "")).strip()
+        if last_modified and not _valid_iso_date(last_modified):
+            skill_ok = False
+            findings.append(Finding("R16-skill-governance", "%s has invalid last_modified date %r" % (onboarding_path, last_modified)))
+        component_status = str(meta.get("component_status", "")).strip()
+        if component_status and component_status not in KNOWN_SKILL_COMPONENT_STATUS:
+            skill_ok = False
+            findings.append(Finding("R16-skill-governance", "%s has unknown component_status %r" % (onboarding_path, component_status)))
+
+        expected_statuses: set[str] = set()
+        expected_owners: set[str] = set()
+        for impl_id in record.catalogue_implementation_ids:
+            for row in impl_rows.get(impl_id, []):
+                expected_statuses.add(_normalized_impl_status(row.get("governance_status", "")))
+                if row.get("owner"):
+                    expected_owners.add(str(row["owner"]).strip())
+        normalized_component = _normalized_impl_status(component_status)
+        if expected_statuses and normalized_component not in expected_statuses:
+            skill_ok = False
+            findings.append(
+                Finding(
+                    "R16-skill-governance",
+                    "%s component_status %r conflicts with catalogue implementation status(es) %s"
+                    % (onboarding_path, component_status, sorted(expected_statuses)),
+                )
+            )
+        owner = str(meta.get("owner", "")).strip()
+        if expected_owners and owner not in expected_owners:
+            skill_ok = False
+            findings.append(
+                Finding(
+                    "R16-skill-governance",
+                    "%s owner %r conflicts with catalogue implementation owner(s) %s"
+                    % (onboarding_path, owner, sorted(expected_owners)),
+                )
+            )
+        # Governed-skill totals are derived in main() from the absence of
+        # R16 findings for each onboarding.yaml; no mutable cross-function
+        # state is introduced here.
     return findings
 
 
 def main(argv: list[str] | None = None) -> int:
     findings, stats = validate_catalogue_structure()
     findings.extend(validate_skill_linkage())
+    try:
+        skill_records = osync.scan_skills()
+    except osync.OnboardingSyncError:
+        skill_records = []
+    stats["governed_skill_count"] = len(skill_records) - len(
+        {
+            f.message.split("/onboarding.yaml", 1)[0]
+            for f in findings
+            if f.rule == "R16-skill-governance" and "/onboarding.yaml" in f.message
+        }
+    )
 
     print("SkillFoundry capability catalogue integrity check")
     print("Catalogue: %s" % osync.CATALOGUE)
@@ -360,6 +519,8 @@ def main(argv: list[str] | None = None) -> int:
             "distinction documented in capabilities.yaml, not an error)" % delta
         )
     print("User-facing/onboarding capability count: %d%s" % (stats["onboarding_capability_count"], note))
+    print("Governed/versioned capabilities: %d/%d" % (stats["governed_capability_count"], stats["canonical_capability_records"]))
+    print("Governed/versioned skill packages: %d/%d" % (stats["governed_skill_count"], len(skill_records)))
     print()
 
     if not findings:

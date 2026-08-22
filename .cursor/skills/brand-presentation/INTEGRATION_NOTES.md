@@ -1,5 +1,10 @@
 # BrandPresentationAgent_01 — Connection-First Integration
 
+**Active runtime note:** this file records the original connection-first integration
+scope and upstream planning context. The currently active branded runtime path for
+SkillFoundry uses the 4-package `brand-presentation` manifest after ADR-0010
+template-native recovery (ADR-0010 replaced the earlier vector path).
+
 This directory holds the governed connection layer for the approved
 whole-engine integration with BrandPresentationAgent_01 (Phase 5B-3). This
 directory itself never contains any BrandPresentationAgent_01 source
@@ -68,14 +73,12 @@ checkout, or upstream drift).
   the full review and its "Installation gate" section.
 - **`LICENSE_AND_PYTHON_DECISION.md`** — **approved as an evidence and
   technical-decision record. Python 3.13 approved as the technical
-  runtime selection.** Gathers authoritative license evidence for all 7
-  direct dependencies (factually resolving `numpy` and `Pillow`; leaving
-  `pymupdf`'s dual AGPL-3.0/commercial license and `svglib`'s
-  LGPL-3.0-or-later license **open** for a documented Autodesk
-  disposition). Python acquisition, environment creation, and dependency
-  installation remain **not authorized**. This document does not grant
-  any legal approval and does not install, download, or execute
-  anything — see
+  runtime selection.** This record concerns the earlier upstream 7-package
+  baseline and remains valid as historical evidence. The active, governed
+  runtime contract now points to the 4-package `brand-presentation` manifest
+  for execution. Python acquisition, environment creation, and dependency
+  installation remain **not authorized**. This document does not grant any
+  legal approval and does not install, download, or execute anything — see
   `governance/reviews/PHASE-5B-3-PACKAGE-LICENSE-AND-PYTHON-DECISION.md`
   for the full review.
 

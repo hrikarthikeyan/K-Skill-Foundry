@@ -56,6 +56,10 @@ class WorkLayoutTests(unittest.TestCase):
             self.assertFalse((project_root / "Context" / "README.md").exists())
 
             self.assertTrue((project_root / "Working" / "handoffs").is_dir())
+            identity_path = project_root / ".skillfoundry" / "project.json"
+            self.assertTrue(identity_path.is_file(), "missing immutable project identity")
+            self.assertTrue(str(result["project_id"]).startswith("sfp-"))
+            self.assertEqual(result["identity_file"], identity_path)
 
             for category in mod.SOURCES_CATEGORIES:
                 self.assertTrue((project_root / "Sources" / category).is_dir())
@@ -85,21 +89,28 @@ class WorkLayoutTests(unittest.TestCase):
     def test_idempotent_without_force_then_overwrites_with_force(self):
         with tempfile.TemporaryDirectory() as td:
             root = Path(td)
-            mod.create_engagement_project(
+            first = mod.create_engagement_project(
                 "Acme Corp", "Platform Rollout", root=root, layout=mod.LAYOUT_WORK
             )
+            first_project_id = first["project_id"]
 
             second = mod.create_engagement_project(
                 "Acme Corp", "Platform Rollout", root=root, layout=mod.LAYOUT_WORK
             )
             self.assertEqual(second["created"], 0)
             self.assertEqual(second["skipped"], 13)
+            self.assertEqual(second["project_id"], first_project_id)
 
             third = mod.create_engagement_project(
                 "Acme Corp", "Platform Rollout", root=root, layout=mod.LAYOUT_WORK, force=True
             )
             self.assertEqual(third["created"], 13)
             self.assertEqual(third["skipped"], 0)
+            self.assertEqual(
+                third["project_id"],
+                first_project_id,
+                "--force must never replace immutable project identity",
+            )
 
 
 class LegacyLayoutTests(unittest.TestCase):
