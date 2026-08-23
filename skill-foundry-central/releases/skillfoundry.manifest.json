@@ -2,9 +2,9 @@
   "schema_version": 1,
   "product": "SkillFoundry",
   "version_scheme": "independent-semver",
-  "platform_version": "0.7.3",
-  "release_id": "baseline-reconciliation-pcc-quarantine-2026-08-22",
-  "release_date": "2026-08-22",
+  "platform_version": "0.7.4",
+  "release_id": "project-state-evidence-governance-2026-08-23",
+  "release_date": "2026-08-23",
   "status": "pilot",
   "authority": {
     "managed_by": "Autodesk AI Native Consulting",
@@ -38,6 +38,10 @@
     "Companion runtime discovery, capability routing, validation registration, shared runtime instruction blocks, activation wrappers, workflow/instruction surfaces, and central component/policy placement are atomically detached from the approved platform baseline.",
     "Exact live Companion-specific runtime and integration material is preserved under the existing intake candidate in a hash-manifested v0.7.3 quarantine snapshot before canonical copies are removed.",
     "A canonical baseline-detachment regression fails closed if the blocked candidate reappears in canonical runtime/catalogue/validation/operational surfaces or if the quarantine snapshot loses integrity.",
-    "Historical reviews, session/archive material, inbox source packages, and historical validation records remain unchanged; the ambiguous v0.2 promoted-record statement is intentionally left for separate human disposition."
+    "Historical reviews, session/archive material, inbox source packages, and historical validation records remain unchanged; the ambiguous v0.2 promoted-record statement is intentionally left for separate human disposition.",
+    "A governed open-items register now captures unresolved SkillFoundry work and closure criteria so project state is not dependent on transient conversation history.",
+    "Evidence retention is explicitly classified across platform source, generated onboarding, current validation pointers, append-only validation history, governance evidence, candidate/quarantine material, package archives, session archives, and upstream mirrors.",
+    "Validation-history JSON, intake ZIP/PYZ archives, and session archives remain retained in SharePoint/OneDrive while new instances are excluded from Git baseline noise by a narrow managed ignore block; no candidate/quarantine or governance-review paths are hidden automatically.",
+    "A read-only retention audit and deterministic regression suite are mandatory canonical validation checks; review-needed governance material is reported without being silently approved or deleted."
   ]
 }

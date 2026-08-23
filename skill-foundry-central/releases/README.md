@@ -151,3 +151,11 @@ promotion authority.
 - Adds a fail-closed canonical regression preventing blocked Companion material from silently re-entering approved platform surfaces.
 - Regenerates onboarding source state and validation evidence only after the detached platform passes canonical validation.
 - Leaves historical governance/session/validation evidence unchanged, including the promoted-record ambiguity that still requires a separate human decision.
+
+## 0.7.4 — Project state and evidence governance
+
+- Adds a governed `governance/OPEN_ITEMS.md` register so unresolved work discovered in ChatGPT/Copilot conversations has an explicit project backlog and closure criterion.
+- Adds `EVIDENCE_RETENTION_POLICY.md` to separate platform source, generated onboarding, current validation pointers, append-only validation history, governance evidence, candidate/quarantine material, package archives, session archives, and upstream mirrors.
+- Adds a narrow managed `.gitignore` block only for validation-history JSON, intake ZIP/PYZ packages, and session archives that remain retained in SharePoint/OneDrive but are not canonical platform source.
+- Adds `sf_retention_audit.py` plus deterministic regression coverage and makes both mandatory central-validation checks.
+- Does not delete evidence, alter candidate/quarantine state, touch `LATEST_HANDOFF.md`, or grant any promotion/release approval.
