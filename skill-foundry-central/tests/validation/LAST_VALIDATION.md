@@ -1,12 +1,12 @@
 # SkillFoundry Last Validation
 
-- **Timestamp (UTC):** 2026-08-23T06:19:00Z
-- **Validation run ID:** 20260823T061900765076Z-0f27bd51db0e
+- **Timestamp (UTC):** 2026-08-23T06:50:01Z
+- **Validation run ID:** 20260823T065001531089Z-9708b29ea1ef
 - **Overall:** PASS
-- **Repository fingerprint:** d8867b2d61d6e37f74abf2017dad62c5fa6e13f6c4ede8b6bdaf1708625dbd1f
+- **Repository fingerprint:** 18df9cf5bc42da329d44fb14108a5a6c50ef79e9e9cb9d41a26ecceceb14f49c
 - **Fingerprint schema:** 1
-- **Governed files fingerprinted:** 353
-- **Git commit:** f35fda227323e3c5234917c0a6dfb636702f8fe8
+- **Governed files fingerprinted:** 359
+- **Git commit:** 3aa52a1c7c72762d53553b932dff5c461a920c8c
 - **Branch:** main
 - **Repository state:** DIRTY (uncommitted changes present at validation time)
 - **Skills discovered:** 6
@@ -60,6 +60,8 @@
 - `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 scripts/onboarding_sync.py --check` — PASS
 - `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 scripts/sf_retention_audit.py check` — PASS
 - `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 scripts/test_sf_retention_audit.py` — PASS
+- `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 scripts/sf_context_manager.py check` — PASS
+- `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 scripts/test_sf_context_manager.py` — PASS
 - `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 scripts/test_sf_validation_evidence.py` — PASS
 - `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 skill-foundry-central/tests/validation/test_run_validation.py` — PASS
 
