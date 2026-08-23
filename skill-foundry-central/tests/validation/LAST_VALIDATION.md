@@ -1,12 +1,12 @@
 # SkillFoundry Last Validation
 
-- **Timestamp (UTC):** 2026-08-22T21:35:45Z
-- **Validation run ID:** 20260822T213545098182Z-e645e9d67b39
+- **Timestamp (UTC):** 2026-08-23T06:19:00Z
+- **Validation run ID:** 20260823T061900765076Z-0f27bd51db0e
 - **Overall:** PASS
-- **Repository fingerprint:** ca931603c13169d65e5035bbd1600d60005438d647fe9f823579c0b6ef2bc4df
+- **Repository fingerprint:** d8867b2d61d6e37f74abf2017dad62c5fa6e13f6c4ede8b6bdaf1708625dbd1f
 - **Fingerprint schema:** 1
-- **Governed files fingerprinted:** 349
-- **Git commit:** 2891d829f8a7f239c89da28829b935e6d00a12a9
+- **Governed files fingerprinted:** 353
+- **Git commit:** f35fda227323e3c5234917c0a6dfb636702f8fe8
 - **Branch:** main
 - **Repository state:** DIRTY (uncommitted changes present at validation time)
 - **Skills discovered:** 6
@@ -58,6 +58,8 @@
 - `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 scripts/test_canonical_test_coverage.py` — PASS
 - `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 scripts/test_pcc_baseline_detachment.py` — PASS
 - `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 scripts/onboarding_sync.py --check` — PASS
+- `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 scripts/sf_retention_audit.py check` — PASS
+- `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 scripts/test_sf_retention_audit.py` — PASS
 - `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 scripts/test_sf_validation_evidence.py` — PASS
 - `/Library/Frameworks/Python.framework/Versions/3.14/bin/python3 skill-foundry-central/tests/validation/test_run_validation.py` — PASS
 
