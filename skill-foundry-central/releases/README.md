@@ -159,3 +159,12 @@ promotion authority.
 - Adds a narrow managed `.gitignore` block only for validation-history JSON, intake ZIP/PYZ packages, and session archives that remain retained in SharePoint/OneDrive but are not canonical platform source.
 - Adds `sf_retention_audit.py` plus deterministic regression coverage and makes both mandatory central-validation checks.
 - Does not delete evidence, alter candidate/quarantine state, touch `LATEST_HANDOFF.md`, or grant any promotion/release approval.
+
+## 0.7.5 — Context automation foundation
+
+- Adds a governed Project Context Manager contract and JSON envelope schema that extend existing project identity and Universal Work Continuity controls rather than replacing them.
+- Adds `sf_context_manager.py` with deterministic validate, ingest, approve, status, and governance-check commands. Automated adapters stage only in project `Inbox`; project `Context` changes require explicit human approval.
+- Enforces immutable project-ID routing, source-system/source-ID provenance, occurred/captured timestamps, SHA-256 deduplication, fail-closed conflicting source identities, and tamper detection before approval.
+- Adds `governance/TASK_REGISTER.json` and formally registers `TASK-001` as the Context Manager research/pilot task recovered from the 2026-08-20 project discussion.
+- Retains the v0.7.4 full-system audit as governed evidence, closes Blocker 15, and narrows CTX-01 to an external Power Automate/Copilot Studio adapter pilot.
+- Does not deploy source-system credentials/connectors, auto-approve captured context, alter `LATEST_HANDOFF.md`, change PCC state, or grant promotion/release approval.

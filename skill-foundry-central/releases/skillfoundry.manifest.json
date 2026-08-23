@@ -2,8 +2,8 @@
   "schema_version": 1,
   "product": "SkillFoundry",
   "version_scheme": "independent-semver",
-  "platform_version": "0.7.4",
-  "release_id": "project-state-evidence-governance-2026-08-23",
+  "platform_version": "0.7.5",
+  "release_id": "context-automation-foundation-2026-08-23",
   "release_date": "2026-08-23",
   "status": "pilot",
   "authority": {
@@ -42,6 +42,11 @@
     "A governed open-items register now captures unresolved SkillFoundry work and closure criteria so project state is not dependent on transient conversation history.",
     "Evidence retention is explicitly classified across platform source, generated onboarding, current validation pointers, append-only validation history, governance evidence, candidate/quarantine material, package archives, session archives, and upstream mirrors.",
     "Validation-history JSON, intake ZIP/PYZ archives, and session archives remain retained in SharePoint/OneDrive while new instances are excluded from Git baseline noise by a narrow managed ignore block; no candidate/quarantine or governance-review paths are hidden automatically.",
-    "A read-only retention audit and deterministic regression suite are mandatory canonical validation checks; review-needed governance material is reported without being silently approved or deleted."
+    "A read-only retention audit and deterministic regression suite are mandatory canonical validation checks; review-needed governance material is reported without being silently approved or deleted.",
+    "A governed Project Context Manager contract now composes with existing project-context and Universal Work Continuity controls rather than replacing them.",
+    "Context ingestion uses a schema-v1 provenance envelope with immutable project identity, source identity, freshness timestamps, deterministic SHA-256 deduplication, and fail-closed source-identity conflicts.",
+    "Automated source adapters may stage customer/project context only in the target project Inbox; an explicit human approval action is required before a structured record and Markdown projection enter project Context.",
+    "The governed TASK_REGISTER.json recovers TASK-001 as the Context Manager research/pilot task; CTX-01 remains open until an approved Power Automate/Copilot Studio source adapter is piloted end to end.",
+    "The 2026-08-23 v0.7.4 full-system health audit is retained as governed user-reported execution evidence and closes Blocker 15 without granting release/promotion authority."
   ]
 }

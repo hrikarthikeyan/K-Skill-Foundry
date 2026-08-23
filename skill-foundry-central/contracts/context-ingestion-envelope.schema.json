@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://skillfoundry.autodesk.com/contracts/context-ingestion-envelope.schema.json",
+  "title": "SkillFoundry Project Context Ingestion Envelope",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "source_type",
+    "source_system",
+    "source_id",
+    "occurred_at",
+    "captured_at",
+    "captured_by",
+    "title",
+    "summary"
+  ],
+  "properties": {
+    "schema_version": {"const": 1},
+    "project_id": {"type": "string", "pattern": "^sfp-[0-9a-f]{8}-[0-9a-f]{4}-[1-5][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$"},
+    "source_type": {
+      "type": "string",
+      "enum": ["teams", "email", "meeting", "call", "chatgpt", "copilot", "document", "manual", "other"]
+    },
+    "source_system": {"type": "string", "minLength": 1, "maxLength": 200},
+    "source_id": {"type": "string", "minLength": 1, "maxLength": 500},
+    "occurred_at": {"type": "string", "format": "date-time"},
+    "captured_at": {"type": "string", "format": "date-time"},
+    "captured_by": {"type": "string", "minLength": 1, "maxLength": 200},
+    "title": {"type": "string", "minLength": 1, "maxLength": 1000},
+    "summary": {"type": "string", "minLength": 1, "maxLength": 20000},
+    "content": {"type": "string", "maxLength": 2000000},
+    "source_locator": {"type": "string", "maxLength": 4000},
+    "participants": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {"type": "string", "minLength": 1}
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {"type": "string", "minLength": 1}
+    }
+  }
+}

@@ -47,6 +47,8 @@ GLOBAL_CHECK_SPECS = (
     ("scripts/onboarding_sync.py", ("--check",)),
     ("scripts/sf_retention_audit.py", ("check",)),
     ("scripts/test_sf_retention_audit.py", ()),
+    ("scripts/sf_context_manager.py", ("check",)),
+    ("scripts/test_sf_context_manager.py", ()),
     ("scripts/test_sf_validation_evidence.py", ()),
     ("skill-foundry-central/tests/validation/test_run_validation.py", ()),
 )

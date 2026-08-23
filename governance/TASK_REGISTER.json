@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "authority": "governance/TASK_REGISTER.json",
+  "status_date": "2026-08-23",
+  "tasks": [
+    {
+      "task_id": "TASK-001",
+      "title": "Research and establish the SkillFoundry Project Context Manager foundation",
+      "priority": "P1",
+      "status": "IN_PROGRESS",
+      "mode": "research",
+      "source": "ChatGPT SkillFoundry project discussion, 2026-08-20",
+      "owner": "TBD",
+      "related_open_items": ["CTX-01", "CTX-02", "CTX-03"],
+      "scope": [
+        "Define authoritative versus transient project context and AI write authority.",
+        "Define safe capture of approved Teams, email, meeting/call, chat, and document context with provenance and freshness.",
+        "Enforce immutable project identity, cross-project isolation, deterministic deduplication/conflict handling, and a human approval gate.",
+        "Define how low-code adapters such as Power Automate or Copilot Studio hand context to SkillFoundry without embedding source-system credentials in the platform.",
+        "Pilot the governed intake pattern with one approved enterprise source before scaling to more sources."
+      ],
+      "closure_criteria": [
+        "Governed Context Manager contract and envelope schema are committed.",
+        "Deterministic project-local intake and human approval gate pass canonical validation.",
+        "At least one approved external-source adapter pilot has been executed and its evidence retained."
+      ],
+      "next_action": "Select the first approved Power Automate/Copilot Studio source adapter pilot and map it to the schema-v1 envelope."
+    }
+  ]
+}
