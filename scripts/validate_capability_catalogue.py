@@ -195,7 +195,7 @@ def validate_catalogue_structure() -> tuple[list[Finding], dict]:
         for field in REQUIRED_CAPABILITY_SCALAR_FIELDS:
             if not str(cap.get(field, "")).strip():
                 findings.append(Finding("R9-missing-field", "Capability %s missing required field %r" % (label, field)))
-        if availability != "planned" and not str(default_impl_id).strip():
+        if availability not in {"planned", "experimental"} and not str(default_impl_id).strip():
             findings.append(
                 Finding(
                     "R9-missing-field",
@@ -315,7 +315,7 @@ def validate_catalogue_structure() -> tuple[list[Finding], dict]:
 
         if not cap_impls:
             findings.append(Finding("R7-default-count", "Capability %s has zero implementations" % label))
-        elif availability != "planned":
+        elif availability not in {"planned", "experimental"}:
             if len(defaults_marked) == 0:
                 findings.append(
                     Finding("R7-default-count", "Capability %s has no implementation marked default: true" % label)
@@ -333,14 +333,14 @@ def validate_catalogue_structure() -> tuple[list[Finding], dict]:
             findings.append(
                 Finding(
                     "R7-default-count",
-                    "Planned capability %s has default-marked implementations %s; planned entries must not be defaults" % (label, ids),
+                    "Non-default capability %s has default-marked implementations %s; planned and experimental entries must not be defaults" % (label, ids),
                 )
             )
 
-        if availability != "planned" and not str(default_impl_id).strip():
+        if availability not in {"planned", "experimental"} and not str(default_impl_id).strip():
             findings.append(Finding("R9-missing-field", "Capability %s has no default_implementation value" % label))
             continue
-        if availability == "planned" and not str(default_impl_id).strip():
+        if availability in {"planned", "experimental"} and not str(default_impl_id).strip():
             continue
 
         global_match = by_id.get(default_impl_id)

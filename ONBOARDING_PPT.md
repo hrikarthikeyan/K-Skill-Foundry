@@ -17,7 +17,7 @@ a separate approval.
 | **File** | `SkillFoundry-Onboarding-v1.21.pptx` (repository root) |
 | **Version** | 1.21 |
 | **Created** | 9 August 2026 |
-| **Slides** | 38 |
+| **Slides** | 39 |
 
 ### Version history
 

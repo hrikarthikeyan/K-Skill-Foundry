@@ -3819,7 +3819,7 @@
               "space_before_pt": 6,
               "runs": [
                 {
-                  "t": "43 capabilities across 11 outcome areas \u00b7 internal reference only"
+                  "t": "46 capabilities across 11 outcome areas \u00b7 internal reference only"
                 }
               ]
             },
@@ -4251,7 +4251,7 @@
               "space_before_pt": 4,
               "runs": [
                 {
-                  "t": "4 capabilities in this outcome area"
+                  "t": "5 capabilities in this outcome area"
                 }
               ]
             }
@@ -4346,7 +4346,7 @@
               "color": "$black",
               "runs": [
                 {
-                  "t": "Meeting minutes and follow-up"
+                  "t": "Governed work intelligence (experimental)"
                 }
               ]
             }
@@ -4357,6 +4357,73 @@
           "type": "text",
           "x": 3.35,
           "y": 2.26,
+          "w": 5.55,
+          "h": 1.35,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$slate_700",
+              "runs": [
+                {
+                  "t": "Stage and explicitly approve evidence-bound work records when the experimental path is enabled."
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 9.0,
+          "y": 2.26,
+          "w": 3.55,
+          "h": 1.35,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$slate_700",
+              "runs": [
+                {
+                  "t": "\"Use the experimental work-intelligence path for approved Context.\""
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "roundrect",
+          "x": 0.6,
+          "y": 3.65,
+          "w": 12.13,
+          "h": 1.35,
+          "fill": "$white",
+          "line": "none",
+          "radius": 0.06
+        },
+        {
+          "type": "text",
+          "x": 0.9,
+          "y": 3.65,
+          "w": 2.35,
+          "h": 1.35,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$black",
+              "runs": [
+                {
+                  "t": "Meeting minutes and follow-up"
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 3.35,
+          "y": 3.65,
           "w": 5.55,
           "h": 1.35,
           "paras": [
@@ -4375,7 +4442,7 @@
         {
           "type": "text",
           "x": 9.0,
-          "y": 2.26,
+          "y": 3.65,
           "w": 3.55,
           "h": 1.35,
           "paras": [
@@ -4394,7 +4461,7 @@
         {
           "type": "roundrect",
           "x": 0.6,
-          "y": 3.65,
+          "y": 5.04,
           "w": 12.13,
           "h": 1.35,
           "fill": "$white",
@@ -4404,7 +4471,7 @@
         {
           "type": "text",
           "x": 0.9,
-          "y": 3.65,
+          "y": 5.04,
           "w": 2.35,
           "h": 1.35,
           "paras": [
@@ -4423,7 +4490,7 @@
         {
           "type": "text",
           "x": 3.35,
-          "y": 3.65,
+          "y": 5.04,
           "w": 5.55,
           "h": 1.35,
           "paras": [
@@ -4442,7 +4509,7 @@
         {
           "type": "text",
           "x": 9.0,
-          "y": 3.65,
+          "y": 5.04,
           "w": 3.55,
           "h": 1.35,
           "paras": [
@@ -4452,73 +4519,6 @@
               "runs": [
                 {
                   "t": "\"Prepare me for tomorrow's steering committee with the CIO.\""
-                }
-              ]
-            }
-          ],
-          "anchor": "middle"
-        },
-        {
-          "type": "roundrect",
-          "x": 0.6,
-          "y": 5.04,
-          "w": 12.13,
-          "h": 1.35,
-          "fill": "$white",
-          "line": "none",
-          "radius": 0.06
-        },
-        {
-          "type": "text",
-          "x": 0.9,
-          "y": 5.04,
-          "w": 2.35,
-          "h": 1.35,
-          "paras": [
-            {
-              "style": "body_sm",
-              "color": "$black",
-              "runs": [
-                {
-                  "t": "Transcript and conversation analysis"
-                }
-              ]
-            }
-          ],
-          "anchor": "middle"
-        },
-        {
-          "type": "text",
-          "x": 3.35,
-          "y": 5.04,
-          "w": 5.55,
-          "h": 1.35,
-          "paras": [
-            {
-              "style": "body_sm",
-              "color": "$slate_700",
-              "runs": [
-                {
-                  "t": "Analyse meeting notes or transcripts to extract decisions, actions, risks, stakeholder signals, contradictions, and implicat\u2026"
-                }
-              ]
-            }
-          ],
-          "anchor": "middle"
-        },
-        {
-          "type": "text",
-          "x": 9.0,
-          "y": 5.04,
-          "w": 3.55,
-          "h": 1.35,
-          "paras": [
-            {
-              "style": "body_sm",
-              "color": "$slate_700",
-              "runs": [
-                {
-                  "t": "\"Analyse this workshop transcript and tell me what changed in stakeholder positions.\""
                 }
               ]
             }
@@ -4596,7 +4596,7 @@
               "space_before_pt": 4,
               "runs": [
                 {
-                  "t": "4 capabilities in this outcome area"
+                  "t": "5 capabilities in this outcome area"
                 }
               ]
             }
@@ -4691,7 +4691,7 @@
               "color": "$black",
               "runs": [
                 {
-                  "t": "Workshop preparation"
+                  "t": "Transcript and conversation analysis"
                 }
               ]
             }
@@ -4710,7 +4710,7 @@
               "color": "$slate_700",
               "runs": [
                 {
-                  "t": "Design a workshop or working session with purpose, participants, agenda, facilitation method, questions by theme, and expect\u2026"
+                  "t": "Analyse meeting notes or transcripts to extract decisions, actions, risks, stakeholder signals, contradictions, and implicat\u2026"
                 }
               ]
             }
@@ -4721,6 +4721,73 @@
           "type": "text",
           "x": 9.0,
           "y": 2.26,
+          "w": 3.55,
+          "h": 1.35,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$slate_700",
+              "runs": [
+                {
+                  "t": "\"Analyse this workshop transcript and tell me what changed in stakeholder positions.\""
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "roundrect",
+          "x": 0.6,
+          "y": 3.65,
+          "w": 12.13,
+          "h": 1.35,
+          "fill": "$white",
+          "line": "none",
+          "radius": 0.06
+        },
+        {
+          "type": "text",
+          "x": 0.9,
+          "y": 3.65,
+          "w": 2.35,
+          "h": 1.35,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$black",
+              "runs": [
+                {
+                  "t": "Workshop preparation"
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 3.35,
+          "y": 3.65,
+          "w": 5.55,
+          "h": 1.35,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$slate_700",
+              "runs": [
+                {
+                  "t": "Design a workshop or working session with purpose, participants, agenda, facilitation method, questions by theme, and expect\u2026"
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 9.0,
+          "y": 3.65,
           "w": 3.55,
           "h": 1.35,
           "paras": [
@@ -4797,7 +4864,7 @@
               "color": "$black",
               "runs": [
                 {
-                  "t": "Backup \u2014 Analysis & Synthesis (1 of 2)"
+                  "t": "Backup \u2014 Analysis & Synthesis (1 of 3)"
                 }
               ]
             },
@@ -4807,7 +4874,7 @@
               "space_before_pt": 4,
               "runs": [
                 {
-                  "t": "6 capabilities in this outcome area"
+                  "t": "7 capabilities in this outcome area"
                 }
               ]
             }
@@ -5142,7 +5209,7 @@
               "color": "$black",
               "runs": [
                 {
-                  "t": "Backup \u2014 Analysis & Synthesis (2 of 2)"
+                  "t": "Backup \u2014 Analysis & Synthesis (2 of 3)"
                 }
               ]
             },
@@ -5152,7 +5219,7 @@
               "space_before_pt": 4,
               "runs": [
                 {
-                  "t": "6 capabilities in this outcome area"
+                  "t": "7 capabilities in this outcome area"
                 }
               ]
             }
@@ -5247,7 +5314,7 @@
               "color": "$black",
               "runs": [
                 {
-                  "t": "Requirements analysis"
+                  "t": "Governed output assurance (experimental)"
                 }
               ]
             }
@@ -5258,6 +5325,73 @@
           "type": "text",
           "x": 3.35,
           "y": 2.26,
+          "w": 5.55,
+          "h": 1.35,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$slate_700",
+              "runs": [
+                {
+                  "t": "Evaluate evidence-bound output and retain a project-local Trust Receipt when explicitly enabled."
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 9.0,
+          "y": 2.26,
+          "w": 3.55,
+          "h": 1.35,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$slate_700",
+              "runs": [
+                {
+                  "t": "\"Use the experimental assurance path for this approved project output.\""
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "roundrect",
+          "x": 0.6,
+          "y": 3.65,
+          "w": 12.13,
+          "h": 1.35,
+          "fill": "$white",
+          "line": "none",
+          "radius": 0.06
+        },
+        {
+          "type": "text",
+          "x": 0.9,
+          "y": 3.65,
+          "w": 2.35,
+          "h": 1.35,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$black",
+              "runs": [
+                {
+                  "t": "Requirements analysis"
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 3.35,
+          "y": 3.65,
           "w": 5.55,
           "h": 1.35,
           "paras": [
@@ -5276,7 +5410,7 @@
         {
           "type": "text",
           "x": 9.0,
-          "y": 2.26,
+          "y": 3.65,
           "w": 3.55,
           "h": 1.35,
           "paras": [
@@ -5295,7 +5429,7 @@
         {
           "type": "roundrect",
           "x": 0.6,
-          "y": 3.65,
+          "y": 5.04,
           "w": 12.13,
           "h": 1.35,
           "fill": "$white",
@@ -5305,7 +5439,7 @@
         {
           "type": "text",
           "x": 0.9,
-          "y": 3.65,
+          "y": 5.04,
           "w": 2.35,
           "h": 1.35,
           "paras": [
@@ -5324,7 +5458,7 @@
         {
           "type": "text",
           "x": 3.35,
-          "y": 3.65,
+          "y": 5.04,
           "w": 5.55,
           "h": 1.35,
           "paras": [
@@ -5343,7 +5477,7 @@
         {
           "type": "text",
           "x": 9.0,
-          "y": 3.65,
+          "y": 5.04,
           "w": 3.55,
           "h": 1.35,
           "paras": [
@@ -5360,9 +5494,153 @@
           "anchor": "middle"
         },
         {
+          "_deck_footer": true,
+          "type": "text",
+          "x": 0.18,
+          "y": 7.13,
+          "w": 9.0,
+          "h": 0.28,
+          "paras": [
+            {
+              "style": "caption",
+              "color": "$slate_700",
+              "align": "left",
+              "runs": [
+                {
+                  "t": "SkillFoundry Onboarding v1.21 \u00b7 9 August 2026"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "_deck_page": true,
+          "type": "text",
+          "x": 12.0,
+          "y": 7.13,
+          "w": 0.8,
+          "h": 0.28,
+          "paras": [
+            {
+              "style": "caption",
+              "color": "$slate_700",
+              "align": "right",
+              "runs": [
+                {
+                  "t": "26"
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "chrome": {
+        "page_number": false
+      }
+    },
+    {
+      "_id": "s99 backup \u2014 analysis-synthesis-3",
+      "bg": "$bone",
+      "elements": [
+        {
+          "type": "text",
+          "x": 0.6,
+          "y": 0.5,
+          "w": 12.1,
+          "h": 1.05,
+          "paras": [
+            {
+              "style": "title",
+              "color": "$black",
+              "runs": [
+                {
+                  "t": "Backup \u2014 Analysis & Synthesis (3 of 3)"
+                }
+              ]
+            },
+            {
+              "style": "subhead",
+              "color": "$slate_700",
+              "space_before_pt": 4,
+              "runs": [
+                {
+                  "t": "7 capabilities in this outcome area"
+                }
+              ]
+            }
+          ]
+        },
+        {
           "type": "roundrect",
           "x": 0.6,
-          "y": 5.04,
+          "y": 1.68,
+          "w": 12.13,
+          "h": 0.5,
+          "fill": "$black",
+          "line": "none",
+          "radius": 0.08
+        },
+        {
+          "type": "text",
+          "x": 0.9,
+          "y": 1.68,
+          "w": 2.35,
+          "h": 0.5,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$yellow",
+              "runs": [
+                {
+                  "t": "CAPABILITY"
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 3.35,
+          "y": 1.68,
+          "w": 5.55,
+          "h": 0.5,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$yellow",
+              "runs": [
+                {
+                  "t": "WHAT IT DOES"
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 9.0,
+          "y": 1.68,
+          "w": 3.55,
+          "h": 0.5,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$yellow",
+              "runs": [
+                {
+                  "t": "EXAMPLE PHRASE"
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "roundrect",
+          "x": 0.6,
+          "y": 2.26,
           "w": 12.13,
           "h": 1.35,
           "fill": "$white",
@@ -5372,7 +5650,7 @@
         {
           "type": "text",
           "x": 0.9,
-          "y": 5.04,
+          "y": 2.26,
           "w": 2.35,
           "h": 1.35,
           "paras": [
@@ -5391,7 +5669,7 @@
         {
           "type": "text",
           "x": 3.35,
-          "y": 5.04,
+          "y": 2.26,
           "w": 5.55,
           "h": 1.35,
           "paras": [
@@ -5410,7 +5688,7 @@
         {
           "type": "text",
           "x": 9.0,
-          "y": 5.04,
+          "y": 2.26,
           "w": 3.55,
           "h": 1.35,
           "paras": [
@@ -5460,7 +5738,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "26"
+                  "t": "27"
                 }
               ]
             }
@@ -5805,7 +6083,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "27"
+                  "t": "28"
                 }
               ]
             }
@@ -6083,7 +6361,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "28"
+                  "t": "29"
                 }
               ]
             }
@@ -6428,7 +6706,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "29"
+                  "t": "30"
                 }
               ]
             }
@@ -6773,7 +7051,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "30"
+                  "t": "31"
                 }
               ]
             }
@@ -7051,7 +7329,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "31"
+                  "t": "32"
                 }
               ]
             }
@@ -7396,7 +7674,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "32"
+                  "t": "33"
                 }
               ]
             }
@@ -7741,7 +8019,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "33"
+                  "t": "34"
                 }
               ]
             }
@@ -8086,7 +8364,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "34"
+                  "t": "35"
                 }
               ]
             }
@@ -8364,7 +8642,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "35"
+                  "t": "36"
                 }
               ]
             }
@@ -8401,7 +8679,7 @@
               "space_before_pt": 4,
               "runs": [
                 {
-                  "t": "5 capabilities in this outcome area"
+                  "t": "6 capabilities in this outcome area"
                 }
               ]
             }
@@ -8709,7 +8987,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "36"
+                  "t": "37"
                 }
               ]
             }
@@ -8746,7 +9024,7 @@
               "space_before_pt": 4,
               "runs": [
                 {
-                  "t": "5 capabilities in this outcome area"
+                  "t": "6 capabilities in this outcome area"
                 }
               ]
             }
@@ -8954,6 +9232,73 @@
           "anchor": "middle"
         },
         {
+          "type": "roundrect",
+          "x": 0.6,
+          "y": 5.04,
+          "w": 12.13,
+          "h": 1.35,
+          "fill": "$white",
+          "line": "none",
+          "radius": 0.06
+        },
+        {
+          "type": "text",
+          "x": 0.9,
+          "y": 5.04,
+          "w": 2.35,
+          "h": 1.35,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$black",
+              "runs": [
+                {
+                  "t": "Trusted project workbench (experimental)"
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 3.35,
+          "y": 5.04,
+          "w": 5.55,
+          "h": 1.35,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$slate_700",
+              "runs": [
+                {
+                  "t": "Create a separate, disposable projection of approved project records when explicitly enabled."
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
+          "type": "text",
+          "x": 9.0,
+          "y": 5.04,
+          "w": 3.55,
+          "h": 1.35,
+          "paras": [
+            {
+              "style": "body_sm",
+              "color": "$slate_700",
+              "runs": [
+                {
+                  "t": "\"Use the experimental trusted workbench for these approved projects.\""
+                }
+              ]
+            }
+          ],
+          "anchor": "middle"
+        },
+        {
           "_deck_footer": true,
           "type": "text",
           "x": 0.18,
@@ -8987,7 +9332,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "37"
+                  "t": "38"
                 }
               ]
             }
@@ -9198,7 +9543,7 @@
               "align": "right",
               "runs": [
                 {
-                  "t": "38"
+                  "t": "39"
                 }
               ]
             }

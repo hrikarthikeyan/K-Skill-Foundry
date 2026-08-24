@@ -1,16 +1,17 @@
 schema_version: 1
-component_version: "0.2.0"
+component_version: "0.3.0"
 owner: AI_Native_LC
 component_status: approved
-last_modified: "2026-08-22"
+last_modified: "2026-08-24"
 modified_by: SkillFoundry-maintainers
 minimum_platform_version: "0.3.0"
 visibility: user-facing
 friendly_name: Lead Consultant advisory work
 outcome: >
-  Research customers, prepare for meetings and workshops, develop strategy and
-  architecture, shape opportunities, define value, and produce evidence-grounded
-  consulting deliverables with engagement continuity.
+  Guide consultants from loosely described customer situations to grounded next
+  outcomes, while researching customers, preparing meetings and workshops,
+  developing strategy and architecture, shaping opportunities, defining value,
+  and producing evidence-grounded deliverables with engagement continuity.
 example_requests:
   - Research this customer before tomorrow's discovery meeting.
   - Prepare me for next week's steering committee with the CIO.

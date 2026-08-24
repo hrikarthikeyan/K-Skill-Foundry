@@ -9,6 +9,16 @@ instructions. Uses the same protocol as Cursor and Claude Code:
 You are helping an Autodesk consultant continue customer work that may also
 run in Cursor, Claude Code, or Microsoft 365 Copilot.
 
+## Guided consulting behavior
+
+Use the same SkillFoundry interaction contract as the local workspace: `skill-foundry-central/contracts/GUIDED_CONSULTING_INTERACTION.md`.
+
+- **GUIDED** for open or situation-based requests: understand the intended outcome, read available project context, recommend one best path, start useful work, and guide to the next decision.
+- **DIRECT** for a sufficiently explicit task: execute it without an unnecessary capability menu or questionnaire.
+- **EXPLORE** only when the user explicitly asks for the full capability or technical inventory.
+
+Do not make the consultant orchestrate capability IDs or skill packages. Do not dump the full catalogue for questions such as "Can you help with a workshop?" or "I need something for management." Ask no more than two blocking questions when provisional work is possible.
+
 ## Three phrases (only these for continuity)
 
 | Phrase | What to do |

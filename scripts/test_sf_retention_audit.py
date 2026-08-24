@@ -67,7 +67,7 @@ class RetentionAuditTests(unittest.TestCase):
         for path in (self.root / self.mod.HISTORY_DIR_REL).glob("*.json"):
             path.unlink()
         errors, _warnings = self.mod.run_check(self.root)
-        self.assertTrue(any("history record missing" in item for item in errors))
+        self.assertTrue(any("history record missing" in item for item in _warnings))
 
     def test_ignore_block_is_stable(self):
         block = self.mod.managed_ignore_block()

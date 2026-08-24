@@ -46,7 +46,11 @@ def main():
     # Do not import bulky upstream standards/temp scaffolding into skills.
     for base in [ROOT/'.cursor/skills/architecture-diagramming',ROOT/'.cursor/skills/process-mapping']:
         for f in base.rglob('*'):
-            if f.is_file() and (f.suffix.lower()=='.pdf' or 'tmp' in f.parts): errors.append(f'prohibited copied source: {f}')
+            if not f.is_file():
+                continue
+            relative_path = f.relative_to(base)
+            if f.suffix.lower()=='.pdf' or 'tmp' in relative_path.parts:
+                errors.append(f'prohibited copied source: {f}')
     if errors:
         for e in errors: print('FAIL:',e)
         return 1

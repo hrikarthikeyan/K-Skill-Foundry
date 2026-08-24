@@ -1,5 +1,9 @@
 # Consulting Workflows
 
+## Guided entry to workflows
+
+The consultant does not need to select a workflow. For an open request, first identify the customer/engagement outcome, read available context, recommend the best workflow, and begin the first useful step. For an explicit request, execute directly. Show the full workflow inventory only when the user asks to explore it. See `skill-foundry-central/contracts/GUIDED_CONSULTING_INTERACTION.md`.
+
 ## Workflow Router
 
 Choose the workflow based on the next customer outcome, not the requested file type.

@@ -12,6 +12,8 @@ This guide is organised by outcomes. The canonical catalogue lives at
 describe what you need in plain language, and provide relevant customer
 material. You do not need to know which skill or workflow runs underneath.
 
+For open or loosely defined requests, SkillFoundry should guide the consulting path rather than return a catalogue: it will interpret the intended outcome, use available project context, recommend a next step, and begin. Ask for the **full capability catalogue** only when you want to browse it explicitly.
+
 If you ask **"what skills are available?"** or **"what is installed?"**, you will
 usually get an answer about **what you can accomplish** (capabilities) first.
 That is not the same as listing technical skill packages — ask explicitly for
@@ -27,13 +29,14 @@ See `START_HERE.md` for your first session in Cursor.
 |--------|---------|
 | **Available** | Ready to use now with normal consultant inputs |
 | **Limited** | Supported with constraints — setup, format, or machine dependency |
-| **Experimental** | Early or unproven — none are listed as experimental today |
+| **Experimental** | Opt-in evaluation paths; not part of the normal consultant default |
 | **Planned** | Recognised need; no approved implementation connected yet |
 
 | Status | Count |
 |--------|------:|
-| Available | 35 |
-| Limited | 5 |
+| Available | 38 |
+| Limited | 4 |
+| Experimental | 3 |
 | Planned | 1 |
 
 ---
@@ -297,7 +300,6 @@ These are listed so you know what is **not** fully operational today.
 | Presentation creation | One-time SkillFoundry machine setup may be required |
 | Branded deliverable generation | SkillFoundry presentation capability — machine setup may be required |
 | Deliverable QA | Presentations only |
-| Architecture diagram creation | Text/Mermaid drafts — no diagram connector |
 | Spreadsheet / model creation | Markdown tables — not native Excel |
 
 ### Planned
@@ -308,7 +310,11 @@ These are listed so you know what is **not** fully operational today.
 
 ### Experimental
 
-None are registered as experimental at this time.
+| Capability | Notes |
+|------------|-------|
+| Governed output assurance | Opt-in evidence-bound evaluation with project-local Trust Receipts |
+| Governed work intelligence | Opt-in atomic work extraction and deterministic current engagement state from approved Context |
+| Trusted project workbench | Opt-in disposable semantic projection of approved Context and work state |
 
 ---
 

@@ -22,6 +22,17 @@ Every new Cursor agent or chat must follow `.cursor/rules/new-agent-onboarding.m
 before substantive work. On **Do handoff** or **I'm done** after platform work,
 update `docs/PLATFORM_CONTEXT.md` with material changes and open issues.
 
+
+## Guided consulting interaction
+
+For consultant-facing work, follow
+`skill-foundry-central/contracts/GUIDED_CONSULTING_INTERACTION.md`.
+Use **GUIDED** mode for open/situation-based requests, **DIRECT** mode for
+sufficiently specified work, and **EXPLORE** mode only for explicit inventory
+requests. Read existing project context before asking the consultant to repeat
+it. Recommend one outcome-led path; do not dump capability or skill inventories
+for normal consulting requests.
+
 ## Python platform work
 
 - Workspace: **`SkillFoundry-Python.code-workspace`**

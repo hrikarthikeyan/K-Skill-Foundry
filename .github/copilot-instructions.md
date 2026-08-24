@@ -23,6 +23,17 @@ changes here: follow its decision ladder, avoid unrelated refactoring and
 speculative abstractions, and never weaken security, rights, or provenance
 protections.
 
+
+## Guided consulting interaction
+
+For consultant-facing work, follow
+`skill-foundry-central/contracts/GUIDED_CONSULTING_INTERACTION.md`.
+Use **GUIDED** mode for open/situation-based requests, **DIRECT** mode for
+sufficiently specified work, and **EXPLORE** mode only for explicit inventory
+requests. Read existing project context before asking the consultant to repeat
+it. Recommend one outcome-led path; do not dump capability or skill inventories
+for normal consulting requests.
+
 ## Essential workflow
 
 - When the project owner says "sign me in", run

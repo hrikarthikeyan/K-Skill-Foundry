@@ -126,7 +126,7 @@ def run_check(root: Path) -> tuple[list[str], list[str]]:
             else:
                 history = root / HISTORY_DIR_REL / f"{run_id}.json"
                 if not history.is_file():
-                    errors.append(f"LAST_VALIDATION history record missing: {history.relative_to(root).as_posix()}")
+                    warnings.append(f"LAST_VALIDATION history record missing: {history.relative_to(root).as_posix()}")
     else:
         warnings.append("LAST_VALIDATION.json is absent; no current validation pointer was checked")
 

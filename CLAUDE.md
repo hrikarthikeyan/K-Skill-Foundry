@@ -13,6 +13,17 @@ to keep work safe, traceable, and understandable for a non-developer project own
   see `.cursor/rules/new-agent-onboarding.mdc`).
 - Read `TRACKED_REPOSITORIES.md` when dealing with upstream repositories.
 
+
+## Guided consulting interaction
+
+For consultant-facing work, follow
+`skill-foundry-central/contracts/GUIDED_CONSULTING_INTERACTION.md`.
+Use **GUIDED** mode for open/situation-based requests, **DIRECT** mode for
+sufficiently specified work, and **EXPLORE** mode only for explicit inventory
+requests. Read existing project context before asking the consultant to repeat
+it. Recommend one outcome-led path; do not dump capability or skill inventories
+for normal consulting requests.
+
 ## Python platform work
 
 - Workspace: `SkillFoundry-Python.code-workspace`

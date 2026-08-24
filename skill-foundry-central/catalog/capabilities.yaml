@@ -2099,3 +2099,78 @@ capabilities:
         governance_status: operational
         recommended: true
         default: true
+
+  - id: governed-output-assurance
+    display_name: Governed output assurance
+    category: Analysis & Synthesis
+    description: Evaluate evidence-bound output and retain a project-local Trust Receipt when explicitly enabled.
+    example_requests:
+      - "Use the experimental assurance path for this approved project output."
+    availability: experimental
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-23"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.8.0"
+    project_context: required
+    input_types: [approved project evidence]
+    output_types: [project-local Trust Receipt]
+    implementations:
+      - id: sf-assurance-fabric
+        type: workflow
+        name: Experimental Assurance Fabric
+        source: scripts/sf_assurance.py
+        owner: AI_Native_LC
+        governance_status: experimental
+        recommended: false
+        default: false
+
+  - id: governed-work-intelligence
+    display_name: Governed work intelligence
+    category: Meetings & Workshops
+    description: Stage and explicitly approve evidence-bound work records when the experimental path is enabled.
+    example_requests:
+      - "Use the experimental work-intelligence path for approved Context."
+    availability: experimental
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-23"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.8.0"
+    project_context: required
+    input_types: [approved project Context]
+    output_types: [approved project work record]
+    implementations:
+      - id: sf-work-intelligence
+        type: workflow
+        name: Experimental Work Intelligence
+        source: scripts/sf_work_intelligence.py
+        owner: AI_Native_LC
+        governance_status: experimental
+        recommended: false
+        default: false
+
+  - id: trusted-project-workbench
+    display_name: Trusted project workbench
+    category: Platform & Onboarding
+    description: Create a separate, disposable projection of approved project records when explicitly enabled.
+    example_requests:
+      - "Use the experimental trusted workbench for these approved projects."
+    availability: experimental
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-23"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.8.0"
+    project_context: required
+    input_types: [approved Context and work records]
+    output_types: [separate Markdown projection]
+    implementations:
+      - id: sf-obsidian-trusted-workbench
+        type: workflow
+        name: Experimental Trusted Workbench
+        source: scripts/sf_obsidian_projection.py
+        owner: AI_Native_LC
+        governance_status: experimental
+        recommended: false
+        default: false

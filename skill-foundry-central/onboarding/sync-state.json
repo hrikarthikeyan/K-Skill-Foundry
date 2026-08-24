@@ -1,9 +1,9 @@
 {
   "schema_version": 1,
-  "last_sync_at": "2026-08-22T20:52:16+00:00",
+  "last_sync_at": "2026-08-24T13:10:00+00:00",
   "skills": {
     "ai-native-lead-consultant": {
-      "fingerprint": "79efb7669f95c0c3c273b8b368605390169568a5b508e34cf627b3c8f307c0b3",
+      "fingerprint": "0249d04a91e7df4a5cc3acb5b533dceb8b8106b257a75a431e6782727b57b074",
       "visibility": "user-facing",
       "include_in_onboarding": true
     },
@@ -53,13 +53,13 @@
       "continue-from-handoff",
       "work-continuity-done"
     ],
-    "sources_fingerprint": "9b490d011f6916434997922d829a13ea3140188c380513b87e2498f6592aa717",
+    "sources_fingerprint": "e3e488c7a02260a97bb7a1a2898971c3b2e84a83662a41dc71dc29ab4d45dcd1",
     "deck_version": "1.21",
     "item_count": 16
   },
   "backup_capability_slide": {
-    "payload_hash": "6691d1fbb3de6958",
+    "payload_hash": "321482fc2acf235b",
     "deck_version": "1.21",
-    "capability_count": 43
+    "capability_count": 46
   }
 }
