@@ -4,6 +4,7 @@
   "components": {
     "assurance-fabric": {"governance_status": "experimental", "recommended": false, "default": false, "operational_activation": false, "evaluator_registry": "not-configured"},
     "work-intelligence": {"governance_status": "experimental", "recommended": false, "default": false, "operational_activation": false, "m365_ingestion": false, "automatic_project_creation": false, "automatic_work_intake_routing": false, "project_target_registry": "not-configured"},
-    "obsidian-trusted-workbench": {"governance_status": "experimental", "recommended": false, "default": false, "operational_activation": false, "vault_configuration": "not-configured", "community_plugins": false}
+    "obsidian-trusted-workbench": {"governance_status": "experimental", "recommended": false, "default": false, "operational_activation": false, "vault_configuration": "not-configured", "community_plugins": false},
+    "task-cockpit-owner-pilot": {"governance_status": "experimental", "recommended": false, "default": false, "operational_activation": false, "outlook_graph": false, "owner_progress_watcher": false, "live_connection": "not-configured"}
   }
 }

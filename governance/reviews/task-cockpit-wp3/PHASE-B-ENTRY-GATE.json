@@ -1,0 +1,34 @@
+{
+  "review_dir": "/Users/thirumk/Developer/SkillFoundry-task-cockpit-owner-pilot-wp1/governance/reviews/task-cockpit-wp3",
+  "required_files": {
+    "PRECHECK.md": true,
+    "SPARK-INDEPENDENT-ASSURANCE.md": true,
+    "ASSURANCE-MATRIX.md": true,
+    "LANDSCAPE-OVERLAP-EVIDENCE.md": true,
+    "TEST-REPORT-SPARK.md": true,
+    "LIVE-CONNECTION-MATRIX.md": true
+  },
+  "matrix_items": 66,
+  "counts": {
+    "MANUAL UAT REQUIRED": 6,
+    "BLOCKED": 2,
+    "NOT TESTED": 1,
+    "FAIL": 0,
+    "PENDING": 0,
+    "PASS": 57
+  },
+  "minimum_expected_matrix_items": 66,
+  "matrix_complete": true,
+  "fail_ids": [],
+  "blocked_ids": [
+    "A-01",
+    "G-01"
+  ],
+  "known_phase_b_blockers": [
+    "A-01",
+    "G-01"
+  ],
+  "unknown_blocked_ids": [],
+  "pending_ids": [],
+  "verdict": "PROCEED_PHASE_B_WITH_KNOWN_BLOCKERS"
+}

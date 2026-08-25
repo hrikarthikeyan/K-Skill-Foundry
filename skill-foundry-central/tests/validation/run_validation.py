@@ -59,6 +59,7 @@ GLOBAL_CHECK_SPECS = (
     ("scripts/test_sf_obsidian_projection.py", ()),
     ("scripts/test_sf_experimental_runtime_activation.py", ()),
     ("scripts/test_sf_validation_evidence.py", ()),
+    ("skill-foundry-central/components/task-cockpit/tests/run_tests.py", ()),
     ("skill-foundry-central/tests/validation/test_run_validation.py", ()),
 )
 

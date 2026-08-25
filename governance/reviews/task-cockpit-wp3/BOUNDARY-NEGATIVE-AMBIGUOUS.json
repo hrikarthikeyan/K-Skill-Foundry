@@ -1,0 +1,37 @@
+{
+  "root": "/Users/thirumk/Developer/SkillFoundry-task-cockpit-owner-pilot-wp1",
+  "canonical_components": {
+    "context_manager": true,
+    "work_intelligence": true,
+    "work_intelligence_state": true,
+    "workbench_projection": true,
+    "work_area": true,
+    "continuity": true
+  },
+  "source_indicators": {
+    "task_files_scanned": 71,
+    "global_store_indicator": true,
+    "candidate_signal_indicator": true,
+    "project_id_indicator": true,
+    "work_intelligence_bridge_indicator": true,
+    "context_bridge_indicator": false,
+    "semantic_field_names_in_source": [
+      "body",
+      "content",
+      "evidence",
+      "finish_line",
+      "summary",
+      "title"
+    ]
+  },
+  "state": {
+    "present": true,
+    "project_records": 0,
+    "project_records_with_semantic_content": 0,
+    "ambiguous_project_label_without_id": 1,
+    "ambiguous_with_semantic_content": 1,
+    "record_shapes": []
+  },
+  "scenario": "C",
+  "reason": "actual project-associated global state contains semantic content or ambiguous project identity"
+}

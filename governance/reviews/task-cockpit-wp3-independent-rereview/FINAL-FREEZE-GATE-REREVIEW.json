@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "review": "SkillFoundry Task Cockpit WP3 final independent re-review",
+  "reviewed_at_utc": "2026-08-25T10:17:12Z",
+  "branch": "codex/task-cockpit-owner-pilot-wp1",
+  "head": "342060fe97a4aecbe78fea6d96d08b5df1947344",
+  "verdict": "NOT READY — FIX REQUIRED",
+  "design_freeze_recommended": false,
+  "schema_v3_freeze_recommended": false,
+  "tests": {
+    "task_cockpit": {"passed": 67, "failed": 0, "skipped": 0},
+    "wp3_landscape": {"passed": 7, "failed": 0},
+    "wp3bc_convergence": {"passed": 12, "failed": 0},
+    "engineering_restraint": {"passed": 42, "failed": 0},
+    "governed_validation": {"status": "PASS", "governed_file_count": 413, "failure_count": 0},
+    "capability_catalogue": {"status": "PASS", "canonical_capabilities": 47, "governed_skill_packages": 6},
+    "onboarding_sync": "PASS",
+    "diff_check": "PASS",
+    "staged_path_count": 0
+  },
+  "original_fail_gate_reconciliation": {
+    "A-06": "FAIL",
+    "B-02": "PASS",
+    "B-03": "PASS",
+    "B-04": "PASS",
+    "B-05": "PASS",
+    "D-01": "FAIL",
+    "G-08": "PASS",
+    "G-09": "FAIL",
+    "S-04": "FAIL",
+    "W-01": "PASS",
+    "W-05": "PASS",
+    "W-08": "FAIL"
+  },
+  "original_blocked_gate_reconciliation": {"A-01": "PASS"},
+  "manual_uat": {
+    "U-01": "FAIL",
+    "U-02": "INDEPENDENT PASS; OWNER SIGN-OFF OPEN",
+    "U-03": "NOT VERIFIED",
+    "U-04": "NOT TESTED"
+  },
+  "findings": [
+    {"id": "RR-01", "severity": "HIGH", "title": "Duplicate immutable project identities are accepted"},
+    {"id": "RR-02", "severity": "HIGH", "title": "Persisted schema-v3 state bypasses canonical project authority"},
+    {"id": "RR-03", "severity": "HIGH", "title": "Stale project references do not fail closed during execution mutations"},
+    {"id": "RR-04", "severity": "HIGH", "title": "Valid project candidates cannot be accepted through the owner UI"},
+    {"id": "RR-05", "severity": "HIGH", "title": "Concurrent requests can silently lose state"},
+    {"id": "RR-06", "severity": "HIGH", "title": "Outlook creation can become orphaned after local save failure"},
+    {"id": "RR-07", "severity": "MEDIUM", "title": "Project association can irreversibly lose source provenance"},
+    {"id": "RR-08", "severity": "MEDIUM", "title": "Duplicate block IDs are accepted"}
+  ],
+  "live_integrations": {"autodesk_outlook_graph": "NOT TESTED"},
+  "mutations": {
+    "product_code_modified": false,
+    "staged": false,
+    "committed": false,
+    "pushed": false,
+    "review_artifacts_only": true
+  },
+  "next_action": "Focused connection-first remediation of RR-01 through RR-08, then fresh independent re-review and owner UAT"
+}

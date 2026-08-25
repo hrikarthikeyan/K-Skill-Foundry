@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SkillFoundry Task Cockpit</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">SF</div>
+        <div>
+          <div class="brand-name">SKILLFOUNDRY</div>
+          <div class="brand-sub">Task Cockpit · owner pilot</div>
+        </div>
+      </div>
+      <div class="view-tabs" role="tablist" aria-label="Task cockpit views">
+        <button id="todayTab" class="tab active" role="tab" aria-selected="true">Today</button>
+        <button id="inboxTab" class="tab" role="tab" aria-selected="false">Inbox <span id="candidateCount" class="tab-count">0</span></button>
+        <button id="boardTab" class="tab" role="tab" aria-selected="false">Board</button>
+      </div>
+      <div class="top-actions">
+        <span id="syncBadge" class="sync-badge">Local calendar mode</span>
+        <button id="syncBtn" class="button">Refresh</button>
+        <button id="notificationsBtn" class="button subtle">Enable alerts</button>
+        <button id="newTaskBtn" class="button primary">+ New task</button>
+      </div>
+    </header>
+
+    <main>
+      <section class="summary-grid" aria-label="Daily summary">
+        <article class="summary-card"><span class="summary-label">Today focus</span><strong id="focusCount">0 tasks</strong></article>
+        <article class="summary-card"><span class="summary-label">Time blocked</span><strong id="blockedTime">0h 00m</strong></article>
+        <article class="summary-card"><span class="summary-label">Work remaining</span><strong id="remainingTime">0h 00m</strong></article>
+        <article class="summary-card"><span class="summary-label">Completed</span><strong id="doneCount">0 / 0</strong></article>
+      </section>
+
+      <section id="alertArea" class="alerts" aria-live="polite"></section>
+
+      <section id="todayView" class="view active-view">
+        <div class="split-layout">
+          <article class="panel calendar-panel">
+            <div class="panel-head">
+              <div>
+                <h1>Today</h1>
+                <p id="todayLabel" class="muted"></p>
+              </div>
+              <div class="panel-actions">
+                <button id="reflowBtn" class="button">Suggest replan</button>
+                <button id="eodBtn" class="button subtle">End day</button>
+              </div>
+            </div>
+            <div id="timeline" class="timeline" aria-label="Today's calendar"></div>
+          </article>
+
+          <article class="panel tasks-panel">
+            <div class="panel-head">
+              <div>
+                <h2>Tasks</h2>
+                <p class="muted">Specific work, with explicit time budgets.</p>
+              </div>
+              <select id="taskFilter" class="select" aria-label="Filter tasks">
+                <option value="active">Active</option>
+                <option value="all">All</option>
+                <option value="inbox">Inbox</option>
+                <option value="waiting">Waiting</option>
+                <option value="done">Done</option>
+              </select>
+            </div>
+            <div id="taskList" class="task-list"></div>
+          </article>
+        </div>
+      </section>
+
+      <section id="inboxView" class="view">
+        <article class="panel inbox-panel">
+          <div class="panel-head">
+            <div>
+              <h1>Candidate Inbox</h1>
+              <p class="muted">Signals are review items, not commitments. Accept only what should become work.</p>
+            </div>
+            <div class="panel-actions">
+              <button id="ingestSignalsBtn" class="button">Refresh local signals</button>
+              <button id="importFlaggedBtn" class="button subtle">Import flagged mail</button>
+            </div>
+          </div>
+          <div id="candidateList" class="task-list"></div>
+        </article>
+      </section>
+
+      <section id="boardView" class="view">
+        <article class="panel board-panel">
+          <div class="panel-head">
+            <div>
+              <h1>Board</h1>
+              <p class="muted">Planning and maintenance. Drag cards between columns.</p>
+            </div>
+          </div>
+          <div id="board" class="board"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <aside id="inspector" class="inspector" aria-hidden="true">
+    <div class="inspector-head">
+      <div>
+        <span class="eyebrow">Task inspector</span>
+        <h2 id="inspectorTitle">Task</h2>
+      </div>
+      <button id="closeInspector" class="icon-button" aria-label="Close inspector">×</button>
+    </div>
+    <div id="inspectorBody" class="inspector-body"></div>
+  </aside>
+
+  <dialog id="taskDialog" class="dialog">
+    <form id="taskForm" method="dialog">
+      <div class="dialog-head">
+        <div>
+          <span id="taskDialogEyebrow" class="eyebrow">New task</span>
+          <h2 id="taskDialogTitle">Add work to the local master</h2>
+        </div>
+        <button type="button" id="cancelTaskBtn" class="icon-button" aria-label="Close">×</button>
+      </div>
+      <input type="hidden" name="task_id" />
+      <input type="hidden" name="candidate_id" />
+      <div class="form-grid">
+        <label class="field field-wide">Task title<input required name="title" maxlength="160" autocomplete="off" /></label>
+        <label class="field">Project association<input name="project" maxlength="120" disabled placeholder="Governed reference only" /></label>
+        <label class="field">Priority<select name="priority"><option>normal</option><option>high</option><option>critical</option><option>low</option></select></label>
+        <label class="field">Time budget (minutes)<input type="number" name="estimate_minutes" value="50" min="10" max="480" step="5" /></label>
+        <label class="field">Due date<input type="date" name="due_date" /></label>
+        <label class="field field-wide">Finish line<input name="finish_line" maxlength="220" placeholder="What must be true when this block is finished?" /></label>
+        <label class="field">Progress evidence<select id="evidenceKind" name="evidence_kind"><option value="none">Manual / unknown</option><option value="file">Local file</option><option value="sent_email">Sent email subject</option></select></label>
+        <label class="field">Evidence value<input name="evidence_value" placeholder="Path or sent-email subject phrase" /></label>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" id="cancelTaskBtn2" class="button">Cancel</button>
+        <button id="saveTaskBtn" type="submit" class="button primary">Create task</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="scheduleDialog" class="dialog compact-dialog">
+    <form id="scheduleForm" method="dialog">
+      <div class="dialog-head">
+        <div><span class="eyebrow">Schedule</span><h2 id="scheduleTitle">Task</h2></div>
+        <button type="button" id="cancelScheduleBtn" class="icon-button" aria-label="Close">×</button>
+      </div>
+      <input type="hidden" name="task_id" />
+      <input type="hidden" name="block_id" />
+      <div class="form-grid">
+        <label class="field">Date<input required type="date" name="start_date" /></label>
+        <label class="field">Start time<input required type="time" name="start_time" step="300" /></label>
+        <label class="field">Minutes<input required type="number" name="minutes" min="10" max="180" step="5" /></label>
+      </div>
+      <div class="dialog-actions"><button type="button" id="cancelScheduleBtn2" class="button">Cancel</button><button id="saveScheduleBtn" type="submit" class="button primary">Create Outlook block</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="outcomeDialog" class="dialog compact-dialog">
+    <form id="outcomeForm" method="dialog">
+      <div class="dialog-head"><div><span class="eyebrow">Block complete</span><h2>How did it go?</h2></div><button type="button" id="cancelOutcomeBtn" class="icon-button">×</button></div>
+      <input type="hidden" name="block_id" />
+      <label class="field">Actual focused minutes<input type="number" name="actual_minutes" min="0" max="480" step="5" placeholder="Defaults to planned time" /></label>
+      <div class="outcome-grid">
+        <button type="button" data-outcome="done" class="outcome-card"><strong>Done</strong><span>Finish line reached</span></button>
+        <button type="button" data-outcome="partial" class="outcome-card"><strong>Partial</strong><span>Keep remaining work</span></button>
+        <button type="button" data-outcome="blocked" class="outcome-card"><strong>Blocked</strong><span>Move to Waiting</span></button>
+        <button type="button" data-outcome="not_started" class="outcome-card"><strong>Not started</strong><span>Return to To Do</span></button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="/app.js" defer></script>
+</body>
+</html>

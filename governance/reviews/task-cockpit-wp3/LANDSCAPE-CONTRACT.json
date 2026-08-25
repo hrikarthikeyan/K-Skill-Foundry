@@ -1,0 +1,29 @@
+{
+  "root": "/Users/thirumk/Developer/SkillFoundry-task-cockpit-owner-pilot-wp1",
+  "checks": {
+    "work_outside_git": true,
+    "architecture_separates_work": true,
+    "immutable_project_id": true,
+    "continuity_is_canonical": true,
+    "engineering_restraint": true,
+    "testing_boundary_invariant": true
+  },
+  "capabilities": {
+    "governed-work-intelligence": {
+      "present": true,
+      "experimental": true,
+      "default_true": false
+    },
+    "trusted-project-workbench": {
+      "present": true,
+      "experimental": true,
+      "default_true": false
+    },
+    "task_cockpit_ids": [
+      "task-cockpit-owner-pilot"
+    ],
+    "task_cockpit_nondefault": true
+  },
+  "require_task_cockpit": true,
+  "pass": true
+}

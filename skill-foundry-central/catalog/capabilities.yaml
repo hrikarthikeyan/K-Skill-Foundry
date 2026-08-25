@@ -2174,3 +2174,33 @@ capabilities:
         governance_status: experimental
         recommended: false
         default: false
+
+  - id: task-cockpit-owner-pilot
+    display_name: Task Cockpit owner pilot
+    category: Platform & Onboarding
+    description: >
+      Run an owner-only local task and calendar cockpit with transparent
+      scheduling, explicit replanning, and optional approved Outlook Graph sync.
+    example_requests:
+      - "Open the experimental Task Cockpit owner pilot."
+    availability: experimental
+    version: "0.1.0"
+    owner: AI_Native_LC
+    last_modified: "2026-08-24"
+    modified_by: SkillFoundry-maintainers
+    minimum_platform_version: "0.8.0"
+    project_context: optional
+    input_types: [owner-entered task data, approved Outlook calendar connection]
+    output_types: [local task master, private Outlook task blocks, replan proposals]
+    implementations:
+      - id: sf-task-cockpit-owner-pilot
+        type: workflow
+        name: Experimental Task Cockpit Owner Pilot
+        source: scripts/task-cockpit
+        owner: AI_Native_LC
+        governance_status: experimental
+        recommended: false
+        default: false
+        notes: >
+          Localhost owner pilot only. Runtime activation, live Outlook use, and
+          owner Progress Watcher remain disabled until explicitly configured.

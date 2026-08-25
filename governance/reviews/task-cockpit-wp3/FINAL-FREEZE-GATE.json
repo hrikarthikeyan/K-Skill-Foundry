@@ -1,0 +1,38 @@
+{
+  "matrix_items": 66,
+  "fail_ids": [
+    "A-06",
+    "B-02",
+    "B-03",
+    "B-04",
+    "B-05",
+    "D-01",
+    "G-08",
+    "G-09",
+    "S-04",
+    "W-01",
+    "W-05",
+    "W-08"
+  ],
+  "pending_ids": [],
+  "blocked_ids": [
+    "A-01"
+  ],
+  "manual_uat_ids": [
+    "U-01",
+    "U-02",
+    "U-03",
+    "U-04"
+  ],
+  "high_risk_blocked_ids": [],
+  "mandatory_boundary_unresolved": [
+    "B-02",
+    "B-03",
+    "B-04",
+    "B-05"
+  ],
+  "review_declared_verdicts": [
+    "NOT READY - FIX REQUIRED"
+  ],
+  "deterministic_recommendation": "NOT READY - FIX REQUIRED"
+}

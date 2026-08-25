@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "work_package": "task-cockpit-wp3-remediation",
+  "implementation_verdict": "READY_FOR_INDEPENDENT_REREVIEW",
+  "baseline": {
+    "expected_existing_pass": 75,
+    "observed_pass": 75,
+    "fail": 0,
+    "command": "56 original Task Cockpit tests plus 7 original WP3 package tests plus 12 original WP3B+C package tests",
+    "exit_code": 0
+  },
+  "material_findings": [
+    {
+      "id": "TC-RM-001",
+      "title": "project-identity bypass",
+      "status": "RESOLVED",
+      "evidence": ["skill-foundry-central/components/task-cockpit/task_cockpit/projects.py", "skill-foundry-central/components/task-cockpit/task_cockpit/service.py"],
+      "tests": ["test_missing_and_malformed_project_identities_fail_before_mutation", "test_project_binding_rejects_forged_identity_and_unresolved_references"]
+    },
+    {
+      "id": "TC-RM-002",
+      "title": "cross-project deduplication",
+      "status": "RESOLVED",
+      "evidence": ["skill-foundry-central/components/task-cockpit/task_cockpit/models.py", "skill-foundry-central/components/task-cockpit/task_cockpit/signals.py"],
+      "tests": ["test_project_deduplication_isolated_by_canonical_project", "test_project_signals_bind_and_deduplicate_per_project"]
+    },
+    {
+      "id": "TC-RM-003",
+      "title": "unvalidated references",
+      "status": "RESOLVED",
+      "evidence": ["skill-foundry-central/components/task-cockpit/task_cockpit/projects.py"],
+      "tests": ["test_project_binding_rejects_forged_identity_and_unresolved_references", "test_project_binding_rejects_symlink_escape"]
+    },
+    {
+      "id": "TC-RM-004",
+      "title": "candidate data loss",
+      "status": "RESOLVED",
+      "evidence": ["skill-foundry-central/components/task-cockpit/task_cockpit/service.py"],
+      "tests": ["test_project_candidate_association_is_atomic_until_reference_is_valid", "test_project_candidate_acceptance_save_failure_preserves_recoverable_candidate"]
+    },
+    {
+      "id": "TC-RM-005",
+      "title": "legacy migration false-blocking",
+      "status": "RESOLVED",
+      "evidence": ["skill-foundry-central/components/task-cockpit/task_cockpit/store.py"],
+      "tests": ["test_legacy_default_evidence_is_not_semantic_content", "test_legacy_semantic_evidence_remains_fail_closed_and_recoverable"]
+    }
+  ],
+  "freeze_items": {
+    "original_fail_count": 12,
+    "original_blocked_count": 1,
+    "items": [
+      {"original_id": "A-01", "status": "RESOLVED", "evidence": ["TEST-RESULTS.md"]},
+      {"original_id": "A-06", "status": "RESOLVED", "evidence": ["IMPLEMENTATION-REMEDIATION-REPORT.md"]},
+      {"original_id": "B-02", "status": "RESOLVED", "evidence": ["test_project_task_binding_is_immutable_after_creation"]},
+      {"original_id": "B-03", "status": "RESOLVED", "evidence": ["test_project_binding_rejects_forged_identity_and_unresolved_references"]},
+      {"original_id": "B-04", "status": "RESOLVED", "evidence": ["task_cockpit/projects.py"]},
+      {"original_id": "B-05", "status": "RESOLVED", "evidence": ["task_cockpit/service.py"]},
+      {"original_id": "D-01", "status": "RESOLVED", "evidence": ["test_legacy_default_evidence_is_not_semantic_content"]},
+      {"original_id": "G-08", "status": "RESOLVED", "evidence": ["task_cockpit/projects.py"]},
+      {"original_id": "G-09", "status": "RESOLVED", "evidence": ["test_project_deduplication_isolated_by_canonical_project"]},
+      {"original_id": "S-04", "status": "RESOLVED", "evidence": ["test_project_binding_rejects_symlink_escape"]},
+      {"original_id": "W-01", "status": "RESOLVED", "evidence": ["test_project_candidate_acceptance_revalidates_canonical_binding"]},
+      {"original_id": "W-05", "status": "RESOLVED", "evidence": ["test_project_signals_bind_and_deduplicate_per_project"]},
+      {"original_id": "W-08", "status": "RESOLVED", "evidence": ["task_cockpit/models.py", "task_cockpit/signals.py"]}
+    ]
+  },
+  "post_change_tests": {
+    "existing_suite_pass": 75,
+    "existing_suite_fail": 0,
+    "new_regression_pass": 11,
+    "new_regression_fail": 0,
+    "canonical_validators": [
+      "governed validation PASS failure_count=0",
+      "engineering restraint PASS",
+      "capability catalogue PASS",
+      "Context Manager and Work Intelligence targeted suites PASS",
+      "reference-only boundary Scenario A"
+    ]
+  },
+  "manual_uat": [
+    {"id": "U-01", "status": "NOT_RUN", "evidence": ["MANUAL-UAT-EXECUTION.md"]},
+    {"id": "U-02", "status": "NOT_RUN", "evidence": ["MANUAL-UAT-EXECUTION.md"]},
+    {"id": "U-03", "status": "NOT_RUN", "evidence": ["MANUAL-UAT-EXECUTION.md"]},
+    {"id": "U-04", "status": "NOT_RUN", "evidence": ["MANUAL-UAT-EXECUTION.md"]}
+  ],
+  "git": {
+    "staged": false,
+    "committed": false,
+    "pushed": false
+  },
+  "limitations": [
+    "Manual visual and accessibility UAT U-01 through U-04 remains NOT_RUN.",
+    "Live Outlook and Teams connections were not exercised.",
+    "Independent review and design-freeze authority remain with a separate reviewer."
+  ],
+  "independent_review": {
+    "performed": false,
+    "verdict": null
+  }
+}

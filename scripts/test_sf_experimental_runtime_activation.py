@@ -15,7 +15,12 @@ class ExperimentalActivationTests(unittest.TestCase):
     def test_all_promoted_components_are_experimental_and_off(self) -> None:
         data = json.loads(REGISTRY.read_text(encoding="utf-8"))
         self.assertEqual(data["platform_version"], "0.8.0")
-        expected = {"assurance-fabric", "work-intelligence", "obsidian-trusted-workbench"}
+        expected = {
+            "assurance-fabric",
+            "work-intelligence",
+            "obsidian-trusted-workbench",
+            "task-cockpit-owner-pilot",
+        }
         self.assertEqual(set(data["components"]), expected)
         for component in data["components"].values():
             self.assertEqual(component["governance_status"], "experimental")
@@ -30,6 +35,9 @@ class ExperimentalActivationTests(unittest.TestCase):
         self.assertFalse(data["work-intelligence"]["automatic_project_creation"])
         self.assertFalse(data["work-intelligence"]["automatic_work_intake_routing"])
         self.assertFalse(data["obsidian-trusted-workbench"]["community_plugins"])
+        self.assertFalse(data["task-cockpit-owner-pilot"]["outlook_graph"])
+        self.assertFalse(data["task-cockpit-owner-pilot"]["owner_progress_watcher"])
+        self.assertEqual(data["task-cockpit-owner-pilot"]["live_connection"], "not-configured")
 
 
 if __name__ == "__main__":
